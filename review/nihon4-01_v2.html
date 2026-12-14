@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4册 第1課 日本について · V2 闲暇练 (到我脑海里)</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.rules{counter-reset:r}
+.rules .rule{display:flex;gap:12px;margin-bottom:10px;font-size:14.5px}
+.rules .rule::before{counter-increment:r;content:counter(r);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+/* ===== 节奏表 ===== */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px}
+.pbar{flex:1;height:10px;background:var(--washi2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),#5a9e6d);transition:width .3s}
+.reset{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 10px;font-size:12px;color:var(--ink3);cursor:pointer}
+.day{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day label{flex:1;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dtag{flex:0 0 auto;background:var(--ai);color:#f0ead8;border-radius:6px;padding:1px 9px;font-weight:700;font-size:13.5px}
+.ddate{flex:0 0 auto;color:var(--ai);background:var(--ai-soft);border-radius:5px;padding:0 7px;font-size:11.5px;font-weight:700}
+.dtime{flex:0 0 auto;color:var(--kin);font-size:12.5px;font-weight:700}
+.dtask{flex:1 1 100%;font-size:14px}
+.dsub{flex:1 1 100%;font-size:12.5px;color:var(--ink3)}
+.day.done{opacity:.55}
+.day.done .dtask{text-decoration:line-through}
+.day.done .dtag{background:var(--ok)}
+/* ===== 微任务卡 ===== */
+.micros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--kin-bright);border-radius:8px;padding:12px 14px;font-size:14px}
+.mcard b{color:var(--ai-deep)}
+.mcard .scene{font-size:12.5px;color:var(--kin);font-weight:700}
+/* ===== 召回批 ===== */
+.batch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.batch h3{font-size:16px;color:var(--ai-deep);margin-bottom:8px}
+.wrow{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:7px 4px}
+.wrow:last-child{border-bottom:none}
+.rev{position:absolute;opacity:0;pointer-events:none}
+.wrow label{flex:1;cursor:pointer;display:block}
+.wq{font-weight:600;font-size:14.5px}
+.wq .st{color:var(--shu);font-style:normal;font-size:12px}
+.wa{display:none;margin-left:10px;color:var(--ink2);font-size:13px}
+.rev:checked + label .wa{display:inline}
+.rev:checked + label .wq{color:var(--ai)}
+.mk{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;padding:2px 9px;font-size:13px;color:var(--ink3)}
+.mk:hover{border-color:var(--shu);color:var(--shu)}
+.mk.on{background:var(--shu-soft);color:var(--shu);border-color:var(--shu)}
+/* ===== 语法卡 ===== */
+.gk{position:relative;margin-bottom:10px}
+.gk .flip{position:absolute;opacity:0;pointer-events:none}
+.gk label{display:block;background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:12px 46px 12px 16px;cursor:pointer}
+.gk .gno{display:inline-block;background:var(--momo);color:#fff;border-radius:6px;padding:0 9px;font-size:13px;margin-right:8px}
+.gk .front{font-size:14.5px}
+.gk .front em{color:var(--ink3);font-size:12px;font-style:normal;margin-left:8px}
+.gk .back{display:none;font-size:14px;border-top:1px dashed var(--momo-line);margin-top:8px;padding-top:8px}
+.gk .back b{color:var(--momo)}
+.flip:checked + label .front{display:none}
+.flip:checked + label .back{display:block}
+.flip:checked + label{background:#fdf3f7;border-color:var(--momo)}
+.gk .mk{position:absolute;top:10px;right:10px}
+/* ===== 串诵 ===== */
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+/* ===== 自测 ===== */
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+.daytag{display:inline-block;background:var(--kin-soft);color:var(--kin);border-radius:5px;padding:0 8px;font-size:12px;font-weight:700;margin-right:8px}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+/* ===== 错题本 ===== */
+.mist-empty{color:var(--ink3);font-size:14px;padding:8px 2px}
+.mist-list{display:flex;flex-wrap:wrap;gap:8px}
+.mist-chip{background:var(--shu-soft);border:1px solid var(--shu);color:var(--shu);border-radius:999px;padding:3px 6px 3px 12px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.mist-chip button{border:none;background:transparent;color:var(--shu);cursor:pointer;font-size:15px;line-height:1;padding:0 4px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .card,.batch{padding:12px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+  .gk label{padding:10px 40px 10px 12px}
+  .micros{grid-template-columns:1fr}
+  .wq{font-size:13.5px}
+  .wa{display:none;margin:4px 0 0 0;flex-basis:100%}
+  .rev:checked + label .wa{display:block}
+  .wrow label{display:flex;flex-wrap:wrap}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第4册 第1課 日本について</span> · V2 闲暇练 (到我脑海里)</h1>
+    <div class="sub">记忆工程版 · 召回优先 ＋ 间隔重复 ＋ 碎片微任务 ｜ 学习请用 <a href="./nihon4-01.html" style="color:#f0d78a">V1 学习版 →</a></div>
+    <div class="chips">
+      <span class="chip">📅 7天节奏表</span>
+      <span class="chip">🔁 单词召回批</span>
+      <span class="chip">🃏 语法10卡 翻面</span>
+      <span class="chip">🔗 全链串诵</span>
+      <span class="chip">✅ 分散自测</span>
+      <span class="chip">📌 错题本（自动保存）</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#howto">怎么用</a>
+  <a href="#schedule">节奏表</a>
+  <a href="#micro">微任务</a>
+  <a href="#recall">单词召回</a>
+  <a href="#gcards">语法卡</a>
+  <a href="#chain">串诵</a>
+  <a href="#quiz">自测</a>
+  <a href="#mistakes">错题本</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- 怎么用 -->
+<section id="howto">
+  <div class="sec-h"><h2>🧭 怎么用（30 秒学会）</h2></div>
+  <div class="card rules">
+    <div class="rule"><div><b>V1 学习版＝教材，V2 闲暇练＝健身。</b>先按 D0 在 <a href="./nihon4-01.html">V1 学习版</a>通读一遍（20 分钟），之后每天回到这里做 2–10 分钟的召回练习。</div></div>
+    <div class="rule"><div><b>召回优先：</b>每个词/每张卡先自己答（遮住答案回想），再点一下核对。<b>先想后看</b>——想不出来的才是你真正要记的。</div></div>
+    <div class="rule"><div><b>标错闭环：</b>答不出的点行尾 <b>☆</b> 收进错题本（自动保存在本机）；每次练习开头先复习上次 ✗；考前只看错题本＋串诵句，10 分钟瘦身。</div></div>
+  </div>
+</section>
+
+<!-- 节奏表 -->
+<section id="schedule">
+  <div class="sec-h"><h2>📅 7 天节奏表</h2><span class="note">点卡片打勾＝完成（自动保存）｜本课考试日期待定——确认后注入真实日期（同 L16–18 机制）</span></div>
+  <div class="progress">
+    <span id="ptext">0 / 11 天</span>
+    <div class="pbar"><i id="pfill"></i></div>
+    <button class="reset" id="rstdays">重置</button>
+  </div>
+  <div class="day" id="day-d0"><input type="checkbox" class="dc" id="d0"><label for="d0"><span class="dtag">D0</span><span class="ddate">启动日</span><span class="dtime">20 min · 整块时间</span><span class="dtask">初学：通读 V1 学习版「一页速览→串联句→单词主题组→语法10卡」</span><span class="dsub">只求看懂不求记住，难词标 ★</span></label></div>
+  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">启动+1</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1（本文·国土自然词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）</span><span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
+  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">启动+2</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测 ＋ 召回批 2（会話·建国皇室词）＋ 语法卡 4–6（それが／…とされている／参る）</span><span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d3"><input type="checkbox" class="dc" id="d3"><label for="d3"><span class="dtag">D3</span><span class="ddate">启动+3</span><span class="dtime">5 min · 碎片</span><span class="dtask">D2 的 ✗ ＋ 自测 A 卷「单词快答」</span><span class="dsub">先想后点答案</span></label></div>
+  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">启动+4</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 3（応用文·名字词）＋ 语法卡 7–10（限りでは／なぜかというと…からだ／…とする／ねばならぬ）</span><span class="dsub">用応用文时间轴回忆：无名字→身分きまり→明治三年許可→明治八年命令→名字由来→同姓・別姓</span></label></div>
+  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">启动+5</span><span class="dtime">5 min · 睡前</span><span class="dtask">D4 的 ✗ ＋ 自测 B 卷「语法填空 10 题」</span><span class="dsub">错题归因：接续错？意义错？语体错？</span></label></div>
+  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">启动+6</span><span class="dtime">5 min · 通勤（无书）</span><span class="dtask">全链串诵：默想串联句 ＋ 10 句输出自测（中→日）</span><span class="dsub">见下方「串诵」节</span></label></div>
+  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">启动+7</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋ 错题本全部重测</span><span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
+  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">启动+15</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本 ＋ 记忆串联句</span><span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
+  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">启动+30</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本</span><span class="dsub">维护节点</span></label></div>
+  <div class="day" id="day-exam"><input type="checkbox" class="dc" id="dex"><label for="dex"><span class="dtag" style="background:var(--shu)">考前</span><span class="ddate">考试前一天</span><span class="dtime">10 min · 临考包</span><span class="dtask">记忆串联句过一遍 ＋ 错题本清零确认</span><span class="dsub">不再新学任何东西</span></label></div>
+</section>
+
+<!-- 微任务 -->
+<section id="micro">
+  <div class="sec-h"><h2>⏱ 碎片微任务卡</h2><span class="note">按生活场景配餐，单次门槛 2 分钟</span></div>
+  <div class="micros">
+    <div class="mcard"><div class="scene">🚉 排队 / 等电梯 / 地铁 · 2 min</div><b>5 词快问快答</b>：从当日批次抽 5 词，遮答案自答</div>
+    <div class="mcard"><div class="scene">🍚 三餐前后 · 5 min</div><b>1 张语法卡</b>：看正面→口头答→翻面核对</div>
+    <div class="mcard"><div class="scene">🚌 通勤（不带书）· 5 min</div><b>脑内串诵</b>：串联句默想＋任取 3 个句型各造 1 句</div>
+    <div class="mcard"><div class="scene">🛏 睡前 · 3 min</div><b>过电影</b>：今天 ✗ 的词脑中各过一遍＋想 1 个教材例句</div>
+    <div class="mcard"><div class="scene">📅 周末整块 · 10 min</div><b>分散自测</b>：按节奏表做当周题目（A/B/C 卷）</div>
+  </div>
+</section>
+
+<!-- 单词召回 -->
+<section id="recall">
+  <div class="sec-h"><h2>🔁 单词召回批</h2><span class="note">点词翻出音义 ｜ ☆＝收进错题本 ｜ 语い全量</span></div>
+  <div class="hook">💡 <b>召回优先：</b>先看词头说出读音＋释义，再点。想不起来的点 ☆——它们才是你复习的重点。★＝易错读音提示。声调从略（OCR 不可靠，以课本为准）。</div>
+  <!-- VOCAB_BACKFILL_START：以下由 l4s1_vocab.md 数据回填（批1本文/批2会話/批3応用文），回填后删除本注释与下方占位行 -->
+  <div class="hook">⏳ 单词召回批正在回填（语い OCR 转录进行中）——发布前本节必须补齐。</div>
+  <!-- VOCAB_BACKFILL_END -->
+</section>
+
+<!-- 语法卡 -->
+<section id="gcards">
+  <div class="sec-h"><h2>🃏 语法 10 卡（翻面式）</h2><span class="note">看正面口头答 → 点卡翻面对答案 ｜ ☆＝收进错题本</span></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g1"><label for="g1"><div class="front jp"><span class="gno">卡1</span>「必ずしも…ない」什么意思？常和什么呼应？<em>点击翻面</em></div><div class="back jp"><b>未必…／不见得…</b>（客观判断，有例外）。呼应「とは限らない」「わけではない」「そうではない」「とは言えない」。本文：<b>これは必ずしも正しくは言えません</b>；例句：金のある人が必ずしも幸せとは言えません。</div></label><button class="mk" data-id="g1" data-label="语法卡1 必ずしも…ない">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g2"><label for="g2"><div class="front jp"><span class="gno">卡2</span>「と」接在言う・見る・考える・比べる等动词后起什么作用？可替换为什么？<em>点击翻面</em></div><div class="back jp"><b>引子·开场白</b>——表示以下话是站在什么角度、立场上讲的。基本可和「たら」「ば」「なら」替换。本文：<b>国土が小さいという点を考えると</b>、経済的には不利だと言えるかもしれません。</div></label><button class="mk" data-id="g2" data-label="语法卡2 引子「と」">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g3"><label for="g3"><div class="front jp"><span class="gno">卡3</span>副詞「どうも」的 4 种用法各是什么？<em>点击翻面</em></div><div class="back jp">①＋否定：<b>遗憾</b>，事情不尽如人意（类同どうしても）；②自己的<b>感觉</b>，谓语常用否定／変だ・おかしい（类同なんとなく）；③和「困った」等连用，表<b>困惑·惊讶</b>；④＋そうだ・らしい・ようだ・かもしれない，表<b>推测</b>（类同どうやら）。本文：<b>どうもマイナス面ばかり目立ちます</b>。</div></label><button class="mk" data-id="g3" data-label="语法卡3 どうも">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g4"><label for="g4"><div class="front jp"><span class="gno">卡4</span>「それが」的两种意思？<em>点击翻面</em></div><div class="back jp">①＝「それなのに」「それにもかかわらず」（<b>可是、偏偏</b>）；②不能顺着对方说、<b>欲言又止</b>的「这个……」。会話原句：<b>それが</b>、中国や欧米の国のようにできたではないんです。</div></label><button class="mk" data-id="g4" data-label="语法卡4それが">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g5"><label for="g5"><div class="front jp"><span class="gno">卡5</span>「…とされている」什么意思？什么文体常见？<em>点击翻面</em></div><div class="back jp">＝「…ということになっている」「…ということが認められている」，<b>一般认为…</b>；<b>报刊体</b>常见。会話原句：それが日本国だった<b>とされています</b>が、何年に成立したと確定するのは難しいのです。</div></label><button class="mk" data-id="g5" data-label="语法卡5 …とされている">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g6"><label for="g6"><div class="front jp"><span class="gno">卡6</span>動詞「参る」除「行く・来る」自谦语外还有什么意思？<em>点击翻面</em></div><div class="back jp"><b>认输、被难住、受不了、被累垮</b>。会話原句：<b>これは参りました</b>。李さんに一本とられましたね。（被难住·被将了一军）例：参ったなあ。この渋滞には。</div></label><button class="mk" data-id="g6" data-label="语法卡6 参る">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g7"><label for="g7"><div class="front jp"><span class="gno">卡7</span>「限り（では）」接在什么词后？什么意思？<em>点击翻面</em></div><div class="back jp">接<b>見る・聞く・調べる</b>等认知词后，「就自己的知识、经验等作判断的话，那将是…」。可用「限りで」「限りでは」。会話原句：<b>歴史でわかっている限りでは</b>1500年くらい続いています。</div></label><button class="mk" data-id="g7" data-label="语法卡7 限り(では)">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g8"><label for="g8"><div class="front jp"><span class="gno">卡8</span>「なぜかというと…からだ」的语序？还有什么同类说法？<em>点击翻面</em></div><div class="back jp"><b>先讲结果、后讲原因</b>（书面语或正式场合口语）。同类：「というのは、…からだ」「なぜなら、…からだ」。还可在「なぜ」和「というと」之间插入具体问题：なぜ最近野菜が値上がりしているかというと、天候が不順だったからです。</div></label><button class="mk" data-id="g8" data-label="语法卡8 なぜかというと…からだ">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g9"><label for="g9"><div class="front jp"><span class="gno">卡9</span>「…とする」表示什么？常见形式有哪些？<em>点击翻面</em></div><div class="back jp">表示<b>暂且先这样假设</b>，不管现实如何。形式：…とする／…としましょう／…として／かりに…として。応用文原句：「青木」という名前をもった大地主の小作人に「太郎作」という人がいた<b>とします</b>。</div></label><button class="mk" data-id="g9" data-label="语法卡9 …とする">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g10"><label for="g10"><div class="front jp"><span class="gno">卡10</span>「ねばならぬ」和「なければならない」什么关系？语体？「ね」是什么？<em>点击翻面</em></div><div class="back jp">意义相同＝<b>必须</b>；一般用于<b>书面语</b>。「ね」＝否定助動詞「ぬ」的<b>仮定形</b>。応用文原句：政府はかさねて、「国民はすべて名字をつけ<b>ねばならぬ</b>」という命令を明治八年に出しました。例：来月国へ帰らねばならぬ。</div></label><button class="mk" data-id="g10" data-label="语法卡10 ねばならぬ">☆</button></div>
+</section>
+
+<!-- 串诵 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 全链串诵（D6 任务）</h2><span class="note">第一步默想串联句 → 第二步 10 句输出自测（中→日）</span></div>
+  <div class="bigchain jp">
+    日本国土面积小——<b>未必（必ずしも…ない）</b>说得对，在欧洲可是大国；<b>从经济这一点看（引子「と」）</b>，<b>怎么也（どうも）</b>觉得マイナス面ばかり目立つ。被问日本何时建国，<b>可是（それが）</b>不像中国欧美那样「建国」，4世纪形成大国<b>一般认为（…とされている）</b>——<b>这可难住我了（参る）</b>，被小李一军！<b>就历史所知（限りでは）</b>皇室已延续约1500年。名字呢，农民町人本来没有——<b>为什么呢（なぜかというと…からだ）</b>？因为「武士特别了不得」的身分きまり；<b>假设（…とする）</b>大地主小作人里有太郎作其人，人们叫他「青木の太郎作」；明治三年定了「谁都可以取名字」，可因长期习惯没人主动取，政府かさねて明治八年下令「国民一律<b>必须（ねばならぬ）</b>取名字」！
+  </div>
+  <h3 class="sub-h">10 句输出自测（看中文说出日文句型，说不出的点 ☆ 旁的词翻面核对）</h3>
+  <div class="batch">
+    <div class="wrow"><input type="checkbox" class="rev" id="c1"><label for="c1"><span class="wq">1. 有钱人未必一定幸福（必ずしも…ない）</span><span class="wa jp">→ 金のある人は<b>必ずしも</b>幸せとは<b>言えません</b></span></label><button class="mk" data-id="c1" data-label="串诵1 必ずしも…ない">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c2"><label for="c2"><span class="wq">2. 从国土狭小这一点来考虑，可以说经济上不利（引子「と」）</span><span class="wa jp">→ <b>国土が小さいという点を考えると</b>、やはり、経済的には不利だと言えますかもしれません</span></label><button class="mk" data-id="c2" data-label="串诵2 引子「と」">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c3"><label for="c3"><span class="wq">3. 我实在弄不明白父亲为什么生气（どうも①）</span><span class="wa jp">→ お父さんがなぜ怒ったのか、<b>どうも</b>よくわかりません</span></label><button class="mk" data-id="c3" data-label="串诵3 どうも">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c4"><label for="c4"><span class="wq">4. 「行李运到了吗？」「这个……还没有呢。」（それが②欲言又止）</span><span class="wa jp">→ 「荷物は届きましたか。」「<b>それが</b>、まだなんです。」</span></label><button class="mk" data-id="c4" data-label="串诵4それが">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c5"><label for="c5"><span class="wq">5. 一般认为早睡早起的人长寿（…とされる）</span><span class="wa jp">→ 早寝早起きの人は長生き<b>とされます</b></span></label><button class="mk" data-id="c5" data-label="串诵5 …とされる">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c6"><label for="c6"><span class="wq">6. 真受不了，车堵得这么厉害（参る）</span><span class="wa jp">→ <b>参った</b>なあ。この渋滞には。</span></label><button class="mk" data-id="c6" data-label="串诵6 参る">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c7"><label for="c7"><span class="wq">7. 据我从电视新闻所见，高速公路堵得厉害（限りでは）</span><span class="wa jp">→ ニュースで見る<b>限りでは</b>、高速道路の渋滞はひどいようです</span></label><button class="mk" data-id="c7" data-label="串诵7 限りでは">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c8"><label for="c8"><span class="wq">8. 油炸的东西最好少吃。为什么呢？因为吃多了对肠胃不好（なぜかというと…からだ）</span><span class="wa jp">→ 揚げ物はあまり食べないほうがいいです。<b>なぜかというと</b>、たくさん食べると、胃腸によくない<b>からです</b></span></label><button class="mk" data-id="c8" data-label="串诵8 なぜかというと…からだ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c9"><label for="c9"><span class="wq">9. 假设现在有一年的休假，你想做什么呢？（…とする）</span><span class="wa jp">→ 今から1年間の休暇があると<b>します</b>。あなたは、なにをしたいですか。</span></label><button class="mk" data-id="c9" data-label="串诵9 …とする">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c10"><label for="c10"><span class="wq">10. 学习报告必须星期六交（ねばならぬ）</span><span class="wa jp">→ レポートは土曜日に出さ<b>ねばならぬ</b></span></label><button class="mk" data-id="c10" data-label="串诵10 ねばならぬ">☆</button></div>
+  </div>
+</section>
+
+<!-- 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 分散自测</h2><span class="note">按节奏表拆天做：D3→A卷 ｜ D5→B卷 ｜ D7→C卷＋错题重测</span></div>
+
+  <!-- A卷单词快答：待 l4s1_vocab.md 回填（与召回批同源），回填后删除本注释与占位行 -->
+  <h3 class="sub-h"><span class="daytag">D3</span>A 卷 · 单词快答（看词说音义）</h3>
+  <div class="hook">⏳ A 卷待单词数据回填——发布前必须补齐。</div>
+
+  <h3 class="sub-h"><span class="daytag">D5</span>B 卷 · 语法填空（10 题：填入句型）</h3>
+  <details><summary>1. 金のある人は（　）幸せとは言えません。</summary><div class="ans"><span class="a">必ずしも</span>（必ずしも…ない＝未必，后句必否定呼应）</div></details>
+  <details><summary>2. 国土が小さいという点（　）考えると、経済的には不利だと言えよう。</summary><div class="ans"><span class="a">を</span>（…という点を考えると＝引子「と」，站在…角度）</div></details>
+  <details><summary>3. お父さんがなぜ怒ったのか、（　）よくわかりません。</summary><div class="ans"><span class="a">どうも</span>（＋否定＝实在…不，遗憾）</div></details>
+  <details><summary>4. 「荷物は届きましたか。」「それが、まだ（　）んです。」</summary><div class="ans"><span class="a">なん</span>（それが＝欲言又止「这个……」）</div></details>
+  <details><summary>5. 早寝早起きの人は長生き（　）されます。</summary><div class="ans"><span class="a">と</span>（…とされる＝一般认为…，报刊体）</div></details>
+  <details><summary>6. この渋滞には（　）なあ。</summary><div class="ans"><span class="a">参った</span>（参る＝受不了、被难住）</div></details>
+  <details><summary>7. 歴史でわかっている（　）では1500年くらい続いています。</summary><div class="ans"><span class="a">限り</span>（限りでは＝就认知范围判断）</div></details>
+  <details><summary>8. （　）というと、天候が不順だったからです。</summary><div class="ans"><span class="a">なぜ</span>（なぜかというと…からだ＝先果后因）</div></details>
+  <details><summary>9. 今から1年間の休暇がある（　）します。あなたは、なにをしたいですか。</summary><div class="ans"><span class="a">と</span>（…とする＝暂且假设）</div></details>
+  <details><summary>10. レポートは土曜日に出さ（　）ならぬ。</summary><div class="ans"><span class="a">ね</span>（ねばならぬ＝必须，书面语；ね＝「ぬ」仮定形）</div></details>
+
+  <h3 class="sub-h"><span class="daytag">D7</span>C 卷 · 辨析判断（7 题）</h3>
+  <details><summary>1. 填空：国土が小さいという点を考える（と／たら／なら）——三个都行吗？差别在哪？</summary><div class="ans">基本<b>都能替换</b>——引子「と」可与「たら」「ば」「なら」互换；但「と」更突出「站在…角度/立场讲话」的引子感，教材例句用「と」。</div></details>
+  <details><summary>2. 「必ずしも…ない」和「一概に…ない」差别在哪？</summary><div class="ans">必ずしも＝<b>未必</b>（否定必然性，客观判断，有例外）；一概に＝<b>不能笼统概括</b>（拒绝一刀切，要具体看）。本课本文用必ずしも（これは必ずしも正しくは言えません）。</div></details>
+  <details><summary>3. 「どうも」用法①和用法②怎么区分？</summary><div class="ans">①＋否定呼应，表<b>遗憾</b>（事情不尽如人意：どうもよくわかりません）；②表<b>自己的感觉</b>，类同なんとなく（どうも気に入りません）。谓语都常带否定/変だ，看语境是「无奈」还是「说不上来的感觉」。</div></details>
+  <details><summary>4. 会話「それが、中国や欧米の国のようにできたではないんです」的「それが」是转折还是欲言又止？</summary><div class="ans"><b>欲言又止</b>——铃木不能顺着李的期待说「建国」，先「那个……」再解释。用法①（＝それなのに，强转折）如：朝からいい天気でしたが、それが、昼過ぎから急に風が吹き出しました。</div></details>
+  <details><summary>5. 「限り」和「限りでは」意思一样吗？前面接什么词？</summary><div class="ans">意思相同，「限りでは/限りで」更强调<b>以…为判断范围</b>；前面接<b>見る・聞く・調べる・わかる</b>等认知词。例：山田さんに聞いた限りでは／歴史でわかっている限りでは。</div></details>
+  <details><summary>6. 「なぜかというと…からだ」「というのは…からだ」「なぜなら…からだ」共同点？</summary><div class="ans">都是<b>先讲结果、后讲原因</b>；书面语或正式场合口语。区别：なぜかというと可拆入具体问题（なぜ最近野菜が値上がりしているかというと…）。</div></details>
+  <details><summary>7. 「ねばならぬ」和「なければならない」语体差别？「ね」是什么变形？</summary><div class="ans">ねばならぬ＝<b>书面语</b>（命令、告示体，応用文明治八年命令原句）；なければならない＝口语/通用。「ね」＝否定助動詞「ぬ」的<b>仮定形</b>（帰ら＋ね＋ばならぬ）。</div></details>
+</section>
+
+<!-- 错题本 -->
+<section id="mistakes">
+  <div class="sec-h"><h2>📌 错题本</h2><span class="note">召回/翻卡时点 ☆ 收进来 ｜ 自动保存在本机浏览器 ｜ 考前只看这里</span></div>
+  <div class="card">
+    <div id="mistbox" class="mist-list"></div>
+    <div id="mistempty" class="mist-empty">还没有错题 —— 召回时点行尾 ☆ 把答不出的收进来。</div>
+    <div style="margin-top:10px"><button class="reset" id="rstmist">清空错题本</button></div>
+  </div>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第1課「日本について」（物理页 P014–P028／印刷1–15）｜ V2 记忆工程版 · 2026-12-14 ｜ 学习材料请用 <a href="./nihon4-01.html">V1 学习版</a>，本页是练习层<br>
+  间隔重复节点：D0→D1→D2→D4→D7→D15→D30；召回优先（先想后看）；错题闭环（☆→错题本→考前清零）。声调从略（OCR 不可靠，以课本为准）。本课考试日期待定——节奏表为相对版，确认后注入真实日期。
+</footer>
+
+<script>
+(function(){
+  var MKEY='l401v2_mist_v1', DKEY='l401v2_days_v1';
+  function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  /* ---- 错题本 ---- */
+  var mist=load(MKEY,[]);
+  var mistbox=document.getElementById('mistbox');
+  var mistempty=document.getElementById('mistempty');
+  function renderMist(){
+    mistbox.innerHTML='';
+    mistempty.style.display=mist.length?'none':'block';
+    mist.forEach(function(m){
+      var c=document.createElement('span'); c.className='mist-chip';
+      c.appendChild(document.createTextNode(m.label));
+      var b=document.createElement('button'); b.textContent='×'; b.title='移除';
+      b.addEventListener('click',function(){
+        mist=mist.filter(function(x){return x.id!==m.id;});
+        save(MKEY,mist);
+        var btn=document.querySelector('.mk[data-id="'+m.id+'"]');
+        if(btn){btn.classList.remove('on');btn.textContent='☆';}
+        renderMist();
+      });
+      c.appendChild(b); mistbox.appendChild(c);
+    });
+    document.querySelectorAll('.mk').forEach(function(btn){
+      var on=mist.some(function(x){return x.id===btn.dataset.id;});
+      btn.classList.toggle('on',on); btn.textContent=on?'★':'☆';
+    });
+  }
+  document.querySelectorAll('.mk').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.dataset.id, label=btn.dataset.label;
+      var i=mist.findIndex(function(x){return x.id===id;});
+      if(i>=0){ mist.splice(i,1); } else { mist.push({id:id,label:label}); }
+      save(MKEY,mist); renderMist();
+    });
+  });
+  document.getElementById('rstmist').addEventListener('click',function(){
+    if(confirm('清空错题本？')){ mist=[]; save(MKEY,mist); renderMist(); }
+  });
+  renderMist();
+
+  /* ---- 节奏表进度 ---- */
+  var days=['d0','d1','d2','d3','d4','d5','d6','d7','d15','d30','dex'];
+  var done=load(DKEY,[]);
+  function refreshDays(){
+    var n=0;
+    days.forEach(function(id){
+      var cb=document.getElementById(id); if(!cb) return;
+      cb.checked=done.indexOf(id)>=0;
+      var card=document.getElementById('day-'+id);
+      if(card) card.classList.toggle('done',cb.checked);
+      if(cb.checked) n++;
+    });
+    document.getElementById('ptext').textContent=n+' / '+days.length+' 天';
+    document.getElementById('pfill').style.width=(n/days.length*100)+'%';
+  }
+  days.forEach(function(id){
+    var cb=document.getElementById(id); if(!cb) return;
+    cb.addEventListener('change',function(){
+      var i=done.indexOf(id);
+      if(cb.checked&&i<0) done.push(id);
+      if(!cb.checked&&i>=0) done.splice(i,1);
+      save(DKEY,done); refreshDays();
+    });
+  });
+  document.getElementById('rstdays').addEventListener('click',function(){
+    if(confirm('重置节奏表进度？')){ done=[]; save(DKEY,done); refreshDays(); }
+  });
+  refreshDays();
+})();
+</script>
+</body>
+</html>

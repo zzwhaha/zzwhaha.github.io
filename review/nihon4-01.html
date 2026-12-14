@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1課 日本について · 复习资料V1 学习版</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第1課 日本について</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">新编日语（修订本）第4册 · 记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon4-01_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">📘 第4册 · 第1課</span>
+      <span class="chip">⚡ 一页速览 10 语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词主题记忆组</span>
+      <span class="chip">📝 语法详卡 ×10</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「なぐさめる」</span>
+      <span class="chip">✅ 自测 40 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    日本国土有<b>五大特色</b>：①面积<b>37万7600平方km</b>——比美、中算小，在欧洲却是大国（约30国中只有法国、西班牙、瑞典更大），所以「国土小」<b>未必（必ずしも…ない）</b>说得对；②<b>岛国</b>（本州・北海道・九州・四国＋约4000个岛）；③东北→西南<b>约3000km</b>的细长剑型，海岸线<b>3万3000km</b>；④山地·火山地占<b>74%</b>（火山约200座，部分仍是活火山），低地仅<b>15%</b>却集中了大部分人口；⑤<b>高温多雨、四季分明</b>，太平洋侧/日本海侧/北海道/南西诸岛气候差异大。
+    <div class="hook" style="margin-top:10px">💡 <b>経済の視点：</b>这样的自然从经济点看<b>总觉得（どうも）</b>全是负面：国土小→经济不利；<b>没有矿物资源</b>；<b>灾害多</b>（地震·台风·火事是「日本の名物」，2011年3月11日东日本大地震）。<b>但是</b>——勤勉、教育水准、新技术开发与导入、资源能源大量输入，成了日本经济<b>复兴·发展·跃进</b>的要因。
+    <div class="hook" style="margin-top:8px">💬 <b>会話「日本について」：</b>李问「日本什么时候建立的」——铃木：不像中国欧美那样「建立」，<b>很难确切决定（それが…）</b>；文字记录4世纪才有；据文献考古，<b>1世纪</b>前后小国林立→逐渐统一→<b>4世纪</b>出现较大国家，<b>一般认为（…とされています）</b>那是日本国，但成立年份难定。建国纪念日的由来：『古事記』『日本書紀』记神武天皇公元前660年即位＝2月11日，<b>但</b>「<b>这可难住我了（参りました）</b>」——真相学者之间意见不一；<b>就历史所能确认的范围（限りでは）</b>皇室约<b>1500年</b>，现天皇第<b>125代</b>。国名＝「日出づるところ」，七世纪说，圣德太子国书。国旗＝日章旗/日の丸；无国章，以十六弁の菊の花＋桐のマーク代替；天皇＝立宪君主国下<b>外交仪礼上的元首</b>，但不直接参政，依内阁助言承认行国事；国歌「君が代」曲约百年前<b>作曲</b>、词出自『古今和歌集』作者不明。</div>
+    <div class="hook" style="margin-top:8px">📝 <b>応用文「日本人の名字」：</b>百年前农民·町人<b>没有名字</b>（户籍簿只写「甚兵卫」「幸助」）；江户时代末之前只有武士或被特别允许的商人·有力者能正式有名字——「<b>名字带刀を許す</b>」＝莫大名誉。<b>为什么呢？因为（なぜかというと…からだ）</b>「武士特别了不起，百姓町人跟武士一样有名字成何体统」——身分规矩刻在小事情上。明治<b>三年</b>决定「国民谁都可以有名字」，但习俗已久<b>没人主动</b>；政府于是<b>再三（かさねて）</b>明治<b>八年</b>下令「国民<b>必须（ねばならぬ）</b>有名字」。名字由来：照旧称叫的（青木太郎作·大桥五兵卫）、村役场选的（松下＝门前松、山口＝山入口、酒井·本多＝古武士名）、鱼野菜名村；武士名多取地名·寺名·职业·植物名。现代：夫妇同姓（鈴木陽子×高橋一郎→高橋陽子），「<b>夫妇别姓</b>」想法的人增加。</div>
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 10 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、必ずしも…ない</td><td>未必…／不一定…（有例外，客观判断）</td><td class="jp">必ずしも＋否定（正しく言えない・とは限らない・わけではない）</td></tr>
+        <tr><td class="jp">二、「…」表示引子</td><td>从…（角度/立场）来看</td><td class="jp">「と」接言う·見る·考える·比べる等后面；可换たら·ば·なら</td></tr>
+        <tr><td class="jp">三、副詞「どうも」</td><td>总觉得…（遗憾/感觉/困惑/推测四用法）</td><td class="jp">＋否定（遗憾）／＋変だ·おかしい（感觉）／＋困った（困惑）／＋らしい·ようだ（推测）</td></tr>
+        <tr><td class="jp">四、それが</td><td>可是…／这个…（欲言又止·与期待相反）</td><td class="jp">＝それなのに·それにもかかわらず；口语婉转转折</td></tr>
+        <tr><td class="jp">五、…とされている</td><td>一般认为…／据称…（报刊体）</td><td class="jp">普通体＋とされている＝ということになっている·認められている</td></tr>
+        <tr><td class="jp">六、動詞「参る」</td><td>①认输·被难住 ②受不了·累垮 ③被迷住（＋自谦「行く·来る」）</td><td class="jp">这是参りました＝被难住了；体は参る＝身体垮了</td></tr>
+        <tr><td class="jp">七、「限り（では）」</td><td>就…（知识·经验）而言／据…所限</td><td class="jp">見る·聞く·調べる等认知词＋限り（では）；亦可限りで</td></tr>
+        <tr><td class="jp">八、なぜかというと…からだ</td><td>为什么呢？因为…（先果后因）</td><td class="jp">书面·正式口语；变体＝というのは…からだ／なぜなら…からだ</td></tr>
+        <tr><td class="jp">九、「…とする」表示假设</td><td>假定…／假设…（暂且不论现实）</td><td class="jp">…とする（としましょう·として）；常与かりに·たとえば呼应</td></tr>
+        <tr><td class="jp">十、…ねばならぬ</td><td>必须…（书面）</td><td class="jp">动词未然形＋ねばならぬ＝なければならない；ね＝否定助動詞「ぬ」仮定形</td></tr>
+      </tbody>
+    </table>
+    <div class="hook">💡 <b>本课一条主线：</b>「日本について」＝用<b>确切数据</b>重新认识日本：面积<b>未必</b>小（必ずしも…ない）→从经济点看<b>总觉得</b>负面（どうも·引子「と」）→建国·皇室·国名都<b>一般认为</b>（…とされている）但难定论（限りでは·それが·参りました）→名字从「无」到「<b>必须</b>有」（ねばならぬ），假设一下（…とする）没有名字的世界、说说为什么（なぜかというと…からだ）——10 条语法全部挂在「<b>关于日本的确切与不确定</b>」这条线上。</div>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 10 个语法（按课本编号顺序）｜想不起句型时「过一遍日本」</span></div>
+  <div class="bigchain jp">
+    日本面积<b>未必（必ずしも…ない）</b>算小——从经济点看（という点から<b>みると</b>），<b>总觉得（どうも）</b>负面面突出；日本的成立<b>一般认为（…とされています）</b>在4世纪，<b>就历史所限（限りでは）</b>皇室已持续1500年；李一问建国纪念日，铃木「这可<b>难住我了（参りました）</b>」——<b>可是（それが）</b>『古事記』说公元前660年，学者意见不一；<b>为什么呢？因为（なぜかというと…からだ）</b>名字制度变过来：政府再三下令「国民<b>必须（ねばならぬ）</b>有名字」——<b>假设（…とする）</b>还停在江户，农民町人可就没有名字啦！
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+  <div class="sec-h"><h2>📚 单词主题记忆组</h2><span class="note">★＝易错读音 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+  <!-- VOCAB_BACKFILL: 词汇子代理 deleg_4c2e2e9e 数据未到——到位后回填主题记忆组（组1 本文·国土与自然／组2 本文·经济要因／组3 会話·建国与皇室／组4 会話·国旗国章天皇国歌／组5 応用文·名字与身分／组6 応用文·名字由来与现代），并同步回填下方A卷20题 -->
+  <div class="card"><div class="jp" style="color:var(--ink3)">（单词组数据回填中——本课語い框共6页，批量 OCR 完成后填入）</div></div>
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×10</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+
+  <div class="gcard">
+    <h3>一、必ずしも…ない</h3>
+    <div class="kouke">🎯 <b>未必…／不一定…</b>——承认有例外、客观判断｜必ずしも＋否定（正しく言えない・とは限らない・わけではない・そうではない）</div>
+    <div class="ex jp">①多くの人が第一の特色だと思っているのは、国土面積が小さいという点でしょう。しかし、これは<b>必ずしも</b>正しくは言えません。<span class="zh">（很多人以为第一特色是国土面积小，但这未必说得对。→本文原句）</span></div>
+    <div class="ex jp">②金のある人が<b>必ずしも</b>幸せとは<b>言えません</b>。<span class="zh">（有钱人未必一定幸福。）</span></div>
+    <div class="ex jp">③語学が得意なら<b>必ずしも</b>就職に有利だという<b>わけではない</b>。<span class="zh">（并不是擅长外语找工作就一定有利。）</span></div>
+    <div class="warn">⚠ 必须呼应否定表达；与「一概に…ない」分工见对决①——必ずしも否定<b>必然性</b>，一概に拒绝<b>一刀切</b>。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、「…」表示引子（角度「と」）</h3>
+    <div class="kouke">🎯 <b>从…（角度/立场）来看</b>｜「と」接言う·見る·考える·比べる等动词后；基本可换「たら」「ば」「なら」</div>
+    <div class="ex jp">①このような日本の自然を経済という点から<b>みると</b>、どうもマイナス面ばかり目立ちます。<span class="zh">（这样看日本的自然，从经济点看总觉得负面面突出。→本文原句）</span></div>
+    <div class="ex jp">②国土が小さいという点を<b>考えると</b>、やはり、経済的には不利だと言えますかもしれません。<span class="zh">（从国土小这一点考虑，可以说经济上不利。）</span></div>
+    <div class="ex jp">③例年に<b>比べると</b>、今年の夏は涼しいようです。<span class="zh">（与往年相比，今年夏天好像凉快。）</span></div>
+    <div class="warn">⚠ 这里的「と」＝<b>立角度的引子</b>，不是引用；后面常接「〜からみると」「〜というと」「〜考えると」。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、副詞「どうも」</h3>
+    <div class="kouke">🎯 <b>总觉得…</b>——四用法：①＋否定＝遗憾 ②＋変だ·おかしい＝说不清的感觉 ③＋困った·まった[疑]＝困惑 ④＋らしい·ようだ·かもしれない＝推测</div>
+    <div class="ex jp">①このような日本の自然を経済という点からみると、<b>どうも</b>マイナス面ばかり目立ちます。<span class="zh">（→本文原句·「总觉得」）</span></div>
+    <div class="ex jp">②お父さんがなぜ怒ったのか、<b>どうも</b>よくわかりません。<span class="zh">（我实在弄不明白父亲为什么生气。→用法①遗憾）</span></div>
+    <div class="ex jp">③あの子は<b>どうも</b>数学が苦手な<b>ようだ</b>。<span class="zh">（那孩子好像数学不行。→用法④推测）</span></div>
+    <div class="warn">⚠ 类同词：②＝なんとなく·なんだか；③④＝どうやら。本课本文句＝「整体感觉」用法。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、それが</h3>
+    <div class="kouke">🎯 <b>可是…／这个…</b>——与期待相反、或欲言又止说对方不爱听的话｜＝それなのに·それにもかかわらず（口语婉转）</div>
+    <div class="ex jp">①<b>それが</b>、中国や欧米の国のようにできたではないんです。<span class="zh">（可是呢，日本不像中国欧美那样的国家，不是「建立」起来的。→会話原句·欲言又止）</span></div>
+    <div class="ex jp">②朝からとてもいい天気でしたが、<b>それが</b>、昼過ぎから急に風が吹き出しました。<span class="zh">（早上天气很好，可是过了中午突然刮起风来。→与期待相反）</span></div>
+    <div class="ex jp">③「荷物は届きましたか。」「<b>それが</b>、まだなんです。」<span class="zh">（“行李到了吗？”“这个……还没有呢。”→不好意思地说）</span></div>
+    <div class="warn">⚠ 比「でも」「それなのに」更<b>婉转·带歉意</b>；会话中常用——尤其说坏消息之前。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、…とされている（…とされる）</h3>
+    <div class="kouke">🎯 <b>一般认为…／据说…</b>——报刊常见表达｜普通体＋とされている＝「…ということになっている」「…と認められている」</div>
+    <div class="ex jp">①4世紀に比較的大きな国ができました。<b>それが日本国だったとされています</b>が、何年に成立したと確定するのは難しいのです。<span class="zh">（4世纪出现了较大的国家，一般认为那就是日本国，但成立年份难定。→会話原句）</span></div>
+    <div class="ex jp">②この絵は有名な画家が描いたもの<b>とされています</b>。<span class="zh">（据说这幅画是名画家画的。）</span></div>
+    <div class="ex jp">③早寝早起きの人は長生き<b>とされます</b>。<span class="zh">（一般认为早睡早起的人长寿。）</span></div>
+    <div class="warn">⚠ 比「…と言われている」更<b>客观·正式</b>（社会一般承认）；写论文·报道体的常用骨架。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、動詞「参る」</h3>
+    <div class="kouke">🎯 <b>①认输·被难住 ②受不了·被累垮 ③被迷住</b>（另：「行く·来る」的自谦语）</div>
+    <div class="ex jp">①<b>これは参りました</b>。李さんに一本とられましたね。<span class="zh">（这可难住我了，被小李将了一军。→会話原句）</span></div>
+    <div class="ex jp">②参った。もう許してくれ。<span class="zh">（我输了，饶了我吧。→认输）</span></div>
+    <div class="ex jp">③徹夜続きで体が<b>参って</b>しまいます。<span class="zh">（连续熬夜身体都垮了。→累垮）</span></div>
+    <div class="warn">⚠ 本课会話义＝<b>被难住·认输</b>；「あいつは彼女に参っている」＝被迷住。别只会自谦义。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、「限り（では）」表示范围的限定</h3>
+    <div class="kouke">🎯 <b>就…（知识·经验）而言／据…所限</b>｜見る·聞く·調べる等认知词＋限り（では）；亦可「限りで」</div>
+    <div class="ex jp">①歴史で<b>わかっている限りでは</b>1500年くらい続いています。<span class="zh">（就历史所能确认的范围来看，大约持续了1500年。→会話原句）</span></div>
+    <div class="ex jp">②わたしが<b>知る限り</b>、かれはそう[不清]ような人ではありません。<span class="zh">（据我所知，他不是那种人。）</span></div>
+    <div class="ex jp">③ニュースで<b>見る限りでは</b>、高速道路の渋滞はひどいようです。<span class="zh">（就电视新闻所见，高速公路堵得厉害。）</span></div>
+    <div class="warn">⚠ 限定的是<b>判断的依据范围</b>（「在我的认知范围内」），暗示超出范围不敢断言——比「だけ」委婉。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、なぜかというと…からだ</h3>
+    <div class="kouke">🎯 <b>为什么呢？因为…</b>——先讲结果后讲原因（书面·正式口语）｜变体：「というのは、…からだ」「なぜなら、…からだ」；「なぜ」と「というと[疑]」之间可插入具体问题</div>
+    <div class="ex jp">①<b>なぜかというと</b>、これは、当時、このような考え方があった<b>からです</b>。<span class="zh">（为什么呢？因为当时有这样的想法。→応用文原句）</span></div>
+    <div class="ex jp">②みんなは彼のことを信用していません。<b>なぜかというと</b>、それまでに何度もだまされた<b>からです</b>。<span class="zh">（大家都不信他。因为之前多次被骗。）</span></div>
+    <div class="ex jp">③わたしは最近できるだけ歩くようにしています。<b>というのは</b>、運動不足<b>だからです</b>。<span class="zh">（我最近尽量走路，那是因为运动不足。→变体）</span></div>
+    <div class="warn">⚠ 答句必带「から【だ】です」；插入式＝「なぜ＋最近野菜が値上がりしている＋かというと…」（把具体问题嵌中间）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、「…とする」表示假设</h3>
+    <div class="kouke">🎯 <b>假定…／假设…</b>——不管现实如何、暂且这样设想｜…とする（とします·としましょう·として）；常与かりに·たとえば呼应</div>
+    <div class="ex jp">①たとえば、「青木」という名前をもった大地主の小作人に「太郎作」という人がいた<b>とします</b>。<span class="zh">（假设有个大地主青木家的佃农叫太郎作。→応用文原句）</span></div>
+    <div class="ex jp">②今から1年間の休暇があると<b>します</b>。あなたは、なにをしたいですか。<span class="zh">（假设现在有一年的假期，你想做什么？）</span></div>
+    <div class="ex jp">③かりにこの子を大学まで行かせると<b>して</b>、教育費をどのくらい用意しておかなければならないのか。<span class="zh">（假定让孩子上了大学，要准备多少教育经费？）</span></div>
+    <div class="warn">⚠ 与「…たらどうですか（提议）」不同——「…とする」纯<b>设定前提</b>，后面常接「…とすれば」「…として」继续推论。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十、…ねばならぬ</h3>
+    <div class="kouke">🎯 <b>必须…（书面）</b>＝なければならない｜动词未然形＋ねばならぬ；「ね」＝否定助動詞「ぬ」の仮定形</div>
+    <div class="ex jp">①政府はかさねて、「国民はすべて名字をつけねばならぬ」という命令を明治八年に出しました。<span class="zh">（政府再三发出「国民必须都有名字」的命令。→応用文原句）</span></div>
+    <div class="ex jp">②来月国へ帰らねばならぬ。<span class="zh">（下个月我必须回国。）</span></div>
+    <div class="ex jp">③出席する人は3千円の会費を支払わねばならぬ。<span class="zh">（出席者要交3千日元会费。）</span></div>
+    <div class="warn">⚠ 活用：帰ら（未然）＋ねばならぬ；出さねばならぬ；支払わねばならぬ。口语用「なきゃ」，书面·命令语气用「ねばならぬ」。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<!-- ⑤ 易混点对决 -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="versus">
+    <div class="vs">
+      <h4>① 必ずしも…ない vs 一概に…ない</h4>
+      <div class="a jp"><b>必ずしも…ない</b>：未必（否定必然性，有例外）——これは必ずしも正しくは言えない</div>
+      <div class="b jp"><b>一概に…ない</b>：不能一概而论（拒绝一刀切）——すべてが悪いとは言えない</div>
+      <div class="tip">💡 必ずしも＝「不一定」；一概に＝「不能笼统概括」。本文用必ずしも（面积小≠必然）。</div>
+    </div>
+    <div class="vs">
+      <h4>② それが vs それで／それから</h4>
+      <div class="a jp"><b>それが</b>：可是·这个…（与期待相反、欲言又止带歉意）——それが、まだなんです</div>
+      <div class="b jp"><b>それで／それから</b>：所以／然后（顺接，无歉意）</div>
+      <div class="tip">💡 说「坏消息·不好意思的事」之前用それが；中性顺接用それで。</div>
+    </div>
+    <div class="vs">
+      <h4>③ …とされている vs …と言っている</h4>
+      <div class="a jp"><b>…とされている</b>：一般认为·被公认（报刊体、客观正式）——日本国だったとされています</div>
+      <div class="b jp"><b>…と言っている</b>：有人说·据说（口语、消息来源泛）</div>
+      <div class="tip">💡 写报告·论文用…とされている；聊天转述用…と言っている。</div>
+    </div>
+    <div class="vs">
+      <h4>④ 参る：自谦 vs 认输</h4>
+      <div class="a jp"><b>自谦语</b>：行く·来る的自谦——伺う·参る（先生邸に参る）</div>
+      <div class="b jp"><b>认输·被难住·累垮·被迷住</b>——これは参りました／体が参る／彼女に参っている</div>
+      <div class="tip">💡 本课会話「これは参りました」＝被李将了一军（认输义），不是自谦。</div>
+    </div>
+    <div class="vs">
+      <h4>⑤ ねばならぬ vs なければならない</h4>
+      <div class="a jp"><b>ねばならぬ</b>：必须…（书面·语气强）——名字をつけねばならぬ</div>
+      <div class="b jp"><b>なければならない</b>：必须…（中性·口语通用）——行かなければならない</div>
+      <div class="tip">💡 意思相同；ねばならぬ＝「ぬ」书面体，命令·告示·论文常见。</div>
+    </div>
+    <div class="vs">
+      <h4>⑥ どうも vs なんとなく</h4>
+      <div class="a jp"><b>どうも</b>：总觉得…（四用法：遗憾/感觉/困惑/推测，多与否定·らしい·ようだ呼应）——どうもマイナス面ばかり目立つ</div>
+      <div class="b jp"><b>なんとなく</b>：说不上为什么地（模糊感觉，无遗憾·推测色彩）</div>
+      <div class="tip">💡 「说不清为什么」时近义；どうも多带「遗憾/推测」，なんとなく只是模糊感觉。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 機能用語 -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「なぐさめる」</h2><span class="note">安慰·劝解的使用公式（A・B 会話）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">A</div><div class="jp"><b>ああ、まだだめだった。こんどこそうまくいくと思ったんだけど。</b><span style="color:var(--ink3);font-size:12.5px">（唉，还是失败了。本以为这次会成功的。）</span></div></div>
+    <div class="line"><div class="who">B</div><div class="jp"><b>ま、そういう時もあるさ。</b><span style="color:var(--ink3);font-size:12.5px">（算了，也有这样的时候嘛。）</span></div></div>
+    <div class="line"><div class="who">A</div><div class="jp"><b>がっかりしたなあ。もうやめちゃう[不清]かな。</b><span style="color:var(--ink3);font-size:12.5px">（真灰心啊。要不干脆放弃算了。）</span></div></div>
+    <div class="line"><div class="who">B</div><div class="jp"><b>そんなこと言うなよ。</b><span style="color:var(--ink3);font-size:12.5px">（别这么说嘛。）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 对方受挫＝先接住「ああ、まただめだった」 ② 宽慰＝「ま、そういう時もあるさ」（算了，常有之事） ③ 对方要放弃＝阻止「そんなこと言うなよ」（别这么说）。核心＝<b>先接住情绪，再轻轻往回拉</b>，不说教。</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20 · B语法填空13 · C辨析判断7</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+  <!-- QUIZ_A_BACKFILL: A卷20题待词汇数据到位后回填（从主题记忆组中挑20个高频/易错词） -->
+  <div class="card"><div class="jp" style="color:var(--ink3)">（A卷回填中——单词数据到位后填入20题）</div></div>
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>1. これは（　）正しくは言えません。多くの人が面積が小さいと思うが、ヨーロッパでは大国だ。</summary><div class="ans"><span class="a">必ずしも</span>（必ずしも…ない＝未必）</div></details>
+  <details><summary>2. （　）に言うと、手術で助かる見込みは30パーセントもないと思います。</summary><div class="ans"><span class="a">正直</span>（正直に言うと＝说实话·引子「と」）</div></details>
+  <details><summary>3. 早寝早起きの人は長生き（　）。</summary><div class="ans"><span class="a">とされます</span>（…とされる＝一般认为）</div></details>
+  <details><summary>4. この病気は現代医学ではなかなか治りにくい（　）。</summary><div class="ans"><span class="a">とされています</span>（…とされている＝报刊体「一般认为」）</div></details>
+  <details><summary>5. これは（　）。李さんに一本とられましたね。</summary><div class="ans"><span class="a">参りました</span>（動詞「参る」＝被难住·认输）</div></details>
+  <details><summary>6. 歴史でわかっている（　）1500年くらい続いています。</summary><div class="ans"><span class="a">限りでは</span>（限りでは＝就…所限）</div></details>
+  <details><summary>7. わたしが知る（　）、かれはそう[不清]ような人ではありません。</summary><div class="ans"><span class="a">限り</span>（知る限り＝据我所知）</div></details>
+  <details><summary>8. 「荷物は届きましたか。」「（　）、まだなんです。」</summary><div class="ans"><span class="a">それが</span>（それが＝这个…·欲言又止）</div></details>
+  <details><summary>9. みんなは彼のことを信用していません。なぜかというと、それまでに何度もだまされた（　）です。</summary><div class="ans"><span class="a">から</span>（なぜかというと…からだ＝先果后因）</div></details>
+  <details><summary>10. わたしは最近できるだけ歩くようにしています。（　）は、運動不足だからです。</summary><div class="ans"><span class="a">というのは</span>（というのは…からだ＝变体）</div></details>
+  <details><summary>11. 上海で阪神大震災と同じ程度の地震が（　）。その被害は日本よりももっと大きいでしょうか。</summary><div class="ans"><span class="a">起こったとしましょう</span>（…としましょう＝假设）</div></details>
+  <details><summary>12. かりにこの子を大学まで行かせると（　）、教育費をどのくらい用意しておかなければならないのか。</summary><div class="ans"><span class="a">して</span>（…として＝假定）</div></details>
+  <details><summary>13. 来月国へ帰（　）。／レポートは土曜日に出さねばならぬ。</summary><div class="ans"><span class="a">らねばならぬ</span>（未然形＋ねばならぬ＝必须·书面）</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>1. 「必ずしも…ない」和「一概に…ない」差别在哪？</summary><div class="ans">必ずしも＝<b>未必</b>（否定必然性，承认例外）；一概に＝<b>不能一概而论</b>（拒绝一刀切）。本文「これは必ずしも正しくは言えません」用必ずしも。</div></details>
+  <details><summary>2. 「それが」传达什么语气？为什么铃木会话开头用它？</summary><div class="ans"><b>与期待相反·欲言又止（带歉意）</b>。铃木要说出「日本不是『建立』起来的」这一不符合李期待的内容，所以用それが婉转开口。</div></details>
+  <details><summary>3. 「…とされている」和「…と言われている」有何不同？</summary><div class="ans">…とされている＝<b>社会一般公认·报刊体·客观正式</b>；…と言われている＝<b>有人说·据说</b>（消息来源泛、口语）。</div></details>
+  <details><summary>4. 「これは参りました」的「参る」是什么意思？和自谦义（行く·来る）的区别？</summary><div class="ans">＝<b>被难住·认输</b>（被李将了一军）。自谦义＝行く·来る的自谦（伺う·参る）。一体两义，看语境。</div></details>
+  <details><summary>5. 「限りでは」限定的是什么？比「だけ」委婉在哪？</summary><div class="ans">限定<b>判断的依据范围</b>（就我的知识·经验而言），暗示超出范围不敢断言；「だけ」是直给限定，缺少这份「认知保留」的委婉。</div></details>
+  <details><summary>6. 「ねばならぬ」和「なければならない」的关系？「ね」是什么？</summary><div class="ans">意义相同＝必须；<b>ねばならぬ＝书面体</b>。「ね」＝否定助動詞「ぬ」の<b>仮定形</b>（未然形＋ねば＋ならぬ）。</div></details>
+  <details><summary>7. 「…とする」表示什么？和「…たらどうですか」有何不同？</summary><div class="ans">…とする＝<b>假设·设定前提</b>（暂且不论现实）；…たらどうですか＝<b>提议·建议</b>（要不要…）。一设定一提言。</div></details>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第1課「日本について」（物理页 p014–p028／印刷1–15）｜ V1 学习版 · 2026-12-14 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon4-01_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；个别存疑处已在词条内标（疑）；练习一～七（p024–p028）未收录于本页。
+</footer>
+
+</div>
+</body>
+</html>
