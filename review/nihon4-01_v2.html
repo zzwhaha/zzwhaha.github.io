@@ -141,7 +141,7 @@ footer a{color:var(--ai)}
       <span class="chip">🔁 单词召回批</span>
       <span class="chip">🃏 语法10卡 翻面</span>
       <span class="chip">🔗 全链串诵</span>
-      <span class="chip">✅ 分散自测</span>
+      <span class="chip">✅ 分散自测 40 题</span>
       <span class="chip">📌 错题本（自动保存）</span>
     </div>
   </div>
@@ -180,15 +180,15 @@ footer a{color:var(--ai)}
     <button class="reset" id="rstdays">重置</button>
   </div>
   <div class="day" id="day-d0"><input type="checkbox" class="dc" id="d0"><label for="d0"><span class="dtag">D0</span><span class="ddate">启动日</span><span class="dtime">20 min · 整块时间</span><span class="dtask">初学：通读 V1 学习版「一页速览→串联句→单词主题组→语法10卡」</span><span class="dsub">只求看懂不求记住，难词标 ★</span></label></div>
-  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">启动+1</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1（本文·国土自然词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）</span><span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
-  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">启动+2</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测 ＋ 召回批 2（会話·建国皇室词）＋ 语法卡 4–6（それが／…とされている／参る）</span><span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">启动+1</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1（本文·国土自然词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）召回批 1（本文·国土与自然 15 词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）<span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
+  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">启动+2</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测 ＋ 召回批 2（会話·建国皇室词）＋ 语法卡 4–6（それが／…とされている／参る）D1 的 ✗ 重测 ＋ 召回批 2（本文·经济与灾害 10 词）＋ 语法卡 4–6（それが／…とされている／参る）<span class="dsub">连续 ✗ 的词重点对待</span></label></div>
   <div class="day" id="day-d3"><input type="checkbox" class="dc" id="d3"><label for="d3"><span class="dtag">D3</span><span class="ddate">启动+3</span><span class="dtime">5 min · 碎片</span><span class="dtask">D2 的 ✗ ＋ 自测 A 卷「单词快答」</span><span class="dsub">先想后点答案</span></label></div>
-  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">启动+4</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 3（応用文·名字词）＋ 语法卡 7–10（限りでは／なぜかというと…からだ／…とする／ねばならぬ）</span><span class="dsub">用応用文时间轴回忆：无名字→身分きまり→明治三年許可→明治八年命令→名字由来→同姓・別姓</span></label></div>
-  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">启动+5</span><span class="dtime">5 min · 睡前</span><span class="dtask">D4 的 ✗ ＋ 自测 B 卷「语法填空 10 题」</span><span class="dsub">错题归因：接续错？意义错？语体错？</span></label></div>
-  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">启动+6</span><span class="dtime">5 min · 通勤（无书）</span><span class="dtask">全链串诵：默想串联句 ＋ 10 句输出自测（中→日）</span><span class="dsub">见下方「串诵」节</span></label></div>
-  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">启动+7</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋ 错题本全部重测</span><span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
-  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">启动+15</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本 ＋ 记忆串联句</span><span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
-  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">启动+30</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本</span><span class="dsub">维护节点</span></label></div>
+  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">启动+4</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 3（応用文·名字词）＋ 语法卡 7–10（限りでは／なぜかというと…からだ／…とする／ねばならぬ）召回批 3（会話·建国与历史文献 16 词）＋ 语法卡 7–8（限りでは／なぜかというと…からだ）<span class="dsub">用応用文时间轴回忆：无名字→身分きまり→明治三年許可→明治八年命令→名字由来→同姓・別姓用会話时间轴回忆：无文字记录→しだいに統一→「日本国だったとされる」→紀元前660→皇室1500年</label></div>
+  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">启动+5</span><span class="dtime">5 min · 睡前</span><span class="dtask">D4 的 ✗ ＋ 自测 B 卷「语法填空 10 题」D4 的 ✗ ＋ 召回批 4（会話·皇室与国旗国章 16 词）＋ 自测 B 卷「语法填空 13 题」<span class="dsub">错题归因：接续错？意义错？语体错？错题归因：接续错？意义错？语体错？</label></div>
+  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">启动+6</span><span class="dtime">5 min · 通勤（无书）</span><span class="dtask">全链串诵：默想串联句 ＋ 10 句输出自测（中→日）全链串诵：默想串联句 ＋ 10 句输出自测（中→日）＋ 召回批 5（政治体制 9 词）<span class="dsub">见下方「串诵」节</span></label></div>
+  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">启动+7</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋ 错题本全部重测全真模拟：召回批 6（国歌与「君が代」13 词）＋ 自测 C 卷「辨析判断 7 题」＋ 错题本全部重测<span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
+  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">启动+15</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本 ＋ 记忆串联句只看错题本 ＋ 记忆串联句 ＋ 召回批 7（身分与名字制度 14 词）<span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
+  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">启动+30</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本召回批 8（名字由来与现代 16 词）＋ 只看错题本<span class="dsub">维护节点</span></label></div>
   <div class="day" id="day-exam"><input type="checkbox" class="dc" id="dex"><label for="dex"><span class="dtag" style="background:var(--shu)">考前</span><span class="ddate">考试前一天</span><span class="dtime">10 min · 临考包</span><span class="dtask">记忆串联句过一遍 ＋ 错题本清零确认</span><span class="dsub">不再新学任何东西</span></label></div>
 </section>
 
@@ -206,11 +206,133 @@ footer a{color:var(--ai)}
 
 <!-- 单词召回 -->
 <section id="recall">
-  <div class="sec-h"><h2>🔁 单词召回批</h2><span class="note">点词翻出音义 ｜ ☆＝收进错题本 ｜ 语い全量</span></div>
+  <div class="sec-h"><h2>🔁 单词召回批</h2><span class="note">8 批 × 109 条 ｜ 点词翻出音义 ｜ ☆＝收进错题本</span></div>
   <div class="hook">💡 <b>召回优先：</b>先看词头说出读音＋释义，再点。想不起来的点 ☆——它们才是你复习的重点。★＝易错读音提示。声调从略（OCR 不可靠，以课本为准）。</div>
-  <!-- VOCAB_BACKFILL_START：以下由 l4s1_vocab.md 数据回填（批1本文/批2会話/批3応用文），回填后删除本注释与下方占位行 -->
-  <div class="hook">⏳ 单词召回批正在回填（语い OCR 转录进行中）——发布前本节必须补齐。</div>
-  <!-- VOCAB_BACKFILL_END -->
+    <div class="batch"><h3>批 1 · 国土与自然（P1）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w101"><label for="w101"><span class="wq jp">1. 国土</span><span class="wa jp">こくど ｜ 名 ｜ 国土</span></label><button class="mk" data-id="w101" data-label="国土">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w102"><label for="w102"><span class="wq jp">2. 必ずしも <i class="st">★</i></span><span class="wa jp">かならずしも ｜ 副 ｜ （接否定）不一定；未必</span></label><button class="mk" data-id="w102" data-label="必ずしも">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w103"><label for="w103"><span class="wq jp">3. 北東</span><span class="wa jp">ほくとう ｜ 名 ｜ 东北</span></label><button class="mk" data-id="w103" data-label="北東">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w104"><label for="w104"><span class="wq jp">4. 南西</span><span class="wa jp">なんせい ｜ 名 ｜ 西南</span></label><button class="mk" data-id="w104" data-label="南西">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w105"><label for="w105"><span class="wq jp">5. 細長い</span><span class="wa jp">ほそながい ｜ 形 ｜ 细长的</span></label><button class="mk" data-id="w105" data-label="細長い">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w106"><label for="w106"><span class="wq jp">6. 列島</span><span class="wa jp">れっとう ｜ 名 ｜ 列岛</span></label><button class="mk" data-id="w106" data-label="列島">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w107"><label for="w107"><span class="wq jp">7. 海岸線</span><span class="wa jp">かいがんせん ｜ 名 ｜ 海岸线</span></label><button class="mk" data-id="w107" data-label="海岸線">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w108"><label for="w108"><span class="wq jp">8. 山地</span><span class="wa jp">さんち ｜ 名 ｜ 山地</span></label><button class="mk" data-id="w108" data-label="山地">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w109"><label for="w109"><span class="wq jp">9. 低地</span><span class="wa jp">ていち ｜ 名 ｜ 低洼地</span></label><button class="mk" data-id="w109" data-label="低地">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w110"><label for="w110"><span class="wq jp">10. 太平洋</span><span class="wa jp">たいへいよう ｜ 专 ｜ 太平洋</span></label><button class="mk" data-id="w110" data-label="太平洋">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w111"><label for="w111"><span class="wq jp">11. 日本海</span><span class="wa jp">にほんかい ｜ 专 ｜ 日本海</span></label><button class="mk" data-id="w111" data-label="日本海">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w112"><label for="w112"><span class="wq jp">12. 諸島</span><span class="wa jp">しょとう ｜ 名 ｜ 诸岛（南西諸島）</span></label><button class="mk" data-id="w112" data-label="諸島">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w113"><label for="w113"><span class="wq jp">13. 活火山</span><span class="wa jp">かつかざん ｜ 名 ｜ 活火山</span></label><button class="mk" data-id="w113" data-label="活火山">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w114"><label for="w114"><span class="wq jp">14. 鉱物</span><span class="wa jp">こうぶつ ｜ 名 ｜ 矿物</span></label><button class="mk" data-id="w114" data-label="鉱物">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w115"><label for="w115"><span class="wq jp">15. 資源</span><span class="wa jp">しげん ｜ 名 ｜ 资源</span></label><button class="mk" data-id="w115" data-label="資源">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 2 · 经济要因与灾害（P2）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w201"><label for="w201"><span class="wq jp">1. 目立つ</span><span class="wa jp">めだつ ｜ 自五 ｜ 显眼、引人注目</span></label><button class="mk" data-id="w201" data-label="目立つ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w202"><label for="w202"><span class="wq jp">2. 差</span><span class="wa jp">さ ｜ 名 ｜ 差、差异、差别</span></label><button class="mk" data-id="w202" data-label="差">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w203"><label for="w203"><span class="wq jp">3. 主 <i class="st">★</i></span><span class="wa jp">おも ｜ 形動(疑) ｜ 主要的（本文「主な火山」）</span></label><button class="mk" data-id="w203" data-label="主">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w204"><label for="w204"><span class="wq jp">4. 挙げる <i class="st">★</i></span><span class="wa jp">あげる ｜ 他五 ｜ 举；列举（本文「多いこともあげられます」）</span></label><button class="mk" data-id="w204" data-label="挙げる">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w205"><label for="w205"><span class="wq jp">5. 災害</span><span class="wa jp">さいがい ｜ 名 ｜ 灾害</span></label><button class="mk" data-id="w205" data-label="災害">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w206"><label for="w206"><span class="wq jp">6. 火事</span><span class="wa jp">かじ ｜ 名 ｜ 火灾</span></label><button class="mk" data-id="w206" data-label="火事">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w207"><label for="w207"><span class="wq jp">7. 名物</span><span class="wa jp">めいぶつ ｜ 名 ｜ 有名的东西(人)；特产</span></label><button class="mk" data-id="w207" data-label="名物">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w208"><label for="w208"><span class="wq jp">8. 復興</span><span class="wa jp">ふっこう ｜ 名·自他サ ｜ 复兴；重建</span></label><button class="mk" data-id="w208" data-label="復興">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w209"><label for="w209"><span class="wq jp">9. 躍進</span><span class="wa jp">やくしん ｜ 名·自サ ｜ 跃进</span></label><button class="mk" data-id="w209" data-label="躍進">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w210"><label for="w210"><span class="wq jp">10. 欧米</span><span class="wa jp">おうべい ｜ 名 ｜ 欧美</span></label><button class="mk" data-id="w210" data-label="欧米">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 3 · 建国与历史文献（P3）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w301"><label for="w301"><span class="wq jp">1. 文献</span><span class="wa jp">ぶんけん ｜ 名 ｜ 文献</span></label><button class="mk" data-id="w301" data-label="文献">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w302"><label for="w302"><span class="wq jp">2. 考古学</span><span class="wa jp">こうこがく ｜ 名 ｜ 考古学</span></label><button class="mk" data-id="w302" data-label="考古学">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w303"><label for="w303"><span class="wq jp">3. 統一</span><span class="wa jp">とういつ ｜ 名·他サ ｜ 统一</span></label><button class="mk" data-id="w303" data-label="統一">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w304"><label for="w304"><span class="wq jp">4. 確定</span><span class="wa jp">かくてい ｜ 名·自他サ ｜ 确定</span></label><button class="mk" data-id="w304" data-label="確定">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w305"><label for="w305"><span class="wq jp">5. 参る <i class="st">★</i></span><span class="wa jp">まいいる ｜ 自五 ｜ 被难住；认输；受不了；迷恋</span></label><button class="mk" data-id="w305" data-label="参る">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w306"><label for="w306"><span class="wq jp">6. 一本とられる <i class="st">★</i></span><span class="wa jp">いっぽん ｜ 惯 ｜ 输对方一招、被将了一军</span></label><button class="mk" data-id="w306" data-label="一本とられる">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w307"><label for="w307"><span class="wq jp">7. つじつまが合わない</span><span class="wa">组 ｜ 前后矛盾、不合逻辑（假名词头）</span></label><button class="mk" data-id="w307" data-label="つじつまが合わない">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w308"><label for="w308"><span class="wq jp">8. 歴史書</span><span class="wa jp">れきししょ ｜ 名 ｜ 历史书</span></label><button class="mk" data-id="w308" data-label="歴史書">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w309"><label for="w309"><span class="wq jp">9. 古事記</span><span class="wa jp">こじき ｜ 专 ｜ 古事记（日本最早神话历史书）</span></label><button class="mk" data-id="w309" data-label="古事記">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w310"><label for="w310"><span class="wq jp">10. 日本書紀</span><span class="wa jp">にほんしょき ｜ 专 ｜ 日本书纪（日本最早编年史）</span></label><button class="mk" data-id="w310" data-label="日本書紀">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w311"><label for="w311"><span class="wq jp">11. 紀元前</span><span class="wa jp">きげんぜん ｜ 名 ｜ 公元前</span></label><button class="mk" data-id="w311" data-label="紀元前">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w312"><label for="w312"><span class="wq jp">12. 初代</span><span class="wa jp">しょだい ｜ 名 ｜ 第一代</span></label><button class="mk" data-id="w312" data-label="初代">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w313"><label for="w313"><span class="wq jp">13. 天皇</span><span class="wa jp">てんのう ｜ 名 ｜ 天皇</span></label><button class="mk" data-id="w313" data-label="天皇">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w314"><label for="w314"><span class="wq jp">14. 神武天皇</span><span class="wa jp">じんむてんのう ｜ 专 ｜ 神武天皇（传说初代天皇）</span></label><button class="mk" data-id="w314" data-label="神武天皇">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w315"><label for="w315"><span class="wq jp">15. 即位</span><span class="wa jp">そくい ｜ 名·自サ ｜ 即位</span></label><button class="mk" data-id="w315" data-label="即位">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w316"><label for="w316"><span class="wq jp">16. 暦</span><span class="wa jp">こよみ ｜ 名 ｜ 历书；历法</span></label><button class="mk" data-id="w316" data-label="暦">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 4 · 皇室与国旗国章（P3–4）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w401"><label for="w401"><span class="wq jp">1. 真实</span><span class="wa jp">しんじつ ｜ 名·形動·副 ｜ 事实、真话；真的</span></label><button class="mk" data-id="w401" data-label="真实">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w402"><label for="w402"><span class="wq jp">2. 学者</span><span class="wa jp">がくしゃ ｜ 名 ｜ 学者</span></label><button class="mk" data-id="w402" data-label="学者">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w403"><label for="w403"><span class="wq jp">3. 皇室</span><span class="wa jp">こうしつ ｜ 名 ｜ 皇室</span></label><button class="mk" data-id="w403" data-label="皇室">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w404"><label for="w404"><span class="wq jp">4. 国名</span><span class="wa jp">こくめい ｜ 名 ｜ 国名</span></label><button class="mk" data-id="w404" data-label="国名">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w405"><label for="w405"><span class="wq jp">5. 日出づるところ</span><span class="wa jp">ひいづるところ ｜ 组 ｜ 太阳升起的地方（振假名注「日出」）</span></label><button class="mk" data-id="w405" data-label="日出づるところ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w406"><label for="w406"><span class="wq jp">6. 聖徳太子</span><span class="wa jp">しょうとくたいし ｜ 专 ｜ 圣德太子（574~622、用明天皇皇子）</span></label><button class="mk" data-id="w406" data-label="聖徳太子">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w407"><label for="w407"><span class="wq jp">7. 国書</span><span class="wa jp">こくしょ ｜ 名 ｜ 国书</span></label><button class="mk" data-id="w407" data-label="国書">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w408"><label for="w408"><span class="wq jp">8. 国旗</span><span class="wa jp">こっき ｜ 名 ｜ 国旗</span></label><button class="mk" data-id="w408" data-label="国旗">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w409"><label for="w409"><span class="wq jp">9. 赤丸</span><span class="wa jp">あかまる ｜ 名 ｜ 红圆形</span></label><button class="mk" data-id="w409" data-label="赤丸">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w410"><label for="w410"><span class="wq jp">10. 日章旗</span><span class="wa jp">にっしょうき ｜ 专 ｜ 太阳旗、日本国旗</span></label><button class="mk" data-id="w410" data-label="日章旗">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w411"><label for="w411"><span class="wq jp">11. 日の丸 <i class="st">★</i></span><span class="wa jp">ひのまる ｜ 专 ｜ 太阳形；太阳旗</span></label><button class="mk" data-id="w411" data-label="日の丸">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w412"><label for="w412"><span class="wq jp">12. 国章</span><span class="wa jp">こくしょう ｜ 名 ｜ 国徽</span></label><button class="mk" data-id="w412" data-label="国章">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w413"><label for="w413"><span class="wq jp">13. 公式</span><span class="wa jp">こうしき ｜ 名·形動 ｜ 正式；(数学)公式</span></label><button class="mk" data-id="w413" data-label="公式">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w414"><label for="w414"><span class="wq jp">14. 弁 <i class="st">★</i></span><span class="wa jp">べん ｜ 接尾 ｜ 瓣（十六弁の菊の花＝菊的花瓣）</span></label><button class="mk" data-id="w414" data-label="弁">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w415"><label for="w415"><span class="wq jp">15. 桐</span><span class="wa jp">きり ｜ 名 ｜ 梧桐树</span></label><button class="mk" data-id="w415" data-label="桐">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w416"><label for="w416"><span class="wq jp">16. オランダ</span><span class="wa jp">オランダ ｜ 专 ｜ 荷兰（图面附注：葡Olanda）</span></label><button class="mk" data-id="w416" data-label="オランダ">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 5 · 政治体制（P4）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w501"><label for="w501"><span class="wq jp">1. 立憲君主国</span><span class="wa jp">りっけんくんしゅこく ｜ 名 ｜ 君主立宪制国家</span></label><button class="mk" data-id="w501" data-label="立憲君主国">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w502"><label for="w502"><span class="wq jp">2. 国政</span><span class="wa jp">こくせい ｜ 名 ｜ 国政</span></label><button class="mk" data-id="w502" data-label="国政">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w503"><label for="w503"><span class="wq jp">3. 定める <i class="st">★</i></span><span class="wa jp">さだめる ｜ 他一 ｜ 决定、规定、制定；奠定（教材印「他一」）</span></label><button class="mk" data-id="w503" data-label="定める">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w504"><label for="w504"><span class="wq jp">4. 儀礼</span><span class="wa jp">ぎれい ｜ 名 ｜ 礼节、礼仪</span></label><button class="mk" data-id="w504" data-label="儀礼">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w505"><label for="w505"><span class="wq jp">5. 元首</span><span class="wa jp">げんしゅ ｜ 名 ｜ 元首</span></label><button class="mk" data-id="w505" data-label="元首">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w506"><label for="w506"><span class="wq jp">6. 内閣</span><span class="wa jp">ないかく ｜ 名 ｜ 内阁</span></label><button class="mk" data-id="w506" data-label="内閣">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w507"><label for="w507"><span class="wq jp">7. 助言</span><span class="wa jp">じょげん ｜ 名·他サ ｜ 出主意；给予指导</span></label><button class="mk" data-id="w507" data-label="助言">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w508"><label for="w508"><span class="wq jp">8. 承認</span><span class="wa jp">しょうにん ｜ 名·他サ ｜ 承认</span></label><button class="mk" data-id="w508" data-label="承認">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w509"><label for="w509"><span class="wq jp">9. 国事</span><span class="wa jp">こくじ ｜ 名 ｜ 国事</span></label><button class="mk" data-id="w509" data-label="国事">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 6 · 国歌与「君が代」歌词（P4）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w601"><label for="w601"><span class="wq jp">1. 国歌 <i class="st">★</i></span><span class="wa jp">こくか ｜ 名 ｜ 国歌（非こっか）</span></label><button class="mk" data-id="w601" data-label="国歌">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w602"><label for="w602"><span class="wq jp">2. 作曲</span><span class="wa jp">さっきょく ｜ 名·自他サ ｜ 作曲</span></label><button class="mk" data-id="w602" data-label="作曲">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w603"><label for="w603"><span class="wq jp">3. 歌詞</span><span class="wa jp">かし ｜ 名 ｜ 歌词</span></label><button class="mk" data-id="w603" data-label="歌詞">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w604"><label for="w604"><span class="wq jp">4. 古今和歌集</span><span class="wa jp">こきんわかしゅう(疑) ｜ 专 ｜ 古今和歌集（日本最早和歌集）</span></label><button class="mk" data-id="w604" data-label="古今和歌集">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w605"><label for="w605"><span class="wq jp">5. 不明</span><span class="wa jp">ふめい ｜ 名·形動 ｜ 不明、不详；无能</span></label><button class="mk" data-id="w605" data-label="不明">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w606"><label for="w606"><span class="wq jp">6. 君が代</span><span class="wa jp">きみがよ ｜ 专 ｜ 君之代（日本国歌）；圣代（教材照录）</span></label><button class="mk" data-id="w606" data-label="君が代">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w607"><label for="w607"><span class="wq jp">7. 千代に八千代に <i class="st">★</i></span><span class="wa jp">ちよにやちよに ｜ 组 ｜ 千秋万代（振假名含尾「に」）</span></label><button class="mk" data-id="w607" data-label="千代に八千代に">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w608"><label for="w608"><span class="wq jp">8. 細石 <i class="st">★</i></span><span class="wa jp">さざれいし ｜ 名 ｜ 小石头（さざれ石）</span></label><button class="mk" data-id="w608" data-label="細石">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w609"><label for="w609"><span class="wq jp">9. 巌</span><span class="wa jp">いわお ｜ 名 ｜ 磐石、巨石</span></label><button class="mk" data-id="w609" data-label="巌">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w610"><label for="w610"><span class="wq jp">10. 苔</span><span class="wa jp">こけ ｜ 名 ｜ 苔藓</span></label><button class="mk" data-id="w610" data-label="苔">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w611"><label for="w611"><span class="wq jp">11. 生す <i class="st">★</i></span><span class="wa jp">むす ｜ 自四 ｜ （古语）生长（「苔のむすまで」のむす）</span></label><button class="mk" data-id="w611" data-label="生す">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w612"><label for="w612"><span class="wq jp">12. 小石</span><span class="wa jp">こいし ｜ 名 ｜ 小石头、碎石</span></label><button class="mk" data-id="w612" data-label="小石">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w613"><label for="w613"><span class="wq jp">13. 岩</span><span class="wa jp">いわ ｜ 名 ｜ 岩石</span></label><button class="mk" data-id="w613" data-label="岩">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 7 · 身分与名字制度（P5）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w701"><label for="w701"><span class="wq jp">1. 名字(苗字)</span><span class="wa jp">みょうじ ｜ 名 ｜ 姓</span></label><button class="mk" data-id="w701" data-label="名字(苗字)">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w702"><label for="w702"><span class="wq jp">2. 農民</span><span class="wa jp">のうみん ｜ 名 ｜ 农民</span></label><button class="mk" data-id="w702" data-label="農民">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w703"><label for="w703"><span class="wq jp">3. 町人</span><span class="wa jp">ちょうにん ｜ 名 ｜ (江户时代的)商人；手艺人</span></label><button class="mk" data-id="w703" data-label="町人">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w704"><label for="w704"><span class="wq jp">4. 名</span><span class="wa jp">な ｜ 名 ｜ 名字、姓名（词汇框无振假名）</span></label><button class="mk" data-id="w704" data-label="名">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w705"><label for="w705"><span class="wq jp">5. 戸籍簿</span><span class="wa jp">こせきぼ ｜ 名 ｜ 户口本</span></label><button class="mk" data-id="w705" data-label="戸籍簿">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w706"><label for="w706"><span class="wq jp">6. 武士</span><span class="wa jp">ぶし ｜ 名 ｜ 武士</span></label><button class="mk" data-id="w706" data-label="武士">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w707"><label for="w707"><span class="wq jp">7. 商人</span><span class="wa jp">しょうにん ｜ 名 ｜ 商人</span></label><button class="mk" data-id="w707" data-label="商人">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w708"><label for="w708"><span class="wq jp">8. 有力者</span><span class="wa jp">ゆうりょくしゃ ｜ 名 ｜ 有权势者；权威人士</span></label><button class="mk" data-id="w708" data-label="有力者">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w709"><label for="w709"><span class="wq jp">9. 帯刀 <i class="st">★</i></span><span class="wa jp">たいとう ｜ 名·自サ ｜ 佩刀（名字帯刀を許す＝许带刀）</span></label><button class="mk" data-id="w709" data-label="帯刀">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w710"><label for="w710"><span class="wq jp">10. 正式</span><span class="wa jp">せいしき ｜ 名·形動 ｜ 正式的、正规的</span></label><button class="mk" data-id="w710" data-label="正式">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w711"><label for="w711"><span class="wq jp">11. 百姓</span><span class="wa jp">ひゃくしょう ｜ 名 ｜ 农民、庄稼人</span></label><button class="mk" data-id="w711" data-label="百姓">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w712"><label for="w712"><span class="wq jp">12. 名誉</span><span class="wa jp">めいよ ｜ 名 ｜ 光荣、光彩、名誉</span></label><button class="mk" data-id="w712" data-label="名誉">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w713"><label for="w713"><span class="wq jp">13. けしからん</span><span class="wa">组 ｜ 不像话、岂有此理（假名词头·无振假名）</span></label><button class="mk" data-id="w713" data-label="けしからん">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w714"><label for="w714"><span class="wq jp">14. もっとも(尤も)</span><span class="wa">接 ｜ 话虽如此（词头印假名·汉字在括号）</span></label><button class="mk" data-id="w714" data-label="もっとも(尤も)">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 8 · 名字由来与现代（P5–6）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w801"><label for="w801"><span class="wq jp">1. 青木</span><span class="wa jp">あおき ｜ 专 ｜ 青木（姓氏）</span></label><button class="mk" data-id="w801" data-label="青木">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w802"><label for="w802"><span class="wq jp">2. 大地主</span><span class="wa jp">おおじぬし ｜ 名 ｜ 大地主</span></label><button class="mk" data-id="w802" data-label="大地主">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w803"><label for="w803"><span class="wq jp">3. 小作人</span><span class="wa jp">こさくにん ｜ 名 ｜ 佃农</span></label><button class="mk" data-id="w803" data-label="小作人">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w804"><label for="w804"><span class="wq jp">4. 甚兵衛</span><span class="wa jp">じんべえ ｜ 专 ｜ 甚兵卫（人名）</span></label><button class="mk" data-id="w804" data-label="甚兵衛">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w805"><label for="w805"><span class="wq jp">5. 半助 <i class="st">★</i></span><span class="wa jp">はんすけ ｜ 专 ｜ 半助（人名；词汇框读数——応用文本文一读「幸助」，两读不一以词汇框为准）</span></label><button class="mk" data-id="w805" data-label="半助">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w806"><label for="w806"><span class="wq jp">6. 五兵衛 <i class="st">★</i></span><span class="wa jp">ごへえ ｜ 专 ｜ 五兵卫（人名；教材照录无浊点）</span></label><button class="mk" data-id="w806" data-label="五兵衛">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w807"><label for="w807"><span class="wq jp">7. 国民</span><span class="wa jp">こくみん ｜ 名 ｜ 国民</span></label><button class="mk" data-id="w807" data-label="国民">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w808"><label for="w808"><span class="wq jp">8. 命令</span><span class="wa jp">めいれい ｜ 名·他サ ｜ 命令</span></label><button class="mk" data-id="w808" data-label="命令">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w809"><label for="w809"><span class="wq jp">9. ならわし(慣わし)</span><span class="wa">名 ｜ 习俗、风气（词头印假名·汉字「慣わし」在括号）</span></label><button class="mk" data-id="w809" data-label="ならわし(慣わし)">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w810"><label for="w810"><span class="wq jp">10. 進んで</span><span class="wa jp">すすんで ｜ 副 ｜ 主动地（振假名注「進」＝すす）</span></label><button class="mk" data-id="w810" data-label="進んで">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w811"><label for="w811"><span class="wq jp">11. 重ねて</span><span class="wa jp">かさねて ｜ 副 ｜ 重复、再一次（振假名注「重」＝かさ）</span></label><button class="mk" data-id="w811" data-label="重ねて">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w812"><label for="w812"><span class="wq jp">12. 村役場</span><span class="wa jp">むらやくば ｜ 名 ｜ 村公所、乡政府</span></label><button class="mk" data-id="w812" data-label="村役場">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w813"><label for="w813"><span class="wq jp">13. 松の木</span><span class="wa jp">まつのき ｜ 名 ｜ 松树（振假身分注「松」「木」）</span></label><button class="mk" data-id="w813" data-label="松の木">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w814"><label for="w814"><span class="wq jp">14. 酒井</span><span class="wa jp">さかい ｜ 专 ｜ 酒井（姓氏）</span></label><button class="mk" data-id="w814" data-label="酒井">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w815"><label for="w815"><span class="wq jp">15. 本多</span><span class="wa jp">ほんだ ｜ 专 ｜ 本多（姓氏）</span></label><button class="mk" data-id="w815" data-label="本多">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w816"><label for="w816"><span class="wq jp">16. 別姓</span><span class="wa jp">べっせい ｜ 名 ｜ 夫妻不同姓（夫婦別姓）</span></label><button class="mk" data-id="w816" data-label="別姓">☆</button></div>
+  </div>
 </section>
 
 <!-- 语法卡 -->
@@ -263,30 +385,51 @@ footer a{color:var(--ai)}
 <section id="quiz">
   <div class="sec-h"><h2>✅ 分散自测</h2><span class="note">按节奏表拆天做：D3→A卷 ｜ D5→B卷 ｜ D7→C卷＋错题重测</span></div>
 
-  <!-- A卷单词快答：待 l4s1_vocab.md 回填（与召回批同源），回填后删除本注释与占位行 -->
-  <h3 class="sub-h"><span class="daytag">D3</span>A 卷 · 单词快答（看词说音义）</h3>
-  <div class="hook">⏳ A 卷待单词数据回填——发布前必须补齐。</div>
+  <h3 class="sub-h"><span class="daytag">D3</span>A 卷 · 单词快答（20 题：看词说音义）</h3>
+  <details><summary>1. 必ずしも</summary><div class="ans"><span class="a">かならずしも</span>（副（接否定））不一定；未必</div></details>
+  <details><summary>2. 主</summary><div class="ans"><span class="a">おも</span>（形動(疑)）主要的（「主な火山」）</div></details>
+  <details><summary>3. 挙げる</summary><div class="ans"><span class="a">あげる</span>（他五）举；列举</div></details>
+  <details><summary>4. 参る</summary><div class="ans"><span class="a">まいいる</span>（自五）被难住；认输；受不了</div></details>
+  <details><summary>5. 日の丸</summary><div class="ans"><span class="a">ひのまる</span>（专）太阳形；太阳旗</div></details>
+  <details><summary>6. 国歌</summary><div class="ans"><span class="a">こくか</span>（名）国歌</div></details>
+  <details><summary>7. 弁</summary><div class="ans"><span class="a">べん</span>（接尾）瓣（十六弁の菊の花）</div></details>
+  <details><summary>8. 定める</summary><div class="ans"><span class="a">さだめる</span>（他一）决定、规定、制定</div></details>
+  <details><summary>9. 君が代</summary><div class="ans"><span class="a">きみがよ</span>（专）君之代（日本国歌）</div></details>
+  <details><summary>10. 千代に八千代に</summary><div class="ans"><span class="a">ちよにやちよに</span>（组）千秋万代</div></details>
+  <details><summary>11. 細石</summary><div class="ans"><span class="a">さざれいし</span>（名）小石头（さざれ石）</div></details>
+  <details><summary>12. 生す</summary><div class="ans"><span class="a">むす</span>（自四）（古语）生长</div></details>
+  <details><summary>13. 小石</summary><div class="ans"><span class="a">こいし</span>（名）小石头、碎石</div></details>
+  <details><summary>14. 五兵衛</summary><div class="ans"><span class="a">ごへえ</span>（专）五兵卫（人名·教材无浊点）</div></details>
+  <details><summary>15. 甚兵衛</summary><div class="ans"><span class="a">じんべえ</span>（专）甚兵卫（人名）</div></details>
+  <details><summary>16. 半助</summary><div class="ans"><span class="a">はんすけ</span>（专）半助（人名）</div></details>
+  <details><summary>17. ならわし</summary><div class="ans"><span class="a">ならわし</span>（名）习俗、风气（慣わし）</div></details>
+  <details><summary>18. 帯刀</summary><div class="ans"><span class="a">たいとう</span>（名·自サ）佩刀</div></details>
+  <details><summary>19. 戸籍簿</summary><div class="ans"><span class="a">こせきぼ</span>（名）户口本</div></details>
+  <details><summary>20. 小作人</summary><div class="ans"><span class="a">こさくにん</span>（名）佃农</div></details>
 
-  <h3 class="sub-h"><span class="daytag">D5</span>B 卷 · 语法填空（10 题：填入句型）</h3>
-  <details><summary>1. 金のある人は（　）幸せとは言えません。</summary><div class="ans"><span class="a">必ずしも</span>（必ずしも…ない＝未必，后句必否定呼应）</div></details>
-  <details><summary>2. 国土が小さいという点（　）考えると、経済的には不利だと言えよう。</summary><div class="ans"><span class="a">を</span>（…という点を考えると＝引子「と」，站在…角度）</div></details>
-  <details><summary>3. お父さんがなぜ怒ったのか、（　）よくわかりません。</summary><div class="ans"><span class="a">どうも</span>（＋否定＝实在…不，遗憾）</div></details>
-  <details><summary>4. 「荷物は届きましたか。」「それが、まだ（　）んです。」</summary><div class="ans"><span class="a">なん</span>（それが＝欲言又止「这个……」）</div></details>
-  <details><summary>5. 早寝早起きの人は長生き（　）されます。</summary><div class="ans"><span class="a">と</span>（…とされる＝一般认为…，报刊体）</div></details>
-  <details><summary>6. この渋滞には（　）なあ。</summary><div class="ans"><span class="a">参った</span>（参る＝受不了、被难住）</div></details>
-  <details><summary>7. 歴史でわかっている（　）では1500年くらい続いています。</summary><div class="ans"><span class="a">限り</span>（限りでは＝就认知范围判断）</div></details>
-  <details><summary>8. （　）というと、天候が不順だったからです。</summary><div class="ans"><span class="a">なぜ</span>（なぜかというと…からだ＝先果后因）</div></details>
-  <details><summary>9. 今から1年間の休暇がある（　）します。あなたは、なにをしたいですか。</summary><div class="ans"><span class="a">と</span>（…とする＝暂且假设）</div></details>
-  <details><summary>10. レポートは土曜日に出さ（　）ならぬ。</summary><div class="ans"><span class="a">ね</span>（ねばならぬ＝必须，书面语；ね＝「ぬ」仮定形）</div></details>
+  <h3 class="sub-h"><span class="daytag">D5</span>B 卷 · 语法填空（13 题：填入句型）</h3>
+  <details><summary>1. これは（　）正しくは言えません。多くの人が面積が小さいと思うが、ヨーロッパでは大国だ。</summary><div class="ans"><span class="a">必ずしも</span>（必ずしも…ない＝未必）</div></details>
+  <details><summary>2. （　）に言うと、手術で助かる見込みは30パーセントもないと思います。</summary><div class="ans"><span class="a">正直</span>（正直に言うと＝说实话·引子「と」）</div></details>
+  <details><summary>3. 早寝早起きの人は長生き（　）。</summary><div class="ans"><span class="a">とされます</span>（…とされる＝一般认为）</div></details>
+  <details><summary>4. この病気は現代医学ではなかなか治りにくい（　）。</summary><div class="ans"><span class="a">とされています</span>（…とされている＝报刊体「一般认为」）</div></details>
+  <details><summary>5. これは（　）。李さんに一本とられましたね。</summary><div class="ans"><span class="a">参りました</span>（動詞「参る」＝被难住·认输）</div></details>
+  <details><summary>6. 歴史でわかっている（　）1500年くらい続いています。</summary><div class="ans"><span class="a">限りでは</span>（限りでは＝就…所限）</div></details>
+  <details><summary>7. わたしが知る（　）、かれはそう[不清]ような人ではありません。</summary><div class="ans"><span class="a">限り</span>（知る限り＝据我所知）</div></details>
+  <details><summary>8. 「荷物は届きましたか。」「（　）、まだなんです。」</summary><div class="ans"><span class="a">それが</span>（それが＝这个…·欲言又止）</div></details>
+  <details><summary>9. みんなは彼のことを信用していません。なぜかというと、それまでに何度もだまされた（　）です。</summary><div class="ans"><span class="a">から</span>（なぜかというと…からだ＝先果后因）</div></details>
+  <details><summary>10. わたしは最近できるだけ歩くようにしています。（　）は、運動不足だからです。</summary><div class="ans"><span class="a">というのは</span>（というのは…からだ＝变体）</div></details>
+  <details><summary>11. 上海で阪神大震災と同じ程度の地震が（　）。その被害は日本よりももっと大きいでしょうか。</summary><div class="ans"><span class="a">起こったとしましょう</span>（…としましょう＝假设）</div></details>
+  <details><summary>12. かりにこの子を大学まで行かせると（　）、教育費をどのくらい用意しておかなければならないのか。</summary><div class="ans"><span class="a">して</span>（…として＝假定）</div></details>
+  <details><summary>13. 来月国へ帰（　）。／レポートは土曜日に出さねばならぬ。</summary><div class="ans"><span class="a">らねばならぬ</span>（未然形＋ねばならぬ＝必须·书面）</div></details>
 
   <h3 class="sub-h"><span class="daytag">D7</span>C 卷 · 辨析判断（7 题）</h3>
-  <details><summary>1. 填空：国土が小さいという点を考える（と／たら／なら）——三个都行吗？差别在哪？</summary><div class="ans">基本<b>都能替换</b>——引子「と」可与「たら」「ば」「なら」互换；但「と」更突出「站在…角度/立场讲话」的引子感，教材例句用「と」。</div></details>
-  <details><summary>2. 「必ずしも…ない」和「一概に…ない」差别在哪？</summary><div class="ans">必ずしも＝<b>未必</b>（否定必然性，客观判断，有例外）；一概に＝<b>不能笼统概括</b>（拒绝一刀切，要具体看）。本课本文用必ずしも（これは必ずしも正しくは言えません）。</div></details>
-  <details><summary>3. 「どうも」用法①和用法②怎么区分？</summary><div class="ans">①＋否定呼应，表<b>遗憾</b>（事情不尽如人意：どうもよくわかりません）；②表<b>自己的感觉</b>，类同なんとなく（どうも気に入りません）。谓语都常带否定/変だ，看语境是「无奈」还是「说不上来的感觉」。</div></details>
-  <details><summary>4. 会話「それが、中国や欧米の国のようにできたではないんです」的「それが」是转折还是欲言又止？</summary><div class="ans"><b>欲言又止</b>——铃木不能顺着李的期待说「建国」，先「那个……」再解释。用法①（＝それなのに，强转折）如：朝からいい天気でしたが、それが、昼過ぎから急に風が吹き出しました。</div></details>
-  <details><summary>5. 「限り」和「限りでは」意思一样吗？前面接什么词？</summary><div class="ans">意思相同，「限りでは/限りで」更强调<b>以…为判断范围</b>；前面接<b>見る・聞く・調べる・わかる</b>等认知词。例：山田さんに聞いた限りでは／歴史でわかっている限りでは。</div></details>
-  <details><summary>6. 「なぜかというと…からだ」「というのは…からだ」「なぜなら…からだ」共同点？</summary><div class="ans">都是<b>先讲结果、后讲原因</b>；书面语或正式场合口语。区别：なぜかというと可拆入具体问题（なぜ最近野菜が値上がりしているかというと…）。</div></details>
-  <details><summary>7. 「ねばならぬ」和「なければならない」语体差别？「ね」是什么变形？</summary><div class="ans">ねばならぬ＝<b>书面语</b>（命令、告示体，応用文明治八年命令原句）；なければならない＝口语/通用。「ね」＝否定助動詞「ぬ」的<b>仮定形</b>（帰ら＋ね＋ばならぬ）。</div></details>
+  <details><summary>1. 「必ずしも…ない」和「一概に…ない」差别在哪？</summary><div class="ans">必ずしも＝<b>未必</b>（否定必然性，承认例外）；一概に＝<b>不能一概而论</b>（拒绝一刀切）。本文「これは必ずしも正しくは言えません」用必ずしも。</div></details>
+  <details><summary>2. 「それが」传达什么语气？为什么铃木会话开头用它？</summary><div class="ans"><b>与期待相反·欲言又止（带歉意）</b>。铃木要说出「日本不是『建立』起来的」这一不符合李期待的内容，所以用それが婉转开口。</div></details>
+  <details><summary>3. 「…とされている」和「…と言われている」有何不同？</summary><div class="ans">…とされている＝<b>社会一般公认·报刊体·客观正式</b>；…と言われている＝<b>有人说·据说</b>（消息来源泛、口语）。</div></details>
+  <details><summary>4. 「これは参りました」的「参る」是什么意思？和自谦义（行く·来る）的区别？</summary><div class="ans">＝<b>被难住·认输</b>（被李将了一军）。自谦义＝行く·来る的自谦（伺う·参る）。一体两义，看语境。</div></details>
+  <details><summary>5. 「限りでは」限定的是什么？比「だけ」委婉在哪？</summary><div class="ans">限定<b>判断的依据范围</b>（就我的知识·经验而言），暗示超出范围不敢断言；「だけ」是直给限定，缺少这份「认知保留」的委婉。</div></details>
+  <details><summary>6. 「ねばならぬ」和「なければならない」的关系？「ね」是什么？</summary><div class="ans">意义相同＝必须；<b>ねばならぬ＝书面体</b>。「ね」＝否定助動詞「ぬ」の<b>仮定形</b>（未然形＋ねば＋ならぬ）。</div></details>
+  <details><summary>7. 「…とする」表示什么？和「…たらどうですか」有何不同？</summary><div class="ans">…とする＝<b>假设·设定前提</b>（暂且不论现实）；…たらどうですか＝<b>提议·建议</b>（要不要…）。一设定一提言。</div></details>
 </section>
 
 <!-- 错题本 -->
