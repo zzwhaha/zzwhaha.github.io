@@ -29,6 +29,13 @@ section{margin-top:30px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
 footer a{color:var(--ai)}
 
+.btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:5px 16px;font-size:13.5px;border:1px solid var(--ai-line);color:var(--ai);background:var(--card)}
+.btn:hover{background:var(--ai-soft)}
+.btn.v2{background:linear-gradient(135deg,#a8862d,#c9a227);color:#fff;border-color:#8a6d20;font-weight:700}
+.btn.v2:hover{filter:brightness(1.08)}
+
+
 @media (max-width:640px){
   .wrap{padding:0 12px}
   header{padding:26px 0 20px}
@@ -48,7 +55,7 @@ footer a{color:var(--ai)}
 </header>
 <div class="wrap">
   <section>
-    <a class="card" href="./nihon16.html">
+    <div class="card">
       <div class="no jp">16</div>
       <div>
         <h2 class="jp">第16課 マスコミ</h2>
@@ -59,9 +66,13 @@ footer a{color:var(--ai)}
           <span class="badge go">自测 38 题</span><br>
           媒体与外来语 ＋ 应用文「人間愛の金メダル」｜一页速览 · 记忆串联句 · 易混对决 · 機能用語「励ます」
         </div>
+        <div class="btns">
+          <a class="btn" href="./nihon16.html">📖 V1 学习版（D0 通读）</a>
+          <a class="btn v2" href="./nihon16_v2.html">✏️ V2 练习版（召回＋错题本）</a>
+        </div>
       </div>
-    </a>
-    <!-- 添加新课模板：复制上面 <a class="card"> 块，改课号/标题/链接/徽章；新页面放本目录，命名 nihonNN.html -->
+    </div>
+    <!-- 添加新课模板：复制上面 <div class="card"> 块（含 .btns 按钮组），改课号/标题/链接/徽章；新页面放本目录，命名 nihonNN.html -->
     <div class="card" style="opacity:.55">
       <div class="no jp">17</div>
       <div>

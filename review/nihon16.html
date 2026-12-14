@@ -86,9 +86,22 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   nav a{padding:3px 10px;font-size:12px}
   .sec-h h2{font-size:18px}
   .sec-h{flex-wrap:wrap;gap:4px 10px}
-  .card{padding:12px;overflow-x:auto}
-  table{font-size:12.5px;min-width:520px}
-  th,td{padding:5px 7px}
+  .card{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:58%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:42%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
   .gcard{padding:12px}
   .gcard h3{font-size:16px}
   .gcard h3 .no{padding:0 7px;font-size:13.5px}
@@ -136,7 +149,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
 <section id="sheet">
   <div class="sec-h"><h2>⚡ 一页速览</h2><span class="note">考前 3 分钟过一遍</span></div>
   <div class="card">
-    <table>
+    <table class="t-sheet">
       <tr><th style="width:170px">句型</th><th style="width:110px">一句话意思</th><th>接续 → 用法</th></tr>
       <tr><td class="jp"><b>における</b></td><td>在……的</td><td>N＋における＋N（书面修饰名词）；「において」可修饰动词</td></tr>
       <tr><td class="jp"><b>以上</b></td><td>四合一：更/多/结/既然</td><td>数词＋以上＝更多；程度＋以上＝超出；演讲结「以上」；〜以上（は）＝既然</td></tr>
@@ -174,7 +187,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 1 · 媒体与科技流行语（20 词）<span class="tag hon">课文·会话</span></h3>
     <div class="hook">💡 <b>记忆线索：</b>想象媒体在盘点新词——从「视觉冲击」到「生命周期」，一个外来语 buzzword bingo：コンセンサス（共识）、インキュベーション（孵化）、ライフサイクル（生命周期）……都是媒体爱用的片假名大词。本课课文主题就是「カタカナ言葉の定着」。</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">押し付けがましい <span class="star">★</span></td><td class="rd">おしつけがましい</td><td>形</td><td>强迫、强加于人（语法「がましい」同族）</td></tr>
       <tr><td class="jp">混乱</td><td class="rd">こんらん</td><td>名・自サ</td><td>混乱</td></tr>
@@ -202,7 +215,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 2 · 游艇与海（15 词）<span class="tag oay">应用文</span></h3>
     <div class="hook">💡 <b>记忆线索：</b>在脑中画一条帆船并贴标签：帆（ほ）＝屋顶、マスト＝桅杆、支えづな＝拉绳、コー ス＝航线；两艘船记「<b>哈</b>ヤマ（瑞典）vs <b>迪</b>アブロ（澳大利亚）」，比赛地＝相模湾。</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">ヨット <span class="star">★</span></td><td class="rd">yacht</td><td>名</td><td>帆船</td></tr>
       <tr><td class="jp">ヨットマン</td><td class="rd">yachtman</td><td>名</td><td>帆船运动员</td></tr>
@@ -225,7 +238,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 3 · 风暴与险情（14 词）<span class="tag oay">应用文</span></h3>
     <div class="hook">💡 <b>记忆线索：</b>风暴分镜一条线：海<b>荒れる</b>＋<b>風速</b>13m 的<b>风煽る</b> → 船<b>傾く·横倒し</b> → 人<b>放り出</b>されて<b>波間</b>へ<b>消える</b> → 死死<b>へばりつく</b>マスト → 脸<b>真っ青</b>，<b>命</b>悬一线。</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">荒れる</td><td class="rd">あれる</td><td>自一</td><td>（海）波涛汹涌；（田）荒芜</td></tr>
       <tr><td class="jp">波</td><td class="rd">なみ</td><td>名</td><td>波浪</td></tr>
@@ -247,7 +260,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 4 · 救援故事线（16 词）<span class="tag oay">应用文</span></h3>
     <div class="hook">💡 <b>记忆线索：</b>把 16 词装进「救援时间轴」：<b>とっさ</b>发现→<b>駆け寄る</b>→抛ロープ→<b>救助·無事</b>→<b>再び</b>コースへ→<b>中断</b>したレース→ゴールイン（12位）→众人<b>誉め称える</b>：「人間愛の金メダル」。<b>一瞬·一気に·ちらっと</b>是这件事的速度感。</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">救助 <span class="star">★</span></td><td class="rd">きゅうじょ</td><td>名・他サ</td><td>救助、救护</td></tr>
       <tr><td class="jp">無事 <span class="star">★</span></td><td class="rd">ぶじ</td><td>名・形動</td><td>平安、无事</td></tr>
@@ -271,7 +284,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 5 · 情态副词与感叹（10 词）<span class="tag kai">全课</span></h3>
     <div class="hook">💡 <b>记忆线索：</b>「摄影机速度词」：<b>とっさ</b>（0.1秒反应）→<b>はっと</b>（吓一跳/猛省）→<b>さっと</b>（利落地）→<b>ちらっと</b>（一瞥）→<b>一気に</b>（一口气）→<b>再び</b>（再来一次）。<b>今更·返って·びくともしない</b>是心理战三连：</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">今更 <span class="star">★</span></td><td class="rd">いまさら</td><td>副</td><td>事已至此、事到如今（才……）</td></tr>
       <tr><td class="jp">返って <span class="star">★</span></td><td class="rd">かえって</td><td>副</td><td>反倒、反而</td></tr>
@@ -289,7 +302,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 6 · 动词后缀家族（3 词＋3 条规则）</h3>
     <div class="hook">💡 <b>记忆线索：</b>日语动词像乐高——词干＋后缀＝新含义。<b>～抜ける</b>＝「贯穿到底」（通り抜ける 穿過／走り抜ける 一路跑完）；<b>～出す</b>＝「猛地向外」（放り出す 扔出／乗り出す 探出·崭露头角／送り出す 送走）；<b>～越す</b>＝「越过·漏过」（見過ごす 看漏、放过）。</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">通り抜ける</td><td class="rd">とおりぬける</td><td>自一</td><td>穿过、通过</td></tr>
       <tr><td class="jp">走り抜ける</td><td class="rd">はしりぬける</td><td>自一</td><td>一路跑完、驶过（课文：このまま走りぬけるほかありません）</td></tr>
@@ -300,7 +313,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
   <div class="card">
     <h3>组 7 · 人物与身份（8 词）<span class="tag oay">应用文</span></h3>
     <div class="hook">💡 <b>记忆线索：</b>相模湾故事五个人、两条船——<b>澳大利亚艇ダイアブロ号</b>：ウィンター＋ダウ（翻船落海）；<b>瑞典艇ハヤマ号</b>：キエル兄弟＝ラス＋スリグ（弃赛救人，获「人間愛の金メダル」）。ベテラン（老手）＝ウィンター的标签。</div>
-    <table>
+    <table class="t-vocab">
       <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
       <tr><td class="jp">ウィンター</td><td class="rd">Winter</td><td>专</td><td>温特（澳大利亚艇选手）</td></tr>
       <tr><td class="jp">ダウ</td><td class="rd">Daw</td><td>专</td><td>达吾（澳大利亚艇选手）</td></tr>
@@ -497,7 +510,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
 <section id="func">
   <div class="sec-h"><h2>💬 機能用語 · 励ます（鼓励）</h2><span class="note">会话场景：赵先生跑马拉松</span></div>
   <div class="card">
-    <table>
+    <table class="t-func">
       <tr><th style="width:70px">说话人</th><th>日文</th><th>中文</th></tr>
       <tr><td>李</td><td class="jp">趙さん、頑張れ！</td><td>赵，加油！</td></tr>
       <tr><td>朱</td><td class="jp">趙さん、しっかりしろ！</td><td>赵，撑住！振作点！</td></tr>
