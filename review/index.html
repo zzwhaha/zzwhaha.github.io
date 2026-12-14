@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复习资料中心 · L3</title>
+<style>
+:root{--washi:#f7f2e8;--card:#fffdf7;--ink:#2a251e;--ink2:#5f574a;--ink3:#8d8375;
+--ai:#274a78;--ai-deep:#1a3455;--ai-soft:#e2e9f2;--ai-line:#c3d0e2;
+--kin:#a8862d;--kin-bright:#c9a227;--kin-soft:#f0e6cc;--ok:#3d7a4e;--ok-soft:#e2efe4;--line:#ddd2bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.65;padding-bottom:50px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","SimSun",serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:36px 0 28px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:30px;letter-spacing:1px}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+section{margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px rgba(39,74,120,.18)}
+.card .no{flex:0 0 auto;background:var(--ai);color:#f0ead8;border-radius:10px;padding:10px 14px;font-size:20px;font-weight:700}
+.card h2{font-size:20px;color:var(--ai-deep)}
+.card .meta{margin-top:6px;font-size:13px;color:var(--ink2)}
+.card .badge{display:inline-block;border-radius:999px;padding:1px 11px;font-size:12px;margin-right:6px}
+.badge.live{background:var(--ok-soft);color:var(--ok)}
+.badge.soon{background:var(--kin-soft);color:var(--kin)}
+.badge.go{background:var(--ai-soft);color:var(--ai)}
+.note{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:12px 16px;font-size:14px;color:var(--ink2)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:26px 0 20px}
+  header h1{font-size:22px}
+  .card{flex-direction:column;gap:10px;padding:14px 16px}
+  .card .no{align-self:flex-start;padding:7px 12px;font-size:17px}
+  .card h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📚 复习资料中心 <span class="jp">· L3</span></h1>
+    <div class="sub">期末考试复习专区 · 记忆版整理（单词分组 ＋ 语法口诀 ＋ 折叠自测）</div>
+  </div>
+</header>
+<div class="wrap">
+  <section>
+    <a class="card" href="./nihon16.html">
+      <div class="no jp">16</div>
+      <div>
+        <h2 class="jp">第16課 マスコミ</h2>
+        <div class="meta">
+          <span class="badge live">✅ 已发布</span>
+          <span class="badge go">单词 7 组 · 90 余条</span>
+          <span class="badge go">语法 10 条</span>
+          <span class="badge go">自测 38 题</span><br>
+          媒体与外来语 ＋ 应用文「人間愛の金メダル」｜一页速览 · 记忆串联句 · 易混对决 · 機能用語「励ます」
+        </div>
+      </div>
+    </a>
+    <!-- 添加新课模板：复制上面 <a class="card"> 块，改课号/标题/链接/徽章；新页面放本目录，命名 nihonNN.html -->
+    <div class="card" style="opacity:.55">
+      <div class="no jp">17</div>
+      <div>
+        <h2 class="jp">第17課 映画</h2>
+        <div class="meta"><span class="badge soon">⏳ 待发布</span> 整理中，敬请期待</div>
+      </div>
+    </div>
+  </section>
+  <div class="note">💡 本专区专用于各课复习资料，与主页（会话场景可视化）分开。后续课文将陆续添加，每课一个独立页面。</div>
+  <footer>
+    <a href="../">← 返回主页</a>　｜　来源：nihon_L3.pdf（扫描版，逐页 OCR 整理）　｜　更新：2026-12-14
+  </footer>
+</div>
+</body>
+</html>

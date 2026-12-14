@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第16課 マスコミ · 期末复习资料</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --line:#ddd2bd; --ok:#3d7a4e; --ok-soft:#e2efe4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:30px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.warn{background:var(--shu-soft);border-left:4px solid var(--shu);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.warn b{color:var(--shu)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th{background:var(--ai);color:#f0ead8;padding:7px 10px;text-align:left;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+td .rd{color:var(--ink3);font-size:12.5px}
+.tag{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;margin-right:4px}
+.tag.hon{background:var(--ai-soft);color:var(--ai)}
+.tag.kai{background:var(--ok-soft);color:var(--ok)}
+.tag.oay{background:var(--momo-soft);color:var(--momo)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+.gcard h3{font-size:18px;color:var(--momo);margin-bottom:2px}
+.gcard h3 .no{display:inline-block;background:var(--momo);color:#fff;border-radius:6px;padding:0 9px;margin-right:8px;font-size:15px}
+.gcard .src{font-size:12px;color:var(--ink3);margin-left:6px}
+.gcard .mn{background:var(--kin-soft);border-radius:6px;padding:6px 12px;margin:8px 0;font-size:14px}
+.gcard .mn b{color:var(--kin)}
+.ex{margin:8px 0 0 0;padding-left:0;list-style:none}
+.ex li{margin-bottom:7px;font-size:14.5px}
+.ex li::before{content:"●";color:var(--momo);margin-right:7px;font-size:11px}
+.ex .zh{color:var(--ink2);font-size:13px}
+.conn{font-size:13.5px;color:var(--ink2);background:var(--washi2);border-radius:6px;padding:6px 12px;margin:6px 0}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.versus .vcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+.versus .vcard h4{color:var(--ai);font-size:15px;margin-bottom:6px}
+.versus .vcard .x{color:var(--shu)}
+.versus .vcard .o{color:var(--ok)}
+.pagemap{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-top:10px}
+.pagemap span{background:var(--washi2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--ink2)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+@media (max-width:700px){.versus{grid-template-columns:1fr}}
+
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card{padding:12px;overflow-x:auto}
+  table{font-size:12.5px;min-width:520px}
+  th,td{padding:5px 7px}
+  .gcard{padding:12px}
+  .gcard h3{font-size:16px}
+  .gcard h3 .no{padding:0 7px;font-size:13.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+  .ex li{font-size:13.5px}
+  .pagemap{font-size:11.5px}
+  .hook,.warn,.conn,.mn{padding:8px 10px;font-size:13px}
+}
+
+@media print{nav{display:none}details{border:none}details .ans{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第16課 マスコミ</span> · 期末复习资料</h1>
+    <div class="sub">记忆版 · 单词 7 大组 ＋ 核心语法 10 条 ＋ 功能用语 ＋ 自测题（答案可折叠）</div>
+    <div class="chips">
+      <span class="chip">📖 课文：マスコミ与外来语</span>
+      <span class="chip">⛵ 应用文：人間愛の金メダル</span>
+      <span class="chip">🔤 单词 90 余条 → 7 组</span>
+      <span class="chip">📝 言葉と表現 10 条</span>
+      <span class="chip">✅ 自测 38 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#sheet">一页速览</a>
+  <a href="#chain">记忆串联句</a>
+  <a href="#vocab">单词·7组</a>
+  <a href="#grammar">语法·10条</a>
+  <a href="#versus">易混对决</a>
+  <a href="#func">機能用语</a>
+  <a href="#quiz">自测题</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ 一页速览 ============ -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览</h2><span class="note">考前 3 分钟过一遍</span></div>
+  <div class="card">
+    <table>
+      <tr><th style="width:170px">句型</th><th style="width:110px">一句话意思</th><th>接续 → 用法</th></tr>
+      <tr><td class="jp"><b>における</b></td><td>在……的</td><td>N＋における＋N（书面修饰名词）；「において」可修饰动词</td></tr>
+      <tr><td class="jp"><b>以上</b></td><td>四合一：更/多/结/既然</td><td>数词＋以上＝更多；程度＋以上＝超出；演讲结「以上」；〜以上（は）＝既然</td></tr>
+      <tr><td class="jp"><b>がましい</b></td><td>貌似……（讨厌）</td><td>N/动词连用形＋がましい；<span class="star">只用于不愉快的事</span></td></tr>
+      <tr><td class="jp"><b>ような…ような</b></td><td>又…又…（纠结）</td><td>一对矛盾例子并列；口语；书面语＝ようでもあるし</td></tr>
+      <tr><td class="jp"><b>と（も）なると</b></td><td>一旦到了……时</td><td>提示特殊状况→后句判断；可呼应もし/かりに；＝と（も）なれば</td></tr>
+      <tr><td class="jp"><b>かのように</b></td><td>仿佛……（其实不然）</td><td>N/形＋<b>である</b>かのように；かのような＋N；〜かのようなだ结句</td></tr>
+      <tr><td class="jp"><b>（た）とたん（に）</b></td><td>一……就（突然）</td><td>动词た形/その＋とたん；后句<span class="star">不能是说话人意志</span></td></tr>
+      <tr><td class="jp"><b>どころではない</b></td><td>岂止/不是时候</td><td>①不是做…的时候 ②实际情况更…（岂止是…）；口语＝どころじゃない</td></tr>
+      <tr><td class="jp"><b>ほか（は）ない</b></td><td>只好……</td><td>动词连体形＋ほかない ≈ しかない ≈ ほか仕方がない</td></tr>
+      <tr><td class="jp"><b>にさらされる</b></td><td>暴露于……</td><td>さらす的被动；危機/危険/視線にさらされる</td></tr>
+    </table>
+    <div class="hook" style="margin-top:12px"><b>单词词缀家族（记一个带一串）：</b>
+      ～抜ける＝贯穿（通り抜ける・走り抜ける）／～出す＝猛地向外（放り出す 扔出／乗り出す 探出／送り出す 送走）／～越す＝越过、漏（見過ごす）／見〜＝看的方式（見合わせる・見過ごす）
+    </div>
+    <div class="pagemap">
+      <span>P230–232 课文（マスコミ）</span><span>P232–233 会话（广告与外来语）</span><span>P233–235 应用文「人間愛の金メダル」</span><span>P232–235 単語表</span><span>P235 機能用語・励ます</span><span>P236–240 言葉と表現（语法10条）</span><span>P241–244 练习（含阿波罗11词典翻译）</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 记忆串联句 ============ -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 一条故事串住 10 个语法</h2><span class="note">故事法：读两遍，脑中过一遍电影</span></div>
+  <div class="bigchain jp">
+    在<b>媒体</b>行业（<b>における</b>），超出（<b>以上</b>）需要的广告押し付け<b>がましい</b>，让人<b>又</b>厌烦<b>又</b>离不开（<b>ような…ような</b>）；<b>一旦提到</b>（<b>となると</b>）突发事故，现场<b>仿佛</b>（<b>かのように</b>）世界起火，警报响起<b>一刹那</b>（<b>とたん</b>），岂止是慌张（<b>どころではない</b>）——<b>只好</b>（<b>ほかない</b>）呼救，因为生命已<b>暴露</b>（<b>さらされる</b>）于危险之中。
+  </div>
+  <div class="hook">顺序＝课本语法编号顺序（一→十）。考试想不起句型时，先默放这部电影。</div>
+</section>
+
+<!-- ============ 单词 ============ -->
+<section id="vocab">
+  <div class="sec-h"><h2>📚 单词 · 7 大记忆组</h2><span class="note">★＝易错/重点 ｜ 声调从略，以课本为准</span></div>
+
+  <div class="card">
+    <h3>组 1 · 媒体与科技流行语（20 词）<span class="tag hon">课文·会话</span></h3>
+    <div class="hook">💡 <b>记忆线索：</b>想象媒体在盘点新词——从「视觉冲击」到「生命周期」，一个外来语 buzzword bingo：コンセンサス（共识）、インキュベーション（孵化）、ライフサイクル（生命周期）……都是媒体爱用的片假名大词。本课课文主题就是「カタカナ言葉の定着」。</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">押し付けがましい <span class="star">★</span></td><td class="rd">おしつけがましい</td><td>形</td><td>强迫、强加于人（语法「がましい」同族）</td></tr>
+      <tr><td class="jp">混乱</td><td class="rd">こんらん</td><td>名・自サ</td><td>混乱</td></tr>
+      <tr><td class="jp">ビジュアル</td><td class="rd">visual</td><td>形動</td><td>视觉的、直观的</td></tr>
+      <tr><td class="jp">システム・ソリューション</td><td class="rd">system solution</td><td>名</td><td>系统解决方案</td></tr>
+      <tr><td class="jp">アプリケーション</td><td class="rd">application</td><td>名</td><td>应用；应用程序</td></tr>
+      <tr><td class="jp">プロセッサー</td><td class="rd">processor</td><td>名</td><td>处理器</td></tr>
+      <tr><td class="jp">用語</td><td class="rd">ようご</td><td>名</td><td>用语、术语</td></tr>
+      <tr><td class="jp">文書</td><td class="rd">ぶんしょ</td><td>名</td><td>文书、文件</td></tr>
+      <tr><td class="jp">言い換える</td><td class="rd">いいかえる</td><td>他一</td><td>换句话说、换言之</td></tr>
+      <tr><td class="jp">動き</td><td class="rd">うごき</td><td>名</td><td>动向、动态</td></tr>
+      <tr><td class="jp">コンセンサス</td><td class="rd">consensus</td><td>名</td><td>一致、共识</td></tr>
+      <tr><td class="jp">インキュベーション</td><td class="rd">incubation</td><td>名</td><td>孵化（扶持创业）</td></tr>
+      <tr><td class="jp">ノンステップバス</td><td class="rd">non step bus</td><td>名</td><td>无阶梯（低地板）巴士</td></tr>
+      <tr><td class="jp">アイドリングストップ</td><td class="rd">idling stop</td><td>名</td><td>停车熄火（节油）装置</td></tr>
+      <tr><td class="jp">障壁 <span class="star">★</span></td><td class="rd">しょうへき</td><td>名</td><td>障碍、隔阃</td></tr>
+      <tr><td class="jp">無し</td><td class="rd">なし</td><td>名</td><td>没有、无</td></tr>
+      <tr><td class="jp">ライフサイクル</td><td class="rd">life cycle</td><td>名</td><td>生命周期</td></tr>
+      <tr><td class="jp">生涯</td><td class="rd">しょうがい</td><td>名</td><td>终生、一生</td></tr>
+      <tr><td class="jp">過程 <span class="star">★</span></td><td class="rd">かてい</td><td>名</td><td>过程（⚠ 不读 しょうかい！）</td></tr>
+      <tr><td class="jp">定着 <span class="star">★</span></td><td class="rd">ていちゃく</td><td>名・自サ</td><td>定着、扎根（课文眼目：カタカナ言葉の定着）</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>组 2 · 游艇与海（15 词）<span class="tag oay">应用文</span></h3>
+    <div class="hook">💡 <b>记忆线索：</b>在脑中画一条帆船并贴标签：帆（ほ）＝屋顶、マスト＝桅杆、支えづな＝拉绳、コー ス＝航线；两艘船记「<b>哈</b>ヤマ（瑞典）vs <b>迪</b>アブロ（澳大利亚）」，比赛地＝相模湾。</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">ヨット <span class="star">★</span></td><td class="rd">yacht</td><td>名</td><td>帆船</td></tr>
+      <tr><td class="jp">ヨットマン</td><td class="rd">yachtman</td><td>名</td><td>帆船运动员</td></tr>
+      <tr><td class="jp">ヨットレース</td><td class="rd">yacht race</td><td>名</td><td>帆船比赛</td></tr>
+      <tr><td class="jp">艇</td><td class="rd">てい</td><td>名</td><td>小舟、艇</td></tr>
+      <tr><td class="jp">帆 <span class="star">★</span></td><td class="rd">ほ</td><td>名</td><td>帆（⚠ 读 ほ，不读 ぱん）</td></tr>
+      <tr><td class="jp">マスト</td><td class="rd">mast</td><td>名</td><td>桅杆</td></tr>
+      <tr><td class="jp">コース</td><td class="rd">course</td><td>名</td><td>航线；路线、课程</td></tr>
+      <tr><td class="jp">支えづな <span class="star">★</span></td><td class="rd">ささえづな</td><td>名</td><td>支撑绳索（课文中亦作「支えつなぎ」）</td></tr>
+      <tr><td class="jp">ロープ</td><td class="rd">rope</td><td>名</td><td>绳索</td></tr>
+      <tr><td class="jp">ゴール</td><td class="rd">goal</td><td>名</td><td>终点、球门</td></tr>
+      <tr><td class="jp">ゴールイン</td><td class="rd">goal in</td><td>名・自サ</td><td>到达终点</td></tr>
+      <tr><td class="jp">相模湾 <span class="star">★</span></td><td class="rd">さがみわん</td><td>名·专</td><td>相模湾（奥运帆船赛场）</td></tr>
+      <tr><td class="jp">ハヤマ号</td><td class="rd">—</td><td>专</td><td>ハヤマ号（瑞典艇，キエル兄弟）</td></tr>
+      <tr><td class="jp">ダイアブロ号</td><td class="rd">Diablo</td><td>专</td><td>ダイアブロ号（澳大利亚艇）</td></tr>
+      <tr><td class="jp">隻 <span class="star">★</span></td><td class="rd">せき</td><td>接尾</td><td>艘（船只量词，⚠ 读 せき）</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>组 3 · 风暴与险情（14 词）<span class="tag oay">应用文</span></h3>
+    <div class="hook">💡 <b>记忆线索：</b>风暴分镜一条线：海<b>荒れる</b>＋<b>風速</b>13m 的<b>风煽る</b> → 船<b>傾く·横倒し</b> → 人<b>放り出</b>されて<b>波間</b>へ<b>消える</b> → 死死<b>へばりつく</b>マスト → 脸<b>真っ青</b>，<b>命</b>悬一线。</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">荒れる</td><td class="rd">あれる</td><td>自一</td><td>（海）波涛汹涌；（田）荒芜</td></tr>
+      <tr><td class="jp">波</td><td class="rd">なみ</td><td>名</td><td>波浪</td></tr>
+      <tr><td class="jp">波間 <span class="star">★</span></td><td class="rd">はざま（なみあい）</td><td>名</td><td>波浪之间、浪隙</td></tr>
+      <tr><td class="jp">風速</td><td class="rd">ふうそく</td><td>名</td><td>风速</td></tr>
+      <tr><td class="jp">煽る <span class="star">★</span></td><td class="rd">あおる</td><td>他五</td><td>（风）吹动、鼓动；煽动（课文：風にあおられて）</td></tr>
+      <tr><td class="jp">横倒し <span class="star">★</span></td><td class="rd">よこたおし</td><td>名</td><td>横倒、翻倒</td></tr>
+      <tr><td class="jp">傾く</td><td class="rd">かたむく</td><td>自五</td><td>倾斜、偏倾</td></tr>
+      <tr><td class="jp">迫る <span class="star">★</span></td><td class="rd">せまる</td><td>自他五</td><td>逼近、迫近；迫使</td></tr>
+      <tr><td class="jp">消える</td><td class="rd">きえる</td><td>自一</td><td>消失</td></tr>
+      <tr><td class="jp">放り出す <span class="star">★</span></td><td class="rd">ほうりだす</td><td>他五</td><td>抛出去、扔出（～出す家族：猛地向外）</td></tr>
+      <tr><td class="jp">へばりつく <span class="star">★</span></td><td class="rd">—</td><td>自五</td><td>紧贴、粘附（课文作「べったり付く」）</td></tr>
+      <tr><td class="jp">急旋回</td><td class="rd">きゅうせんかい</td><td>名・自他サ</td><td>急旋转、急转弯</td></tr>
+      <tr><td class="jp">真っ青 <span class="star">★</span></td><td class="rd">まっさお</td><td>形動</td><td>（脸色）苍白；蔚蓝</td></tr>
+      <tr><td class="jp">命</td><td class="rd">いのち</td><td>名</td><td>生命、命</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>组 4 · 救援故事线（16 词）<span class="tag oay">应用文</span></h3>
+    <div class="hook">💡 <b>记忆线索：</b>把 16 词装进「救援时间轴」：<b>とっさ</b>发现→<b>駆け寄る</b>→抛ロープ→<b>救助·無事</b>→<b>再び</b>コースへ→<b>中断</b>したレース→ゴールイン（12位）→众人<b>誉め称える</b>：「人間愛の金メダル」。<b>一瞬·一気に·ちらっと</b>是这件事的速度感。</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">救助 <span class="star">★</span></td><td class="rd">きゅうじょ</td><td>名・他サ</td><td>救助、救护</td></tr>
+      <tr><td class="jp">無事 <span class="star">★</span></td><td class="rd">ぶじ</td><td>名・形動</td><td>平安、无事</td></tr>
+      <tr><td class="jp">助ける</td><td class="rd">たすける</td><td>他一</td><td>帮助、救</td></tr>
+      <tr><td class="jp">送り出す</td><td class="rd">おくりだす</td><td>他一</td><td>送走、送出（～出す家族）</td></tr>
+      <tr><td class="jp">駆け寄る <span class="star">★</span></td><td class="rd">かけよる</td><td>自五</td><td>跑近、奔近</td></tr>
+      <tr><td class="jp">見合わせる <span class="star">★</span></td><td class="rd">みあわせる</td><td>他一</td><td>互相对视、面面相觑</td></tr>
+      <tr><td class="jp">中断 <span class="star">★</span></td><td class="rd">ちゅうだん</td><td>名・自他サ</td><td>中断</td></tr>
+      <tr><td class="jp">再び</td><td class="rd">ふたたび</td><td>副</td><td>再次、重新</td></tr>
+      <tr><td class="jp">勝つ</td><td class="rd">かつ</td><td>自五</td><td>胜、获胜</td></tr>
+      <tr><td class="jp">誉め称える <span class="star">★</span></td><td class="rd">ほめたたえる</td><td>他一</td><td>极力称赞、赞不绝口</td></tr>
+      <tr><td class="jp">精神</td><td class="rd">せいしん</td><td>名</td><td>精神（课文：スポーツマンの精神の花）</td></tr>
+      <tr><td class="jp">役目</td><td class="rd">やくめ</td><td>名</td><td>职责、作用</td></tr>
+      <tr><td class="jp">調子</td><td class="rd">ちょうし</td><td>名</td><td>情况、状态；调子</td></tr>
+      <tr><td class="jp">行き交う</td><td class="rd">いきかう</td><td>自五</td><td>往来、交错</td></tr>
+      <tr><td class="jp">一瞬 <span class="star">★</span></td><td class="rd">いっしゅん</td><td>名</td><td>一刹那（⚠  small ゅ）</td></tr>
+      <tr><td class="jp">一気に</td><td class="rd">いっきに</td><td>副</td><td>一口气、一下子</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>组 5 · 情态副词与感叹（10 词）<span class="tag kai">全课</span></h3>
+    <div class="hook">💡 <b>记忆线索：</b>「摄影机速度词」：<b>とっさ</b>（0.1秒反应）→<b>はっと</b>（吓一跳/猛省）→<b>さっと</b>（利落地）→<b>ちらっと</b>（一瞥）→<b>一気に</b>（一口气）→<b>再び</b>（再来一次）。<b>今更·返って·びくともしない</b>是心理战三连：</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">今更 <span class="star">★</span></td><td class="rd">いまさら</td><td>副</td><td>事已至此、事到如今（才……）</td></tr>
+      <tr><td class="jp">返って <span class="star">★</span></td><td class="rd">かえって</td><td>副</td><td>反倒、反而</td></tr>
+      <tr><td class="jp">びくともしない <span class="star">★</span></td><td class="rd">—</td><td>副</td><td>（后接否定）纹丝不动、毫不动摇</td></tr>
+      <tr><td class="jp">はっと（する）</td><td class="rd">—</td><td>副·自サ</td><td>大吃一惊；猛然省悟</td></tr>
+      <tr><td class="jp">さっと</td><td class="rd">—</td><td>副</td><td>迅速地、一下子（动作利落）</td></tr>
+      <tr><td class="jp">ちらっと</td><td class="rd">—</td><td>副</td><td>一闪、隐约（一瞥）</td></tr>
+      <tr><td class="jp">とっさ（咄嗟） <span class="star">★</span></td><td class="rd">とっさ</td><td>名</td><td>刹那间、急速之间（咄嗟之间）</td></tr>
+      <tr><td class="jp">しまった</td><td class="rd">—</td><td>叹</td><td>糟了、不好了</td></tr>
+      <tr><td class="jp">おれたち</td><td class="rd">俺たち</td><td>代</td><td>俺们（男性粗犷）</td></tr>
+      <tr><td class="jp">そば</td><td class="rd">側</td><td>名</td><td>旁边；荞麦</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>组 6 · 动词后缀家族（3 词＋3 条规则）</h3>
+    <div class="hook">💡 <b>记忆线索：</b>日语动词像乐高——词干＋后缀＝新含义。<b>～抜ける</b>＝「贯穿到底」（通り抜ける 穿過／走り抜ける 一路跑完）；<b>～出す</b>＝「猛地向外」（放り出す 扔出／乗り出す 探出·崭露头角／送り出す 送走）；<b>～越す</b>＝「越过·漏过」（見過ごす 看漏、放过）。</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">通り抜ける</td><td class="rd">とおりぬける</td><td>自一</td><td>穿过、通过</td></tr>
+      <tr><td class="jp">走り抜ける</td><td class="rd">はしりぬける</td><td>自一</td><td>一路跑完、驶过（课文：このまま走りぬけるほかありません）</td></tr>
+      <tr><td class="jp">見過ごす <span class="star">★</span></td><td class="rd">みすごす</td><td>他五</td><td>看漏、放过、忽视</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>组 7 · 人物与身份（8 词）<span class="tag oay">应用文</span></h3>
+    <div class="hook">💡 <b>记忆线索：</b>相模湾故事五个人、两条船——<b>澳大利亚艇ダイアブロ号</b>：ウィンター＋ダウ（翻船落海）；<b>瑞典艇ハヤマ号</b>：キエル兄弟＝ラス＋スリグ（弃赛救人，获「人間愛の金メダル」）。ベテラン（老手）＝ウィンター的标签。</div>
+    <table>
+      <tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr>
+      <tr><td class="jp">ウィンター</td><td class="rd">Winter</td><td>专</td><td>温特（澳大利亚艇选手）</td></tr>
+      <tr><td class="jp">ダウ</td><td class="rd">Daw</td><td>专</td><td>达吾（澳大利亚艇选手）</td></tr>
+      <tr><td class="jp">ラース</td><td class="rd">Lars</td><td>专</td><td>拉斯（瑞典艇·キエル兄弟）</td></tr>
+      <tr><td class="jp">スリグ</td><td class="rd">Stig</td><td>专</td><td>斯利格（瑞典艇·キエル兄弟）</td></tr>
+      <tr><td class="jp">キエル</td><td class="rd">Kiell</td><td>专</td><td>基尔（兄弟姓氏，「キエル兄弟」）</td></tr>
+      <tr><td class="jp">ベテラン <span class="star">★</span></td><td class="rd">veteran</td><td>名</td><td>老手、经验丰富</td></tr>
+      <tr><td class="jp">選手</td><td class="rd">せんしゅ</td><td>名</td><td>选手、运动员</td></tr>
+      <tr><td class="jp">金メダル</td><td class="rd">medal</td><td>名</td><td>金牌（课文隐喻：人間愛の金メダル）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 语法 ============ -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 核心语法 10 条（言葉と表現）</h2><span class="note">出处标签：本文／会話／応用文</span></div>
+
+  <div class="gcard">
+    <h3><span class="no">一</span>～における（において）<span class="src">本文</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「在……的」后接名，书面场合用它；「において」才接动词。</div>
+    <div class="conn">接续：N＋における＋N（修饰名词）｜〜において＋動詞（状語化）。における 一般不用于口语。</div>
+    <ul class="ex">
+      <li class="jp">日本におけるマスコミは非常に発達している。<div class="zh">日本的媒体非常发达。</div></li>
+      <li class="jp">中国における日本語教育についてアンケート調査を行いました。<div class="zh">就中国的日语教学情况进行了问卷调查。</div></li>
+      <li class="jp">音楽における彼の才能は実にすばらしいものです。<div class="zh">他在音乐方面的才能实在了不起。（＝「关于……方面」）</div></li>
+      <li class="jp">卒業式は講堂において行われることになっている。<div class="zh">决定毕业典礼在礼堂举行。（において＋動詞）</div></li>
+      <li class="jp">マスコミは、ある意味において政府の仕事を監督する役目を果たす機関だ。<div class="zh">媒体从某种意义上说也是监督政府工作的机构。</div></li>
+    </ul>
+    <div class="warn">⚠ <b>易错：</b>「における」后面必须接名词；接动词要用「において」。</div>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">二</span>以上<span class="src">会話</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>以上四合一——<b>数量「更」、程度「超」、讲完「以上」、既然「以上は」</b>。记链条：数字→程度→演讲收尾→因果推导。</div>
+    <div class="conn">（1）数词＋以上＝更多 ｜（2）名词＋以上＝超出……程度 ｜（3）演讲/文章结尾＝以上 ｜（4）动词た形/辞书形＋以上（は）＝既然……就……</div>
+    <ul class="ex">
+      <li class="jp">一度に三つ以上は食べられません。<div class="zh">一次吃不了三个以上。（数量）</div></li>
+      <li class="jp">60歳以上の者は年金をもらうことができます。<div class="zh">60岁以上的人可以领养老金。（数量）</div></li>
+      <li class="jp">経済発展のスピードはわたしたちの想像以上に速いです。<div class="zh">经济发展之快超出我们的想象。（程度）</div></li>
+      <li class="jp">あの人は収入以上の生活をしていますね。<div class="zh">他过着超出收入的生活呢。（程度）</div></li>
+      <li class="jp">以上がわたしの考えです。<div class="zh">以上是我的想法。（收尾）</div></li>
+      <li class="jp">約束した以上守らなければならない。<div class="zh">既然约定了就必须遵守。（既然）</div></li>
+      <li class="jp">承知した以上、できるだけのことをしてあげましょう。<div class="zh">既然答应了，就尽力帮他吧。（既然）</div></li>
+    </ul>
+    <div class="warn">⚠ <b>考试点：</b>（4）「〜以上（は）」＝「既然……就（必须）…」，是书面声明语气，常与「なければならない」呼应。</div>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">三</span>接尾词「がましい」<span class="src">会話</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「がましい四兄妹，个个讨人嫌」——押し付けがましい（强加）、恩着せがましい（自居恩人）、勝手がましい（自作主张）、弁解がましい（貌似辩解）。<b>只用于不愉快的事！</b></div>
+    <div class="conn">接续：体言／动词连用形＋がましい。表示「近似、类似……」的状态，带负面评价。</div>
+    <ul class="ex">
+      <li class="jp">おしつけがましい広告や日本語を混乱させる宣伝はほとんど困りますね。<div class="zh">强加于人的广告和搞乱日语的宣传真让人困扰。</div></li>
+      <li class="jp">あの恩着せがましい態度は実にたえられないんです。<div class="zh">那种以恩人自居的态度实在受不了。</div></li>
+      <li class="jp">張さんは弁解がましい言い方でそのことを言いました。<div class="zh">小张用近似辩解的口气说了那件事。</div></li>
+      <li class="jp">彼の勝手がましいやり方には困りますね。<div class="zh">他那自作主张的做法真叫人难办。</div></li>
+    </ul>
+    <div class="warn">⚠ <b>辨析：</b>がましい≠らしい。らしい 可中性可褒义；がましい 几乎只用于令人不快的样子。</div>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">四</span>～ような、～ような<span class="src">会話</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「又A又B，A-B 打架」——两个矛盾例子并列，表示讲话人内心对立、说不清的感觉。</div>
+    <div class="conn">语体：「ような…ような」口语化；「～ようでもあるし／ようでもあり」文章语。</div>
+    <ul class="ex">
+      <li class="jp">意味がわかるような、わからないような（感じだ）。</li>
+      <li class="jp">正直に言うと、ぼくはほんとうは結婚したいような、したくないような気持ちだ。<div class="zh">老实说，我真正的心情是想结婚，又不想结婚。</div></li>
+      <li class="jp">好意があるような、ないような態度で、その真意がわからない。<div class="zh">态度像是有好感又像没有，搞不懂她的真意。</div></li>
+      <li class="jp">嬉しいような、悲しいような複雑なもので、とても一言で言えない。<div class="zh">又高兴又悲伤，很复杂，说不出一句话。</div></li>
+    </ul>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">五</span>と（も）なると<span class="src">会話</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「一旦说到……」——提示特殊/极端状况，后句＝据此作出的判断或自然结果。可呼应「もし・かりに」。</div>
+    <div class="conn">接续：N/动词普通形＋と（も）なると｜＝と（も）なれば。＝「…ような場合は」。</div>
+    <ul class="ex">
+      <li class="jp">普段は空いているが、さすがに日曜ともなると家族連れでいっぱいだ。<div class="zh">平时空，但一到周日可就全是拖家带口的了。</div></li>
+      <li class="jp">価格が一億円以上となると、その簡単には買い手は見つからないだろう。<div class="zh">价格一旦过亿，买家就不好找了。（とると＋以上 同框！）</div></li>
+      <li class="jp">この時間になっても帰ってこないとなると、何か急用でも起こったのだろう。<div class="zh">这个点还不回来，莫非出了什么急事？（推测判断）</div></li>
+    </ul>
+    <div class="warn">⚠ <b>与「とたん」分工：</b>となると＝「一旦到了…状况（于是判断/结果）」；とたん＝「动作发生的一刹那（随后突发事件）」。</div>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">六</span>～かのように<span class="src">応用文</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「仿佛……（其实不一定）」——看上去像，事实未必如此。</div>
+    <div class="conn">接续：動/形普通形＋かのように｜N・形＋<b>である</b>かのように｜「かのような」＋N｜「〜かのようなだ」结句。</div>
+    <ul class="ex">
+      <li class="jp">ハヤマ号はあれる海のほうが得意でもあるかのように、びくともしない。<div class="zh">ハヤマ号纹丝不动，仿佛更擅长怒海似的。</div></li>
+      <li class="jp">いまにも飲むかのように、田中さんはコップを口にあてました。<div class="zh">田中把杯子凑到嘴边，好像马上就要喝似的。</div></li>
+      <li class="jp">私を殴るかのように、父は手をあげました。<div class="zh">父亲扬起手，好像要打我似的。</div></li>
+      <li class="jp">建物がいまにも倒れるかのようにずいぶん揺れています。<div class="zh">房子摇得很厉害，像马上要倒似的。</div></li>
+      <li class="jp">祭日であるかのように、子供たちは晴れ着を着込んで公園へ遊びに行った。<div class="zh">好像是过节似的，孩子们穿上盛装去公园玩。（N＋であるかのように）</div></li>
+    </ul>
+    <div class="warn">⚠ <b>易错：</b>名词必须用「であるかのように」（祭日<b>である</b>かのように），不能说「祭日かのように」。</div>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">七</span>（た）とたん（に）<span class="src">応用文</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「一……就（冷不丁）」——前一动作发生的那一瞬间，后项突发。后句<span class="star">不能</span>是说话人的意志、邀请、命令。</div>
+    <div class="conn">接续：动词た形＋とたん（に）｜その＋とたん（に）。意外语气；后句多描述客观突发事件。</div>
+    <ul class="ex">
+      <li class="jp">帆の向きを変えようとしたとたんに、支えつなぎが切れた。<div class="zh">正想改变帆向，支撑绳就在这时断了。</div></li>
+      <li class="jp">見たとたんに彼女だとわかった。<div class="zh">一看就知道是她。</div></li>
+      <li class="jp">空が暗くなったとたん、雨が降り出した。<div class="zh">天刚黑，雨就下了起来。</div></li>
+      <li class="jp">靖は上半身をおこした。そのとたんに、部屋のなかが明るくなった。<div class="zh">靖撑起上半身，顿时屋里亮堂了。</div></li>
+    </ul>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">八</span>～どころではない<span class="src">応用文</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「岂止/不是……的时候」——双义：①现在不是做某事的场合 ②实际情况更糟糕/更……（岂止是……）。</div>
+    <div class="conn">接续：N/動詞普通形＋どころではない（口语＝どころじゃない）。「どころ」是形式名词。</div>
+    <ul class="ex">
+      <li class="jp">もうレースどころではありません。<div class="zh">已经不是比赛不比赛的时候了。（义①）</div></li>
+      <li class="jp">今はそれどころじゃありませんよ。<div class="zh">现在可不是那种时候。（义①·口语）</div></li>
+      <li class="jp">海は冷かったどころではありません。まるで氷のようでした。<div class="zh">海岂止是冷，简直像冰一样。（义②：比…更甚）</div></li>
+      <li class="jp">「12万どころじゃないよ。」<div class="zh">「哪止12万（比那更惨）。」（义②）</div></li>
+    </ul>
+    <div class="warn">⚠ <b>判断技巧：</b>后句出现「まるで…ようだ」＝义②岂止；出现「今は…时候」语境＝义①不是时候。</div>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">九</span>～ほか（は）ない<span class="src">応用文</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「没有别的路，只好……」＝ しかない ＝ ほか仕方がない（口语）。</div>
+    <div class="conn">接续：动词连体形（辞书形）＋ほか（は）ない。表示别无他法、只能如此。</div>
+    <ul class="ex">
+      <li class="jp">レースに勝つためには、このまま走りぬけるほかありません。<div class="zh">要赢比赛，只好就这样一路跑完。（应用文原句·见死不救 vs 救援的抉择）</div></li>
+      <li class="jp">どうもすみませんと言うほかはありません。<div class="zh">只有说声对不起的份了。</div></li>
+      <li class="jp">こうなった以上、承知するほかありません。<div class="zh">既然到了这个地步，也就只好同意了。（以上＋ほかない 同框）</div></li>
+      <li class="jp">それが正しいと解釈するほかありません。<div class="zh">只能把它解释为正确。</div></li>
+    </ul>
+  </div>
+
+  <div class="gcard">
+    <h3><span class="no">十</span>～にさらされる<span class="src">応用文</span></h3>
+    <div class="mn">🎯 <b>口诀：</b>「暴露于……（危险/不快）」——さらす（使暴露）的被动：被迫置于…之下。</div>
+    <div class="conn">接续：N＋にさらされる。主动：身をさらす（置身于/冒着）、恥をさらす（出丑）。常接：危機・危険・視線・苦しみ。</div>
+    <ul class="ex">
+      <li class="jp">危険にさらされている人の命を見過ごしていいものだろうか。<div class="zh">岂能对暴露于危险之中的人的命视而不见。（应用文原句）</div></li>
+      <li class="jp">原始林の伐採で、この種の動物は絶滅の危機にさらされている。<div class="zh">由于原始森林砍伐，这种动物正面临灭绝的危机。</div></li>
+      <li class="jp">この話が公表されれば、人々の冷たい軽蔑の視線にさらされないとは限らない。<div class="zh">这事若公开，难保不遭人冷眼蔑视。</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 易混对决 ============ -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决</h2><span class="note">期末最常出辨析题的 5 组</span></div>
+  <div class="versus">
+    <div class="vcard">
+      <h4>① における vs において</h4>
+      <p><span class="o">○</span> 中国<b>における</b>日本語教育（＋名词，定语，书面）</p>
+      <p><span class="o">○</span> 講堂<b>において</b>行われる（＋动词，状语）</p>
+      <p><span class="x">✕</span> 中国において日本語教育…（修飾名詞時用における自然）</p>
+      <p style="color:var(--ink3);font-size:13px">记：「における＝在…的（的后面是名）」</p>
+    </div>
+    <div class="vcard">
+      <h4>② とたん vs となると</h4>
+      <p><span class="o">とたん</span>＝时间点：空が暗くなった<b>とたん</b>、雨が降り出した（一刹那，后句非意志）</p>
+      <p><span class="o">となると</span>＝状况：日曜<b>ともなると</b>家族連れでいっぱいだ（一旦到了…就…判断）</p>
+      <p style="color:var(--ink3);font-size:13px">记：とたん秒表⏱、となると场景🎬</p>
+    </div>
+    <div class="vcard">
+      <h4>③ ような…ような vs ようでもあるし</h4>
+      <p><span class="o">口語</span>：嬉しいような、悲しいような</p>
+      <p><span class="o">文語</span>：嬉しいようでもあるし、悲しいようでもある</p>
+      <p style="color:var(--ink3);font-size:13px">同一意思，语体不同——作文用后者，会话用前者。</p>
+    </div>
+    <div class="vcard">
+      <h4>④ ほかない 三兄弟</h4>
+      <p><span class="o">硬</span>：走りぬける<b>ほかない</b></p>
+      <p><span class="o">普</span>：走りぬける<b>しかない</b></p>
+      <p><span class="o">口</span>：走りぬける<b>ほか仕方がない</b></p>
+      <p style="color:var(--ink3);font-size:13px">三者互换意思不变，语体不同。</p>
+    </div>
+    <div class="vcard">
+      <h4>⑤ どころではない 双义</h4>
+      <p><span class="o">义①</span>不是时候：今はそれ<b>どころじゃない</b></p>
+      <p><span class="o">义②</span>岂止更甚：冷かった<b>どころではない</b>、氷のようだった</p>
+      <p style="color:var(--ink3);font-size:13px">看后句：有「まるで…よう」→义②；有时间语境→义①。</p>
+    </div>
+    <div class="vcard">
+      <h4>⑥ がましい vs らしい</h4>
+      <p><span class="o">がましい</span>：子供らしい…×／恩着せがましい○（负面专属）</p>
+      <p><span class="o">らしい</span>：子供らしい（中性/褒义可）</p>
+      <p style="color:var(--ink3);font-size:13px">がましい 几乎只修饰令人不快的样子。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 機能用语 ============ -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語 · 励ます（鼓励）</h2><span class="note">会话场景：赵先生跑马拉松</span></div>
+  <div class="card">
+    <table>
+      <tr><th style="width:70px">说话人</th><th>日文</th><th>中文</th></tr>
+      <tr><td>李</td><td class="jp">趙さん、頑張れ！</td><td>赵，加油！</td></tr>
+      <tr><td>朱</td><td class="jp">趙さん、しっかりしろ！</td><td>赵，撑住！振作点！</td></tr>
+      <tr><td>陳</td><td class="jp">趙さん、もう少しだ、がんばって。</td><td>赵，快到了，加油。</td></tr>
+      <tr><td>趙</td><td class="jp">ああ、やっぱりだめだった。</td><td>唉，还是不行。</td></tr>
+      <tr><td>李</td><td class="jp">そんなにがっかりしないで、元気を出しなさい。次にがんばればいいんだから。</td><td>别那么灰心，打起精神来。下次努力就行了。</td></tr>
+    </table>
+    <div class="hook">💡 <b>鼓励三段式：</b>①喊名字＋「頑張れ／しっかりしろ／もう少しだ」 ②失败时「やっぱりだめだった」 ③安慰「がっかりしないで＋元気を出しなさい＋〜ばいいんだから」。</div>
+  </div>
+</section>
+
+<!-- ============ 自测 ============ -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测（主动回忆）</h2><span class="note">先想后点——点一条开一条答案</span></div>
+
+  <h3 style="margin:14px 0 8px;color:var(--ai-deep)">A. 单词快答（20 题：看词说音义）</h3>
+  <details><summary>1. 障壁</summary><div class="ans"><span class="a">しょうへき</span>（名）障碍、隔阃</div></details>
+  <details><summary>2. 定着</summary><div class="ans"><span class="a">ていちゃく</span>（名・自サ）定着、扎根</div></details>
+  <details><summary>3. 過程</summary><div class="ans"><span class="a">かてい</span>（名）过程 ⚠ 不读 しょうかい</div></details>
+  <details><summary>4. 押し付けがましい</summary><div class="ans"><span class="a">おしつけがましい</span>（形）强迫、强加于人</div></details>
+  <details><summary>5. 誉め称える</summary><div class="ans"><span class="a">ほめたたえる</span>（他一）极力称赞</div></details>
+  <details><summary>6. 駆け寄る</summary><div class="ans"><span class="a">かけよる</span>（自五）跑近</div></details>
+  <details><summary>7. 見合わせる</summary><div class="ans"><span class="a">みあわせる</span>（他一）互相对视</div></details>
+  <details><summary>8. へばりつく</summary><div class="ans">（自五）紧贴、粘附（课文作「べったり付く」）</div></details>
+  <details><summary>9. 煽る</summary><div class="ans"><span class="a">あおる</span>（他五）（风）吹动、鼓动</div></details>
+  <details><summary>10. 横倒し</summary><div class="ans"><span class="a">よこたおし</span>（名）横倒、翻倒</div></details>
+  <details><summary>11. びくともしない</summary><div class="ans">（副＋否定）纹丝不动、毫不动摇</div></details>
+  <details><summary>12. 今更</summary><div class="ans"><span class="a">いまさら</span>（副）事到如今</div></details>
+  <details><summary>13. 返って</summary><div class="ans"><span class="a">かえって</span>（副）反倒、反而</div></details>
+  <details><summary>14. とっさ（咄嗟）</summary><div class="ans"><span class="a">とっさ</span>（名）刹那间</div></details>
+  <details><summary>15. ちらっと</summary><div class="ans">（副）一闪、一瞥</div></details>
+  <details><summary>16. 真っ青</summary><div class="ans"><span class="a">まっさお</span>（形動）苍白；蔚蓝</div></details>
+  <details><summary>17. 送り出す</summary><div class="ans"><span class="a">おくりだす</span>（他一）送走</div></details>
+  <details><summary>18. 中断</summary><div class="ans"><span class="a">ちゅうだん</span>（名・自他サ）中断</div></details>
+  <details><summary>19. 一瞬</summary><div class="ans"><span class="a">いっしゅん</span>（名）一刹那 ⚠ 小 ゅ</div></details>
+  <details><summary>20. 行き交う</summary><div class="ans"><span class="a">いきかう</span>（自五）往来、交错</div></details>
+
+  <h3 style="margin:18px 0 8px;color:var(--ai-deep)">B. 语法填空（13 题：填入句型）</h3>
+  <details><summary>1. 卒業式は講堂（　）行われることになっている。</summary><div class="ans"><span class="a">において</span>（＋動詞「行われる」→ 不用における）</div></details>
+  <details><summary>2. 中国（　）日本語教育についてアンケート調査を行いました。</summary><div class="ans"><span class="a">における</span>（＋名词「日本語教育」，书面定语）</div></details>
+  <details><summary>3. 60歳（　）の者は年金をもらうことができます。</summary><div class="ans"><span class="a">以上</span>（数词＋以上＝…以上）</div></details>
+  <details><summary>4. 想像（　）に速い。</summary><div class="ans"><span class="a">以上</span>（程度超出：比想象更快）</div></details>
+  <details><summary>5. 約束した（　）守らなければならない。</summary><div class="ans"><span class="a">以上（は）</span>（既然…就…）</div></details>
+  <details><summary>6. 彼の勝手（　）やり方には困りますね。</summary><div class="ans"><span class="a">がましい</span>（负面后缀：自作主张的样子）</div></details>
+  <details><summary>7. 嬉しい（　）、悲しい（　）複雑な気持ちだ。</summary><div class="ans"><span class="a">ような、ような</span>（矛盾心理并列；书面＝ようでもあるし）</div></details>
+  <details><summary>8. 日曜（　）なると家族連れでいっぱいだ。</summary><div class="ans"><span class="a">とも</span>（と（も）なると：一到…就…）</div></details>
+  <details><summary>9. いまにも倒れる（　）ずいぶん揺れています。</summary><div class="ans"><span class="a">かのように</span>（仿佛…其实未必）</div></details>
+  <details><summary>10. 空が暗くなった（　）、雨が降り出した。</summary><div class="ans"><span class="a">とたん</span>（一…就，突发性）</div></details>
+  <details><summary>11. 海は冷かった（　）すべてでした。まるで氷のようでした。</summary><div class="ans"><span class="a">どころでは</span>（岂止冷，简直像冰——义②）</div></details>
+  <details><summary>12. このまま走りぬける（　）ありません。</summary><div class="ans"><span class="a">ほか</span>（只好…＝しかない）</div></details>
+  <details><summary>13. 絶滅の危機に（　）ている。</summary><div class="ans"><span class="a">さらされ</span>（にさらされる：暴露于危机）</div></details>
+
+  <h3 style="margin:18px 0 8px;color:var(--ai-deep)">C. 辨析判断（5 题）</h3>
+  <details><summary>1. 「空が暗くなった（とたん／となると）、雨が降り出した」选哪个？为什么？</summary><div class="ans"><span class="a">とたん</span>。下雨是紧接「天黑」的突发自然现象；「となると」接状况+判断，不接客观突发。</div></details>
+  <details><summary>2. 「好意があるような、ないような態度」——改写成书面语（ようでもあるし）。</summary><div class="ans">「好意が<span class="a">あるようでもあるし、ない</span>ような態度で、その真意がわからない。」（口語＝ような…ような；文語＝ようでもあるし）</div></details>
+  <details><summary>3. 「走りぬけるほかありません」换成口语说法？</summary><div class="ans"><span class="a">走りぬけるしかない</span>／「走りぬけるほか仕方がない」。</div></details>
+  <details><summary>4. 「今はそれどころじゃない」是哪个义项？</summary><div class="ans">义①「不是做某事的时候」。若后句是「まるで…ようだ」则义②岂止更甚。</div></details>
+  <details><summary>5. 「祭日かのように」对吗？怎么改？</summary><div class="ans">不对。名词要用「である」：「<span class="a">祭日であるかのように</span>」。</div></details>
+</section>
+
+<footer>
+  <a href="./" style="color:var(--ai)">← 返回复习中心</a>　｜　来源：nihon_L3.pdf · 第16課「マスコミ」（物理页 P230–244）｜ 整理：2026-12-14 ｜ 用途：期末考试复习<br>
+  单词按记忆主题重排为 7 组（共 90 余条，含课文/会話/応用文词汇表）；语法 10 条出自「言葉と表現」栏目，例句均录自教材（含中文注释）。声调数字从略，请以课本为准。OCR 整理个别读音（如 波間）已标注两种读法。
+</footer>
+
+</div>
+</body>
+</html>
