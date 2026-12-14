@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第18課 テレビの功罪 · 复习资料V1 学习版</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第18課 テレビの功罪</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon18_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">⚡ 一页速览 11 语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词主题记忆组</span>
+      <span class="chip">📝 语法详卡 ×11</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「文句」</span>
+      <span class="chip">✅ 自测 40 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    十年来电视普及率<b>一路攀升（高まる一方で）</b>，如今已达约<b>1亿2300万台</b>；收音机实用化后数量也持续增加，甚至出现了「<b>ながら族</b>」——<b>连（さえ）</b>边听广播边看电视做作业的孩子都有了。孩子们受传媒影响巨大：报纸报道<b>小学三年级学生用刀刺伤同学</b>，那孩子说「<b>テレビをまねた</b>」。但<b>不能一概（一概に…ない）</b>说电视节目都坏——奥运转播让无数人第一次看到各种运动竞技的乐趣，<b>那不知是多么了不起的事啊（ことだろう）</b>；足不出户就能看到世界各地各种生活，正是相互理解的巨大力量。有人说电视坏、有人说好，但关键是：<b>电视和收音机不过是一种道具</b>——要做<b>巧妙的「使い手」</b>。
+    <div class="hook" style="margin-top:10px">💡 <b>応用文「テレビを活用しよう」：</b>电视送去修理两个月——读书、和父兄打扑克、预习复习，期末<b>成绩大好</b>；电视修回来后又被说「テレビばっかり見て」，于是反思：自己一直「なんとなく」看电视，<b>有空（ひまさえあれば）</b>就换频道——这正是老师说的「<b>テレビの奴隷</b>」。电视真的一无是处吗？有趣的节目、教育节目、望远镜里的世界……坏处是台太多、暴力与吵闹的歌谣节目、<b>深夜节目伤睡眠伤视力</b>。节目存在因为有人看——所以<b>「見方が問題」</b>。解法：自己选节目、计划观看、看完「パチッと」关掉，<b>别开着不管（っぱなし）</b>——积极活用电视。</div>
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 11 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、用言連体形＋一方だ</td><td>一直朝一个方向发展、越来越…（多用于不好的事）</td><td class="jp">用言连体形＋一方だ；教材例句用中顿形「一方で」</td></tr>
+        <tr><td class="jp">二、提示助詞「さえ」</td><td>①连…都（举极端例）②只要…就</td><td class="jp">N＋さえ（も）／でさえ；さえ＋假定形（さえすれば／さえあれば）</td></tr>
+        <tr><td class="jp">三、一概に…ない</td><td>不能一概…／不能笼统…</td><td class="jp">一概に＋否定（言えない・できない）</td></tr>
+        <tr><td class="jp">四、…ことだろう</td><td>多么…啊！（感慨·郑重）</td><td class="jp">用言连体形＋ことだろう；与どんなに・さぞ呼应</td></tr>
+        <tr><td class="jp">五、…かれ…かれ</td><td>或…或…／无论…总之…</td><td class="jp">反义形容词词干＋かれ＋词干＋かれ（良かれ悪しかれ）</td></tr>
+        <tr><td class="jp">六、［だけ］表示程度</td><td>到…的程度、够…的</td><td class="jp">用言连体形＋だけ（の＋N）</td></tr>
+        <tr><td class="jp">七、一度…と（たら）</td><td>一旦…就…（再也回不去）</td><td class="jp">一度＋V-ると／V-たら</td></tr>
+        <tr><td class="jp">八、とうてい…ない</td><td>怎么也…不（书面）</td><td class="jp">とうてい＋否定</td></tr>
+        <tr><td class="jp">九、…ことに</td><td>令人…的是</td><td class="jp">感情词＋ことに（驚いたことに・うれしいことに）</td></tr>
+        <tr><td class="jp">十、っぱなし</td><td>…着不管（放置·状态持续）</td><td class="jp">V连用形＋っぱなし（つけっぱなし・かけっぱなし）</td></tr>
+        <tr><td class="jp">十一、「…ことだ」</td><td>应该…／最好…（间接忠告·命令）</td><td class="jp">用言连体形（现在时）＋ことだ；口语</td></tr>
+      </tbody>
+    </table>
+    <div class="hook">💡 <b>本课一条主线：</b>电视＝道具。「良い面（奥运·教育·娱乐）／悪い面（暴力·深夜·視力）」两极都举实例→结论不是禁电视，而是「<b>選び方を考える・計画的に見る・見終わったら切る</b>」。11 条语法全部挂在这条线上：一方だ（普及趋势）·さえ（极端例）·一概に…ない（不能笼统）·ことだろう（感慨）·かれ…かれ（好坏两面）·だけ（程度）·一度…と（习惯不可逆）·とうてい…ない（离不开）·ことに（惊讶）·っぱなし（开着不管）·ことだ（忠告）。</div>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 11 个语法（按课本编号顺序）｜想不起句型时「过一遍电视」</span></div>
+  <div class="bigchain jp">
+    电视普及率一路涨（<b>一方だ</b>），<b>连（さえ）</b>边看电视边写作业的孩子都有——不能说电视节目<b>一概（一概に…ない）</b>都坏：奥运转播让多少人第一次见到各种竞技的魅力，<b>那该是多么了不起（ことだろう）</b>；<b>良かれ悪しかれ（かれ…かれ）</b>大家都受影响；要养家就得挣够（<b>だけ</b>）钱——<b>一旦（一度…と）</b>上瘾，<b>怎么也（とうてい…ない）</b>离不开！<b>令人吃惊的是（ことに）</b>，<b>连（さえ）</b>开电视又开收音机做作业的孩子都有；所以看完要关，<b>别开着不管（っぱなし）</b>——还是预先定好节目、<b>计划地看（ことだ）</b>！
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+  <div class="sec-h"><h2>📚 单词主题记忆组 · 55 条</h2><span class="note">6 组 ｜ ★＝易错读音 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+
+  <div class="card grp">
+    <h3>组1 · 电视普及与坏影响（本文 P259）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">高まる</td><td class="jp">たかまる</td><td>自五</td><td>提高、高涨</td></tr>
+        <tr><td class="jp">膨大 <span class="star">★</span></td><td class="jp">ぼうだい</td><td>形動</td><td>庞大、巨大</td></tr>
+        <tr><td class="jp">達する <span class="star">★</span></td><td class="jp">たっする</td><td>自他サ</td><td>到达；达到</td></tr>
+        <tr><td class="jp">トランジスターラジオ</td><td class="jp">トランジスターラジオ</td><td>名</td><td>半导体收音机〈transistor radio〉</td></tr>
+        <tr><td class="jp">人種</td><td class="jp">じんしゅ</td><td>名</td><td>某种人；人种</td></tr>
+        <tr><td class="jp">ながら族</td><td class="jp">ながらぞく</td><td>組</td><td>边…边…的人</td></tr>
+        <tr><td class="jp">刺す</td><td class="jp">さす</td><td>他五</td><td>刺杀、行刺</td></tr>
+        <tr><td class="jp">重傷</td><td class="jp">じゅうしょう</td><td>名</td><td>重伤</td></tr>
+        <tr><td class="jp">負う</td><td class="jp">おう</td><td>他五</td><td>负；背（負う＝承担）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>普及率<b>高まる</b>→<b>膨大</b>な数に<b>達する</b>；<b>トランジスターラジオ</b>＋电视→<b>ながら族</b>という<b>人種</b>；坏影响：同級生を<b>刺す</b>→<b>重傷</bを<b>負う</b>。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组2 · 转播·理解（本文 P260）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">まねる（真似る）</td><td class="jp">まねる</td><td>他一</td><td>模仿、仿效</td></tr>
+        <tr><td class="jp">一概に <span class="star">★</span></td><td class="jp">いちがい</td><td>副</td><td>一概、笼统地（＝语法三条目）</td></tr>
+        <tr><td class="jp">中継</td><td class="jp">ちゅうけい</td><td>名・他サ</td><td>转播</td></tr>
+        <tr><td class="jp">どれほど</td><td class="jp">どれほど</td><td>名・副</td><td>多少；何等、多么</td></tr>
+        <tr><td class="jp">いながらにして <span class="star">★</span></td><td class="jp">いながらにして</td><td>組</td><td>足不出户</td></tr>
+        <tr><td class="jp">いろんな</td><td class="jp">いろんな</td><td>連体</td><td>各种（＝いろいろな的口语体）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>「テレビを<b>まねた</b>」；<b>一概に</b>言えない；オリンピックの<b>中継</b>は<b>どれほど</b>多くの人々に…；<b>いながらにして</b>世界の<b>いろんな</b>生活を見る。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组3 · 会话·坏消息与道具论（会話 P260–261）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">ギャング</td><td class="jp">ギャング</td><td>名</td><td>强盗〈gang〉</td></tr>
+        <tr><td class="jp">ごっこ</td><td class="jp">ごっこ</td><td>接尾</td><td>儿童玩的模仿游戏（〜ごっこ）</td></tr>
+        <tr><td class="jp">大けが <span class="star">★</span></td><td class="jp">おおけが</td><td>名</td><td>重伤、伤得厉害</td></tr>
+        <tr><td class="jp">ようやく（漸く）</td><td class="jp">ようやく</td><td>副</td><td>好容易；渐渐地</td></tr>
+        <tr><td class="jp">これだけ</td><td class="jp">これだけ</td><td>名・副</td><td>这么些；唯有这个</td></tr>
+        <tr><td class="jp">良かれ悪しかれ <span class="star">★</span></td><td class="jp">よかれわるしかれ</td><td>組</td><td>好歹、好也罢坏也罢（＝语法五条目）</td></tr>
+        <tr><td class="jp">使いこなす <span class="star">★</span></td><td class="jp">つかいこなす</td><td>他五</td><td>熟练掌握、运用自如</td></tr>
+        <tr><td class="jp">賢い <span class="star">★</span></td><td class="jp">かしこい</td><td>形</td><td>聪明</td></tr>
+        <tr><td class="jp">一度</td><td class="jp">いちど</td><td>名</td><td>一次（＝语法七条目）</td></tr>
+        <tr><td class="jp">癖</td><td class="jp">くせ</td><td>名</td><td>习惯、习气</td></tr>
+        <tr><td class="jp">おやじ（親父）</td><td class="jp">おやじ</td><td>名</td><td>父亲、老头子</td></tr>
+        <tr><td class="jp">とうてい（到底）</td><td class="jp">とうてい</td><td>副</td><td>怎么也…（后接否定，＝语法八条目）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>ギャングごっこ</b>で友達に<b>大けが</b>→<b>ようやく</b>正しさが分かった；<b>これだけ</b>増えれば<b>良かれ悪しかれ</b>影響；道具を<b>使いこなす</b>には<b>賢い</b>使い手；<b>一度癖</b>になると<b>とうてい</b>やめられない（<b>おやじ</b>に注意されても）。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组4 · 修理·成绩·习惯（応用文 P261–262）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">やつ（奴）</td><td class="jp">やつ</td><td>名</td><td>人、家伙（蔑指）</td></tr>
+        <tr><td class="jp">修理</td><td class="jp">しゅうり</td><td>名・他サ</td><td>修缮、修理</td></tr>
+        <tr><td class="jp">トランプ</td><td class="jp">トランプ</td><td>名</td><td>扑克牌〈trump〉</td></tr>
+        <tr><td class="jp">一学期</td><td class="jp">いちがっき</td><td>名</td><td>一学期</td></tr>
+        <tr><td class="jp">なんとなく</td><td class="jp">なんとなく</td><td>副</td><td>总觉得；无意中</td></tr>
+        <tr><td class="jp">チャンネル</td><td class="jp">チャンネル</td><td>名</td><td>频道〈channel〉</td></tr>
+        <tr><td class="jp">つい</td><td class="jp">つい</td><td>副</td><td>不禁、不由得</td></tr>
+        <tr><td class="jp">奴隶</td><td class="jp">どれい</td><td>名</td><td>奴隶（テレビの奴隷）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>电视<b>修理</b>に出してた<b>一学期</b>、兄や父と<b>トランプ</b>；回来后又<b>なんとなく</b>・<b>つい</b>・<b>チャンネル</b>を回して→「テレビの<b>奴隶</b>」；あの<b>やつ</b>め。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组5 · 电视的内容（応用文 P262）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">人物</td><td class="jp">じんぶつ</td><td>名</td><td>人物</td></tr>
+        <tr><td class="jp">大活躍 <span class="star">★</span></td><td class="jp">だいかつやく</td><td>名・自サ</td><td>非常活跃、大显身手</td></tr>
+        <tr><td class="jp">はらはら（と/する）</td><td class="jp">はらはら</td><td>副</td><td>捏一把汗</td></tr>
+        <tr><td class="jp">図</td><td class="jp">ず</td><td>名</td><td>图表、图</td></tr>
+        <tr><td class="jp">望遠鏡 <span class="star">★</span></td><td class="jp">ぼうえんきょう</td><td>名</td><td>望远镜</td></tr>
+        <tr><td class="jp">放送局</td><td class="jp">ほうそうきょく</td><td>名</td><td>广播台、广播局</td></tr>
+        <tr><td class="jp">殺す</td><td class="jp">ころす</td><td>他五</td><td>杀</td></tr>
+        <tr><td class="jp">歌謡曲 <span class="star">★</span></td><td class="jp">かようきょく</td><td>名</td><td>流行歌曲</td></tr>
+        <tr><td class="jp">キャーキャー</td><td class="jp">キャーキャー</td><td>副</td><td>叽叽嘎嘎（吵闹声）</td></tr>
+        <tr><td class="jp">極</td><td class="jp">ごく</td><td>副</td><td>极其</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>かっこいい<b>人物</b>が<b>大活躍</b>；<b>はらはら</b>するドラマ；教育番組は<b>図</b>で説明・<b>望遠鏡</b>で撮ったところ；<b>放送局</b>是多すぎて；<b>殺す</b>ところや<b>歌謡曲</b>で<b>キャーキャー</b>＝<b>極</b>めてよくない。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组6 · 深夜·活用·计划（応用文 P262–263）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">寝不足</td><td class="jp">ねぶそく</td><td>名・形動</td><td>睡眠不足</td></tr>
+        <tr><td class="jp">眠たい</td><td class="jp">ねむたい</td><td>形</td><td>困倦的、想睡觉的</td></tr>
+        <tr><td class="jp">視力</td><td class="jp">しりょく</td><td>名</td><td>视力</td></tr>
+        <tr><td class="jp">衰える <span class="star">★</span></td><td class="jp">おとろえる</td><td>自一</td><td>衰弱、衰退</td></tr>
+        <tr><td class="jp">っぱなし</td><td class="jp">っぱなし</td><td>接尾</td><td>弃之不管、置之不理（＝语法十条目）</td></tr>
+        <tr><td class="jp">引き回す <span class="star">★</span></td><td class="jp">ひきまわす</td><td>他五</td><td>领着…到处游逛、拖着转</td></tr>
+        <tr><td class="jp">計画的 <span class="star">★</span></td><td class="jp">けいかくてき</td><td>形動</td><td>有计划的</td></tr>
+        <tr><td class="jp">パチッと</td><td class="jp">パチッと</td><td>副</td><td>吧嗒一声</td></tr>
+        <tr><td class="jp">スイッチを切る</td><td class="jp">スイッチをきる</td><td>組</td><td>关上开关</td></tr>
+        <tr><td class="jp">積極的 <span class="star">★</span></td><td class="jp">せっきょくてき</td><td>形動</td><td>积极地</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>深夜番組で<b>寝不足</b>・<b>眠たい</b>・<b>視力</b>が<b>衰える</b>；<b>つけっぱなし</b>で<b>引き回す</b>のはやめて；<b>計画的</b>に見て、見終わったら<b>パチッとスイッチを切</b>る；<b>積極的</b>に活用。</div>
+  </div>
+  <div class="hook">📌 声调圈码从略（OCR不可靠，以课本为准）；「どれほど」词性教材印作（名・副）照录；「やつのせいで」的「やつ」＝家伙（蔑指）。</div>
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×11</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+
+  <div class="gcard">
+    <h3>一、用言連体形＋一方だ</h3>
+    <div class="kouke">🎯 <b>一直朝一个方向发展、越来越…</b>——多用于不好的事情｜接续：用言连体形＋一方だ</div>
+    <div class="ex jp">① ここ十年来、テレビの普及率は高まる<b>一方で</b>、現在では約1億2300万台という膨大な数に達したという。<span class="zh">（十年来电视普及率一路攀升，如今已达约1亿2300万台。→本文原句·中顿形）</span></div>
+    <div class="ex jp">② 物価は上がる<b>一方だ</b>。<span class="zh">（物价一个劲地涨。）</span></div>
+    <div class="ex jp">③ 日本語は難しくなる<b>一方だ</b>。<span class="zh">（日语越来越难。）</span></div>
+    <div class="warn">⚠ 教材标题印「一方だ」，但所引本文原句用的是中顿形「一方で」（高まる一方で、…）。句子在「、」处继续→一方で；在句尾结句→一方だ。别与「一方（で）＝另一方面」（对比）混淆——本句型是<b>单向趋势</b>。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、提示助詞「さえ」</h3>
+    <div class="kouke">🎯 <b>①连…都（举极端例）②只要…就（＋假定形）</b>｜N＋さえ（も）／でさえ；さえ＋假定形（さえすれば・さえあれば）</div>
+    <div class="ex jp">① テレビを見ながら宿題をするような子供<b>さえ</b>いるという。<span class="zh">（甚至有边看电视边做作业的孩子。→本文原句·「连…都」）</span></div>
+    <div class="ex jp">② お金があり<b>さえすれば</b>どこでも行けるのだが……<span class="zh">（只要有钱，哪里都能去，可是……→「只要」）</span></div>
+    <div class="ex jp">③ 病気で水<b>さえ</b>飲むことができない。<span class="zh">（病了，连水都不能喝。→「连」）</span></div>
+    <div class="warn">⚠ 三种「连」别混：<b>さえ</b>＝举极端例暗示其他做不到；<b>まで</b>＝程度到达极点（含意外感）；<b>だけ</b>＝限定/程度。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、一概に…ない</h3>
+    <div class="kouke">🎯 <b>不能一概…／不能笼统…</b>——暗示还有其他情况｜一概に＋否定（言えない・できない）</div>
+    <div class="ex jp">① テレビ番組のすべてが悪いとは<b>一概に</b>言えない。<span class="zh">（不能说电视节目一概都坏。→本文原句）</span></div>
+    <div class="ex jp">② 都会育ちの人が交際がうまいとは<b>一概に</b>言えません。<span class="zh">（不能笼统地说城里长大的人就会交际。）</span></div>
+    <div class="ex jp">③ 日本における近代化は工業化のことであるとは<b>一概に</b>言えないのである。<span class="zh">（日本的近代化不能笼统地说就是工业化。）</span></div>
+    <div class="warn">⚠ 后句必为否定（言えない・できない・決められない）；近义「必ずしも…ない（未必）」——一概に强调「不能概括」，必ずしも强调「不一定」。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、…ことだろう</h3>
+    <div class="kouke">🎯 <b>多么…啊！（感慨·郑重）</b>｜用言连体形＋ことだろう；与「どんなに」「さぞ」呼应</div>
+    <div class="ex jp">① オリンピックの中継は、当時まだほとんど知られていなかったいくつかの運動競技の楽しさを、どれほど多くの人々に紹介した<b>ことだろう</b>。<span class="zh">（奥运转播把当时还鲜为人知的各项运动的乐趣介绍给了多少人啊。→本文原句）</span></div>
+    <div class="ex jp">② この世の中にユーモアというものがなかったらどんなにつまらない<b>ことだろう</b>。<span class="zh">（这个世界如果没有了幽默不知多么乏味。）</span></div>
+    <div class="ex jp">③ 9時間も飛行機に乗っていたのでは、さぞ疲れた<b>ことだろう</b>。<span class="zh">（坐了9个小时的飞机，想必累坏了吧。）</span></div>
+    <div class="warn">⚠ 比「だろう」更郑重、带感情；断定事实用「だろう」，抒情感叹用「ことだろう」。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、…かれ…かれ</h3>
+    <div class="kouke">🎯 <b>或…或…／无论…总之…</b>——反义形容词词干重复｜AかれBかれ（A·B意义相反）</div>
+    <div class="ex jp">① これだけテレビが増えれば、良かれ悪しかれみんながテレビの影響を受けるわけですけど。<span class="zh">（电视增加到这种程度，好也罢坏也罢，大家都会受影响。→会話原句）</span></div>
+    <div class="ex jp">② あしたになれば、良かれ悪しかれ手術の結果がわかる。<span class="zh">（到了明天，好也罢坏也罢，手术的结果就知道了。）</span></div>
+    <div class="ex jp">③ 多かれ少なかれ、誰でも悩みはある。<span class="zh">（或多或少，谁都有烦恼。）</span></div>
+    <div class="warn">⚠ 前后必须是反义词（良/悪・多/少）；固定词组整体作副词用，中间不插其他成分。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、［だけ］表示程度</h3>
+    <div class="kouke">🎯 <b>到…的程度、够…的</b>——副助词「だけ」除限定范围外，接用言连体形表示程度</div>
+    <div class="ex jp">① 家族を養う<b>だけ</b>の金を稼ぐのはなかなか大変だ。<span class="zh">（要挣够养家的钱是件很不容易的事。）</span></div>
+    <div class="ex jp">② 自分ひとりが生活できる<b>だけ</b>のお金はもらっています。<span class="zh">（得到的钱够我一个人生活了。）</span></div>
+    <div class="ex jp">③ 家が火事になったので、荷物を持てる<b>だけ</b>持って逃げた。<span class="zh">（家里失火，能拿多少东西就拿了多少逃出来。）</span></div>
+    <div class="warn">⚠ 「だけ」三种用法：限定（これだけ）／程度（〜だけの金）／「だけで（なく）」。会話原句「これだけテレビが増えれば」＝限定性程度。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、一度…と（たら）</h3>
+    <div class="kouke">🎯 <b>一旦…就…（再也回不去）</b>｜一度＋V-ると／V-たら</div>
+    <div class="ex jp">① 一度そんなことが癖になる<b>と</b>、音楽を聞きながらでなければ、仕事をしたりすることができなくなってしまうんだ。<span class="zh">（一旦养成那种习惯，不边听音乐就干不了活。→会話原句）</span></div>
+    <div class="ex jp">② 母の手料理は一度食べる<b>と</b>病みつきになる。<span class="zh">（妈妈做的菜只要吃过一次就会上瘾。）</span></div>
+    <div class="ex jp">③ あの作家の本を一度読み始める<b>と</b>つい最後まで一気に読んでしまう。<span class="zh">（那位作家的书只要开始看，就会不知不觉一口气看到最后。）</span></div>
+    <div class="warn">⚠ 强调「不可逆·回不去」；与「たびに（每次）」不同——一度…と＝一次触发即进入持续状态。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、とうてい…ない</h3>
+    <div class="kouke">🎯 <b>怎么也…不／无论如何也不（书面）</b>｜とうてい＋否定</div>
+    <div class="ex jp">① ながら族になってない者にとっては、音楽を聞きながら勉強することは<b>とうてい</b>できないね。<span class="zh">（对没成为「ながら族」的人来说，边听音乐边学习怎么也做不到。→会話原句）</span></div>
+    <div class="ex jp">② 一度癖になってしまうと、直したくても<b>とうてい</b>直せないのだ。<span class="zh">（一旦成了习惯，想改也改不了。）</span></div>
+    <div class="ex jp">③ もう追いかけてきたので、いまさら逃げようとしても<b>とうてい</b>逃げられないでしょう。<span class="zh">（已经追上来了，现在就是想逃也逃不了吧。）</span></div>
+    <div class="warn">⚠ 口语同义＝「どうしても…ない」；とうてい语体偏书面、语气更强。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、…ことに</h3>
+    <div class="kouke">🎯 <b>令人…的是</b>——把惊讶/喜悦等感情前置｜感情词＋ことに（驚いたことに・うれしいことに・残念なことに）</div>
+    <div class="ex jp">① 弟の話によると、友だちの中には、<b>驚いたことに</b>、テレビもラジオもつけておいて、宿題をする子さえいるんだそうだよ。<span class="zh">（听弟弟说，朋友当中，令人吃惊的是，甚至有开电视又开收音机做作业的孩子。→会話原句）</span></div>
+    <div class="ex jp">② <b>うれしいことに</b>、10年も続いた研究がとうとう成功した。<span class="zh">（令人高兴的是，持续10年的研究终于成功了。）</span></div>
+    <div class="ex jp">③ <b>残念なことに</b>、君はあの会に行けないのだ。<span class="zh">（遗憾的是，你不能参加那个聚会。→原句存疑）</span></div>
+    <div class="warn">⚠ 书面语体；会话多说「〜のは驚きだ／びっくりした」；「ことに」＝感情副词化，句首常用。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十、っぱなし</h3>
+    <div class="kouke">🎯 <b>…着不管（放置·状态持续）</b>｜V连用形＋っぱなし（つけっぱなし・かけっぱなし・借りっぱなし）</div>
+    <div class="ex jp">① なんの考えもなしにいつまでも<b>つけっぱなし</b>で見ていたり……<span class="zh">（毫无想法地一直开着不管、看个不停……→応用文原句）</span></div>
+    <div class="ex jp">② ラジオを<b>かけっぱなし</b>のまま眠っている。<span class="zh">（开着收音机睡着了。）</span></div>
+    <div class="ex jp">③ 人から物を<b>借りっぱなし</b>にするのはよくない。<span class="zh">（借别人的东西不还不该。）</span></div>
+    <div class="warn">⚠ 与「まま」区别：まま＝保持某状态（中性）；っぱなし＝放着不管（多含批评·该处理未处理）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十一、「…ことだ」表间接忠告或命令</h3>
+    <div class="kouke">🎯 <b>应该…／最好…（间接忠告·命令）</b>｜用言连体形（现在时）＋ことだ；一般用于口语</div>
+    <div class="ex jp">① 前もって見たい番組を決めて計画的に見る<b>ことだ</b>。<span class="zh">（预先决定想看的节目，有计划地看。→応用文原句）</span></div>
+    <div class="ex jp">② 休みには勉強のことなど忘れて、十分に楽しむ<b>ことだ</b>。<span class="zh">（休息时就该把学习的事忘了，玩个痛快。）</span></div>
+    <div class="ex jp">③ 「自分は、大学生だから、もう子供ではない」ということを強く頭に入れる<b>ことだ</b>。<span class="zh">（要牢记，自己是大学生了，已经不是孩子了。）</span></div>
+    <div class="warn">⚠ 动词必须是现在时；「ことだ」＝忠告，别与「ものだ（感慨·习惯·真理）」混——ものだ讲普遍性，ことだ讲「你该这么做」。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<!-- ⑤ 易混点对决 -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="versus">
+    <div class="vs">
+      <h4>① 一方だ vs 一方で</h4>
+      <div class="a jp"><b>一方だ</b>：单向趋势、越来越…（结句）——物価は上がる<b>一方だ</b></div>
+      <div class="b jp"><b>一方（で）</b>：另一方面·同时（对比·中顿）——高まる<b>一方で</b>、現在では…</div>
+      <div class="tip">💡 句尾收束→一方だ；「、」后继续→一方で；对比两件事→一方（で）。</div>
+    </div>
+    <div class="vs">
+      <h4>② さえ vs まで vs だけ</h4>
+      <div class="a jp"><b>さえ</b>：连…都（举极端例，暗示其他不可能）——子供<b>さえ</b>いる</div>
+      <div class="b jp"><b>まで</b>：连…也（程度到极点，含意外）／<b>だけ</b>：只、仅／到…程度</div>
+      <div class="tip">💡 さえ＝「这个都行，别的更不用说」；まで＝「竟然到了这一步」；だけ＝范围限定。</div>
+    </div>
+    <div class="vs">
+      <h4>③ 一概に…ない vs 必ずしも…ない</h4>
+      <div class="a jp"><b>一概に…ない</b>：不能笼统概括（有例外，需具体看）——一概に言えない</div>
+      <div class="b jp"><b>必ずしも…ない</b>：未必（不一定成立）——必ずしも悪いとは限らない</div>
+      <div class="tip">💡 一概に＝拒绝「一刀切」；必ずしも＝否定「必然性」。</div>
+    </div>
+    <div class="vs">
+      <h4>④ ことだろう vs だろう</h4>
+      <div class="a jp"><b>ことだろう</b>：多么…啊（感慨·郑重，与どんなに／さぞ呼应）</div>
+      <div class="b jp"><b>だろう</b>：大概…吧（普通推测、断定语气）</div>
+      <div class="tip">💡 抒情感叹→ことだろう；客观推测→だろう。</div>
+    </div>
+    <div class="vs">
+      <h4>⑤ とうてい…ない vs どうしても…ない</h4>
+      <div class="a jp"><b>とうてい…ない</b>：怎么也…不（书面·语气强）——とうていできない</div>
+      <div class="b jp"><b>どうしても…ない</b>：怎么也不（口语）——どうしてもできない</div>
+      <div class="tip">💡 意思相同，语体不同：文章·演讲用とうてい；日常会话说どうしても。</div>
+    </div>
+    <div class="vs">
+      <h4>⑥ っぱなし vs まま</h4>
+      <div class="a jp"><b>っぱなし</b>：放着不管（该关不关·该收不收，多含批评）——つけっぱなし</div>
+      <div class="b jp"><b>まま</b>：保持某状态（中性描述）——ラジオをつけたまま眠る</div>
+      <div class="tip">💡 まま＝「就这样」；っぱなし＝「就这么扔着」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 機能用語 -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「文句」</h2><span class="note">表达抱怨·吐槽的使用公式（李・陸 会話）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">李</div><div class="jp"><b>どうしたの？</b><span style="color:var(--ink3);font-size:12.5px">（怎么了？）</span></div></div>
+    <div class="line"><div class="who">陸</div><div class="jp"><b>せっかくいいチャンスをあいつのせいですっかりこわしてしまった</b>。<span style="color:var(--ink3);font-size:12.5px">（好不容易的好机会，全被那家伙给搅了。）</span></div></div>
+    <div class="line"><div class="who">李</div><div class="jp"><b>それは残念だったね。あなたがあれほど彼に注意したのに</b>。<span style="color:var(--ink3);font-size:12.5px">（那真遗憾。你明明那么提醒过他。）</span></div></div>
+    <div class="line"><div class="who">陸</div><div class="jp">あいつは<b>何も知らないくせに</b>（疑：えらそうな）<b>ことばかり言う。馬鹿馬鹿しい</b>。<span style="color:var(--ink3);font-size:12.5px">（那家伙什么都不懂还尽说大话。荒唐。）</span></div></div>
+    <div class="line"><div class="who">李</div><div class="jp"><b>彼が参加しなければよかったんだ</b>。<span style="color:var(--ink3);font-size:12.5px">（他不参加就好了。）</span></div></div>
+    <div class="line"><div class="who">陸</div><div class="jp"><b>ほんとうに惜しいことをした</b>。<span style="color:var(--ink3);font-size:12.5px">（真是做了件可惜的事。）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 问起因＝「どうしたの？」 ② 抱怨＝「〜のせいで…してしまった」 ③ 同情＝「それは残念だったね＋あれほど〜のに」 ④ 责备＝「〜くせに〜ばかり言う＋馬鹿馬鹿しい」 ⑤ 后悔＝「ほんとうに惜しいことをした」</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20 · B语法填空13 · C辨析判断7</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+  <details><summary>1. 膨大</summary><div class="ans"><span class="a">ぼうだい</span>（形動）庞大、巨大</div></details>
+  <details><summary>2. 達する</summary><div class="ans"><span class="a">たっする</span>（自他サ）到达；达到</div></details>
+  <details><summary>3. 重傷</summary><div class="ans"><span class="a">じゅうしょう</span>（名）重伤</div></details>
+  <details><summary>4. 一概に</summary><div class="ans"><span class="a">いちがい</span>（副）一概、笼统地</div></details>
+  <details><summary>5. 中継</summary><div class="ans"><span class="a">ちゅうけい</span>（名・他サ）转播</div></details>
+  <details><summary>6. いながらにして</summary><div class="ans"><span class="a">いながらにして</span>（組）足不出户</div></details>
+  <details><summary>7. 良かれ悪しかれ</summary><div class="ans"><span class="a">よかれわるしかれ</span>（組）好也罢坏也罢</div></details>
+  <details><summary>8. 使いこなす</summary><div class="ans"><span class="a">つかいこなす</span>（他五）熟练掌握、运用自如</div></details>
+  <details><summary>9. 賢い</summary><div class="ans"><span class="a">かしこい</span>（形）聪明</div></details>
+  <details><summary>10. 癖</summary><div class="ans"><span class="a">くせ</span>（名）习惯、习气</div></details>
+  <details><summary>11. 修理</summary><div class="ans"><span class="a">しゅうり</span>（名・他サ）修缮、修理</div></details>
+  <details><summary>12. 奴隶</summary><div class="ans"><span class="a">どれい</span>（名）奴隶</div></details>
+  <details><summary>13. 大活躍</summary><div class="ans"><span class="a">だいかつやく</span>（名・自サ）非常活跃、大显身手</div></details>
+  <details><summary>14. はらはら</summary><div class="ans"><span class="a">はらはら</span>（副）捏一把汗</div></details>
+  <details><summary>15. 望遠鏡</summary><div class="ans"><span class="a">ぼうえんきょう</span>（名）望远镜</div></details>
+  <details><summary>16. 放送局</summary><div class="ans"><span class="a">ほうそうきょく</span>（名）广播台、广播局</div></details>
+  <details><summary>17. 歌謡曲</summary><div class="ans"><span class="a">かようきょく</span>（名）流行歌曲</div></details>
+  <details><summary>18. 寝不足</summary><div class="ans"><span class="a">ねぶそく</span>（名・形動）睡眠不足</div></details>
+  <details><summary>19. 視力</summary><div class="ans"><span class="a">しりょく</span>（名）视力</div></details>
+  <details><summary>20. 衰える</summary><div class="ans"><span class="a">おとろえる</span>（自一）衰弱、衰退</div></details>
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>1. ここ十年来、テレビの普及率は高まる（　）で、現在では約1億2300万台に達した。</summary><div class="ans"><span class="a">一方</span>（一方だ·中顿形）</div></details>
+  <details><summary>2. テレビを見ながら宿題をするような子供（　）いるという。</summary><div class="ans"><span class="a">さえ</span>（连…都）</div></details>
+  <details><summary>3. テレビ番組のすべてが悪いとは（　）に言えない。</summary><div class="ans"><span class="a">一概</span>（不能笼统）</div></details>
+  <details><summary>4. オリンピックの中継は、どれほど多くの人々に紹介した（　）だろう。</summary><div class="ans"><span class="a">こと</span>（感慨·多么…啊）</div></details>
+  <details><summary>5. これだけテレビが増えれば、（　）かれ悪しかれみんなが影響を受ける。</summary><div class="ans"><span class="a">良</span>（良かれ悪しかれ）</div></details>
+  <details><summary>6. 家族を養う（　）の金を稼ぐのはなかなか大変だ。</summary><div class="ans"><span class="a">だけ</span>（程度·够…的）</div></details>
+  <details><summary>7. 一度そんなことが癖になる（　）、音楽なしでは勉強できなくなる。</summary><div class="ans"><span class="a">と</span>（一度…と＝一旦…就…）</div></details>
+  <details><summary>8. 音楽を聞きながら勉強することは（　）できない。</summary><div class="ans"><span class="a">とうてい</span>（怎么也…不）</div></details>
+  <details><summary>9. （　）いたことに、テレビもラジオもつけておいて宿題をする子がいる。</summary><div class="ans"><span class="a">驚</span>（驚いたことに＝令人吃惊的是）</div></details>
+  <details><summary>10. なんの考えもなしにいつまでも（　）っぱなしで見ていたりする。</summary><div class="ans"><span class="a">つけ</span>（つけっぱなし·开着不管）</div></details>
+  <details><summary>11. 前もって見たい番組を決めて計画的に見る（　）だ。</summary><div class="ans"><span class="a">こと</span>（…ことだ＝应该/最好）</div></details>
+  <details><summary>12. テレビもラジオも結局一つの（　）にすぎない。</summary><div class="ans"><span class="a">道具</span>（道具·工具）</div></details>
+  <details><summary>13. われわれは、この道具の巧みな（　）とならなければならない。</summary><div class="ans"><span class="a">使い手</span>（使い手·使用者）</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>1. 填空：テレビの普及率は高まる（一方だ／一方で）、現在では約1億2300万台に達した。为什么选这个？</summary><div class="ans"><span class="a">一方で</span>——句子在「、」处中顿继续（達した），用中顿形；若句尾收束「物価は上がる一方だ」才用一方だ。</div></details>
+  <details><summary>2. 「一概に言えない」和「必ずしも悪いとは限らない」差别在哪？</summary><div class="ans">一概に＝<b>不能笼统概括</b>（有例外要具体看）；必ずしも＝<b>未必</b>（否定必然性）。本文用一概に。</div></details>
+  <details><summary>3. 「さえ」和「まで」的「连」义有何不同？</summary><div class="ans"><b>さえ</b>＝举极端例、暗示其他更不用说（子供さえいる）；<b>まで</b>＝程度到达极点、含意外感（君までそんなことを言うのか）。</div></details>
+  <details><summary>4. 「良かれ悪しかれ」「多かれ少なかれ」——「かれ」前后是（同义词／反义词）？</summary><div class="ans"><span class="a">反义词</span>——良/悪、多/少，意义相反。</div></details>
+  <details><summary>5. 「一度…と」和「たびに」的区别？</summary><div class="ans">一度…と＝<b>一次触发就进入不可逆状态</b>（戒不掉、迷上）；たびに＝<b>每次</b>都如此（可按次重复）。</div></details>
+  <details><summary>6. 填空：なんの考えもなしにいつまでも（つけっぱなし／つけたまま）で見ている。哪个更能表达批评？</summary><div class="ans"><span class="a">つけっぱなし</span>——「放着不管」带批评；つけたまま只是「保持着开着的状态」中性描述。</div></details>
+  <details><summary>7. 「ことだ」和「ものだ」的区别？</summary><div class="ans">ことだ＝<b>间接忠告·命令</b>（你该这么做·最好…）；ものだ＝<b>感慨·习惯·真理</b>（本来就该…·常言道…）。</div></details>
+</section>
+
+<footer>
+  来源：nihon_L3.pdf · 第18課「テレビの功罪」（物理页 P259–272／印刷245–258）｜ V1 学习版 · 2026-12-14 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon18_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；个别存疑处已在词条内标（疑）；本书末单词索引 P273–294 不属于本课。
+</footer>
+
+</div>
+</body>
+</html>
