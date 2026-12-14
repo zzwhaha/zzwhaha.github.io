@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2課 カラオケ · 复习资料V1 学习版</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第2課 カラオケ</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">新编日语（修订本）第4册 · 记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon4-02_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">📘 第4册 · 第2課</span>
+      <span class="chip">⚡ 一页速览 11 语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词主题记忆组</span>
+      <span class="chip">📝 语法详卡 ×11</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「驚」</span>
+      <span class="chip">✅ 自测 40 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    <b>カラオケ的起源与扩散：</b>最初是<b>サラリーマンがお酒を飲みながらストレス解消</b>のために歌うことから始まった——今ではサラリーマン<b>に限らず</b>、学生や主婦の間でも<b>ごく普通の楽しみ</b>に。仲間が集まればだれかがきっと「カラオケに行こう」と言い出す；人気は日本国内から<b>世界中</b>へ（各地にカラオケ大会がある）。
+    <div class="hook" style="margin-top:10px">🏪 <b>店の二種類：</b>①<b>カラオケスナック</b>＝普通の飲み屋にカラオケが置いてある；②<b>カラオケボックス</b>＝部屋の中に機械があり、<b>仲間だけで</b>歌える——スナックよりも<b>広い世代に人気</b>。流れ：曲目リストから番号を選ぶ→リモコンで番号を押し「予約」→音は CD やレーザーディスクから（それぞれの歌に<b>物語風の映像</b>がついてくるのが LD）。料金は店次第：<b>歌い放題</b>の店も、一曲ずつお金を入れなければならない店もある。
+    <div class="hook" style="margin-top:8px">💬 <b>会話「カラオケ」：</b>鈴木が李をスナックへ（西洋の酒場のようなもの、洋風と和風が入り混じり、李「<b>小ざっぱりして感じがいい</b>ですね」）——サラリーマンの帰りによく立ち寄る店。カラオケの機械は<b>伴奏だけ</b>を演奏→人は歌詞を歌い、自慢のノドを競う。李の<b>十八番</b>＝山下達郎『クリスマス・イブ』：忘年会で歌って覚えて、<b>いつの間にか</b>十八番となり、<b>周りの人にも受けがよかった</b>。日本のポピュラー音楽＝①<b>歌謡曲</b>（いちばん大衆的）②<b>演歌</b>（ファンは年配）③<b>ポップス系・フォーク系</b>（若者人気）。大みそかの<b>紅白歌合戦</b>：紅チーム＝女性歌手、白チーム＝男性歌手、審査員が勝利チームを決める。驚きの事実：クリスマスの頃<b>第九交響曲の合唱</b>を歌いたい人たちもたくさん——まったくの<b>素人</b>であられる職業の人たち。民謡は日本中どこにもあり、流行歌ほどではないが<b>根強い人気</b>。
+    <div class="hook" style="margin-top:8px">📝 <b>応用文「日本のヒット曲」：</b>ヒット曲のほとんどは<b>テレビのコマーシャルやドラマの主題歌</b>に——歌番組が減った今、多くの人に聞いてもらう一番効果的な方法。1993年7月度ベスト5：<b>一位・三位＝コマーシャル・ソング、二位・四位＝ドラマの主題歌</b>；一位＝稲葉浩志と松本孝弘の二人組（若い女性に人気）；二位＝松田聖子（代表的アイドル、結婚して子供がいても人気があり「ママドール(疑)」と呼ばれている）。一方<b>年間ベスト5は5曲全部が演歌</b>——演歌は歌うときに<b>感情を込めやすい</b>、カラオケで演歌に人気のもそのあたりに原因がありそうだ。一時的なブーム曲と長く歌い継がれる曲の違いが二つの表にはっきり表れていておもしろい（※文中の「二つの表」は教材ページに未収録）。<b>カラオケが実際に歌ってみなければ始まらない</b>——『クリスマス・イブ』『川流れのように』は忘年会やパーティーなどでよく歌われる人気曲。
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 11 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、副詞「ごく」</td><td>极·极其（修饰含程度意思的词）</td><td class="jp">ごく＋普通の·小さな·限られた…；動詞はている/た＋名</td></tr>
+        <tr><td class="jp">二、接尾詞「同士」</td><td>（性质相似的）彼此之间</td><td class="jp">名＋同士（友人どうし·女性どうし·隣どうし）</td></tr>
+        <tr><td class="jp">三、風（ふう）</td><td>①…风·…样式 ②…这样（方法·样子）</td><td class="jp">名＋風（ヨーロッパ風·今風）／…というふうに</td></tr>
+        <tr><td class="jp">四、接尾詞「放題」</td><td>①随意做（负面）②没有限制（吃喝）</td><td class="jp">動詞ます形/…たい＋放題（歌い放題·食べ放題）</td></tr>
+        <tr><td class="jp">五、接头詞「小」</td><td>①小 ②少许 ③稍做…动作</td><td class="jp">小＋名（小雨·小走り·小腰）</td></tr>
+        <tr><td class="jp">六、…つつある</td><td>正朝…方向发展（进行变化）</td><td class="jp">完成意义動詞連用形＋つつある；瞬间動詞＝朝着完成发展</td></tr>
+        <tr><td class="jp">七、受けがよい</td><td>评价好·有人气·合得来</td><td class="jp">〜受けがよい（企業受け·客受け·教師受け）</td></tr>
+        <tr><td class="jp">八、…を込める</td><td>倾注·包含（感情·心意）</td><td class="jp">〜をこめて（感謝·思い·願い·力）；修飾名詞＝…をこめた</td></tr>
+        <tr><td class="jp">九、…始まらない</td><td>无济于事·没用·白搭</td><td class="jp">…ても始まらない／…なければ始まらない（第3冊第5課既学）</td></tr>
+        <tr><td class="jp">十、副助詞「きり」</td><td>①仅此 ②…きり…ない ③…之后就没再</td><td class="jp">名＋きり（二人きり·これっきり）／動詞過去＋きり（開けたきり）</td></tr>
+        <tr><td class="jp">十一、副詞「知らず知らず」</td><td>不知不觉·无意识地</td><td class="jp">知らず知らず（のうちに）＋変化する</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 11 个语法（按课本编号顺序）｜想不起句型时「过一遍カラオケ」</span></div>
+  <div class="bigchain jp">
+    カラオケは<b>ごく（一·极其）</b>普通の楽しみになった——<b>友人どうし（二·同士）</b>で集まる店も<b>洋風と和風が混じった（三·風）</b>スナックで、<b>歌い放題（四·放題）</b>に<b>小走り（五·小·稍做…）</b>で行くのも楽しい；余暇の過ごし方は<b>変わりつつあり（六·つつある）</b>、李の十八番『クリスマス・イブ』は<b>周りの人にも受けがよく（七·受けがよい）</b>、<b>思いを込めて（八·を込める）</b>歌う——でも<b>実際に歌ってみなければ始まらない（九·始まらない）</b>！一度<b>歌ったきり（十·きり）</b>で止められない——<b>知らず知らず（十一·知らず知らず）</b>のうちに、次の十八番ができてしまった！
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+    <div class="sec-h"><h2>📚 单词主题记忆组 · 待回填</h2><span class="note">⏳ 本课词表（教材 p029–p034 語い框）正在后台转录</span></div>
+  <!-- VOCAB_BACKFILL_START -->
+  <div class="card grp" style="text-align:center;padding:30px">
+    <h3>⏳ 单词主题记忆组 · 待回填</h3>
+    <p style="color:var(--ink3);font-size:14px">本课词表正由后台子代理转录（教材 p029–p034 語い框）。完成后按主题记忆组插入此处（配 💡记忆线索＋★易错读音）。</p>
+  </div>
+  <!-- VOCAB_BACKFILL_END -->
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×11</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+
+  <div class="gcard">
+    <h3>一、副詞「ごく」（本文）</h3>
+    <div class="kouke">🎯 🎯 <b>极…／极其…</b>——程度极端，好坏状态均可、负面居多｜修饰含程度意思的词（形·形動·距離·時間名词）；動詞一般用「ている」「…（し）た＋名」</div>
+    <div class="ex jp">①今では、サラリーマンに限らず、学生や主婦の間でも<b>ごく</b>普通の楽しみになっています。<span class="zh">（如今不限于上班族，在学生和主妇之间也成了极其普通的娱乐。→本文原句）</span></div>
+    <div class="ex jp">②彼女は大俳優ですが、家に帰れば<b>ごく</b>普通の母親です。<span class="zh">（她是个大女演员，可回到家却是极其普通的母亲。→教材例句；日文原印「大俳優」、中文注作「大女演员」，照录）</span></div>
+    <div class="ex jp">③この事件の真相は<b>ごく</b>限られた人々にしか知られていません。<span class="zh">（这件事的真相只有极少数人知道。→教材例句）</span></div>
+    <div class="warn">⚠ 被修饰语必须含程度意思——一般名词不行（時間·距離系名词可）；本文句＝<b>ごく＋普通の</b>。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、接尾詞「同士」（本文）</h3>
+    <div class="kouke">🎯 🎯 <b>…（性质相似的）彼此之间</b>｜名＋同士：友人どうし·男（女）どうし·隣どうし·縁どうし</div>
+    <div class="ex jp">①友人<b>どうし</b>の会話では、くだけた表現が使われます。<span class="zh">（朋友间交谈，语言表达无所拘泥。→教材例句）</span></div>
+    <div class="ex jp">②特に、女性<b>どうし</b>の人間関係の難しさ、トラブルの複雑さについて、耳にすることが多いです。<span class="zh">（特别是女人之间关系的难处、纠纷的复杂，常有所耳闻。→教材例句节录）</span></div>
+    <div class="ex jp">③その土地の人<b>どうし</b>、ふだんやはり、その土地のことばを使って話をしています。<span class="zh">（当地人之间平时还是习惯用当地话交谈。→教材例句节录）</span></div>
+    <div class="warn">⚠ 表示「彼此性质相似」的关系——友人どうし/女性どうし/隣どうし；不是「相互」动作。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、風（ふう）（本文）</h3>
+    <div class="kouke">🎯 🎯 <b>①…风·…样式（倾向·样子）②…这样（方法）</b>｜名＋風：昔風·現代風·ヨーロッパ風·日本風·今風；…というふうに</div>
+    <div class="ex jp">①それぞれの歌に物語<b>風</b>の映像がついてくるのがレーザーディスクです。<span class="zh">（每首歌配上故事样的影像，就是激光影碟。→本文原句）</span></div>
+    <div class="ex jp">②あの係長は部下に対しては偉そうな<b>ふう</b>をしているのに、上役を見るとゴマをする嫌なやつだ。<span class="zh">（那个系长对部下摆出了不起的样子，对上司却拍马屁，真讨厌。→教材例句）</span></div>
+    <div class="ex jp">③これは、どういう<b>ふう</b>にして作ったのですか。<span class="zh">（这是怎么做成的？→教材例句）</span></div>
+    <div class="warn">⚠ 名＋風＝倾向/样子（中国風·ヨーロッパ風）；「…というふうに」＝这样·这种方式。今風·古典風列表中段有乱码[不清]。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、接尾詞「放題」（本文）</h3>
+    <div class="kouke">🎯 🎯 <b>①想怎么做就怎么做（负面）②没有限制（吃喝）</b>｜動詞ます形/…たい＋放題；少量形容动词后也有</div>
+    <div class="ex jp">①自分はしたい放題(疑)のことをしているのに、いったい私のどこが悪いのか、教えてちょうだい？<span class="zh">（你自己想做什么就做什么，到底我哪里不好，你说说看？→教材例句；「したい放題」窄带复核照录）</span></div>
+    <div class="ex jp">②いくら財産があるからといって、あんなに使い放題（に）使っていればなくなるに決まっている。<span class="zh">（有再多财产，那样随意花下去也会花光。→教材例句）</span></div>
+    <div class="ex jp">③食べ放題飲み放題で150元といった店が増えています。<span class="zh">（付150元随便吃随便喝的店多了起来。→教材例句；「150元」三读一致照录）</span></div>
+    <div class="warn">⚠ 两类语义：やる·する·いう系＝<b>不在乎别人感受（负面）</b>；食べる·飲む系＝<b>没有限制（中性）</b>。本文：歌い<b>放題</b>の店。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、接头詞「小」（会話）</h3>
+    <div class="kouke">🎯 🎯 <b>①小（形状·数量）②少许（程度）③稍做…（动作）</b>｜接头詞「小」＋名詞</div>
+    <div class="ex jp">①<b>小</b>ざっぱりして感じがいいですね。<span class="zh">（挺整洁，感觉不错。→会話·李のセリフ）</span></div>
+    <div class="ex jp">②学習の成果をもとに、小口の資金を出し合って、気軽に投資の経験を積もうとするサークルのことです。<span class="zh">…小额资金…（→教材例句；小口＝小额）</span></div>
+    <div class="ex jp">③急ぎ足で迎えに行き、<b>小</b>腰をかがめてあいさつをした。<span class="zh">（快步迎上去，欠了欠身打招呼。→教材例句；小腰＝稍欠身）</span></div>
+    <div class="warn">⚠ 三义：小雨·小石（形状小）／小太り·小走り·小一時間（程度少许）／小耳·小首·小腰（稍做动作）。中段列表有乱码[不清]。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、…つつある（会話）</h3>
+    <div class="kouke">🎯 🎯 <b>正朝…方向发展（变化进行）</b>｜完成意义動詞連用形＋つつある；多数场合可与「…ている」对换</div>
+    <div class="ex jp">①休みが多くなるにつれ、余暇の過ごし方も変わり<b>つつあります</b>。<span class="zh">（假期增多，度假方式也在变化。→教材例句）</span></div>
+    <div class="ex jp">②病気はまだ完全にはなおっていませんが、回復<b>つつあります</b>。<span class="zh">（病还没全好，不过正在恢复之中。→教材例句）</span></div>
+    <div class="ex jp">③今列車は南京駅に向かい<b>つつあります</b>。<span class="zh">（列车正驶向南京站。→教材例句）</span></div>
+    <div class="warn">⚠ <b>瞬间動詞</b>后分别最清：＋つつある＝变化<b>朝完成发展</b>（进行）；＋ている＝<b>完成后的结果</b>。回復しつつある（在恢复）≠回復している（已恢复）。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、受けがよい（会話）</h3>
+    <div class="kouke">🎯 🎯 <b>评价好·有人气·合得来</b>｜惯用词组；〜受けがよい：企業受け·客受け·教師受け</div>
+    <div class="ex jp">①いつの間にか私のカラオケの十八番となり、周りの人にも<b>受けがよかったです</b>。<span class="zh">（不知不觉成了我的十八番，周围人反映也好。→会話·李のセリフ締め）</span></div>
+    <div class="ex jp">②企業<b>受けのよい</b>大学生はどんな大学生ですか、やはり企業の必要に応じて学生を育成しなければならないと思います。<span class="zh">（企业喜欢的大学生是什么样的呢？→教材例句）</span></div>
+    <div class="ex jp">③おかげで客<b>受けがよい</b>。<span class="zh">（托这个福，顾客缘好。→教材例句节录）</span></div>
+    <div class="warn">⚠ ＝<b>评价不错·很有人气</b>（主观评价）；「人気がある」＝客观关注度高。本文接缝句：「周りの人にも<b>受けがよかった</b>」。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、…を込める（を込めて）（応用文）</h3>
+    <div class="kouke">🎯 🎯 <b>倾注·包含（感情·心意）</b>｜常用「…をこめて」：感謝·愛·思い·心·熱意·願い·力·…の気持ち；修飾名詞用「…をこめた」</div>
+    <div class="ex jp">①早く一人前になってほしいという願いを<b>こめて</b>、新人社員教育をきびしくしている。<span class="zh">（怀着希望新人尽快独当一面的心情，严格培训新员工。→教材例句）</span></div>
+    <div class="ex jp">②病気の子どもが早く治るようにと、母親は祈りを<b>こめて</b>お百度参りをしました。<span class="zh">（母亲虔诚祈祷百次，盼孩子早日康复。→教材例句）</span></div>
+    <div class="ex jp">③これは友達の真心を<b>こめた</b>贈り物だからとても大事にしている。<span class="zh">（这是朋友倾注真心的礼物，所以很珍惜。→教材例句）</span></div>
+    <div class="warn">⚠ 宾语多是<b>抽象感情</b>（感謝·願い·心·熱意…）；「…をこめた＋名詞」。応用文：演歌は歌うときに<b>感情を込めやすい</b>。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、…始まらない（応用文）</h3>
+    <div class="kouke">🎯 🎯 <b>无济于事·没用·白搭</b>｜「…ても始まらない」（第3冊第5課既学）／「…なければ始まらない」</div>
+    <div class="ex jp">①カラオケが実際に歌ってみなければ<b>始まらない</b>。<span class="zh">（不真正开口唱就始不了。→応用文原句·与言葉と表現引文一致）</span></div>
+    <div class="ex jp">②ぐよくよしても<b>始まらない</b>。過ぎたことだから、忘れよう。<span class="zh">（老想不开也没用，都过去了，忘了吧。→教材例句）</span></div>
+    <div class="ex jp">③料理っていうものは、理論だけでは<b>始まらない</b>。作っているうちに上手になるものだから。<span class="zh">（烹饪光有理论没用，做着就上手了。→教材例句）</span></div>
+    <div class="warn">⚠ ＝「…也没用／…才始得」——强调<b>必须实际行动</b>。两种形：ても始まらない（…也没用）／なければ始まらない（…才始得）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十、副助詞「きり」（応用文）</h3>
+    <div class="kouke">🎯 🎯 <b>①仅此（それだけ）②…きり…ない（再也没）③…之后就没再…</b>｜①名＋きり（これ·それ·あれ常用「つきり」：これっきり·それっきり）；③動詞過去＋きり</div>
+    <div class="ex jp">①気が付いたとき、教室には王さんと二人<b>きり</b>になっていた。<span class="zh">（回过神来，教室里只剩我和小王两人。→教材例句·①）</span></div>
+    <div class="ex jp">②今回<b>きり</b>でもう来ないでください。<span class="zh">（就这一次，别再来了。→教材例句·②）</span></div>
+    <div class="ex jp">③「すぐ返すから」と言うのでお金を貸したが、彼は借りた<b>きり</b>返してくれない。<span class="zh">（他说马上还就借了，结果借了就不还。→教材例句·③）</span></div>
+    <div class="warn">⚠ 三子项：①名＋きり＝仅此（二人きり·一人きり·これっきり）；②…きり…ない＝仅此·再也没（今回きり·それっきり連絡がない）；③動詞過去＋きり＝做了之后预期行为没出现（開けたきり閉めない·借りたきり返さない·寝たきり）。粉色框例：<b>ひとりきりのクリスマス・イブ</b>（歌詞）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十一、副詞「知らず知らず」（応用文）</h3>
+    <div class="kouke">🎯 🎯 <b>不知不觉·无意识地</b>｜知らず知らず（のうちに）＋状态变化</div>
+    <div class="ex jp">①<b>知らず知らず</b>歩いて来た。<span class="zh">（不知不觉就走了来到。→応用文『川流れのように』歌詞原句）</span></div>
+    <div class="ex jp">②映画を見ているうちに<b>知らず知らず</b>涙があふれてきました。<span class="zh">（看着电影不由得泪流满面。→教材例句）</span></div>
+    <div class="ex jp">③スキーは特に習ったことはないが、北海道で育ったので、<b>知らず知らず</b>滑れるようになった。<span class="zh">（没特意学过滑雪，可在北海道长大，不知不觉就会滑了。→教材例句）</span></div>
+    <div class="warn">⚠ ＝<b>一段时期内无意识</b>地（区别于「つい」＝一瞬间不经意）；常配「のうちに」。「知らず知らずのうちにバンドに足が向いてしまいました」教材中文注「外滩」，照录(疑)。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<!-- ⑤ 易混点对决 -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="vs">
+      <h4>① ごく vs 非常に／たいそう</h4>
+      <div class="a jp"><b>ごく</b>：极·极其——只能修饰<b>含程度意思</b>的词（普通の·小さな·限られた…），负面·中性状态居多——ごく普通の楽しみ</div>
+      <div class="b jp"><b>非常に／たいそう</b>：很·非常——范围宽，好坏均可——たいそう長い</div>
+      <div class="tip">💡 ごく＝「程度极其之」，被修饰语必须含程度意思；非常に无此限制。</div>
+    </div>
+    <div class="vs">
+      <h4>② つつある vs ている</h4>
+      <div class="a jp"><b>つつある</b>：正朝…发展（变化<b>进行</b>中）——回復しつつあります（正在恢复）</div>
+      <div class="b jp"><b>ている</b>：完成后的<b>状态</b>——回復している（已经恢复）；瞬间動詞后分别最清</div>
+      <div class="tip">💡 つつある＝过程，ている＝结果。「列车正驶向南京站」用つつある（行进中）。</div>
+    </div>
+    <div class="vs">
+      <h4>③ 放題：两类语义</h4>
+      <div class="a jp"><b>随意做（负面）</b>：する·いう系＝不在乎别人感受——使い放題使っていればなくなる</div>
+      <div class="b jp"><b>没有限制（中性）</b>：食べる·飲む系——食べ放題飲み放題で150元</div>
+      <div class="tip">💡 同一个「放題」，接做/说＝抱怨语气，接吃/喝＝实惠语气。本文「歌い放題」＝中性「没有限制」。</div>
+    </div>
+    <div class="vs">
+      <h4>④ きり vs だけ</h4>
+      <div class="a jp"><b>きり</b>：到此为止（仅此·再也没），带「之后没有」意味——二人きり·開けたきり閉めない</div>
+      <div class="b jp"><b>だけ</b>：单纯限定（只有）——二人だけ·これだけ</div>
+      <div class="tip">💡 きり有「截止·此后无」的语义；だけ只是限定。「これっきりしかありません」＝只有这些（再没更多）。</div>
+    </div>
+    <div class="vs">
+      <h4>⑤ 知らず知らず vs つい</h4>
+      <div class="a jp"><b>知らず知らず</b>：一段时期内<b>无意识地</b>——知らず知らず涙があふれてきた</div>
+      <div class="b jp"><b>つい</b>：一瞬间<b>不经意</b>——つい返事をしてしまった</div>
+      <div class="tip">💡 知らず知らず＝持续「没察觉」；つい＝刹那「不由得」。</div>
+    </div>
+    <div class="vs">
+      <h4>⑥ 受けがよい vs 人気がある</h4>
+      <div class="a jp"><b>受けがよい</b>：评价好·合得来（<b>主观评价</b>，〜受けがよい）——周りの人にも受けがよかった</div>
+      <div class="b jp"><b>人気がある</b>：关注度高·流行（<b>客观人气</b>）——広い世代に人気がある</div>
+      <div class="tip">💡 本文用人気（ボックス受広い世代欢迎），会話用受けがよい（十八番讨人喜欢）。</div>
+    </div>
+</section>
+
+<!-- ⑥ 機能用語 -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「驚」 · 表达惊讶</h2><span class="note">惊讶·意外的使用公式（A・B・C 会話）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">A</div><div class="jp"><b>どうしましたか？</b><span style="color:var(--ink3);font-size:12.5px">（怎么了？→窄带另读「どうしたか？」(疑)）</span></div></div>
+    <div class="line"><div class="who">B</div><div class="jp"><b>私の万年筆、昨日買ったばかりなのに、まだだれかに持っていかれちゃった。</b><span style="color:var(--ink3);font-size:12.5px">（我的钢笔，昨天刚买的，就被人拿走了。）</span></div></div>
+    <div class="line"><div class="who">A</div><div class="jp"><b>えっ？本当ですか。まあ、驚きました。</b><span style="color:var(--ink3);font-size:12.5px">（诶？真的吗。哎呀，真让人吃惊。）</span></div></div>
+    <div class="line"><div class="who">B</div><div class="jp"><b>まったくひどいですね。</b><span style="color:var(--ink3);font-size:12.5px">（太过分了。）</span></div></div>
+    <div class="line"><div class="who">C</div><div class="jp"><b>まさか。信じられませんね。</b><span style="color:var(--ink3);font-size:12.5px">（不会吧。真不敢相信。）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 对方遇意外＝先问「どうしましたか」 ② 表惊讶「えっ？本当ですか。まあ、驚きました」 ③ 附和同情「まったくひどいですね」／「まさか。信じられませんね」。核心＝<b>先接住惊讶，再附和同情</b>，不急着解决问题。</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20（⏳待語い回填）· B语法填空13 · C辨析判断7</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义 · ⏳待語い回填）</h3>
+  <!-- VOCAB_QUIZ_BACKFILL_START -->
+  <div class="card" style="text-align:center;padding:22px;color:var(--ink3);font-size:14px">⏳ 20 题将在語い回填后由本课词表生成（同 L4S1 格式：看词说读音＋词性＋释义）。</div>
+  <!-- VOCAB_QUIZ_BACKFILL_END -->
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>今では、サラリーマンに限らず、学生や主婦の間でも（　）普通の楽しみになっています。</summary><div class="ans"><span class="a">ごく</span>（副詞「ごく」＝极其；修饰「普通の」）</div></details>
+  <details><summary>友人（　）の会話では、くだけた表現が使われます。</summary><div class="ans"><span class="a">どうし</span>（接尾詞「同士」＝性质相似的彼此之间）</div></details>
+  <details><summary>それぞれの歌に物語（　）の映像がついてくるのがレーザーディスクです。</summary><div class="ans"><span class="a">風</span>（名＋風＝…样的·…风）</div></details>
+  <details><summary>歌（　）の店もあれば、一曲ずつお金を入れなければならない店もあります。</summary><div class="ans"><span class="a">放題</span>（動詞ます形＋放題＝没有限制）</div></details>
+  <details><summary>（　）ざっぱりして感じがいいですね。</summary><div class="ans"><span class="a">小</span>（接头詞「小」＝稍做…·挺…）</div></details>
+  <details><summary>休みが多くなるにつれ、余暇の過ごし方も変わり（　）あります。</summary><div class="ans"><span class="a">つつ</span>（…つつある＝正朝…方向发展）</div></details>
+  <details><summary>いつの間にか私のカラオケの十八番となり、周りの人にも（　）がよかったです。</summary><div class="ans"><span class="a">受け</span>（「受けがよい」＝评价好·讨人喜欢）</div></details>
+  <details><summary>早く一人前になってほしいという願いを（　）えて、新人社員教育をきびしくしている。</summary><div class="ans"><span class="a">込</span>（「…をこめて」＝怀着…心情）</div></details>
+  <details><summary>ぐよくよしても（　）まらない。過ぎたことだから、忘れよう。</summary><div class="ans"><span class="a">始</span>（「…ても始まらない」＝…也没用）</div></details>
+  <details><summary>気が付いたとき、教室には王さんと二人（　）になっていた。</summary><div class="ans"><span class="a">きり</span>（名＋きり＝仅此；二人きり）</div></details>
+  <details><summary>今回（　）でもう来ないでください。</summary><div class="ans"><span class="a">きり</span>（…きり…ない＝就这一次·再也没）</div></details>
+  <details><summary>「すぐ返すから」と言うのでお金を貸したが、彼は借りた（　）返してくれない。</summary><div class="ans"><span class="a">きり</span>（動詞過去＋きり＝…之后就没再…）</div></details>
+  <details><summary>映画を見ているうちに（　）、涙があふれてきました。</summary><div class="ans"><span class="a">知らず知らず</span>（副詞＝不知不觉·无意识地）</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>「ごく」和「非常に」差别在哪？</summary><div class="ans">ごく＝修饰<b>含程度意思</b>的词（普通の·小さな·限られた…），负面·中性状态居多；非常に＝范围宽，好坏均可。</div></details>
+  <details><summary>瞬间动词后「つつある」和「ている」分别什么？</summary><div class="ans">つつある＝变化<b>朝完成发展</b>（过程：回復しつつある＝在恢复）；ている＝<b>完成后的状态</b>（结果：回復している＝已恢复）。</div></details>
+  <details><summary>「放題」的两类语义？</summary><div class="ans">①する·いう系＝<b>想怎么做就怎么做（负面，不在乎别人）</b>；②食べる·飲む系＝<b>没有限制（中性）</b>。</div></details>
+  <details><summary>「きり」的三个接续·意思？</summary><div class="ans">①名＋きり＝仅此（二人きり·これっきり）；②…きり…ない＝仅此·再也没（今回きりでもう来ない）；③動詞過去＋きり＝做了之后预期行为没出现（開けたきり閉めない·借りたきり返さない）。</div></details>
+  <details><summary>「…なければ始まらない」怎么用？什么意思？</summary><div class="ans">＝<b>不…就始不了／…也没用</b>——强调必须实际行动。応用文：カラオケが実際に歌ってみなければ始まらない。类「…ても始まらない」（第3冊第5課既学）。</div></details>
+  <details><summary>「受けがよい」和「人気がある」有何不同？</summary><div class="ans">受けがよい＝<b>评价好·合得来</b>（主观评价，〜受けがよい）；人気がある＝<b>关注度高·流行</b>（客观人气）。</div></details>
+  <details><summary>「知らず知らず」和「つい」差别在哪？</summary><div class="ans">知らず知らず＝<b>一段时期内无意识地</b>（不知不觉变成…）；つい＝<b>一瞬间不经意</b>（不由得…）。</div></details>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第2課「カラオケ」（物理页 p029–p045／印刷16–32）｜ V1 学习版 · 2026-12-14 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon4-02_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；个别存疑处已在词条内标（疑）；练习一～七（p040–p045）未收录于本页。
+</footer>
+
+</div>
+</body>
+</html>
