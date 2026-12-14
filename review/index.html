@@ -55,6 +55,21 @@ footer a{color:var(--ai)}
 </header>
 <div class="wrap">
   <section>
+    <div class="card" style="border-left:5px solid var(--shu)">
+      <div class="no jp" style="background:var(--shu)">📅</div>
+      <div style="flex:1">
+        <h2 style="color:var(--shu)">考试倒计时 · <span class="jp">2027-01-17（周日）</span></h2>
+        <div class="meta"><b id="cd" style="font-size:17px;color:var(--shu)">距考试还有 – 天</b> ｜ 复习截止 2027-01-16（周六）｜ 复习期 12-14–1-16 共 34 天</div>
+        <div class="meta" style="margin-top:8px">
+          <b>三课错峰总计划</b>（各课 V2 节奏表已锚定实际日期，打开即见「D几·几号」）：<br>
+          ① 12-14（一）–12-21（一）第16课全周期 D0–D7<br>
+          ② 12-22（二）–12-29（二）第17课全周期 D0–D7<br>
+          ③ 12-30（三）–1-6（三）第18课全周期 D0–D7<br>
+          ④ 1-7（四）–1-15（五）三课综合轮换：每日错题本＋串诵（三课轮做）＋ C 卷重测<br>
+          ⑤ 1-16（六）临考包：三课串诵过一遍＋错题本清零确认 ｜ ⑥ 1-17（日）考试
+        </div>
+      </div>
+    </div>
     <div class="card">
       <div class="no jp">16</div>
       <div>
@@ -108,10 +123,19 @@ footer a{color:var(--ai)}
     </div>
     <!-- 添加新课模板：复制上面 <div class="card"> 块（含 .btns 按钮组），改课号/标题/链接/徽章；新页面放本目录，命名 nihonNN.html；卡片按课号升序排列（小课号在上） -->
   </section>
-  <div class="note">💡 本专区专用于各课复习资料，与主页（会话场景可视化）分开。后续课文将陆续添加，每课一个独立页面。</div>
+  <div class="note">💡 本专区专用于各课复习资料，与主页（会话场景可视化）分开。当前收录第16–18课（第18课为本书最后一课，全书复习系列收官）。</div>
   <footer>
     <a href="../">← 返回主页</a>　｜　来源：nihon_L3.pdf（扫描版，逐页 OCR 整理）　｜　更新：2026-12-14
   </footer>
 </div>
+<script>
+(function(){
+  var exam=new Date(2027,0,17);
+  var now=new Date(); now.setHours(0,0,0,0);
+  var days=Math.round((exam-now)/86400000);
+  var el=document.getElementById('cd');
+  if(el){ el.textContent = days>0 ? ('距考试还有 '+days+' 天') : (days===0 ? '今天考试！' : '考试已结束'); }
+})();
+</script>
 </body>
 </html>
