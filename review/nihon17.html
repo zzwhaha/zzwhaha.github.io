@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第17課 映画 · 复习资料V1 学习版</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:58%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:42%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第17課 映画</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon17_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">⚡ 一页速览 10语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词 7 组 · 70 条</span>
+      <span class="chip">📝 语法详卡 ×10</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「不満」</span>
+      <span class="chip">✅ 自测 38 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    周六放学后「我」与日本朋友去看电影→入场券朋友代买→影院已黑、<b>环视（あたりを見回す）</b>不见座位→站后排等眼睛适应→<b>中间附近（まん中あたり）</b>发现两个空席→news电影里映出祖国景色、<b>难以形容（何とも言えない）</b>的心情→日本の劇映画<b>大概看懂剧情（だいたい筋が分かる）</b>但语速快、<b>处处（ところどころ）</b>听不清→日本人光听就笑、自己却不懂笑点→结尾句：<b>既然来了日本（日本に来たからには）</b>，早日像日本人一样享受电影。
+    <div class="hook" style="margin-top:10px">💡 <b>応用文「東京ラブストーリー」：</b>完治从<b>爱媛</b>来到东京<b>广告代理店</b>就职，与自由奔放的红人リカ、恋人里美、リカ的上司和賀夏樹等人<b>交织（織り成す）</b>出一段恋爱剧：完治一直<b>爱慕（思いを寄せる）</b>里美却<b>导致破局（破局に至る）</b>……经典青春ドラマ。</div>
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 10 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:170px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、あたり（辺り）</td><td>附近（名词）／…前后、…左右（接尾）</td><td class="jp">N／时间·场所·人物＋あたり</td></tr>
+        <tr><td class="jp">二、何とも言えない</td><td>无法形容、说不清</td><td class="jp">句／修飾「〜気持ち」</td></tr>
+        <tr><td class="jp">三、筋（すじ）</td><td>剧情；底子；途径</td><td class="jp">慣用：筋がいい／筋が通る／筋が違う</td></tr>
+        <tr><td class="jp">四、…からには</td><td>既然…就…（决心·义务）</td><td class="jp">终止形＋からには；N＋であるからには</td></tr>
+        <tr><td class="jp">五、いかにも</td><td>的确就是…、真是…</td><td class="jp">与 らしい／そうだ 呼应</td></tr>
+        <tr><td class="jp">六、寄せる</td><td>挪近；寄托（思いを寄せる）</td><td class="jp">思いを寄せる／期待を寄せる／身を寄せる</td></tr>
+        <tr><td class="jp">七、…に至る</td><td>最终达到…（渐变·书面）</td><td class="jp"> 动词终止形／に＋至る；会话不用</td></tr>
+        <tr><td class="jp">八、回る</td><td>旋转；（时间）越过；轮转</td><td class="jp">慣用：手が回らない／気が回る／目が回る</td></tr>
+        <tr><td class="jp">九、…を前にする</td><td>面对…之际</td><td class="jp">を前に／を前にして＋動詞</td></tr>
+        <tr><td class="jp">十、…はさておき</td><td>暂且不管…、先不提…</td><td class="jp">N＋はさておき／さておいて；≈は別にして</td></tr>
+      </tbody>
+    </table>
+    <div class="hook">💡 <b>词缀·惯用家族：</b>「～を寄せる」家族＝思いを寄せる（爱慕）／同情を寄せる／期待を寄せる；「～回る」家族＝手が回らない（顾不过来）／気が回る（周到）／目が回る（忙得团团转）；「筋」家族＝筋がいい（有底子）／筋が通る（讲得通）／筋が違う（大错特错）。</div>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 10 个语法（按课本编号顺序）｜想不起句型时「过一遍电影」</span></div>
+  <div class="bigchain jp">
+    周六电影院里黑得<b>环顾（あたり）</b>也看不见，<b>等眼睛适应后在中间附近（まん中あたり）</b>找到两个空席，故国景色映上银幕时<b>难以形容（何とも言えない）</b>的心情涌上来；现代片的<b>剧情（筋）</b>大概看懂了，<b>既然来了日本（日本に来たからには）</b>就要像日本人一样享受电影——那故事<b>真是（いかにも）</b>日本化。说完恋爱剧：完治一直<b>爱慕（思いを寄せる）</b>里美却<b>走到了破局（破局に至る）</b>，<b>转过午夜十二点（夜中の十二時を回っている）</b>，<b>面对着生日蛋糕（バースデーケーキを前にして）</b>吹蜡烛……<b>啊、那个暂且不论（はさておき）</b>，进入正题——电影真好看！
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+  <div class="sec-h"><h2>📚 单词主题记忆组 · 70 条</h2><span class="note">7 组×10 词 ｜ ★＝易错读音 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+
+  <div class="card grp">
+    <h3>组1 · 电影院 · 购票与放映（本文）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">入場券</td><td class="jp">にゅうじょうけん</td><td>名</td><td>入场券、门票</td></tr>
+        <tr><td class="jp">見回す <span class="star">★</span></td><td class="jp">みまわす</td><td>他五</td><td>环视、扫视</td></tr>
+        <tr><td class="jp">見付かる <span class="star">★</span></td><td class="jp">みつかる</td><td>自五</td><td>被发现、找到</td></tr>
+        <tr><td class="jp">並ぶ</td><td class="jp">ならぶ</td><td>自五</td><td>排、列队</td></tr>
+        <tr><td class="jp">腰掛ける <span class="star">★</span></td><td class="jp">こしかける</td><td>自一</td><td>坐下</td></tr>
+        <tr><td class="jp">映る <span class="star">★</span></td><td class="jp">うつる</td><td>自五</td><td>映在、映出（⚠与「移る」同音）</td></tr>
+        <tr><td class="jp">劇映画</td><td class="jp">げきえいが</td><td>名</td><td>故事片</td></tr>
+        <tr><td class="jp">女優</td><td class="jp">じょゆう</td><td>名</td><td>女演员</td></tr>
+        <tr><td class="jp">ところどころ（所々）</td><td class="jp">ところどころ</td><td>名</td><td>多处、到处</td></tr>
+        <tr><td class="jp">上映</td><td class="jp">じょうえい</td><td>名・他サ</td><td>放映、上映</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>电影院一条动线——买<b>入場券</b>→<b>並ぶ</b>→<b>腰掛ける</b>→银幕<b>映る</b>→黑里<b>見回す</b>→空席<b>見付かる</b>→<b>劇映画</b>·<b>女優</b>→<b>上映</b>→<b>ところどころ</b>听懂。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组2 · 电影与演技（会話：佐藤·李）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">筋 <span class="star">★</span></td><td class="jp">すじ</td><td>名</td><td>情节（＝语法三条目）</td></tr>
+        <tr><td class="jp">ヒロイン</td><td class="jp">ヒロイン</td><td>名</td><td>女主人公〈heroine〉</td></tr>
+        <tr><td class="jp">演じる <span class="star">★</span></td><td class="jp">えんじる</td><td>他一</td><td>表演、扮演</td></tr>
+        <tr><td class="jp">魅力的</td><td class="jp">みりょくてき</td><td>形动</td><td>有魅力的</td></tr>
+        <tr><td class="jp">賞 <span class="star">★</span></td><td class="jp">しょう</td><td>名</td><td>奖、奖品</td></tr>
+        <tr><td class="jp">男優 <span class="star">★</span></td><td class="jp">だんゆう</td><td>名</td><td>男演员</td></tr>
+        <tr><td class="jp">父親 <span class="star">★</span></td><td class="jp">ちちおや</td><td>名</td><td>父亲</td></tr>
+        <tr><td class="jp">印象的</td><td class="jp">いんしょうてき</td><td>形动</td><td>印象深刻</td></tr>
+        <tr><td class="jp">ストーリー</td><td class="jp">ストーリー</td><td>名</td><td>情节、故事〈story〉</td></tr>
+        <tr><td class="jp">ラブストーリー</td><td class="jp">ラブストーリー</td><td>名</td><td>爱情故事〈love story〉</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>看完电影聊演技——<b>ヒロイン</b><b>演じる</b>很<b>魅力的</b>、拿了<b>賞</b>；<b>男優</b>演的<b>父親</b>角色很<b>印象的</b>；<b>ストーリー</b>好→<b>ラブストーリー</b>。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组3 · 《東京ラブストーリー》人物（応用文）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">永尾完治 <span class="star">★</span></td><td class="jp">ながお かんじ</td><td>专</td><td>永尾完治（カンチ，主人公）</td></tr>
+        <tr><td class="jp">赤名リカ <span class="star">★</span></td><td class="jp">あかな リカ</td><td>专</td><td>赤名莉香（自由奔放的红人）</td></tr>
+        <tr><td class="jp">三上健一 <span class="star">★</span></td><td class="jp">みかみ けんいち</td><td>专</td><td>三上健一（人名）</td></tr>
+        <tr><td class="jp">関口里美 <span class="star">★</span></td><td class="jp">せきぐち さとみ</td><td>专</td><td>关口里美（完治憧憬的女性）</td></tr>
+        <tr><td class="jp">和賀夏樹 <span class="star">★</span></td><td class="jp">わか なつき</td><td>专</td><td>和賀夏樹（リカ的上司）※教材照录</td></tr>
+        <tr><td class="jp">親友</td><td class="jp">しんゆう</td><td>名</td><td>好朋友</td></tr>
+        <tr><td class="jp">プレーボーイ</td><td class="jp">プレイボーイ</td><td>名</td><td>花花公子〈play boy〉</td></tr>
+        <tr><td class="jp">医学生</td><td class="jp">いがくせい</td><td>名</td><td>医大学生</td></tr>
+        <tr><td class="jp">織り成す <span class="star">★</span></td><td class="jp">おりなす</td><td>他五</td><td>织成、交织成</td></tr>
+        <tr><td class="jp">ドラマ</td><td class="jp">ドラマ</td><td>名</td><td>剧、戏剧〈drama〉</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>四人恋爱网——完治（<b>专</b>·主人公）爱着<b>里美</b>；リカ是红人、有<b>親友</b>圈；<b>織り成す</b>＝四人<b>交织</b>出的<b>ドラマ</b>。人名读音各抓一个字头：ながお／あかな／みかみ／せきぐち／わか。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组4 · 职场与内心（応用文＋語い）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">愛媛 <span class="star">★</span></td><td class="jp">えひめ</td><td>专</td><td>爱媛（地名·完治的老家）</td></tr>
+        <tr><td class="jp">広告</td><td class="jp">こうこく</td><td>名</td><td>广告</td></tr>
+        <tr><td class="jp">代理店</td><td class="jp">だいりてん</td><td>名</td><td>代理店</td></tr>
+        <tr><td class="jp">長年 <span class="star">★</span></td><td class="jp">ながねん</td><td>名</td><td>多年、长年</td></tr>
+        <tr><td class="jp">憧れ <span class="star">★</span></td><td class="jp">あこがれ</td><td>名</td><td>向往、憧憬</td></tr>
+        <tr><td class="jp">思いを寄せる <span class="star">★</span></td><td class="jp">おもをよせる</td><td>组</td><td>爱慕、垂青（＝语法六条目）</td></tr>
+        <tr><td class="jp">心を引く</td><td class="jp">こころをひく</td><td>组</td><td>吸引（心）</td></tr>
+        <tr><td class="jp">育ち</td><td class="jp">そだち</td><td>名</td><td>生长、教养</td></tr>
+        <tr><td class="jp">一途</td><td class="jp">いちず</td><td>名・形动</td><td>一心一意地、死心眼地</td></tr>
+        <tr><td class="jp">打ち明ける <span class="star">★</span></td><td class="jp">うちあける</td><td>他一</td><td>吐露、打开心扉</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>从<b>愛媛</b>老家进了东京的<b>広告代理店</b>；<b>長年</b>的<b>憧れ</b>的人——<b>思いを寄せる</b>对象；<b>一途</b>に想いを<b>打ち明ける</b>，<b>育ち</b>不同的两个人。<b>心を引く</b>＝吸引力的动作。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组5 · 纠葛与破局（応用文）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">奔放</td><td class="jp">ほんぽう</td><td>名・形动</td><td>奔放的</td></tr>
+        <tr><td class="jp">振り回す <span class="star">★</span></td><td class="jp">ふりまわす</td><td>他五</td><td>挥舞；折腾、团团转</td></tr>
+        <tr><td class="jp">破局 <span class="star">★</span></td><td class="jp">はきょく</td><td>名</td><td>悲惨的结局（＝语法七条目「至る」的落点）</td></tr>
+        <tr><td class="jp">最終的</td><td class="jp">さいしゅうてき</td><td>形动</td><td>最终的</td></tr>
+        <tr><td class="jp">身篭る <span class="star">★</span></td><td class="jp">みごもる</td><td>自五</td><td>怀孕、怀胎</td></tr>
+        <tr><td class="jp">ストレート</td><td class="jp">ストレート</td><td>形动・名</td><td>率真的；直接的〈straight〉</td></tr>
+        <tr><td class="jp">描く</td><td class="jp">えがく</td><td>他五</td><td>描写</td></tr>
+        <tr><td class="jp">抽象的</td><td class="jp">ちゅうしょうてき</td><td>形动</td><td>抽象的</td></tr>
+        <tr><td class="jp">葛藤</td><td class="jp">かつとう</td><td>名</td><td>纠葛、纠纷</td></tr>
+        <tr><td class="jp">代表的</td><td class="jp">だいひょうてき</td><td>形动</td><td>代表性的、典型的</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>リカ的<b>奔放</b>把完治<b>振り回す</b>→<b>破局</b>；她<b>身篭る</b>了上司的孩子；这部剧<b>描く</b>了<b>抽象的</b>恋爱<b>葛藤</b>，是<b>代表的</b>青春ドラマ——<b>最終的</b>完治娶里美（<b>ストレート</b>的完治vs奔放のリカ）。</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组6 · 深夜与生活（会話一・二）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">わしづかみ</td><td class="jp">わしづかみ</td><td>名</td><td>大把抓、一把抓住</td></tr>
+        <tr><td class="jp">ホール</td><td class="jp">ホール</td><td>名</td><td>大楼、大厅〈hall〉</td></tr>
+        <tr><td class="jp">移る <span class="star">★</span></td><td class="jp">うつる</td><td>自五</td><td>移动；（时间）推移（⚠与「映る」同音）</td></tr>
+        <tr><td class="jp">寝坊</td><td class="jp">ねぼう</td><td>名・形动・自サ</td><td>睡懒觉</td></tr>
+        <tr><td class="jp">目覚まし</td><td class="jp">めざまし</td><td>名</td><td>闹钟</td></tr>
+        <tr><td class="jp">パジャマ</td><td class="jp">パジャマ</td><td>名</td><td>睡衣〈pajamas〉</td></tr>
+        <tr><td class="jp">毛布</td><td class="jp">もうふ</td><td>名</td><td>毯子</td></tr>
+        <tr><td class="jp">包まる <span class="star">★</span></td><td class="jp">つつまる</td><td>自五</td><td>包裹着（教材振假名印作「くる」，疑排印异常，标准读つつまる）</td></tr>
+        <tr><td class="jp">ずっち</td><td class="jp">ずっち</td><td>俗语</td><td>狡猾的（教材俗语条，照录）</td></tr>
+        <tr><td class="jp">悔しい</td><td class="jp">くやしい</td><td>形</td><td>悔恨的、窝心的</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>会话一深夜——<b>夜中の十二時を回って</b>、<b>ホール</b>北の広場から家へ<b>移る</b>；不想<b>寝坊</b>所以<b>目覚まし</b>定好；回家<b>パジャマ</b>换上、<b>毛布</b>に<b>包まる</b>；<b>わしづかみ</b>抓住的不舍，变成<b>悔しい</b>。（「ずっち」为教材俗语条，记「狡猾」义即可。）</div>
+  </div>
+
+  <div class="card grp">
+    <h3>组7 · 生日之夜（会話二・誕生日）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">キス</td><td class="jp">キス</td><td>名・自サ</td><td>接吻〈kiss〉</td></tr>
+        <tr><td class="jp">キャンドル</td><td class="jp">キャンドル</td><td>名</td><td>蜡烛、烛光〈candle〉</td></tr>
+        <tr><td class="jp">バースデーケーキ</td><td class="jp">バースデーケーキ</td><td>名</td><td>生日蛋糕〈birthday cake〉</td></tr>
+        <tr><td class="jp">灯す <span class="star">★</span></td><td class="jp">ともす</td><td>他五</td><td>点亮、点燃</td></tr>
+        <tr><td class="jp">ろうそく（蝋燭） <span class="star">★</span></td><td class="jp">ろうそく</td><td>名</td><td>蜡烛</td></tr>
+        <tr><td class="jp">初恋</td><td class="jp">はつこい</td><td>名</td><td>初恋</td></tr>
+        <tr><td class="jp">一目惚れ <span class="star">★</span></td><td class="jp">ひとめぼれ</td><td>名</td><td>一见钟情</td></tr>
+        <tr><td class="jp">事件</td><td class="jp">じけん</td><td>名</td><td>事件</td></tr>
+        <tr><td class="jp">吹き消す <span class="star">★</span></td><td class="jp">ふきけす</td><td>他五</td><td>吹灭、吹掉</td></tr>
+        <tr><td class="jp">シャンパン</td><td class="jp">シャンパン</td><td>名</td><td>香槟〈champagne〉</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>生日夜——<b>バースデーケーキ</b>上<b>灯す</b>二十四本<b>蝋燭</b>·<b>キャンドル</b>；<b>吹き消す</b>许愿；<b>シャンパン</b>干杯；<b>一目惚れ</b>的<b>初恋</b>、一个<b>キス</b>、一场<b>事件</b>——青春事件簿。</div>
+  </div>
+  <div class="hook">📌 人名专名（永尾完治／赤名リカ／三上健一／関口里美／和賀夏樹 等）一律<b>教材照录</b>；若与你所知原作角色名有出入，考试以课本为准。</div>
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×10</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+
+  <div class="gcard">
+    <h3>一、あたり（辺り）</h3>
+    <div class="kouke">🎯 <b>名词「附近」·接尾「前后左右」</b>——处所后面加あたり＝这一带；数量·时间后面加あたり＝大概</div>
+    <div class="ex jp">① この<b>あたり</b>は静かな住宅街です。<span class="zh">（这一带是安静的住宅区。→名词）</span></div>
+    <div class="ex jp">② 桜は来週<b>あたり</b>は満開でしょう。<span class="zh">（樱花大概下周前后满开。→接尾·大致范围）</span></div>
+    <div class="ex jp">③ 合格者は10人から20人<b>あたり</b>でしょう。<span class="zh">（合格者大概10到20人左右。）</span></div>
+    <div class="warn">⚠ 本文原句：「<b>あたり</b>を見回しましたが、暗くて何も見えません」「<b>まん中あたり</b>に、空いている席が二つ…」——两种用法同页出现，对比记。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、何とも言えない</h3>
+    <div class="kouke">🎯 <b>无法形容、说不清</b>——修饰「気持ち」最典型</div>
+    <div class="ex jp">① なつかしい国の景色が映った時は、<b>何とも言えない</b>気持ちになった。<span class="zh">（祖国景色映上银幕时，心情难以形容。→本文原句）</span></div>
+    <div class="ex jp">② 賞をもらった時、彼<b>はなんとも言えない</b>気持ちになった。<span class="zh">（获奖时的心情真是难以形容。）</span></div>
+    <div class="ex jp">③ 上海と北京とどっちがいいか、<b>なんとも言えない</b>。<span class="zh">（上海北京哪个好，我说不上来。）</span></div>
+    <div class="warn">⚠ 汉字表记「何とも言えない／なんとも言えない」并存，考试写假名最稳。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、筋（すじ）</h3>
+    <div class="kouke">🎯 <b>剧情·底子·途径</b>——筋がいい（有底子）／筋が通る（讲得通）／筋が違う（大错特错）</div>
+    <div class="ex jp">① だいたいこの映画の<b>筋</b>が分かりました。<span class="zh">（大概剧情看懂了。→本文原句·剧情义）</span></div>
+    <div class="ex jp">② 彼女の書道は<b>筋がいい</b>。<span class="zh">（她的书法很有底子。→素质义）</span></div>
+    <div class="ex jp">③ わたしを責めるのはまったく<b>筋が違う</b>。<span class="zh">（责怪我可就大错特错了。→慣用）</span></div>
+    <div class="ex jp">④ あの話は確かな<b>筋</b>から聞いたのだ。<span class="zh">（那消息是从可靠途径听来的。→途径义）</span></div>
+    <div class="warn">⚠ 「茶碗に筋が入っている」＝碗上有筋纹——本义「条状物」，三个引申义都从它来。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、…からには</h3>
+    <div class="kouke">🎯 <b>既然…就…</b>——后接决心·判断·义务；名词用「であるからには」</div>
+    <div class="ex jp">① 日本に来た<b>からには</b>、早く日本の人と同じように楽しみながら、映画を見たり聞いたりすることができるようになりたいと思います。<span class="zh">（既然来了日本，就早日像日本人一样享受电影。→本文结尾句）</span></div>
+    <div class="ex jp">② 中国に来た<b>からには</b>、中国の習慣にしたがいます。<span class="zh">（既然来到中国，就遵循中国习惯。）</span></div>
+    <div class="ex jp">③ 田中さんが鈴木さんのことをあんなにいやがる<b>からには</b>、同じグループに入れないほうがいいと思う。<span class="zh">（既然田中那么讨厌铃木，还是别放同一组的好。）</span></div>
+    <div class="warn">⚠ 后句不能是单纯客观叙述——必须带「决心/义务/建议/愿望」（〜たい・〜なければならない・〜ほうがいい）。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、副詞「いかにも」</h3>
+    <div class="kouke">🎯 <b>的确就是…、真是…</b>——与「らしい／そうだ」呼应，强调「活像那回事」</div>
+    <div class="ex jp">① <b>いかにも</b>日本らしいストーリーでしたね。<span class="zh">（真是非常日本化的故事啊。→会話原句）</span></div>
+    <div class="ex jp">② <b>いかにも</b>あなたらしい書き方だ。<span class="zh">（很是你的写法。）</span></div>
+    <div class="ex jp">③ <b>いかにも</b>おいしいそうに食べている。<span class="zh">（他吃得一副很好吃的样子。→「そうに」呼应）</span></div>
+    <div class="warn">⚠ いかにも＝说话人认定「就是」；なんとなく＝「有点」——语感强弱不同。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、動詞「寄せる」</h3>
+    <div class="kouke">🎯 <b>挪近→寄托</b>——思いを寄せる（爱慕）／期待を寄せる／身を寄せる（暂寄）</div>
+    <div class="ex jp">① カンチは関口里美にずっと思いを<b>寄せて</b>いる。<span class="zh">（完治一直爱慕着关口里美。→応用文原句）</span></div>
+    <div class="ex jp">② 浜辺には波がひっきりなしに<b>寄せて</b>は返した。<span class="zh">（海浪不停地涌来又退去。→本义·挪近）</span></div>
+    <div class="ex jp">③ 災害で家を失った一家は仕方なくしばらく親戚の家に身を<b>寄せた</b>。<span class="zh">（受灾的一家只好暂寄亲戚家。→身を寄せる）</span></div>
+    <div class="warn">⚠ 「思いを寄せる」的对象用<b>に</b>；「～に同情を寄せる／期待を寄せる」同构。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、…に至る</h3>
+    <div class="kouke">🎯 <b>最终达到…（渐变）</b>——书面语·演讲体，日常会话基本不用</div>
+    <div class="ex jp">① その会社は成長を続け、全国に100店舗持つ<b>に至った</b>。<span class="zh">（公司持续发展，最终在全国拥有100家店。）</span></div>
+    <div class="ex jp">② 戦後、日本経済は景気の変動を繰り返しながら今日<b>に至った</b>。<span class="zh">（战后日本经济在景气波动中延续至今日。）</span></div>
+    <div class="ex jp">③ カンチとリカの恋愛は<b>破局に至る</b>。<span class="zh">（完治与リカ的恋爱走到了破局。→応用文情节）</span></div>
+    <div class="warn">⚠ 前项＝渐变过程（〜ながら続け…）、后项＝最终状态；口语会话说「〜までになる」。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、動詞「回る」</h3>
+    <div class="kouke">🎯 <b>旋转·越过·轮转</b>——惯用三兄弟：手が回らない／気が回る／目が回る</div>
+    <div class="ex jp">① すでに夜中の十二時を<b>回って</b>いる。<span class="zh">（已经转过午夜十二点。→応用文·时间越过）</span></div>
+    <div class="ex jp">② 地球は太陽のまわりを<b>回って</b>いる。<span class="zh">（地球绕着太阳转。→本义）</span></div>
+    <div class="ex jp">③ 掃除当番が<b>回ってきた</b>。<span class="zh">（轮到我值日了。→轮转）</span></div>
+    <div class="ex jp">④ 細部の点検までは<b>手が回らない</b>。<span class="zh">（细节检查顾不过来。）</span></div>
+    <div class="ex jp">⑤ 休んだ人が多くて<b>目が回る</b>ほど忙しかった。<span class="zh">（请假的多，忙得团团转。）</span></div>
+    <div class="warn">⚠ 「時間が回っている」＝时间过了；「回っている」标题教材印作动词「回る」（自动词），他动词是「回す」。</div>
+    <div class="src">出处：応用文・会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、…を前にする</h3>
+    <div class="kouke">🎯 <b>面对…之际</b>——を前に／を前にして＋動詞；前项＝时间·情景名词</div>
+    <div class="ex jp">① バースデーケーキを<b>前にする</b>リカとカンチ。<span class="zh">（面对着生日蛋糕的リカ和完治。→応用文原句）</span></div>
+    <div class="ex jp">② お盆を<b>前にし</b>、日本列島では里帰りの大移動が始まった。<span class="zh">（盂兰盆节临近，返乡大潮开始。）</span></div>
+    <div class="ex jp">③ 残念なことに、そのスキーヤーは優勝を<b>前にしながら</b>、骨折で不出戦になった。<span class="zh">（遗憾的是，滑雪选手夺冠在即却骨折出不了场。）</span></div>
+    <div class="warn">⚠ 区别于空间「目の前にする」——本句型强调「时间节点当前」，常带「即将发生」的张力。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十、…はさておき</h3>
+    <div class="kouke">🎯 <b>暂且不管…、先不提…</b>——さておく的连用形；≈は別にして／はそのままにしておいて</div>
+    <div class="ex jp">① まあ、それは<b>さておき</b>。<span class="zh">（啊，那个暂且不论。→応用文原句）</span></div>
+    <div class="ex jp">② 冗談は<b>さておき</b>、本題に入ろう。<span class="zh">（不说笑话了，进入正题吧。）</span></div>
+    <div class="ex jp">③ 彼女のことなど<b>さておいて</b>、君自身はいつどうするつもりなんだ。<span class="zh">（先不管她，你自己打算怎么办？）</span></div>
+    <div class="warn">⚠ 「さておき」中间不插其他成分；口语也说「〜は措いとして」。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<!-- ⑤ 易混点对决 -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="versus">
+    <div class="vs">
+      <h4>① 映る vs 移る（同音うつる）</h4>
+      <div class="a jp"><b>映る</b>：银幕·照片上「映出」——スクリーンに景色が<b>映る</b></div>
+      <div class="b jp"><b>移る</b>：位置·时间「移动·推移」——席を<b>移る</b>／夜が<b>移る</b></div>
+      <div class="tip">💡 记：「映る」有阳光·影像（日＋央）；「移る」是禾苗生长般的移动。</div>
+    </div>
+    <div class="vs">
+      <h4>② からには vs から</h4>
+      <div class="a jp"><b>からには</b>：既然…就…（后接决心·义务·愿望）——日本に来た<b>からには</b>〜たい</div>
+      <div class="b jp"><b>から</b>：客观原因——雨だから、行かない</div>
+      <div class="tip">💡 后句想表「意志」→からには；只陈述事实→から。</div>
+    </div>
+    <div class="vs">
+      <h4>③ 打ち明ける vs 打ち解ける</h4>
+      <div class="a jp"><b>打ち明ける</b>：吐露秘密·心事（秘密を打ち明ける）</div>
+      <div class="b jp"><b>打ち解ける</b>：变得亲密·无话不谈（打ち解けた関係）</div>
+      <div class="tip">💡 明＝把心事「说明白」；解＝隔阂「化解」。</div>
+    </div>
+    <div class="vs">
+      <h4>④ 見回す vs 見渡す</h4>
+      <div class="a jp"><b>見回す</b>：环视四周（近处·轮流看）——暗い客席を<b>見回す</b></div>
+      <div class="b jp"><b>見渡す</b>：放眼远望（远处·全景）——海岸を<b>見渡す</b></div>
+      <div class="tip">💡 回＝在原地转着看；渡＝视线「渡过」到远处。</div>
+    </div>
+    <div class="vs">
+      <h4>⑤ 手・気・眼＋回る</h4>
+      <div class="a jp"><b>手が回らない</b>＝顾不过来（人手·时间不足）／<b>気が回る</b>＝周到、细心</div>
+      <div class="b jp"><b>目が回る</b>＝忙得团团转／头晕</div>
+      <div class="tip">💡 手（行动）回らない＝照顾不到；気（心）回る＝想得周到；目（眼）回る＝转得头晕。</div>
+    </div>
+    <div class="vs">
+      <h4>⑥ はさておき vs は別にして</h4>
+      <div class="a jp"><b>はさておき</b>：暂且搁下不谈（稍后可能回到话题）——冗談は<b>さておき</b></div>
+      <div class="b jp"><b>は別にして</b>：另当别论（彻底排除在外）——金は<b>別にして</b></div>
+      <div class="tip">💡 さておき＝「先放一边」；別にして＝「不在此列」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 機能用語 -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「不満」</h2><span class="note">表达不满·吐槽的使用公式（李・王 会話）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">李</div><div class="jp">今回はまた負けた。<b>いやだね</b>。<span style="color:var(--ink3);font-size:12.5px">（这次又输了。真不爽。）</span></div></div>
+    <div class="line"><div class="who">王</div><div class="jp">ほんとうに<b>いやになっちゃう</b>。<span style="color:var(--ink3);font-size:12.5px">（真的会很不爽／很窝火。）</span></div></div>
+    <div class="line"><div class="who">李</div><div class="jp">みんなとても<b>不満そうだった</b>。<span style="color:var(--ink3);font-size:12.5px">（大家看起来都很不满。）</span></div></div>
+    <div class="line"><div class="who">王</div><div class="jp"><b>冗談じゃないよ</b>。おれたちはこれほど<b>苦労したのに</b>。<b>馬鹿馬鹿しい</b>。<span style="color:var(--ink3);font-size:12.5px">（开什么玩笑。我们这么辛苦，结果却这样。荒唐透顶。）</span></div></div>
+    <div class="line"><div class="who">李</div><div class="jp">ほんとうに<b>馬鹿にしている</b>！<span style="color:var(--ink3);font-size:12.5px">（真是小看人／糊弄人！）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 表达不痛快＝「いやだ／いやになっちゃう」 ② 观察他人情绪＝「〜そうだった」（不満そう） ③ 反驳荒唐结果＝「冗談じゃないよ＋これほど苦労したのに＋馬鹿馬鹿しい」 ④ 指责对方＝「ほんとうに馬鹿にしている！」</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 38 题</h2><span class="note">先想后点答案 ｜ A单词快答20 · B语法填空13 · C辨析判断5</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+  <details><summary>1. 見付かる</summary><div class="ans"><span class="a">みつかる</span>（自五）被发现、找到</div></details>
+  <details><summary>2. 腰掛ける</summary><div class="ans"><span class="a">こしかける</span>（自一）坐下</div></details>
+  <details><summary>3. 男優</summary><div class="ans"><span class="a">だんゆう</span>（名）男演员</div></details>
+  <details><summary>4. 父親</summary><div class="ans"><span class="a">ちちおや</span>（名）父亲</div></details>
+  <details><summary>5. 織り成す</summary><div class="ans"><span class="a">おりなす</span>（他五）织成、交织成</div></details>
+  <details><summary>6. 身篭る</summary><div class="ans"><span class="a">みごもる</span>（自五）怀孕、怀胎</div></details>
+  <details><summary>7. 振り回す</summary><div class="ans"><span class="a">ふりまわす</span>（他五）挥舞；折腾</div></details>
+  <details><summary>8. 破局</summary><div class="ans"><span class="a">はきょく</span>（名）悲惨的结局</div></details>
+  <details><summary>9. 憧れ</summary><div class="ans"><span class="a">あこがれ</span>（名）向往、憧憬</div></details>
+  <details><summary>10. 長年</summary><div class="ans"><span class="a">ながねん</span>（名）多年、长年</div></details>
+  <details><summary>11. 一目惚れ</summary><div class="ans"><span class="a">ひとめぼれ</span>（名）一见钟情</div></details>
+  <details><summary>12. 吹き消す</summary><div class="ans"><span class="a">ふきけす</span>（他五）吹灭、吹掉</div></details>
+  <details><summary>13. ろうそく（蝋燭）</summary><div class="ans"><span class="a">ろうそく</span>（名）蜡烛</div></details>
+  <details><summary>14. 包まる</summary><div class="ans"><span class="a">つつまる</span>（自五）包裹着（教材振假名印作「くる」，疑排印异常）</div></details>
+  <details><summary>15. 悔しい</summary><div class="ans"><span class="a">くやしい</span>（形）悔恨的、窝心的</div></details>
+  <details><summary>16. 灯す</summary><div class="ans"><span class="a">ともす</span>（他五）点亮、点燃</div></details>
+  <details><summary>17. 和賀夏樹</summary><div class="ans"><span class="a">わか なつき</span>（专）人名（教材照录）</div></details>
+  <details><summary>18. 三上健一</summary><div class="ans"><span class="a">みかみ けんいち</span>（专）人名</div></details>
+  <details><summary>19. 愛媛</summary><div class="ans"><span class="a">えひめ</span>（专）爱媛（地名）</div></details>
+  <details><summary>20. 育ち</summary><div class="ans"><span class="a">そだち</span>（名）生长、教养</div></details>
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>1. この（　）は静かな住宅街です。</summary><div class="ans"><span class="a">あたり</span>（名词·附近）</div></details>
+  <details><summary>2. 桜は来週（　）は満開でしょう。</summary><div class="ans"><span class="a">あたり</span>（接尾·前后）</div></details>
+  <details><summary>3. なつかしい国の景色が映った時は、（　）気持ちになった。</summary><div class="ans"><span class="a">何とも言えない</span>（难以形容）</div></details>
+  <details><summary>4. だいたいこの映画の（　）が分かりました。</summary><div class="ans"><span class="a">筋</span>（剧情）</div></details>
+  <details><summary>5. わたしを責めるのはまったく（　）が違う。</summary><div class="ans"><span class="a">筋</span>（慣用·大错特错）</div></details>
+  <details><summary>6. 日本に来た（　）、早く享受できるようになりたい。</summary><div class="ans"><span class="a">からには</span>（既然…就…）</div></details>
+  <details><summary>7. （　）に日本らしいストーリーでしたね。</summary><div class="ans"><span class="a">いかにも</span>（的确就是…）</div></details>
+  <details><summary>8. カンチは里美にずっと思いを（　）ている。</summary><div class="ans"><span class="a">寄せて</span>（思いを寄せる·爱慕）</div></details>
+  <details><summary>9. 一家は仕方なく親戚の家に身を（　）た。</summary><div class="ans"><span class="a">寄せ</span>（身を寄せる·暂寄）</div></details>
+  <details><summary>10. その会社は成長を続け、100店舗持つ（　）至った。</summary><div class="ans"><span class="a">に</span>（…に至る·最终达到）</div></details>
+  <details><summary>11. すでに夜中の十二時を（　）っている。</summary><div class="ans"><span class="a">回って</span>（回る·时间越过）</div></details>
+  <details><summary>12. バースデーケーキを（　）して、リカとカンチ。</summary><div class="ans"><span class="a">前に</span>（…を前にして·面对）</div></details>
+  <details><summary>13. 冗談は（　）おき、本題に入ろう。</summary><div class="ans"><span class="a">さて</span>（…はさておき·暂且不论）</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>1. 填空：スクリーンに故国の景色が（映る／移る）た。／ 席を少し（映る／移る）てもらえませんか。</summary><div class="ans">① <span class="a">映る</span>（影像映出）② <span class="a">移る</span>（位置移动）——同音うつる，靠汉字区分。</div></details>
+  <details><summary>2. 填空：心中の秘密を（打ち明ける／打ち解ける）た。／ 初対面なのにすでに（打ち明ける／打ち解ける）た。</summary><div class="ans">① <span class="a">打ち明ける</span>（吐露秘密）② <span class="a">打ち解けた</span>（变得亲密）。</div></details>
+  <details><summary>3. 「日本に来たからには、早く〜したい」为什么用からには不用から？</summary><div class="ans">因为后句是<b>愿望·意志</b>（〜たい）。からには后接决心·义务·愿望；から只陈述客观原因。</div></details>
+  <details><summary>4. 判断：「持つに至った」能不能用在日常会话里？</summary><div class="ans">不能。<b>至る</b>语体偏硬，多用于演讲·文章；日常会话会说「〜までになる」。</div></details>
+  <details><summary>5. 连线：手が回らない／気が回る／目が回る —— 顾不过来／周到／忙得团团转</summary><div class="ans">手が回らない＝<span class="a">顾不过来</span>；気が回る＝<span class="a">周到、细心</span>；目が回る＝<span class="a">忙得团团转</span>。</div></details>
+</section>
+
+<footer>
+  来源：nihon_L3.pdf · 第17課「映画」（物理页 P245–258）｜ V1 学习版 · 2026-12-14 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon17_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；人名专名教材照录；个别振假名存疑处已在词条内标 ★/(疑)。
+</footer>
+
+</div>
+</body>
+</html>
