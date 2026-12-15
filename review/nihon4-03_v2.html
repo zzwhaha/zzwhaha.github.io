@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4册 第3課 日本人とユーモア · V2 闲暇练 (到我脑海里)</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.rules{counter-reset:r}
+.rules .rule{display:flex;gap:12px;margin-bottom:10px;font-size:14.5px}
+.rules .rule::before{counter-increment:r;content:counter(r);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+/* ===== 节奏表 ===== */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px}
+.pbar{flex:1;height:10px;background:var(--washi2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),#5a9e6d);transition:width .3s}
+.reset{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 10px;font-size:12px;color:var(--ink3);cursor:pointer}
+.day{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day label{flex:1;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dtag{flex:0 0 auto;background:var(--ai);color:#f0ead8;border-radius:6px;padding:1px 9px;font-weight:700;font-size:13.5px}
+.ddate{flex:0 0 auto;color:var(--ai);background:var(--ai-soft);border-radius:5px;padding:0 7px;font-size:11.5px;font-weight:700}
+.dtime{flex:0 0 auto;color:var(--kin);font-size:12.5px;font-weight:700}
+.dtask{flex:1 1 100%;font-size:14px}
+.dsub{flex:1 1 100%;font-size:12.5px;color:var(--ink3)}
+.day.done{opacity:.55}
+.day.done .dtask{text-decoration:line-through}
+.day.done .dtag{background:var(--ok)}
+/* ===== 微任务卡 ===== */
+.micros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--kin-bright);border-radius:8px;padding:12px 14px;font-size:14px}
+.mcard b{color:var(--ai-deep)}
+.mcard .scene{font-size:12.5px;color:var(--kin);font-weight:700}
+/* ===== 召回批 ===== */
+.batch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.batch h3{font-size:16px;color:var(--ai-deep);margin-bottom:8px}
+.wrow{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:7px 4px}
+.wrow:last-child{border-bottom:none}
+.rev{position:absolute;opacity:0;pointer-events:none}
+.wrow label{flex:1;cursor:pointer;display:block}
+.wq{font-weight:600;font-size:14.5px}
+.wq .st{color:var(--shu);font-style:normal;font-size:12px}
+.wa{display:none;margin-left:10px;color:var(--ink2);font-size:13px}
+.rev:checked + label .wa{display:inline}
+.rev:checked + label .wq{color:var(--ai)}
+.mk{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;padding:2px 9px;font-size:13px;color:var(--ink3)}
+.mk:hover{border-color:var(--shu);color:var(--shu)}
+.mk.on{background:var(--shu-soft);color:var(--shu);border-color:var(--shu)}
+/* ===== 语法卡 ===== */
+.gk{position:relative;margin-bottom:10px}
+.gk .flip{position:absolute;opacity:0;pointer-events:none}
+.gk label{display:block;background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:12px 46px 12px 16px;cursor:pointer}
+.gk .gno{display:inline-block;background:var(--momo);color:#fff;border-radius:6px;padding:0 9px;font-size:13px;margin-right:8px}
+.gk .front{font-size:14.5px}
+.gk .front em{color:var(--ink3);font-size:12px;font-style:normal;margin-left:8px}
+.gk .back{display:none;font-size:14px;border-top:1px dashed var(--momo-line);margin-top:8px;padding-top:8px}
+.gk .back b{color:var(--momo)}
+.flip:checked + label .front{display:none}
+.flip:checked + label .back{display:block}
+.flip:checked + label{background:#fdf3f7;border-color:var(--momo)}
+.gk .mk{position:absolute;top:10px;right:10px}
+/* ===== 串诵 ===== */
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+/* ===== 自测 ===== */
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+.daytag{display:inline-block;background:var(--kin-soft);color:var(--kin);border-radius:5px;padding:0 8px;font-size:12px;font-weight:700;margin-right:8px}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+/* ===== 错题本 ===== */
+.mist-empty{color:var(--ink3);font-size:14px;padding:8px 2px}
+.mist-list{display:flex;flex-wrap:wrap;gap:8px}
+.mist-chip{background:var(--shu-soft);border:1px solid var(--shu);color:var(--shu);border-radius:999px;padding:3px 6px 3px 12px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.mist-chip button{border:none;background:transparent;color:var(--shu);cursor:pointer;font-size:15px;line-height:1;padding:0 4px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .card,.batch{padding:12px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+  .gk label{padding:10px 40px 10px 12px}
+  .micros{grid-template-columns:1fr}
+  .wq{font-size:13.5px}
+  .wa{display:none;margin:4px 0 0 0;flex-basis:100%}
+  .rev:checked + label .wa{display:block}
+  .wrow label{display:flex;flex-wrap:wrap}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第4册 第3課 日本人とユーモア</span> · V2 闲暇练 (到我脑海里)</h1>
+    <div class="sub">记忆工程版 · 召回优先 ＋ 间隔重复 ＋ 碎片微任务 ｜ 学习请用 <a href="./nihon4-03.html" style="color:#f0d78a">V1 学习版 →</a></div>
+    <div class="chips">
+      <span class="chip">📅 7天节奏表</span>
+      <span class="chip">🔁 单词召回批 6×79</span>
+      <span class="chip">🃏 语法11卡 翻面</span>
+      <span class="chip">🔗 全链串诵</span>
+      <span class="chip">✅ 分散自测 40 题</span>
+      <span class="chip">📌 错题本（自动保存）</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#howto">怎么用</a>
+  <a href="#schedule">节奏表</a>
+  <a href="#micro">微任务</a>
+  <a href="#recall">单词召回</a>
+  <a href="#gcards">语法卡</a>
+  <a href="#chain">串诵</a>
+  <a href="#quiz">自测</a>
+  <a href="#mistakes">错题本</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- 怎么用 -->
+<section id="howto">
+  <div class="sec-h"><h2>🧭 怎么用（30 秒学会）</h2></div>
+  <div class="card rules">
+    <div class="rule"><div><b>V1 学习版＝教材，V2 闲暇练＝健身。</b>先按 D0 在 <a href="./nihon4-03.html">V1 学习版</a>通读一遍（20 分钟），之后每天回到这里做 2–10 分钟的召回练习。</div></div>
+    <div class="rule"><div><b>召回优先：</b>每个词/每张卡先自己答（遮住答案回想），再点一下核对。<b>先想后看</b>——想不出来的才是你真正要记的。</div></div>
+    <div class="rule"><div><b>标错闭环：</b>答不出的点行尾 <b>☆</b> 收进错题本（自动保存在本机）；每次练习开头先复习上次 ✗；考前只看错题本＋串诵句，10 分钟瘦身。</div></div>
+  </div>
+</section>
+
+<!-- 节奏表 -->
+<section id="schedule">
+  <div class="sec-h"><h2>📅 7 天节奏表</h2><span class="note">点卡片打勾＝完成（自动保存）｜本课考试日期待定——确认后注入真实日期（同 L16–18 机制）</span></div>
+  <div class="progress">
+    <span id="ptext">0 / 11 天</span>
+    <div class="pbar"><i id="pfill"></i></div>
+    <button class="reset" id="rstdays">重置</button>
+  </div>
+  <div class="day" id="day-d0"><input type="checkbox" class="dc" id="d0"><label for="d0"><span class="dtag">D0</span><span class="ddate">启动日</span><span class="dtime">20 min · 整块时间</span><span class="dtask">初学：通读 V1 学习版「一页速览→串联句→单词主题组→语法11卡」</span><span class="dsub">只求看懂不求记住，难词标 ★</span></label></div>
+  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">启动+1</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1（本文①·ボケ与ツッコミ 11 词）＋语法卡 1–3（がち／勘違い／が期待される）</span><span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
+  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">启动+2</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测＋召回批 2（本文②·落语结构与表演 16 词）＋语法卡 4–6（ところから／を問わず／に包まれる）</span><span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d3"><input type="checkbox" class="dc" id="d3"><label for="d3"><span class="dtag">D3</span><span class="ddate">启动+3</span><span class="dtime">5 min · 碎片</span><span class="dtask">自测 A 卷「单词快答 20 题」＋召回批 3（本文②·历史渊源与寄席观感 15 词）</span><span class="dsub">先想后点答案</span></label></div>
+  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">启动+4</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 4（本文③尾·寄席与同类艺 16 词）＋语法卡 7–9（わけですだから／ても…ても／もしかすると）</span><span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">启动+5</span><span class="dtime">5 min · 碎片</span><span class="dtask">自测 B 卷「语法填空」＋召回批 5（会話·落语家的日常 14 词）</span><span class="dsub">先想后点答案</span></label></div>
+  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">启动+6</span><span class="dtime">5 min · 通勤</span><span class="dtask">全链串诵：串联句默想＋11 句输出自测＋召回批 6（応用文·まんじゅう恶作剧 7 词）</span><span class="dsub">说不出的点 ☆ 翻卡核对</span></label></div>
+  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">启动+7</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋错题本全部重测＋6 批召回快速过</span><span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
+  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">启动+15</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本＋记忆串联句快速过</span><span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
+  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">启动+30</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本＋全链串诵</span><span class="dsub">维护节点</span></label></div>
+  <div class="day" id="day-dex"><input type="checkbox" class="dc" id="dex"><label for="dex"><span class="dtag" style="background:var(--shu)">考前</span><span class="ddate">考试前一天</span><span class="dtime">10 min · 临考包</span><span class="dtask">记忆串联句过一遍＋错题本清零确认</span><span class="dsub">不再新学任何东西</span></label></div>
+</section>
+
+<!-- 微任务 -->
+<section id="micro">
+  <div class="sec-h"><h2>⏱ 碎片微任务卡</h2><span class="note">按生活场景配餐，单次门槛 2 分钟</span></div>
+  <div class="micros">
+    <div class="mcard"><div class="scene">🚉 排队 / 等电梯 / 地铁 · 2 min</div><b>5 词快问快答</b>：从当日批次抽 5 词，遮答案自答</div>
+    <div class="mcard"><div class="scene">🍚 三餐前后 · 5 min</div><b>1 张语法卡</b>：看正面→口头答→翻面核对</div>
+    <div class="mcard"><div class="scene">🚌 通勤（不带书）· 5 min</div><b>脑内串诵</b>：串联句默想＋任取 3 个句型各造 1 句</div>
+    <div class="mcard"><div class="scene">🛏 睡前 · 3 min</div><b>过电影</b>：今天 ✗ 的词脑中各过一遍＋想 1 个教材例句</div>
+    <div class="mcard"><div class="scene">📅 周末整块 · 10 min</div><b>分散自测</b>：按节奏表做当周题目（A/B/C 卷）</div>
+  </div>
+</section>
+
+<!-- 单词召回 -->
+<section id="recall">
+  <div class="sec-h"><h2>🔁 单词召回批</h2><span class="note">6 批 × 79 条 ｜ 点词翻出音义 ｜ ☆＝收进错题本</span></div>
+  <div class="hook">💡 <b>召回优先：</b>先看词头说出读音＋释义，再点。想不起来的点 ☆——它们才是你复习的重点。★＝易错读音提示。声调从略（OCR 不可靠，以课本为准）。</div>
+    <div class="batch"><h3>批 1 · 本文①：ボケ与ツッコミ（漫才）（P33）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w101"><label for="w101"><span class="wq jp">1. 一般的</span><span class="wa jp">いっぱんてき ｜ 名・ナ形 ｜ 一般的</span></label><button class="mk" data-id="w101" data-label="一般的">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w102"><label for="w102"><span class="wq jp">2. ボケ <i class="st">★</i></span><span class="wa">名 ｜（漫才）装傻逗趣、引人发笑的「哏」角色（教材释义：捧哏儿·出洋相的配角）</span></label><button class="mk" data-id="w102" data-label="ボケ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w103"><label for="w103"><span class="wq jp">3. 周囲</span><span class="wa jp">しゅうい ｜ 名 ｜ 周围，身旁</span></label><button class="mk" data-id="w103" data-label="周囲">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w104"><label for="w104"><span class="wq jp">4. 間が抜ける <i class="st">★</i></span><span class="wa jp">まがぬける ｜ 惯 ｜ 傻里傻气的，愣头愣脑（易错読「ぬける」）</span></label><button class="mk" data-id="w104" data-label="間が抜ける">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w105"><label for="w105"><span class="wq jp">5. 言動</span><span class="wa jp">げんどう ｜ 名 ｜ 言行，言语行动</span></label><button class="mk" data-id="w105" data-label="言動">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w106"><label for="w106"><span class="wq jp">6. わざと</span><span class="wa">副 ｜ 故意（假名头名）</span></label><button class="mk" data-id="w106" data-label="わざと">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w107"><label for="w107"><span class="wq jp">7. 指摘</span><span class="wa jp">してき ｜ 名・他サ ｜ 指出，指摘</span></label><button class="mk" data-id="w107" data-label="指摘">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w108"><label for="w108"><span class="wq jp">8. 引き出す <i class="st">★</i></span><span class="wa jp">ひきだす ｜ 他五 ｜ 引出，拉出→（引申）引出（笑点）</span></label><button class="mk" data-id="w108" data-label="引き出す">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w109"><label for="w109"><span class="wq jp">9. 突込み</span><span class="wa jp">つっこみ ｜ 名 ｜（漫才）怼回去，捧哏式吐槽（头名汉字「突込み」；本文用片假名「ツッコミ」——教材两形并存）</span></label><button class="mk" data-id="w109" data-label="突込み">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w110"><label for="w110"><span class="wq jp">10. 期待</span><span class="wa jp">きたい ｜ 名・サ変 ｜ 期待</span></label><button class="mk" data-id="w110" data-label="期待">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w111"><label for="w111"><span class="wq jp">11. 芸</span><span class="wa jp">げい ｜ 名 ｜ 艺术，技艺，演技</span></label><button class="mk" data-id="w111" data-label="芸">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 2 · 本文②：落语的结构与表演（P34）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w201"><label for="w201"><span class="wq jp">1. 起承転結 <i class="st">★</i></span><span class="wa jp">きしょうてんけつ ｜ 名 ｜（诗歌等）起承转合；顺序，次序</span></label><button class="mk" data-id="w201" data-label="起承転結">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w202"><label for="w202"><span class="wq jp">2. 組み立て</span><span class="wa jp">くみたて ｜ 名 ｜ 构造；（文章）结构</span></label><button class="mk" data-id="w202" data-label="組み立て">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w203"><label for="w203"><span class="wq jp">3. 結末</span><span class="wa jp">けつまつ ｜ 名 ｜ 结尾，结局</span></label><button class="mk" data-id="w203" data-label="結末">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w204"><label for="w204"><span class="wq jp">4. 落ちが付く</span><span class="wa jp">おちがつく ｜ 组 ｜（落语）有笑点收场，有包袱</span></label><button class="mk" data-id="w204" data-label="落ちが付く">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w205"><label for="w205"><span class="wq jp">5. 笑い話</span><span class="wa jp">わらいばなし ｜ 名 ｜ 笑话</span></label><button class="mk" data-id="w205" data-label="笑い話">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w206"><label for="w206"><span class="wq jp">6. 落語</span><span class="wa jp">らくご ｜ 名 ｜ 落语（日本传统曲艺）</span></label><button class="mk" data-id="w206" data-label="落語">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w207"><label for="w207"><span class="wq jp">7. 語る <i class="st">★</i></span><span class="wa jp">かたる ｜ 他五 ｜ 讲述，谈吐（易错読「かたる」）</span></label><button class="mk" data-id="w207" data-label="語る">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w208"><label for="w208"><span class="wq jp">8. 落語家</span><span class="wa jp">らくごか ｜ 名 ｜ 落语演员</span></label><button class="mk" data-id="w208" data-label="落語家">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w209"><label for="w209"><span class="wq jp">9. 手振り</span><span class="wa jp">てふり ｜ 名 ｜ 手势（手部动作）</span></label><button class="mk" data-id="w209" data-label="手振り">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w210"><label for="w210"><span class="wq jp">10. 身振り</span><span class="wa jp">みぶり ｜ 名 ｜ 身段（身体动作）</span></label><button class="mk" data-id="w210" data-label="身振り">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w211"><label for="w211"><span class="wq jp">11. 演じ分ける <i class="st">★</i></span><span class="wa jp">えんじわける ｜ 他五 ｜ 扮演多个角色，分饰（本文第2段印假名「演じわけます」——框头名汉字、本文假名，教材自身不一）</span></label><button class="mk" data-id="w211" data-label="演じ分ける">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w212"><label for="w212"><span class="wq jp">12. 落ち</span><span class="wa jp">おち ｜ 名 ｜（落语的）笑点，包袱「オチ」</span></label><button class="mk" data-id="w212" data-label="落ち">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w213"><label for="w213"><span class="wq jp">13. 結末が付く</span><span class="wa jp">けつまつがつく ｜ 组 ｜ 有结局，有了结</span></label><button class="mk" data-id="w213" data-label="結末が付く">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w214"><label for="w214"><span class="wq jp">14. 扇子</span><span class="wa jp">せんす ｜ 名 ｜ 折扇</span></label><button class="mk" data-id="w214" data-label="扇子">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w215"><label for="w215"><span class="wq jp">15. 手ぬぐい</span><span class="wa jp">てぬぐい ｜ 名 ｜ 手巾，毛巾</span></label><button class="mk" data-id="w215" data-label="手ぬぐい">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w216"><label for="w216"><span class="wq jp">16. 高座</span><span class="wa jp">こうざ ｜ 名 ｜（落语等的）舞台，高座</span></label><button class="mk" data-id="w216" data-label="高座">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 3 · 本文②：历史渊源与寄席观感（P34）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w301"><label for="w301"><span class="wq jp">1. 刀</span><span class="wa jp">かたな ｜ 名 ｜ 刀</span></label><button class="mk" data-id="w301" data-label="刀">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w302"><label for="w302"><span class="wq jp">2. お坊さん</span><span class="wa">名 ｜ 和尚，僧人（假名头名）</span></label><button class="mk" data-id="w302" data-label="お坊さん">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w303"><label for="w303"><span class="wq jp">3. 織田信長</span><span class="wa jp">おだのぶなが ｜ 名 ｜ 织田信长</span></label><button class="mk" data-id="w303" data-label="織田信長">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w304"><label for="w304"><span class="wq jp">4. 豊臣秀吉</span><span class="wa jp">とよとみひでよし ｜ 名 ｜ 丰臣秀吉</span></label><button class="mk" data-id="w304" data-label="豊臣秀吉">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w305"><label for="w305"><span class="wq jp">5. 戦国</span><span class="wa jp">せんごく ｜ 名 ｜ 战国</span></label><button class="mk" data-id="w305" data-label="戦国">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w306"><label for="w306"><span class="wq jp">6. 大名</span><span class="wa jp">だいみょう ｜ 名 ｜ 大名，封建领主</span></label><button class="mk" data-id="w306" data-label="大名">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w307"><label for="w307"><span class="wq jp">7. 江戸時代</span><span class="wa jp">えどじだい ｜ 名 ｜ 江户时代</span></label><button class="mk" data-id="w307" data-label="江戸時代">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w308"><label for="w308"><span class="wq jp">8. 噺家 <i class="st">★</i></span><span class="wa jp">はなしや ｜ 名 ｜ 落语演员，说书人（标准读音「はなしや」）</span></label><button class="mk" data-id="w308" data-label="噺家">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w309"><label for="w309"><span class="wq jp">9. 寄席</span><span class="wa jp">よせ ｜ 名 ｜ 寄席（传统曲艺场）</span></label><button class="mk" data-id="w309" data-label="寄席">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w310"><label for="w310"><span class="wq jp">10. なんとなく</span><span class="wa">副 ｜ 总觉得，无缘无故地（假名头名）</span></label><button class="mk" data-id="w310" data-label="なんとなく">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w311"><label for="w311"><span class="wq jp">11. 敷居が高い <i class="st">★</i></span><span class="wa jp">しきいがたかい ｜ 惯 ｜ 门槛高，（不好意思）不敢登门</span></label><button class="mk" data-id="w311" data-label="敷居が高い">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w312"><label for="w312"><span class="wq jp">12. 行きづらい</span><span class="wa jp">いきづらい ｜ 形 ｜ 难以去，不好意思去</span></label><button class="mk" data-id="w312" data-label="行きづらい">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w313"><label for="w313"><span class="wq jp">13. 老若男女</span><span class="wa jp">ろうにゃくだんじょ ｜ 名 ｜ 男女老少</span></label><button class="mk" data-id="w313" data-label="老若男女">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w314"><label for="w314"><span class="wq jp">14. 問う <i class="st">★</i></span><span class="wa jp">とう ｜ 他五 ｜ 问；（加否定）不成为问题（易错読「とう」）</span></label><button class="mk" data-id="w314" data-label="問う">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w315"><label for="w315"><span class="wq jp">15. 立ち見</span><span class="wa jp">たちみ ｜ 名 ｜ 站席，站着看</span></label><button class="mk" data-id="w315" data-label="立ち見">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 4 · 本文③尾：寄席与同类艺（P35）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w401"><label for="w401"><span class="wq jp">1. 講談</span><span class="wa jp">こうだん ｜ 名 ｜ 讲谈（传统说唱艺术）</span></label><button class="mk" data-id="w401" data-label="講談">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w402"><label for="w402"><span class="wq jp">2. 漫談</span><span class="wa jp">まんだん ｜ 名 ｜ 漫谈（单口滑稽表演）</span></label><button class="mk" data-id="w402" data-label="漫談">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w403"><label for="w403"><span class="wq jp">3. 音曲 <i class="st">★</i></span><span class="wa jp">おんぎょく ｜ 名 ｜ 歌曲音乐，民乐</span></label><button class="mk" data-id="w403" data-label="音曲">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w404"><label for="w404"><span class="wq jp">4. 手品 <i class="st">★</i></span><span class="wa jp">てじな ｜ 名 ｜ 魔术，戏法</span></label><button class="mk" data-id="w404" data-label="手品">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w405"><label for="w405"><span class="wq jp">5. 曲芸</span><span class="wa jp">きょくげい ｜ 名 ｜ 杂技，技巧表演</span></label><button class="mk" data-id="w405" data-label="曲芸">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w406"><label for="w406"><span class="wq jp">6. バラエティー</span><span class="wa">名 ｜ 多样化节目（本文③尾印「バラエティー」，长音あり）</span></label><button class="mk" data-id="w406" data-label="バラエティー">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w407"><label for="w407"><span class="wq jp">7. 富む</span><span class="wa jp">とむ ｜ 自五 ｜ 富于，富む</span></label><button class="mk" data-id="w407" data-label="富む">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w408"><label for="w408"><span class="wq jp">8. プログラム</span><span class="wa">名・他サ ｜ 节目，程序</span></label><button class="mk" data-id="w408" data-label="プログラム">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w409"><label for="w409"><span class="wq jp">9. 座布団 <i class="st">★</i></span><span class="wa jp">ざぶとん ｜ 名 ｜ 坐垫</span></label><button class="mk" data-id="w409" data-label="座布団">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w410"><label for="w410"><span class="wq jp">10. 自然と（に）</span><span class="wa jp">しぜん ｜ 副 ｜ 自然地（头名自带「に」）</span></label><button class="mk" data-id="w410" data-label="自然と（に）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w411"><label for="w411"><span class="wq jp">11. 上半身</span><span class="wa jp">じょうはんしん ｜ 名 ｜ 上半身</span></label><button class="mk" data-id="w411" data-label="上半身">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w412"><label for="w412"><span class="wq jp">12. セット</span><span class="wa">名 ｜（舞台）布景</span></label><button class="mk" data-id="w412" data-label="セット">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w413"><label for="w413"><span class="wq jp">13. 浪曲</span><span class="wa jp">ろうきょく ｜ 名 ｜ 浪曲（传统说唱艺术）</span></label><button class="mk" data-id="w413" data-label="浪曲">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w414"><label for="w414"><span class="wq jp">14. ジャンル</span><span class="wa">名 ｜ 类型，体裁</span></label><button class="mk" data-id="w414" data-label="ジャンル">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w415"><label for="w415"><span class="wq jp">15. シンプル</span><span class="wa">形动 ｜ 简单</span></label><button class="mk" data-id="w415" data-label="シンプル">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w416"><label for="w416"><span class="wq jp">16. 大道具</span><span class="wa jp">だいどうぐ ｜ 名 ｜ 大道具（舞台陈设）</span></label><button class="mk" data-id="w416" data-label="大道具">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 5 · 会話：落语家的日常（P35–36）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w501"><label for="w501"><span class="wq jp">1. 相手役</span><span class="wa jp">あいやく ｜ 名 ｜ 对手角色，搭档</span></label><button class="mk" data-id="w501" data-label="相手役">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w502"><label for="w502"><span class="wq jp">2. 正座</span><span class="wa jp">せいざ ｜ 名・サ変 ｜ 正座（跪坐）</span></label><button class="mk" data-id="w502" data-label="正座">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w503"><label for="w503"><span class="wq jp">3. ゴロゴロ（と／する）</span><span class="wa">副 ｜ 滚动（状态/声音）（假名头名）</span></label><button class="mk" data-id="w503" data-label="ゴロゴロ（と／する）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w504"><label for="w504"><span class="wq jp">4. 転がる</span><span class="wa jp">ころがる ｜ 自五 ｜ 滚动，打滚</span></label><button class="mk" data-id="w504" data-label="転がる">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w505"><label for="w505"><span class="wq jp">5. 日記帳</span><span class="wa jp">にっきちょう ｜ 名 ｜ 日记本</span></label><button class="mk" data-id="w505" data-label="日記帳">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w506"><label for="w506"><span class="wq jp">6. 自体</span><span class="wa jp">じたい ｜ 名 ｜ 自身，本身</span></label><button class="mk" data-id="w506" data-label="自体">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w507"><label for="w507"><span class="wq jp">7. 稽古 <i class="st">★</i></span><span class="wa jp">けいこ ｜ サ変 ｜ 练习，排练（会話印假名「けいこ」，框头名印汉字「稽古」——照录）</span></label><button class="mk" data-id="w507" data-label="稽古">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w508"><label for="w508"><span class="wq jp">8. おっしょうさん <i class="st">★</i></span><span class="wa">名 ｜（尊称）老师，师傅（＝「お師匠さま」的音变，尊敬口吻；促音＋长音う）</span></label><button class="mk" data-id="w508" data-label="おっしょうさん">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w509"><label for="w509"><span class="wq jp">9. 盗む</span><span class="wa jp">ぬすむ ｜ 他五 ｜ 偷盗（教材释「偷盗；偷闲」）</span></label><button class="mk" data-id="w509" data-label="盗む">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w510"><label for="w510"><span class="wq jp">10. 小耳に挟む <i class="st">★</i></span><span class="wa jp">こみみにはさむ ｜ 惯 ｜ 偶尔听到，风闻</span></label><button class="mk" data-id="w510" data-label="小耳に挟む">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w511"><label for="w511"><span class="wq jp">11. 師匠</span><span class="wa jp">ししょう ｜ 名 ｜ 师傅</span></label><button class="mk" data-id="w511" data-label="師匠">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w512"><label for="w512"><span class="wq jp">12. タイプ</span><span class="wa">名 ｜ 型，类型</span></label><button class="mk" data-id="w512" data-label="タイプ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w513"><label for="w513"><span class="wq jp">13. ぶつぶつ（と）</span><span class="wa">副 ｜ 嘟嘟囔囔，抱怨（假名头名）</span></label><button class="mk" data-id="w513" data-label="ぶつぶつ（と）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w514"><label for="w514"><span class="wq jp">14. つぶやく</span><span class="wa">他五 ｜ 低声自语，嘟囔（假名头名）</span></label><button class="mk" data-id="w514" data-label="つぶやく">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 6 · 応用文：まんじゅう恶作剧（P37–38）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w601"><label for="w601"><span class="wq jp">1. 蛇</span><span class="wa jp">へび ｜ 名 ｜ 蛇</span></label><button class="mk" data-id="w601" data-label="蛇">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w602"><label for="w602"><span class="wq jp">2. 鰻 <i class="st">★</i></span><span class="wa jp">うなぎ ｜ 名 ｜ 鳗鱼</span></label><button class="mk" data-id="w602" data-label="鰻">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w603"><label for="w603"><span class="wq jp">3. 蛙 <i class="st">★</i></span><span class="wa jp">かえる／かわず ｜ 名 ｜ 青蛙（两读并存，教材振假名印「かえる」）</span></label><button class="mk" data-id="w603" data-label="蛙">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w604"><label for="w604"><span class="wq jp">4. 蟻</span><span class="wa jp">あり ｜ 名 ｜ 蚂蚁</span></label><button class="mk" data-id="w604" data-label="蟻">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w605"><label for="w605"><span class="wq jp">5. 饅頭 <i class="st">★</i></span><span class="wa jp">まんじゅう ｜ 名 ｜ 包子（日式带馅蒸制点心）——教材释义即「包子」，非麻薯/もち</span></label><button class="mk" data-id="w605" data-label="饅頭">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w606"><label for="w606"><span class="wq jp">6. 餡子</span><span class="wa jp">あんこ ｜ 名 ｜ 豆馅</span></label><button class="mk" data-id="w606" data-label="餡子">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w607"><label for="w607"><span class="wq jp">7. 戸</span><span class="wa jp">と ｜ 名 ｜（玄关）大门；拉门；百叶窗</span></label><button class="mk" data-id="w607" data-label="戸">☆</button></div>
+  </div>
+</section>
+
+<!-- 语法卡 -->
+<section id="gcards">
+  <div class="sec-h"><h2>🃏 语法 11 卡（翻面式）</h2><span class="note">看正面口头答 → 点卡翻面对答案 ｜ ☆＝收进错题本</span></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g1"><label for="g1"><div class="front jp"><span class="gno">卡1</span>接尾词「がち」接什么？两类语义分别是什么？<em>点击翻面</em></div><div class="back jp"><b>名词／動詞ます形</b>之后。名＋がち＝<b>容易出现…情况</b>（病気がち）；動詞＋がち＝<b>常常不知不觉做某事</b>（常配 つい·うっかり·てしまう）。<b>多用于消极场合</b>；修饰名词「がちの／がちな」均可。本文：見られ<b>がち</b>です。</div></label><button class="mk" data-id="g1" data-label="语法卡1">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g2"><label for="g2"><div class="front jp"><span class="gno">卡2</span>「勘違い」的词性和意思？<em>点击翻面</em></div><div class="back jp"><b>名词・サ变动词</b>＝<b>弄错·错以为</b>。「〜と勘違いする」「勘違いしている」。本文：失敗や<b>勘違い</b>によるボケもありますが。</div></label><button class="mk" data-id="g2" data-label="语法卡2">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g3"><label for="g3"><div class="front jp"><span class="gno">卡3</span>「…が期待される」表示什么？<em>点击翻面</em></div><div class="back jp"><b>期待着…的发生·寄希望于…</b>（被动形式，书面色彩）。例：新しい治療法として<b>期待されている</b>。本文：笑ったりできることが<b>期待されます</b>。</div></label><button class="mk" data-id="g3" data-label="语法卡3">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g4"><label for="g4"><div class="front jp"><span class="gno">卡4</span>「ところから」表示什么？常用于什么场合？变体？<em>点击翻面</em></div><div class="back jp">前句＝<b>判断依据·理由</b>，后句＝<b>据此做出的推测</b>——常用于<b>讲述名字的由来</b>。变体：「…ころをみると」「…ところからみて」。本文：結末がつく<b>ところから</b>「落語」と呼ばれます。</div></label><button class="mk" data-id="g4" data-label="语法卡4">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g5"><label for="g5"><div class="front jp"><span class="gno">卡5</span>「…を問わず」接什么词？表示什么？<em>点击翻面</em></div><div class="back jp"><b>不把…当作问题·不限</b>。接年龄·职业·性别·曜日·世代·经验·身分·季节等，或<b>相反意义词</b>（有無·男女·公私·昼夜·大小·内外·成否·是非）；也「…すると…しないとを問わず」。本文：老若男女<b>を問わず</b>。</div></label><button class="mk" data-id="g5" data-label="语法卡5">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g6"><label for="g6"><div class="front jp"><span class="gno">卡6</span>「…に包まれる」表示什么？<em>点击翻面</em></div><div class="back jp"><b>被…包围·笼罩</b>（看不见里面的东西）。霧·愛·火に包まれる。本文：会場はいつも笑いに<b>包まれています</b>。</div></label><button class="mk" data-id="g6" data-label="语法卡6">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g7"><label for="g7"><div class="front jp"><span class="gno">卡7</span>「わけだから」表示什么？<em>点击翻面</em></div><div class="back jp">前句＝<b>确定的事实</b>，以此为依据的结论<b>理应如此</b>（＝因这样的缘由，所以…）。本文（语法框）：二人の人物を演じ分ける<b>わけですだから</b>、…（会話本文作「わけですから」）。</div></label><button class="mk" data-id="g7" data-label="语法卡7">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g8"><label for="g8"><div class="front jp"><span class="gno">卡8</span>「…ても…ても」表示什么？<em>点击翻面</em></div><div class="back jp">举出<b>两个以上的情况</b>，表示<b>无论哪种结果都一样</b>。寝ても覚めても／煮ても焼いても食えない。本文：昨日の日記帳を<b>見ても</b>、おとついの日記帳を<b>見ても</b>、「一日寝ていた」とか。</div></label><button class="mk" data-id="g8" data-label="语法卡8">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g9"><label for="g9"><div class="front jp"><span class="gno">卡9</span>「もしかすると」的变体？常和什么呼应？<em>点击翻面</em></div><div class="back jp">变体「<b>もしかしたら</b>」「<b>もしかして</b>」。常和「<b>かもしれない</b>」呼应（或许·可能）；也可和「か」「じゃないか」呼应（对自己的判断不太有自信）。本文：ぶつぶつ言っている人は、<b>もしかすると</b>、落語家の方かもしれないですね。</div></label><button class="mk" data-id="g9" data-label="语法卡9">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g10"><label for="g10"><div class="front jp"><span class="gno">卡10</span>终助词「ぞ」是谁用语？表示什么？<em>点击翻面</em></div><div class="back jp"><b>男子用语</b>。接句末，表示<b>强烈的断言或叮嘱</b>。早くしないと遅れるぞ／やったぞ／だれか来たぞ。応用文：いい考えがある<b>ぞ</b>！／気分がよくなった<b>ぞ</b>。</div></label><button class="mk" data-id="g10" data-label="语法卡10">☆</button></div>
+
+  <div class="gk"><input type="checkbox" class="flip" id="g11"><label for="g11"><div class="front jp"><span class="gno">卡11</span>「…てやる」的两种用法？<em>点击翻面</em></div><div class="back jp">①<b>为对方做…</b>（随意口吻，长辈对晚辈）；②<b>生气时做让对方不开心的事</b>（「让你瞧瞧」）。やめてやる／見返してやる。応用文：今日は善助が困ることをして<b>やろう</b>と思いました。</div></label><button class="mk" data-id="g11" data-label="语法卡11">☆</button></div>
+</section>
+
+<!-- 串诵 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 全链串诵（D6 任务）</h2><span class="note">第一步默想串联句 → 第二步 11 句输出自测（中→日）</span></div>
+  <div class="bigchain jp">
+    日本人<b>往往</b>（一·がち）被认为过于严肃，其实是热爱笑声的国民——有人<b>装傻</b>（ボケ），就有人<b>吐槽</b>把笑点引出，失败和<b>误会</b>（二·勘違い）也会产生ボケ；起承転結的故事最后能让人「なるほど」感心、「アハハ」大笑，这是<b>被期待的</b>（三·が期待される）；最后有叫「オチ」的结局，<b>由此</b>（四·ところから）得名落语；寄席<b>不限男女老少</b>（五·を問わず），全场总是<b>被笑声包围</b>（六·に包まれる）；落语家一人<b>分饰多角</b>，<b>正因为这样</b>（七·わけですだから）它是最简单的形式；<b>无论看</b>（八·ても…ても）昨天的日记本<b>还是看</b>前天的日记本，都是「睡了一整天」；电车里嘟嘟囔囔的人<b>说不定</b>（九·もしかすると）就是落语家；「好主意<b>啊</b>！（十·ぞ）」——大家心想<b>不如整整</b>（十一·てやる）善助——把包子摆到他床边，结果他全吃光了，最后说「恐い的是热茶！」
+  </div>
+  <h3 class="sub-h">11 句输出自测（看中文说出日文句型，说不出的点 ☆ 旁的词翻面核对）</h3>
+  <div class="batch">
+    <div class="wrow"><input type="checkbox" class="rev" id="c1"><label for="c1"><span class="wq">1. 一般认为日本人过于严肃，其实是热爱笑声的国民（がち）</span><span class="wa jp">→ 一般的に、日本人はまじめすぎると見られ<b>がち</b>ですが、実は笑いが大好きな国民なのです</span></label><button class="mk" data-id="c1" data-label="串诵1">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c2"><label for="c2"><span class="wq">2. 也有因失败或误会而产生的装傻（勘違い）</span><span class="wa jp">→ 失敗や<b>勘違い</b>によるボケもありますが</span></label><button class="mk" data-id="c2" data-label="串诵2">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c3"><label for="c3"><span class="wq">3. 能让人「原来如此」地感心、「哈」地笑出来，是被期待的（が期待される）</span><span class="wa jp">→ 「なるほど」と感心したり、「アハハ」と笑ったりできることが<b>期待されます</b></span></label><button class="mk" data-id="c3" data-label="串诵3">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c4"><label for="c4"><span class="wq">4. 因为最后有叫「オチ」（落ち）的结局，才叫「落语」（ところから）</span><span class="wa jp">→ 最後に「オチ」（落ち）と呼ばれる結末がつく<b>ところから</b>「落語」と呼ばれます</span></label><button class="mk" data-id="c4" data-label="串诵4">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c5"><label for="c5"><span class="wq">5. 寄席不限男女老少，聚集了许多客人（を問わず）</span><span class="wa jp">→ 寄席には<b>老若男女を問わず</b>、大勢のお客様が集まり</span></label><button class="mk" data-id="c5" data-label="串诵5">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c6"><label for="c6"><span class="wq">6. 会场总是被笑声包围（に包まれる）</span><span class="wa jp">→ 会場はいつも笑いに<b>包まれています</b></span></label><button class="mk" data-id="c6" data-label="串诵6">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c7"><label for="c7"><span class="wq">7. 正因为是一人分饰两个、多个角色（わけですだから）</span><span class="wa jp">→ 二人の人物、複数の人物を演じ分ける<b>わけですだから</b>、…</span></label><button class="mk" data-id="c7" data-label="串诵7">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c8"><label for="c8"><span class="wq">8. 看昨天的日记本也好、看前天的日记本也好，都是「睡了一整天」之类（ても…ても）</span><span class="wa jp">→ 昨日の日記帳を<b>見ても</b>、おとついの日記帳を<b>見ても</b>、「一日寝ていた」とか</span></label><button class="mk" data-id="c8" data-label="串诵8">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c9"><label for="c9"><span class="wq">9. 电车里嘟嘟囔囔的人，说不定就是落语家（もしかすると）</span><span class="wa jp">→ 電車の中で、ぶつぶつ言っている人は、<b>もしかすると</b>、落語家の方かもしれないですね</span></label><button class="mk" data-id="c9" data-label="串诵9">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c10"><label for="c10"><span class="wq">10. 好主意啊！（ぞ）</span><span class="wa jp">→ いい考えがある<b>ぞ</b>！</span></label><button class="mk" data-id="c10" data-label="串诵10">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c11"><label for="c11"><span class="wq">11. 今天我想整整善助，做点让他为难的事（てやる）</span><span class="wa jp">→ 今日は善助が困ることをして<b>やろう</b>と思いました</span></label><button class="mk" data-id="c11" data-label="串诵11">☆</button></div>
+  </div>
+</section>
+
+<!-- 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 分散自测</h2><span class="note">按节奏表拆天做：D3→A卷 ｜ D5→B卷 ｜ D7→C卷＋错题重测</span></div>
+
+  <h3 class="sub-h"><span class="daytag">D3</span>A 卷 · 单词快答（20 题：看词说音义）</h3>
+    <details><summary>1. 間が抜ける</summary><div class="ans"><span class="a">まがぬける</span>（惯）傻里傻气的，愣头愣脑</div></details>
+<details><summary>2. 語る</summary><div class="ans"><span class="a">かたる</span>（他五）讲述，谈吐</div></details>
+<details><summary>3. 突込み</summary><div class="ans"><span class="a">つっこみ</span>（名）（漫才）怼回去，捧哏式吐槽</div></details>
+<details><summary>4. 噺家</summary><div class="ans"><span class="a">はなしや</span>（名）落语演员，说书人</div></details>
+<details><summary>5. 問う</summary><div class="ans"><span class="a">とう</span>（他五）问；（加否定）不成为问题</div></details>
+<details><summary>6. おっしょうさん</summary><div class="ans"><span class="a">（尊称）老师，师傅</span>（名）＝「お師匠さま」的音变，尊敬口吻</div></details>
+<details><summary>7. 音曲</summary><div class="ans"><span class="a">おんぎょく</span>（名）歌曲音乐，民乐</div></details>
+<details><summary>8. 手品</summary><div class="ans"><span class="a">てじな</span>（名）魔术，戏法</div></details>
+<details><summary>9. 座布団</summary><div class="ans"><span class="a">ざぶとん</span>（名）坐垫</div></details>
+<details><summary>10. 鰻</summary><div class="ans"><span class="a">うなぎ</span>（名）鳗鱼</div></details>
+<details><summary>11. 蛙</summary><div class="ans"><span class="a">かえる／かわず</span>（名）青蛙（两读并存）</div></details>
+<details><summary>12. 饅頭</summary><div class="ans"><span class="a">まんじゅう</span>（名）包子（日式带馅蒸制点心）——非麻薯/もち</div></details>
+<details><summary>13. 餡子</summary><div class="ans"><span class="a">あんこ</span>（名）豆馅</div></details>
+<details><summary>14. 敷居が高い</summary><div class="ans"><span class="a">しきいがたかい</span>（惯）门槛高，（不好意思）不敢登门</div></details>
+<details><summary>15. 落ちが付く</summary><div class="ans"><span class="a">おちがつく</span>（组）（落语）有笑点收场，有包袱</div></details>
+<details><summary>16. 結末が付く</summary><div class="ans"><span class="a">けつまつがつく</span>（组）有结局，有了结</div></details>
+<details><summary>17. 演じ分ける</summary><div class="ans"><span class="a">えんじわける</span>（他五）扮演多个角色，分饰</div></details>
+<details><summary>18. 小耳に挟む</summary><div class="ans"><span class="a">こみみにはさむ</span>（惯）偶尔听到，风闻</div></details>
+<details><summary>19. 老若男女</summary><div class="ans"><span class="a">ろうにゃくだんじょ</span>（名）男女老少</div></details>
+<details><summary>20. 立ち見</summary><div class="ans"><span class="a">たちみ</span>（名）站席，站着看</div></details>
+
+  <h3 class="sub-h"><span class="daytag">D5</span>B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>彼女は子供の時から病気（　）でした。</summary><div class="ans"><span class="a">がち</span>（名＋がち＝容易出现…情况；病気がち＝经常生病）</div></details>
+  <details><summary>わたしは物忘れを（　）になりました。</summary><div class="ans"><span class="a">しがち</span>（動詞ます形＋がち＝常常不知不觉做某事）</div></details>
+  <details><summary>君はわたしをだれかと（　）している。</summary><div class="ans"><span class="a">勘違い</span>（名词・サ変＝弄错·错以为）</div></details>
+  <details><summary>生活の質改善効果が高い治療法として（　）されている。</summary><div class="ans"><span class="a">期待</span>（…が期待される＝寄希望于…）</div></details>
+  <details><summary>地面が湿っている（　）、昨夜は雨が降ったらしいと考えた。</summary><div class="ans"><span class="a">ところから</span>（前句＝判断依据，后句＝推测）</div></details>
+  <details><summary>古今東西（　）、親が子を思う情に変わりはしない。</summary><div class="ans"><span class="a">を問わず</span>（不限·不把…当作问题）</div></details>
+  <details><summary>あたりが深い霧に（　）まれていて視野がきかない。</summary><div class="ans"><span class="a">包</span>（…に包まれる＝被…包围）</div></details>
+  <details><summary>産地直送な（　）だから、ものが新鮮だし、値段も安い。</summary><div class="ans"><span class="a">わけ</span>（わけだから＝因这样的缘由，所以…）</div></details>
+  <details><summary>寝（　）覚めてもそのことで頭がいっぱいだ。</summary><div class="ans"><span class="a">ても</span>（…ても…ても＝无论哪种结果都一样）</div></details>
+  <details><summary>（　）すると会えるかもしれないと思ってここで待っていたのだ。</summary><div class="ans"><span class="a">もしか</span>（もしかすると＝说不定·或许；与かもしれない呼应）</div></details>
+  <details><summary>もう時間だ。早くしないと、学校に遅れる（　）。</summary><div class="ans"><span class="a">ぞ</span>（終助词＝强烈断言或叮嘱；男子用语）</div></details>
+  <details><summary>こんな給料の安い仕事、いつでもやめて（　）。</summary><div class="ans"><span class="a">やる</span>（…てやる②＝生气时做让对方不开心的事）</div></details>
+  <details><summary>きれいになって、私を振ったあの人を見返して（　）！</summary><div class="ans"><span class="a">やる</span>（…てやる②＝「让你瞧瞧」）</div></details>
+
+  <h3 class="sub-h"><span class="daytag">D7</span>C 卷 · 辨析判断</h3>
+  <details><summary>「がち」和「つい」差别在哪？</summary><div class="ans">がち＝<b>倾向·状态</b>（容易…，常…），多描述人的特点或消极倾向；つい＝<b>一瞬间不经意</b>（不由得…），单次动作。</div></details>
+  <details><summary>「がち」修饰名词时「がちの」和「がちな」哪个对？</summary><div class="ans"><b>均可</b>（教材注明：修饰名词时可以是「がちの」也可以是「がちな」）。</div></details>
+  <details><summary>「ところから」常用于什么场合？变体有哪些？</summary><div class="ans">常用于<b>讲述名字的由来</b>·判断依据；前句＝理由，后句＝推测。变体：「…ころをみると」「…ところからみて」。</div></details>
+  <details><summary>「を問わず」能接哪些词？</summary><div class="ans">年龄·职业·性别·曜日·世代·经验·身分·季节等；或<b>相反意义词</b>（有無·男女·公私·昼夜·大小·内外·成否·是非）；也「…すると…しないとを問わず」。</div></details>
+  <details><summary>「に包まれる」表示什么？和「に囲まれる」有何不同？</summary><div class="ans">に包まれる＝<b>被…包围·笼罩</b>（看不见里面的东西，抽象具体均可：霧·愛·笑いに包まれる）；に囲まれる＝<b>被…环绕</b>（看得见，四周有物）。</div></details>
+  <details><summary>「もしかすると」常和什么呼应？两种呼应分别什么语气？</summary><div class="ans">①＋「<b>かもしれない</b>」＝或许·可能（客观可能性）；②＋「か」「じゃないか」＝对自己的判断<b>不太有自信</b>。</div></details>
+  <details><summary>「…てやる」的两种用法？本文哪句是哪种？</summary><div class="ans">①<b>为对方做…</b>（随意口吻）；②<b>生气时做让对方不开心的事</b>（「让你瞧瞧」）。本文「善助が困ることをしてやろう」＝②（恶作剧语气）。</div></details>
+</section>
+
+<!-- 错题本 -->
+<section id="mistakes">
+  <div class="sec-h"><h2>📌 错题本</h2><span class="note">召回/翻卡时点 ☆ 收进来 ｜ 自动保存在本机浏览器 ｜ 考前只看这里</span></div>
+  <div class="card">
+    <div id="mistbox" class="mist-list"></div>
+    <div id="mistempty" class="mist-empty">还没有错题 —— 召回时点行尾 ☆ 把答不出的收进来。</div>
+    <div style="margin-top:10px"><button class="reset" id="rstmist">清空错题本</button></div>
+  </div>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第3課「日本人とユーモア」（物理页 p046–p060／印刷33–47）｜ V2 记忆工程版 · 2026-12-15 ｜ 学习材料请用 <a href="./nihon4-03.html">V1 学习版</a>，本页是练习层<br>
+  间隔重复节点：D0→D1→D2→D4→D7→D15→D30；召回优先（先想后看）；错题闭环（☆→错题本→考前清零）。声调从略（OCR 不可靠，以课本为准）。本课考试日期待定——节奏表为相对版，确认后注入真实日期。
+</footer>
+
+<script>
+(function(){
+  var MKEY='l403v2_mist_v1', DKEY='l403v2_days_v1';
+  function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  /* ---- 错题本 ---- */
+  var mist=load(MKEY,[]);
+  var mistbox=document.getElementById('mistbox');
+  var mistempty=document.getElementById('mistempty');
+  function renderMist(){
+    mistbox.innerHTML='';
+    mistempty.style.display=mist.length?'none':'block';
+    mist.forEach(function(m){
+      var c=document.createElement('span'); c.className='mist-chip';
+      c.appendChild(document.createTextNode(m.label));
+      var b=document.createElement('button'); b.textContent='×'; b.title='移除';
+      b.addEventListener('click',function(){
+        mist=mist.filter(function(x){return x.id!==m.id;});
+        save(MKEY,mist);
+        var btn=document.querySelector('.mk[data-id="'+m.id+'"]');
+        if(btn){btn.classList.remove('on');btn.textContent='☆';}
+        renderMist();
+      });
+      c.appendChild(b); mistbox.appendChild(c);
+    });
+    document.querySelectorAll('.mk').forEach(function(btn){
+      var on=mist.some(function(x){return x.id===btn.dataset.id;});
+      btn.classList.toggle('on',on); btn.textContent=on?'★':'☆';
+    });
+  }
+  document.querySelectorAll('.mk').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.dataset.id, label=btn.dataset.label;
+      var i=mist.findIndex(function(x){return x.id===id;});
+      if(i>=0){ mist.splice(i,1); } else { mist.push({id:id,label:label}); }
+      save(MKEY,mist); renderMist();
+    });
+  });
+  document.getElementById('rstmist').addEventListener('click',function(){
+    if(confirm('清空错题本？')){ mist=[]; save(MKEY,mist); renderMist(); }
+  });
+  renderMist();
+
+  /* ---- 节奏表进度 ---- */
+  var days=['d0','d1','d2','d3','d4','d5','d6','d7','d15','d30','dex'];
+  var done=load(DKEY,[]);
+  function refreshDays(){
+    var n=0;
+    days.forEach(function(id){
+      var cb=document.getElementById(id); if(!cb) return;
+      cb.checked=done.indexOf(id)>=0;
+      var card=document.getElementById('day-'+id);
+      if(card) card.classList.toggle('done',cb.checked);
+      if(cb.checked) n++;
+    });
+    document.getElementById('ptext').textContent=n+' / '+days.length+' 天';
+    document.getElementById('pfill').style.width=(n/days.length*100)+'%';
+  }
+  days.forEach(function(id){
+    var cb=document.getElementById(id); if(!cb) return;
+    cb.addEventListener('change',function(){
+      var i=done.indexOf(id);
+      if(cb.checked&&i<0) done.push(id);
+      if(!cb.checked&&i>=0) done.splice(i,1);
+      save(DKEY,done); refreshDays();
+    });
+  });
+  document.getElementById('rstdays').addEventListener('click',function(){
+    if(confirm('重置节奏表进度？')){ done=[]; save(DKEY,done); refreshDays(); }
+  });
+  refreshDays();
+})();
+</script>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

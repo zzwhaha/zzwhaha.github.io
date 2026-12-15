@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3課 日本人とユーモア · 复习资料V1 学习版</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第3課 日本人とユーモア</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">新编日语（修订本）第4册 · 记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon4-03_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">📘 第4册 · 第3課</span>
+      <span class="chip">⚡ 一页速览 11 语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词主题记忆组</span>
+      <span class="chip">📝 语法详卡 ×11</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「後悔」</span>
+      <span class="chip">✅ 自测 40 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#story">🎬故事线</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    <b>本文①·漫才的诞生：</b>日本人一般被认为<b>まじめすぎると見られがち</b>，其实却是<b>笑いが大好きな国民</b>。「ボケ」＝<b>間が抜けた言動</b>（失败或故意），把ボケ<b>指摘</b>などして笑いを<b>引き出す</b>＝「ツッコミ」；ボケとツッコミ的会话做成艺，就是<b>漫才</b>。
+    <div class="hook" style="margin-top:10px">🎭 <b>本文②·落语的来龙去脉：</b>「<b>起承転結</b>」＝话的组装顺序；有好结局、听者满足＝「<b>話にオチがつく</b>」；把オチがつく笑い話升华成艺＝<b>落語</b>。一人<b>語って聞かせる</b>，仅凭<b>身振りと手振り</b>で<b>演じわけ</b>，最后附「オチ」——<b>附オチ故称落語</b>。道具：<b>扇子</b>变筝·刀·笔，<b>手ぬぐい</b>变书·信。起源：1500～1600年頃お坊さん・学者讲给<b>織田信長・豊臣秀吉</b>等<b>戦国大名</b>；江戸時代京都·江戸·大阪出现街头<b>噺家</b>；江戸末期有了<b>寄席</b>。寄席并不难进：<b>老若男女を問わず</b>大勢が集合、ときには<b>立ち見</b>も、会场总是<b>笑いに包まれています</b>。
+    <div class="hook" style="margin-top:8px">🎪 <b>本文③尾·寄席的节目单：</b>寄席能看的<b>不止落語</b>——<b>講談·漫才·漫談·音曲·手品·曲芸</b>等，是<b>バラエティーに富んだプログラム</b>。
+    <div class="hook" style="margin-top:8px">💬 <b>会話「インタビュー」（記者×31歳・若手落語家）：</b>魅力＝<b>無駄がない</b>——座布団上着物正座、只动<b>上半身</b>、要把事<b>伝えなくてはいけない</b>；没<b>セット</b>没音乐，一人右向左向<b>演じ分ける</b>，是最<b>シンプル</b>的形式。想过辞吗？——仕事少、在家<b>ゴロゴロ転がる</b>，翻开<b>日記帳</b>尽是「一日寝ていた」「おかずの種類はなんだった」，偶尔想「辞め時かなあ」；但落語是<b>自分で進んで入った職業</b>，从没讨厌过。稽古：<b>おっしょうさん</b>未必教——「<b>芸は盗むもの</b>」，师匠就是那种类型；练功<b>随处可做</b>——走路、家里<b>鏡を前に</b>、电车里<b>ぶつぶつ</b>嘟囔 →「电车里嘟嘟囔囔的，<b>もしかすると</b>落語家かもしれないね」。
+    <div class="hook" style="margin-top:8px">📝 <b>応用文「まんじゅう恐い（落語）」：</b>五个年轻男人边喝酒边聊怕什么——八郎＝长而细的（<b>蛇·鰻</b>）、角次＝<b>蛙</b>（嘴突然张大）、熊吉＝<b>象</b>（但眼睛温和）、源太＝<b>蟻</b>；善助＝<b>まんじゅう</b>（<b>あんこ</b>的甜点心）。大家将计就计买回大量まんじゅう摆在睡觉的<b>布団</b>旁——善助醒来吓一跳「こんなとこにまんじゅうが！」，却<b>一个接一个全吃掉</b>；最后爆料：「<b>熱いお茶</b>が恐い！」
+    <div class="hook" style="margin-top:8px">🙇 <b>機能用語「後悔」：</b>博物馆受付说入场只到四点——A 以为到五点：「五時までだと<b>思ったけど</b>…時間ちゃんと<b>調べてくれればよかった</b>。残念ですね。この博物館、一番見たかったのに。」
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 11 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、接尾詞「がち」</td><td>容易…·往往会…（多消极）</td><td class="jp">名＋がち／動詞連用形＋がち（病気がち·物忘れをしがち）</td></tr>
+        <tr><td class="jp">二、词语「勘違い」</td><td>误会·错以为</td><td class="jp">名·サ変（AをBと勘違いする）</td></tr>
+        <tr><td class="jp">三、…が期待される</td><td>人们期待…·有望…</td><td class="jp">動詞辞形＋が期待される（期待される的被动）</td></tr>
+        <tr><td class="jp">四、ところから</td><td>从…（推断）·据…</td><td class="jp">普通形＋ところから（后句＝推测；讲名字由来常用）</td></tr>
+        <tr><td class="jp">五、…を問わず</td><td>不论…·不限…</td><td class="jp">名＋を問わず（老若男女·有無·男女…；…すると…しないとを問わず）</td></tr>
+        <tr><td class="jp">六、…に包まれる</td><td>被…包围·充满…</td><td class="jp">名＋に包まれる（霧·火·笑い·愛）</td></tr>
+        <tr><td class="jp">七、わけですだから</td><td>正因…（所以）·所以说…</td><td class="jp">确定事实＋わけですだから（わけ＝据事实的推论）</td></tr>
+        <tr><td class="jp">八、…ても…ても</td><td>无论…还是…（结果都一样）</td><td class="jp">動詞て形＋ても、動詞て形＋ても（寝ても覚めても）</td></tr>
+        <tr><td class="jp">九、もしかすると</td><td>或许·说不定</td><td class="jp">もしかすると/したら/して＋かもしれない·か·じゃないか</td></tr>
+        <tr><td class="jp">十、終助詞「ぞ」</td><td>…啊（男子强断言·叮嘱）</td><td class="jp">普通形＋ぞ（いい考えがあるぞ）</td></tr>
+        <tr><td class="jp">十一、…てやる</td><td>为…做·给…做（也用于生气）</td><td class="jp">動詞て形＋てやる（してやろう·見返してやる）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 11 个语法（按课本编号顺序）｜想不起句型时「过一遍落語」</span></div>
+  <div class="bigchain jp">
+    日本人被认为严肃、<b>しがち（一·がち）</b>地不笑，其实爆笑——ボケ常出自<b>勘違い（二·勘違い）</b>，ツッコミ把笑意<b>引き出す</b>，观众<b>期待（三·が期待される）</b>着「なるほど」；落语<b>从最后附オチ得名（四·ところから）</b>，寄席<b>不论（五·を問わず）</b>老若男女都来，会场<b>被笑声包围（六·に包まれる）</b>；一人<b>演じ分ける</b>、<b>所以说（七·わけですだから）</b>它最简单；<b>无论（八·…ても…ても）</b>翻昨天的日记<b>还是</b>前天的日记都写着「睡了一整天」；<b>说不定（九·もしかすると）</b>电车里嘟嘟囔囔的就是落语家；「好主意<b>啊（十·ぞ）</b>！」——大家心想今天<b>要整整（十一·てやる）</b>善助一番，把馒头摆满布団，结果他全吃光！
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+    <div class="sec-h"><h2>📚 单词主题记忆组 · 79 条</h2><span class="note">8 组（含零散注 戸）｜ ★＝易错读音 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+    <div class="card grp">
+    <h3>组1 · 漫才二人转（本文①）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一般的</td><td class="jp">いっぱんてき</td><td>名・ナ形</td><td>一般</td></tr>
+        <tr><td class="jp">ボケ</td><td class="jp">—</td><td>名</td><td>（漫才）装傻逗趣、引人发笑的「哏」角色</td></tr>
+        <tr><td class="jp">周囲</td><td class="jp">しゅうい</td><td>名</td><td>周围，身旁</td></tr>
+        <tr><td class="jp">突込み</td><td class="jp">つっこみ</td><td>名</td><td>（漫才）怼回去·捧哏式吐槽（本文用片假名ツッコミ）</td></tr>
+        <tr><td class="jp">間が抜ける <span class="star">★</span></td><td class="jp">まがぬける</td><td>惯</td><td>傻里傻气的、愣头愣脑</td></tr>
+        <tr><td class="jp">言動</td><td class="jp">げんどう</td><td>名</td><td>言行、言语行动</td></tr>
+        <tr><td class="jp">わざと</td><td class="jp">—</td><td>副</td><td>故意</td></tr>
+        <tr><td class="jp">指摘</td><td class="jp">してき</td><td>名・他サ</td><td>指出、指摘</td></tr>
+        <tr><td class="jp">引き出す</td><td class="jp">ひきだす</td><td>他五</td><td>引出、拉出→（引申）引出（笑点）</td></tr>
+        <tr><td class="jp">期待</td><td class="jp">きたい</td><td>名・サ変</td><td>期待</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>一般的</b>觉得日本人严肃，其实<b>わざと</b><b>間が抜ける</b>——<b>ボケ</b>一出口，旁人<b>指摘</b>而<b>引き出す</b>笑意，那就是<b>突込み</b>；大家<b>期待</b>的<b>言動</b>，凑成漫才。</div>
+  </div>
+  <div class="card grp">
+    <h3>组2 · 落语的结构（本文②）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">起承転結 <span class="star">★</span></td><td class="jp">きしょうてんけつ</td><td>名</td><td>（诗歌等）起承转合；顺序、次序</td></tr>
+        <tr><td class="jp">組み立て</td><td class="jp">くみたて</td><td>名</td><td>构造；（文章）结构</td></tr>
+        <tr><td class="jp">結末</td><td class="jp">けつまつ</td><td>名</td><td>结尾、结局</td></tr>
+        <tr><td class="jp">落ちが付く</td><td class="jp">おちがつく</td><td>组</td><td>（落语）有笑点收场、有包袱</td></tr>
+        <tr><td class="jp">結末が付く</td><td class="jp">けつまつがつく</td><td>组</td><td>有结局、有了结</td></tr>
+        <tr><td class="jp">笑い話</td><td class="jp">わらいばなし</td><td>名</td><td>笑话</td></tr>
+        <tr><td class="jp">語る</td><td class="jp">かたる</td><td>他五</td><td>讲述、谈吐</td></tr>
+        <tr><td class="jp">落ち</td><td class="jp">おち</td><td>名</td><td>（落语的）笑点、包袱「オチ」</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>话有<b>起承転結</b>的<b>組み立て</b>，最后要有<b>結末</b>；听者满意＝<b>落ちが付く</b>·<b>結末が付く</b>；把<b>笑い話</b>好好<b>語る</b>、附上那个<b>落ち</b>，就是结构。</div>
+  </div>
+  <div class="card grp">
+    <h3>组3 · 落语的表演与道具（本文②）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">落語</td><td class="jp">らくご</td><td>名</td><td>落语（日本传统曲艺）</td></tr>
+        <tr><td class="jp">落語家</td><td class="jp">らくごか</td><td>名</td><td>落语演员</td></tr>
+        <tr><td class="jp">噺家 <span class="star">★</span></td><td class="jp">はなしや</td><td>名</td><td>落语演员、说书人</td></tr>
+        <tr><td class="jp">高座</td><td class="jp">こうざ</td><td>名</td><td>（落语等的）舞台、高座</td></tr>
+        <tr><td class="jp">扇子</td><td class="jp">せんす</td><td>名</td><td>折扇</td></tr>
+        <tr><td class="jp">手ぬぐい</td><td class="jp">てぬぐい</td><td>名</td><td>手巾、毛巾</td></tr>
+        <tr><td class="jp">刀</td><td class="jp">かたな</td><td>名</td><td>刀</td></tr>
+        <tr><td class="jp">身振り</td><td class="jp">みぶり</td><td>名</td><td>身段（身体动作）</td></tr>
+        <tr><td class="jp">手振り</td><td class="jp">てふり</td><td>名</td><td>手势（手部动作）</td></tr>
+        <tr><td class="jp">演じ分ける <span class="star">★</span></td><td class="jp">えんじわける</td><td>他五</td><td>扮演多个角色、分饰（本文印「演じわけます」）</td></tr>
+        <tr><td class="jp">芸</td><td class="jp">げい</td><td>名</td><td>艺术、技艺、演技</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>落語家</b>·<b>噺家</b>登上<b>高座</b>，一把<b>扇子</b>当<b>刀</b>、一条<b>手ぬぐい</b>当书，凭<b>身振り</b>·<b>手振り</b>一人<b>演じ分ける</b>——这门<b>芸</b>，就是<b>落語</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组4 · 寄席与同类艺（本文③尾＋会話）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">寄席</td><td class="jp">よせ</td><td>名</td><td>寄席（传统曲艺场）</td></tr>
+        <tr><td class="jp">講談</td><td class="jp">こうだん</td><td>名</td><td>讲谈（传统说唱艺术）</td></tr>
+        <tr><td class="jp">漫談</td><td class="jp">まんだん</td><td>名</td><td>漫谈（单口滑稽表演）</td></tr>
+        <tr><td class="jp">音曲 <span class="star">★</span></td><td class="jp">おんぎょく</td><td>名</td><td>歌曲音乐、民乐</td></tr>
+        <tr><td class="jp">浪曲</td><td class="jp">ろうきょく</td><td>名</td><td>浪曲（传统说唱艺术）</td></tr>
+        <tr><td class="jp">手品 <span class="star">★</span></td><td class="jp">てじな</td><td>名</td><td>魔术、戏法</td></tr>
+        <tr><td class="jp">曲芸</td><td class="jp">きょくげい</td><td>名</td><td>杂技、技巧表演</td></tr>
+        <tr><td class="jp">バラエティー</td><td class="jp">—</td><td>名</td><td>variety、多样化节目</td></tr>
+        <tr><td class="jp">富む</td><td class="jp">とむ</td><td>自五</td><td>富于、富含</td></tr>
+        <tr><td class="jp">プログラム</td><td class="jp">—</td><td>名・他サ</td><td>节目、程序</td></tr>
+        <tr><td class="jp">セット</td><td class="jp">—</td><td>名</td><td>（舞台）布景</td></tr>
+        <tr><td class="jp">大道具</td><td class="jp">だいどうぐ</td><td>名</td><td>大道具（舞台陈设）</td></tr>
+        <tr><td class="jp">ジャンル</td><td class="jp">—</td><td>名</td><td>类型、体裁</td></tr>
+        <tr><td class="jp">シンプル</td><td class="jp">—</td><td>形動</td><td>简单</td></tr>
+        <tr><td class="jp">座布団 <span class="star">★</span></td><td class="jp">ざぶとん</td><td>名</td><td>坐垫</td></tr>
+        <tr><td class="jp">上半身</td><td class="jp">じょうはんしん</td><td>名</td><td>上半身</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>寄席</b>里不只有落語——<b>講談·漫談·音曲·浪曲·手品·曲芸</b>一个<b>ジャンル</b>接一个，<b>バラエティーに富む</b>；不用<b>セット</b·<b>大道具</b>，一方<b>座布団</b>只动<b>上半身</b>，最<b>シンプル</b>的<b>プログラム</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组5 · 寄席观感与观众（本文②尾）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">自然と</td><td class="jp">しぜん</td><td>副</td><td>自然地（头名自带「に」）</td></tr>
+        <tr><td class="jp">なんとなく</td><td class="jp">—</td><td>副</td><td>总觉得、无缘无故地</td></tr>
+        <tr><td class="jp">敷居が高い <span class="star">★</span></td><td class="jp">しきいがたかい</td><td>惯</td><td>门槛高、（不好意思）不敢登门</td></tr>
+        <tr><td class="jp">行きづらい</td><td class="jp">いきづらい</td><td>形</td><td>难以去、不好意思去</td></tr>
+        <tr><td class="jp">老若男女 <span class="star">★</span></td><td class="jp">ろうにゃくだんじょ</td><td>名</td><td>男女老少</td></tr>
+        <tr><td class="jp">問う <span class="star">★</span></td><td class="jp">とう</td><td>他五</td><td>问；（加否定）不成为问题</td></tr>
+        <tr><td class="jp">立ち見</td><td class="jp">たちみ</td><td>名</td><td>站席、站着看</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>なんとなく</b>觉得寄席<b>敷居が高い</b>·<b>行きづらい</b>？其实<b>老若男女を問わ</b>ず都来，挤到<b>立ち見</b>也<b>自然と</b>开心——会场被笑包围。</div>
+  </div>
+  <div class="card grp">
+    <h3>组6 · 历史渊源（本文②）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">お坊さん</td><td class="jp">—</td><td>名</td><td>和尚、僧人</td></tr>
+        <tr><td class="jp">織田信長 <span class="star">★</span></td><td class="jp">おだのぶなが</td><td>名</td><td>织田信长</td></tr>
+        <tr><td class="jp">豊臣秀吉 <span class="star">★</span></td><td class="jp">とよとみひでよし</td><td>名</td><td>丰臣秀吉</td></tr>
+        <tr><td class="jp">戦国</td><td class="jp">せんごく</td><td>名</td><td>战国</td></tr>
+        <tr><td class="jp">大名</td><td class="jp">だいみょう</td><td>名</td><td>大名、封建领主</td></tr>
+        <tr><td class="jp">江戸時代</td><td class="jp">えどじだい</td><td>名</td><td>江户时代</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>1500～1600年頃，<b>お坊さん</b>·学者讲给<b>織田信長</b>·<b>豊臣秀吉</b>等<b>戦国大名</b>听；<b>江戸時代</b>街头<b>噺家</b>出现，寄席由此而生。</div>
+  </div>
+  <div class="card grp">
+    <h3>组7 · 访谈：落语家的日常（会話）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">相手役</td><td class="jp">あいやく</td><td>名</td><td>对手角色、搭档</td></tr>
+        <tr><td class="jp">正座</td><td class="jp">せいざ</td><td>名・サ変</td><td>正座（跪坐）</td></tr>
+        <tr><td class="jp">ゴロゴロ</td><td class="jp">—</td><td>副</td><td>滚动（状态/声音）</td></tr>
+        <tr><td class="jp">転がる</td><td class="jp">ころがる</td><td>自五</td><td>滚动、打滚</td></tr>
+        <tr><td class="jp">日記帳</td><td class="jp">にっきちょう</td><td>名</td><td>日记本</td></tr>
+        <tr><td class="jp">自体</td><td class="jp">じたい</td><td>名</td><td>自身、本身</td></tr>
+        <tr><td class="jp">稽古</td><td class="jp">けいこ</td><td>サ変</td><td>练习、排练（本文印假名「けいこ」）</td></tr>
+        <tr><td class="jp">おっしょうさん <span class="star">★</span></td><td class="jp">—</td><td>名</td><td>（尊称）老师、师傅（「おしょうさま」的音变）</td></tr>
+        <tr><td class="jp">師匠</td><td class="jp">ししょう</td><td>名</td><td>师傅</td></tr>
+        <tr><td class="jp">盗む</td><td class="jp">ぬすむ</td><td>他五</td><td>偷盗</td></tr>
+        <tr><td class="jp">小耳に挟む <span class="star">★</span></td><td class="jp">こみみにはさむ</td><td>惯</td><td>偶尔听到、风闻</td></tr>
+        <tr><td class="jp">タイプ</td><td class="jp">—</td><td>名</td><td>型、类型</td></tr>
+        <tr><td class="jp">ぶつぶつ</td><td class="jp">—</td><td>副</td><td>嘟嘟囔囔、抱怨</td></tr>
+        <tr><td class="jp">つぶやく</td><td class="jp">—</td><td>他五</td><td>低声自语、嘟囔</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>没有<b>相手役</b>、一人<b>正座</b>，闲得<b>ゴロゴロ転がる</b>；<b>日記帳</b>里只有「睡了一天」；<b>稽古</b>靠偷——<b>おっしょうさん</b>不教，<b>師匠</b>就是「<b>盗む</b>」派，<b>小耳に挟む</b>「芸は盗むもの」；电车里<b>ぶつぶつ</b>·<b>つぶやく</b>的<b>タイプ</b>，说不定就是落语家。</div>
+  </div>
+  <div class="card grp">
+    <h3>组8 · 馒头恶作剧＋一般（応用文）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">蛇</td><td class="jp">へび</td><td>名</td><td>蛇</td></tr>
+        <tr><td class="jp">鰻</td><td class="jp">うなぎ</td><td>名</td><td>鳗鱼</td></tr>
+        <tr><td class="jp">蛙 <span class="star">★</span></td><td class="jp">かえる／かわず</td><td>名</td><td>青蛙（两读并存，教材印かえる）</td></tr>
+        <tr><td class="jp">蟻</td><td class="jp">あり</td><td>名</td><td>蚂蚁</td></tr>
+        <tr><td class="jp">饅頭 <span class="star">★</span></td><td class="jp">まんじゅう</td><td>名</td><td>包子（日式带馅蒸制点心，教材释义即「包子」）</td></tr>
+        <tr><td class="jp">餡子</td><td class="jp">あんこ</td><td>名</td><td>豆馅</td></tr>
+        <tr><td class="jp">戸</td><td class="jp">と</td><td>名</td><td>（玄关）大门；拉门；百叶窗（p051零散注）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>怕<b>蛇</b>·<b>鰻</b>·<b>蛙</b>·<b>蟻</b>都不够看——善助怕的是<b>饅頭</b>（<b>餡子</b>的甜包子）；大家把馒头摆到<b>布団</b>旁，打开<b>戸</b>一看：全吃光了。</div>
+  </div>
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×11</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+
+  <div class="gcard">
+    <h3>一、接尾詞「がち」（本文）</h3>
+    <div class="kouke">🎯 <b>容易…·往往会…</b>——易于出现某种状态/动作，多用于消极场合｜名＋がち（病気がち）／動詞連用形＋がち；修饰名词＝がちな·がちの</div>
+    <div class="ex jp">①一般的に、日本人はまじめすぎると見られ<b>がち</b>ですが、実は笑いが大好きな国民のです。<span class="zh">（一般认为日本人过于严肃，其实是热爱笑声的国民。→本文原句）</span></div>
+    <div class="ex jp">②彼女は子供の時から病気<b>がち</b>でした。<span class="zh">（她打小就经常生病。→教材例句）</span></div>
+    <div class="ex jp">③その病気になってから、わたしは物忘れを<b>し</b>がちになりました。<span class="zh">（生了那场病后我变得健忘了。→教材例句；suru-verb 连用形「し」＋がち）</span></div>
+    <div class="warn">⚠ ①多用于<b>不好/消极</b>场合；②动词接<b>连用形</b>（する→しがち）；③常与 つい·うっかり·てしまう 呼应。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、词语「勘違い」（本文）</h3>
+    <div class="kouke">🎯 <b>误会·错以为</b>｜名·サ変（勘違いする）；「AをBと勘違いする」＝把A错当成B</div>
+    <div class="ex jp">①失敗や<b>勘違い</b>によるボケもありますが、わざとボケることでもあります。<span class="zh">（也有由失败或误会造成的ボケ，也有故意装傻。→本文原句）</span></div>
+    <div class="ex jp">②君はわたしをだれかと<b>勘違いしている</b>。<span class="zh">（你把我错当成了什么人了。→教材例句）</span></div>
+    <div class="ex jp">③李さんが手にしていた紙袋に現金が入っていると<b>勘違いした</b>犯人が、それを奪おうとした。<span class="zh">（误以为小李纸袋里有现金的犯人来抢。→教材例句）</span></div>
+    <div class="warn">⚠ 可作名词也可作サ变动词；「〜と勘違いする」标记<b>被错认的内容</b>。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、…が期待される（本文）</h3>
+    <div class="kouke">🎯 <b>人们期待…·有望…</b>｜動詞辞形/普通形＋が期待される（「期待する」的被动，书面体）</div>
+    <div class="ex jp">①そこで「なるほど」と感心したり、「アハハ」と笑ったりできることが<b>期待されます</b>。<span class="zh">（于是让人会心点头或会心一笑，这是有所期待的。→本文原句）</span></div>
+    <div class="ex jp">②これまでのものに比べ患者への負担が少なく、生活の質改善効果が高い治療法として<b>期待されている</b>。<span class="zh">（与以往相比负担小、生活质量改善效果高，作为疗法被期待。→教材例句）</span></div>
+    <div class="ex jp">③少子化対策への取り組みが加速化され、子供の育成に積極的に寄与することが<b>期待されている</b>。<span class="zh">（人们期待积极为育儿做出贡献。→教材例句）</span></div>
+    <div class="warn">⚠ ＝「期待される」的被动形，主语常是<b>长定语小句</b>；正式书面语。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、ところから（本文）</h3>
+    <div class="kouke">🎯 <b>从…（推断）·据…</b>｜普通形＋ところから；后句＝讲话者据此做出的推测；也可说「ころをみると」「ところからみて」</div>
+    <div class="ex jp">①そして最後に「オチ」（落ち）と呼ばれる結末がつく<b>ところから</b>「落語」と呼ばれます。<span class="zh">（因最后附上叫「オチ」的结末，故称落语。→本文原句）</span></div>
+    <div class="ex jp">②地面が湿っている<b>ところから</b>、昨夜は雨が降ったらしいと考えた。<span class="zh">（从地面湿推断昨天下过雨。→教材例句）</span></div>
+    <div class="ex jp">③高級車に乗っている<b>ところから</b>、相当の金持ちだと思われる。<span class="zh">（从开豪车看来相当有钱。→教材例句）</span></div>
+    <div class="ex jp">④カボチャは、カンボジアからやってきている<b>ところから</b>その名がついたそうだ。<span class="zh">（南瓜因来自柬埔寨而得名。→教材例句·讲由来常用）</span></div>
+    <div class="warn">⚠ 前句＝<b>客观依据</b>，后句＝<b>推测</b>（〜らしい·〜と考えた）；常用于<b>名字由来</b>。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、…を問わず（本文）</h3>
+    <div class="kouke">🎯 <b>不论…·不限…</b>｜名＋を問わず（年齢·職業·性別·曜日·世代·経験·身分·季節·相違；有無·男女·公私·昼夜·大小·内外·成否·是非…）；…すると…しないとを問わず 亦可</div>
+    <div class="ex jp">①寄席には老若男女<b>を問わず</b>、大勢のお客様が集まり、…<span class="zh">（寄席不论男女老少，大量客人云集。→本文原句）</span></div>
+    <div class="ex jp">②古今東西<b>を問わず</b>、親が子を思う情に変わりはしない。<span class="zh">（无论古今中外，父母念子之情不变。→教材例句）</span></div>
+    <div class="ex jp">③有能な人物ならば、わが社は学歴の有無<b>にかかわらず</b>、また性別<b>を問わず</b>採用します。<span class="zh">（若有能力，本公司不论学历性别都聘用。→教材例句）</span></div>
+    <div class="warn">⚠ ＝「不论/不限」，<b>书面·正式</b>；常接<b>反义对</b>（有無·男女·昼夜）。口语可用「関係なく」。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、…に包まれる（本文）</h3>
+    <div class="kouke">🎯 <b>被…包围·充满…</b>｜名＋に包まれる（「包む」的被动）；看不见里面的东西</div>
+    <div class="ex jp">①会場はいつも笑いに<b>包まれています</b>。<span class="zh">（会场总是被笑声包围。→本文原句）</span></div>
+    <div class="ex jp">②あたりが深い霧に<b>包まれて</b>いて視野がきかない。<span class="zh">（周围被浓雾包围，能见度低。→教材例句）</span></div>
+    <div class="ex jp">③愛に<b>包まれて</b>すくすくと育った。<span class="zh">（在爱里茁壮成长。→教材例句）</span></div>
+    <div class="warn">⚠ 具体＝被火·雾·水包围；<b>比喻</b>＝被气氛充满（笑い·愛·静けさ…）。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、わけですだから（会話）</h3>
+    <div class="kouke">🎯 <b>正因…（所以）·所以说…</b>｜确定事实＋わけですだから；「わけ」＝据确定事实做出的推论</div>
+    <div class="ex jp">①二人の人物、複数の人物を演じ分ける<b>わけですだから</b>、…<span class="zh">（正因要分饰两人、多个角色，…→会話原句）</span></div>
+    <div class="ex jp">②産地直送な<b>わけだから</b>、ものが新鮮だし、値段も安い。<span class="zh">（因为是产地直送，东西新鲜价钱也便宜。→教材例句）</span></div>
+    <div class="ex jp">③悩みも迷いも若者の特権だと思えば気になることはないよ。みんなそうして大人になっていく<b>わけだから</b>。<span class="zh">（若把烦恼迷茫当作年轻人特权就不必在意，大家都是这样长大的。→教材例句）</span></div>
+    <div class="warn">⚠ 前句＝<b>确定的事实</b>（推论依据），后句＝<b>顺理成章的结论</b>；类似中文「正因如此·所以」。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、…ても…ても（会話）</h3>
+    <div class="kouke">🎯 <b>无论…还是…（结果都一样）</b>｜動詞て形＋ても、動詞て形＋ても（并列两情况，结果不变）</div>
+    <div class="ex jp">①そうすると、昨日の日記帳を見<b>ても</b>、おとついの日記帳を見<b>ても</b>、『一日寝ていた』とか。<span class="zh">（无论翻昨天的还是前天的日记，都写着「睡了一整天」。→会話原句）</span></div>
+    <div class="ex jp">②寝<b>ても</b>覚めてもそのことで頭がいっぱいだ。<span class="zh">（无论睡还是醒，满脑子都是那件事。→教材例句）</span></div>
+    <div class="ex jp">③煮<b>ても</b>焼いても食えない——どうにも手に負えないという意味だ。<span class="zh">（「煮也不透烤也不熟」＝软硬不吃。→教材例句）</span></div>
+    <div class="warn">⚠ ＝「无论…还是…／不管…还是…」；两て形小句常是<b>同类或反义</b>（寝る·覚める／煮る·焼く）。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、もしかすると（会話）</h3>
+    <div class="kouke">🎯 <b>或许·说不定</b>｜もしかすると／もしかしたら／もしかして；常呼应 かもしれない·か·じゃないか</div>
+    <div class="ex jp">①電車の中で、ぶつぶつ言っている人は、<b>もしかすると</b>、落語家の方かもしれないですね。<span class="zh">（电车里嘟嘟囔囔的，说不定是落语家呢。→会話原句）</span></div>
+    <div class="ex jp">②<b>もしかすると</b>会えるかもしれないと思ってここで待っていたのだ。<span class="zh">（想着说不定能见到，所以在这儿等。→教材例句）</span></div>
+    <div class="ex jp">③長くてあと半年、<b>もしかしたら</b>三か月くらいの命だそうです。<span class="zh">（最多还有半年，说不定只有三个月左右。→教材例句）</span></div>
+    <div class="warn">⚠ 呼应「かもしれない」＝<b>或许·可能</b>；呼应「か·じゃないか」＝<b>对自己的判断不太有把握</b>。可作词组也作副词。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十、終助詞「ぞ」（応用文）</h3>
+    <div class="kouke">🎯 <b>…啊（男子强断言·叮嘱）</b>｜普通形＋ぞ（句末）</div>
+    <div class="ex jp">①いい考えがある<b>ぞ</b>！<span class="zh">（好主意啊！→応用文粉色框原句）</span></div>
+    <div class="ex jp">②もう時間だ。早くしないと、学校に遅れる<b>ぞ</b>。<span class="zh">（到时间了，再不快上学要迟到了。→教材例句）</span></div>
+    <div class="ex jp">③ぼくは絶対嫌だ<b>ぞ</b>。<span class="zh">（我绝对讨厌。→教材例句）</span></div>
+    <div class="ex jp">④やった<b>ぞ</b>。上海チームが勝った<b>ぞ</b>。<span class="zh">（成功了，上海队赢了。→教材例句）</span></div>
+    <div class="warn">⚠ <b>男子用语</b>；接普通形句末，表<b>强烈断言·叮嘱</b>。応用文：善助「気分がよくなった<b>ぞ</b>」（男的随口一说）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十一、…てやる（応用文）</h3>
+    <div class="kouke">🎯 <b>为…做·给…做（也用于生气）</b>｜動詞て形＋てやる</div>
+    <div class="ex jp">①今日は善助が困ることを<b>してやろう</b>と思いました。<span class="zh">（大家心想今天要整整善助。→応用文原句）</span></div>
+    <div class="ex jp">②こんな給料の安い仕事、いつでもやめて<b>やる</b>。<span class="zh">（工资这么低的工作随时可以辞。→教材例句）</span></div>
+    <div class="ex jp">③きれいになって、私を振ったあの人を見返して<b>やる</b>！<span class="zh">（我要变漂亮给甩我的人看看！→教材例句）</span></div>
+    <div class="warn">⚠ 两用：①<b>为（辈分低者）做</b>（随便·上下级）；②<b>生气时做让对方不开心的事</b>。応用文「してやろう」＝恶作剧语气（②）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<!-- ⑤ 易混点对决 -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="vs">
+      <h4>① がち vs やすい</h4>
+      <div class="a jp"><b>がち</b>：往往会…（<b>消极</b>倾向，易于出现某种状态）——病気がち·物忘れをしがち</div>
+      <div class="b jp"><b>やすい</b>：容易…（<b>客观</b>容易做）——休みやすい·割れやすい</div>
+      <div class="tip">💡 がち＝「往往会（带抱怨）」，やすい＝「容易（客观属性）」。「病気がち」≠「病気やすい」。</div>
+    </div>
+    <div class="vs">
+      <h4>② ところから vs から/ので</h4>
+      <div class="a jp"><b>ところから</b>：从…（<b>推断</b>），后句＝推测——附オチ的地方称为落语</div>
+      <div class="b jp"><b>から/ので</b>：因为…（<b>原因→结果</b>）——因为下雨所以没去</div>
+      <div class="tip">💡 ところから后句必是<b>推测</b>（〜らしい·〜と考えた）；から/ので后句是<b>事实/结果</b>。</div>
+    </div>
+    <div class="vs">
+      <h4>③ を問わず vs 関係なく</h4>
+      <div class="a jp"><b>を問わず</b>：不论…（<b>书面·正式</b>）——老若男女を問わず</div>
+      <div class="b jp"><b>関係なく</b>：不管…（<b>口语</b>）——性別関係なく</div>
+      <div class="tip">💡 を問わず更正式，常接<b>反义对</b>（有無·男女·昼夜）；本文用を問わず。</div>
+    </div>
+    <div class="vs">
+      <h4>④ てやる vs てあげる</h4>
+      <div class="a jp"><b>てやる</b>：为…做（<b>随便/上下级</b>；也用于生气）——見返してやる！</div>
+      <div class="b jp"><b>てあげる</b>：为…做（<b>礼貌·替人做</b>）——先生にしてあげる</div>
+      <div class="tip">💡 てやる 语气粗、<b>不对长辈用</b>；応用文「してやろう」＝恶作剧（让对方为难）。</div>
+    </div>
+    <div class="vs">
+      <h4>⑤ もしかすると vs かも</h4>
+      <div class="a jp"><b>もしかすると</b>：或许…（<b>完整形·稍正式</b>）——もしかすると落語家かもしれない</div>
+      <div class="b jp"><b>かも</b>：口语「也许…」——来るかも</div>
+      <div class="tip">💡 もしかすると＝完整/正式，かも＝口语缩略；都呼应 かもしれない。</div>
+    </div>
+    <div class="vs">
+      <h4>⑥ ぞ vs よ</h4>
+      <div class="a jp"><b>ぞ</b>：男子强断言·叮嘱——いい考えがあるぞ！</div>
+      <div class="b jp"><b>よ</b>：中性提醒·强调——行くよ</div>
+      <div class="tip">💡 ぞ 语气强（男语）；よ 平和。応用文善助「気分がよくなったぞ」＝男的随口。</div>
+    </div>
+</section>
+
+<!-- ⑥ 機能用語 -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「後悔」 · 表达后悔</h2><span class="note">后悔·遗憾的使用公式（受付·A 会話）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">受付</div><div class="jp"><b>もう入場時間は終わりました。入場は四時までとなっております。</b><span style="color:var(--ink3);font-size:12.5px">（入场时间已过，入场只到四点。）</span></div></div>
+    <div class="line"><div class="who">A</div><div class="jp"><b>えっ、四時までなんですか。五分すぎ…。もうだめなんですか。</b><span style="color:var(--ink3);font-size:12.5px">（诶，只到四点吗？刚过五分…就不行了吗。）</span></div></div>
+    <div class="line"><div class="who">受付</div><div class="jp"><b>はい。もうきょうは終わりです。</b><span style="color:var(--ink3);font-size:12.5px">（是的，今天已经结束了。）</span></div></div>
+    <div class="line"><div class="who">A</div><div class="jp"><b>五時までだと思ったけど…。時間ちゃんと調べてくれればよかった。残念ですね。わたしこの博物館、一番見たかったのに。</b><span style="color:var(--ink3);font-size:12.5px">（我以为到五点…就该好好查一下时间。真遗憾，这博物馆我最想看了。）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 被告知错过＝先「えっ…もうだめなんですか」接住意外 ② 期望反转「〜たと思ったけど…」（以为…却…） ③ 后悔「〜ばよかった」（要是…就好了：調べて<b>くれればよかった</b>）＋「〜たのに」（本来…却…：見たかった<b>のに</b>）。核心＝<b>先意外、再后悔</b>，两大后悔公式「〜たと思ったけど」「〜ばよかった」。</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20· B语法填空13 · C辨析判断7</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+    <details><summary>1. 起承転結</summary><div class="ans"><span class="a">きしょうてんけつ</span>（名）起承转合；顺序、次序</div></details>
+<details><summary>2. 間が抜ける</summary><div class="ans"><span class="a">まがぬける</span>（惯）傻里傻气的、愣头愣脑</div></details>
+<details><summary>3. 言動</summary><div class="ans"><span class="a">げんどう</span>（名）言行、言语行动</div></details>
+<details><summary>4. 高座</summary><div class="ans"><span class="a">こうざ</span>（名）（落语等的）舞台</div></details>
+<details><summary>5. 噺家</summary><div class="ans"><span class="a">はなしや</span>（名）落语演员、说书人</div></details>
+<details><summary>6. 音曲</summary><div class="ans"><span class="a">おんぎょく</span>（名）歌曲音乐、民乐</div></details>
+<details><summary>7. 手品</summary><div class="ans"><span class="a">てじな</span>（名）魔术、戏法</div></details>
+<details><summary>8. 座布団</summary><div class="ans"><span class="a">ざぶとん</span>（名）坐垫</div></details>
+<details><summary>9. 富む</summary><div class="ans"><span class="a">とむ</span>（自五）富于、富含</div></details>
+<details><summary>10. 演じ分ける</summary><div class="ans"><span class="a">えんじわける</span>（他五）扮演多个角色、分饰</div></details>
+<details><summary>11. おっしょうさん</summary><div class="ans"><span class="a">—</span>（名）（尊称）老师、师傅（「おしょうさま」的音变）</div></details>
+<details><summary>12. 小耳に挟む</summary><div class="ans"><span class="a">こみみにはさむ</span>（惯）偶尔听到、风闻</div></details>
+<details><summary>13. 敷居が高い</summary><div class="ans"><span class="a">しきいがたかい</span>（惯）门槛高、不好意思登门</div></details>
+<details><summary>14. 老若男女</summary><div class="ans"><span class="a">ろうにゃくだんじょ</span>（名）男女老少</div></details>
+<details><summary>15. 問う</summary><div class="ans"><span class="a">とう</span>（他五）问；（加否定）不成为问题</div></details>
+<details><summary>16. 立ち見</summary><div class="ans"><span class="a">たちみ</span>（名）站席、站着看</div></details>
+<details><summary>17. 饅頭</summary><div class="ans"><span class="a">まんじゅう</span>（名）包子（日式带馅蒸制点心）</div></details>
+<details><summary>18. 餡子</summary><div class="ans"><span class="a">あんこ</span>（名）豆馅</div></details>
+<details><summary>19. 蟻</summary><div class="ans"><span class="a">あり</span>（名）蚂蚁</div></details>
+<details><summary>20. 転がる</summary><div class="ans"><span class="a">ころがる</span>（自五）滚动、打滚</div></details>
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>一般的に、日本人はまじめすぎると見られ（　）ですが、実は笑いが大好きな国民のです。</summary><div class="ans"><span class="a">がち</span>（接尾詞「がち」＝往往会…；見られ＋がち）</div></details>
+  <details><summary>失敗や（　）によるボケもありますが、わざとボケることでもあります。</summary><div class="ans"><span class="a">勘違い</span>（词语「勘違い」＝误会）</div></details>
+  <details><summary>そこで「なるほど」と感心したり、「アハハ」と笑ったりできることが（　）します。</summary><div class="ans"><span class="a">期待され</span>（…が期待される＝人们期待…）</div></details>
+  <details><summary>そして最後に「オチ」と呼ばれる結末がつく（　）「落語」と呼ばれます。</summary><div class="ans"><span class="a">ところから</span>（…ところから＝从…推断；讲由来）</div></details>
+  <details><summary>寄席には老若男女を（　）、大勢のお客様が集まり、…</summary><div class="ans"><span class="a">問わず</span>（…を問わず＝不论…）</div></details>
+  <details><summary>会場はいつも笑いに（　）います。</summary><div class="ans"><span class="a">包まれ</span>（…に包まれる＝被…包围）</div></details>
+  <details><summary>昨日の日記帳を見（　）、おとついの日記帳を見（　）、『一日寝ていた』とか。</summary><div class="ans"><span class="a">ても／ても</span>（…ても…ても＝无论…还是…）</div></details>
+  <details><summary>電車の中で、ぶつぶつ言っている人は、（　）、落語家の方かもしれないですね。</summary><div class="ans"><span class="a">もしかすると</span>（副词＝或许·说不定）</div></details>
+  <details><summary>いい考えがある（　）！</summary><div class="ans"><span class="a">ぞ</span>（終助詞「ぞ」＝男子强断言）</div></details>
+  <details><summary>今日は善助が困ることをして（　）と思いました。</summary><div class="ans"><span class="a">やろう</span>（…てやる＝为…做；此处恶作剧语气）</div></details>
+  <details><summary>二人の人物、複数の人物を演じ分ける（　）、…</summary><div class="ans"><span class="a">わけですだから</span>（…わけですだから＝正因…）</div></details>
+  <details><summary>寝（　）覚えてもそのことで頭がいっぱいだ。</summary><div class="ans"><span class="a">ても</span>（…ても…ても＝无论睡还是醒）</div></details>
+  <details><summary>（　）会えるかもしれないと思ってここで待っていたのだ。</summary><div class="ans"><span class="a">もしかすると</span>（副词＝或许；呼应 かもしれない）</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>「がち」和「やすい」差别在哪？</summary><div class="ans">がち＝<b>往往会…</b>（消极倾向，易于出现某种状态：病気がち·物忘れをしがち）；やすい＝<b>容易…</b>（客观容易做：休みやすい）。「病気がち」≠「病気やすい」。</div></details>
+  <details><summary>「ところから」表示什么？后句接什么？</summary><div class="ans">＝<b>从…（推断）·据…</b>——前句＝客观依据，后句＝<b>推测</b>（〜らしい·〜と考えた）；常用于讲<b>名字由来</b>。</div></details>
+  <details><summary>「を問わず」怎么用？和「関係なく」有何不同？</summary><div class="ans">名＋を問わず＝<b>不论…</b>（书面·正式），常接反义对（老若男女·有無·男女）；関係なく＝口语「不管…」。を問わず更正式。</div></details>
+  <details><summary>「てやる」和「てあげる」有何不同？</summary><div class="ans">てやる＝为…做（<b>随便/上下级</b>语气；也用于生气：見返してやる）；てあげる＝为…做（<b>礼貌·替人做</b>）。てやる语气粗，不对长辈用。</div></details>
+  <details><summary>「もしかすると」常和什么呼应？</summary><div class="ans">呼应「<b>かもしれない</b>」＝或许·可能；也可呼应「か·じゃないか」＝对自己的判断不太有把握。完整形，口语缩略「かも」。</div></details>
+  <details><summary>「ぞ」的语感？</summary><div class="ans"><b>男子用语</b>；接普通形句末，表<b>强烈断言·叮嘱</b>（いい考えがあるぞ）。语气比「よ」强。</div></details>
+  <details><summary>「…ても…ても」表示什么？</summary><div class="ans">举出<b>两个以上情况</b>，表示<b>无论哪种情况结果都一样</b>＝「无论…还是…」（寝ても覚めても·昨日见てもおとつい见ても）。</div></details>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第3課「日本人とユーモア」（物理页 p046–p060／印刷33–47）｜ V1 学习版 · 2026-12-15 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon4-03_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；个别存疑处已在词条内标（疑）；练习一～七（p056–p060）未收录于本页。
+</footer>
+
+</div>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
