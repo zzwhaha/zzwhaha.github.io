@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yufa3 第4週 · 课堂练习卷 D–G｜69题</title>
+<style>
+:root{--washi:#f7f2e8;--washi2:#f0e8d8;--card:#fffdf7;--ink:#2a251e;--ink2:#5f574a;--ink3:#8d8375;--ai:#274a78;--ai-deep:#1a3455;--ai-soft:#e2e9f2;--ai-line:#c3d0e2;--momo:#b53a6e;--kin:#a8862d;--kin-bright:#c9a227;--shu:#b0432f;--ok:#3d7a4e;--line:#ddd2bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--washi);color:var(--ink);font-family:"Segoe UI","Hiragino Sans","Yu Gothic","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:920px;margin:0 auto;padding:14px 12px 70px}
+header.hd{background:linear-gradient(135deg,var(--ai-deep),var(--ai) 70%,#33598c);color:#fff;border-radius:16px;padding:24px 22px 20px;margin-bottom:12px}
+header.hd .wk{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:13px;letter-spacing:.12em}
+header.hd h1{margin:10px 0 2px;font-size:26px;letter-spacing:.02em}
+header.hd h1 .jp{color:#ffd98a}
+header.hd .sub{display:block;font-size:14px;font-weight:400;color:#cdd9ea;margin-top:6px}
+header.hd .src{font-size:12.5px;color:#aebdd2;margin:10px 0 0}
+nav.nav{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:6px;background:rgba(247,242,232,.94);backdrop-filter:blur(4px);padding:8px 2px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+nav.nav a{font-size:12.5px;color:var(--ai);text-decoration:none;border:1px solid var(--ai-line);background:var(--card);border-radius:999px;padding:3px 10px}
+nav.nav a:hover{background:var(--ai-soft)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 4px;color:var(--ai-deep);display:flex;align-items:center;gap:8px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--ai);color:#fff;font-size:14px;flex:none}
+h2 .en{font-size:11px;color:var(--ink3);font-weight:400;letter-spacing:.08em}
+.lead{font-size:13px;color:var(--ink2);margin:2px 0 12px}
+.hint{font-size:12px;color:var(--ink3)}
+.tag{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:1px}
+.tag.d{background:var(--ai-soft);color:var(--ai);border:1px solid var(--ai-line)}
+.tag.p{background:#f3ecd9;color:var(--kin);border:1px solid #e0d3ae}
+.tag.q{background:#f7e8e4;color:var(--shu);border:1px solid #e8c8bf}
+details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:6px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:8px 12px;font-size:14px;list-style:none;display:flex;gap:8px;align-items:baseline}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--kin);flex:none;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary:hover{background:var(--washi2)}
+details .body{padding:4px 14px 12px;font-size:13.5px;border-top:1px dashed var(--line)}
+.dayh{margin:14px 0 4px;font-size:13px;font-weight:700;color:var(--momo);letter-spacing:.06em}
+.dayh:first-of-type{margin-top:6px}
+table.gt{width:100%;border-collapse:collapse;font-size:13px}
+table.gt th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:6px 8px;border:1px solid var(--ai-line);font-size:12.5px}
+table.gt td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.gt td:first-child{white-space:nowrap;font-weight:700;color:var(--ai)}
+.rk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.rk label{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;font-size:12.5px;cursor:pointer}
+.rk label:hover{border-color:var(--kin-bright)}
+.rk input{margin-right:6px;accent-color:var(--ok)}
+.rk .dd{font-weight:700;color:var(--ai-deep);display:block;margin-bottom:2px}
+.rk .tk{color:var(--ink2)}
+.rk label.done{background:#eef5ee;border-color:#bcd6c1}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.task{border:1px solid var(--line);border-left:4px solid var(--kin-bright);border-radius:10px;background:#fff;padding:10px 12px;font-size:13px}
+.task b{color:var(--ai-deep);display:block;margin-bottom:2px}
+.chain details{margin:5px 0}
+.chain .jp{font-size:14.5px;color:var(--ink)}
+.chain .cn{color:var(--ink2)}
+.q{border:1px solid var(--line);border-radius:10px;background:#fff;margin:7px 0;padding:9px 12px}
+.q .qt{font-size:14px;margin:0 0 4px}
+.q .qt b{color:var(--ai);margin-right:4px}
+.q .opt{font-size:12.5px;color:var(--ink2);margin:0 0 2px}
+.q details{margin:4px 0 0;border:none;background:none}
+.q details>summary{padding:2px 0;font-size:12.5px;color:var(--kin)}
+.q .ans{font-size:13px;margin:2px 0 0}
+.q .ans .y{color:var(--ok);font-weight:700}
+.q .ans .n{color:var(--shu)}
+.q .note{font-size:12px;color:var(--ink3)}
+h3.vol{font-size:15.5px;color:var(--ai-deep);margin:18px 0 2px;padding-top:12px;border-top:2px solid var(--ai-soft)}
+h3.vol:first-of-type{border-top:none;margin-top:8px}
+.volinfo{font-size:12px;color:var(--ink3);margin:0 0 8px}
+#mistForm{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#mistForm select,#mistForm input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;background:#fff}
+#mistForm input#mNo{width:110px}
+#mistForm input#mNote{flex:1;min-width:150px}
+#mistForm button{border:none;border-radius:8px;background:var(--ai);color:#fff;padding:6px 14px;font-size:13px;cursor:pointer}
+#mistList{list-style:none;padding:0;margin:8px 0}
+#mistList li{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 10px;margin:5px 0;font-size:13px}
+#mistList li .mid{font-weight:700;color:var(--shu);flex:none}
+#mistList li .mnote{color:var(--ink2);flex:1}
+#mistList li button{border:none;background:none;color:var(--ink3);cursor:pointer;font-size:14px}
+#mistList li button:hover{color:var(--shu)}
+.btn-ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.btn-ghost:hover{border-color:var(--shu);color:var(--shu)}
+footer.ft{text-align:center;font-size:11.5px;color:var(--ink3);margin-top:18px}
+@media (max-width:520px){header.hd h1{font-size:21px}.wrap{padding:10px 8px 50px}section.card{padding:14px 12px 10px}}
+.k1{color:#4a148c;font-weight:600}.k2{color:#274a78;font-weight:600}.k3{color:#2e7d46;font-weight:600}.k4{color:#b53a6e;font-weight:600}.aw{color:#c0392b;font-weight:700}</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="hd">
+  <span class="wk">YUFA3 · 第4週</span>
+  <h1><span class="jp">课堂练习卷 D–G</span><span class="sub">课堂docx 4份 · 共69题｜召回版（先回忆、再核对）</span></h1>
+  <p class="src">内容来源：课堂练习卷4份（2026.09.23 / 10.21 / 11.04 / 11.18，共69题）｜配 节奏表＋错题本</p>
+</header>
+
+<nav class="nav">
+  <a href="#s-rhythm">①节奏表</a><a href="#s-test">②自测D–G·69题</a><a href="#s-mist">③错题本</a>
+</nav>
+
+<section class="card" id="s-rhythm">
+  <h2><span class="no">①</span>节奏表 <span class="en">SPACED RECALL · 相对日期版</span></h2>
+  <p class="lead">本页＝课堂docx练习（D–G卷69题）。考试日期未知，采用相对日期（开始日＝D0）；确认后把「开始+N日」替换为真实日期即可。点框打卡，自动保存。</p>
+  <div class="rk" id="rk">
+    <label><span class="dd">D0 · 开始日</span><span class="tk">D卷·课堂卷1（09.23）×18</span><input type="checkbox" data-d="d0"></label>
+    <label><span class="dd">D1 · 开始+1日</span><span class="tk">E卷·课堂卷2（10.21）×17</span><input type="checkbox" data-d="d1"></label>
+    <label><span class="dd">D2 · 开始+2日</span><span class="tk">F卷·课堂卷3（11.04）×17</span><input type="checkbox" data-d="d2"></label>
+    <label><span class="dd">D3 · 开始+3日</span><span class="tk">G卷·课堂卷4（11.18）×17</span><input type="checkbox" data-d="d3"></label>
+    <label><span class="dd">D4 · 开始+4日</span><span class="tk">错题本第一次清理：D0–D3 错的全部重做</span><input type="checkbox" data-d="d4"></label>
+    <label><span class="dd">D5 · 开始+5日</span><span class="tk">D卷错题重做＋随机抽5题</span><input type="checkbox" data-d="d5"></label>
+    <label><span class="dd">D6 · 开始+6日</span><span class="tk">E卷错题重做＋随机抽5题</span><input type="checkbox" data-d="d6"></label>
+    <label><span class="dd">D7 · 开始+7日</span><span class="tk">F卷错题重做＋随机抽5题</span><input type="checkbox" data-d="d7"></label>
+    <label><span class="dd">D8 · 开始+8日</span><span class="tk">G卷错题重做＋随机抽5题</span><input type="checkbox" data-d="d8"></label>
+    <label><span class="dd">D15 · +15日</span><span class="tk">综合轮换①：错题全部重做＋随机抽2卷复测</span><input type="checkbox" data-d="d15"></label>
+    <label><span class="dd">D30 · +30日</span><span class="tk">综合轮换②：同上＋最弱一卷整卷重做</span><input type="checkbox" data-d="d30"></label>
+    <label><span class="dd">考前 · 考试前1日</span><span class="tk">错题本过一遍＋抽1卷限时重做（15分钟）</span><input type="checkbox" data-d="dex"></label>
+  </div>
+  <p class="hint" style="margin-top:8px">已完成 <b id="rkDone">0</b>/12 个节点。</p>
+</section>
+
+<section class="card" id="s-test">
+  <h2><span class="no">②</span>自测 · 课堂卷 D–G（69题） <span class="en">SELF-TEST</span></h2>
+  <p class="lead">课堂docx四份共69题：D卷（09.23）×18、E卷（10.21）×17、F卷（11.04）×17、G卷（11.18）×17。先盖住答案做，做完再展开核对。★排序题＝正确语序＋拼合后的完整句。</p>
+  <h3 class="vol">D卷 · 课堂卷1（2026.09.23，18题）</h3>
+  <p class="volinfo">题号1–18（题库起始卷）。問題1单选答案依语法推导；問題2★按「排序拼句」。</p>
+
+  <div class="dayh">問題1（单选，13题）</div>
+  <div class="q"><p class="qt"><b>D1</b>昨日の夜はとても疲れていたので、夕飯の後、電気（ ）消さないでソファで寝てしまった。<br>1 も<br>2 と<br>3 が<br>4 で</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（も）</span><br>「電気<span class="aw">も</span>消さないで」<br>＝灯也没关就睡了。</p></details></div>
+  <div class="q"><p class="qt"><b>D2</b>隣りの席の山田さんは、文句が多い。いつも（ ）言っている。<br>1 疲れて仕事が多くて<br>2 疲れたり仕事就多かったり<br>3 疲れたし仕事が多いし<br>4 疲れたとか仕事が多いとか</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">〜し〜し</span>）</span><br>列举理由：又累工作又多。</p></details></div>
+  <div class="q"><p class="qt"><b>D3</b>最近できたケーキ屋に今日初めて行ってみたが、（ ）込んでいたので、何も買わずに帰ってきた。<br>1 ちっとも<br>2 せっかち<br>3 ようやく<br>4 あまりにも</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（あまりにも）</span><br>「<span class="aw">あまりにも</span>込んでいて」<br>＝实在太挤（所以什么都没买）。</p></details></div>
+  <div class="q"><p class="qt"><b>D4</b>私の大学の国際政治学部は、他の学部（ ）留学生の割合が高い。<br>1 において<br>2 によって<br>3 にくらべて<br>4 にしたがって</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">にくらべて</span>）</span><br>比其他学部留学生比例高。</p></details></div>
+  <div class="q"><p class="qt"><b>D5</b>昨日、1か月前から編んでいたセーターが完成した。途中で間違えて、何度か（ ）けれど、完成させることができてよかった。<br>1 やりおわった<br>2 やりなおした<br>3 やっておいた<br>4 やってあった</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（<span class="aw">やりなおした</span>）</span><br>中途出错，［又］重做了好几次，最终织完（やりなおした＝重做）。</p></details></div>
+  <div class="q"><p class="qt"><b>D6</b>（高校で）先生「大学合格おめでとう。よく頑張ったね。」<br>生徒「ありがとうございます。先生がいつも丁寧に教えてくださった（ 。）」<br>1 ようです<br>2 せいです<br>3 はずです<br>4 おかげです</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（<span class="aw">おかげです</span>）</span><br>好结果＝おかげ：全多亏您悉心教导。</p></details></div>
+  <div class="q"><p class="qt"><b>D7</b>祖母は20年以上前に買った掃除機をまだ（ ）。使えて使えるので、新しいのは買わないと言っていた。<br>1 使った<br>2 使わない<br>3 使っている<br>4 使っていなかった</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">使っている</span>）</span><br>还在用（状态持续）。</p></details></div>
+  <div class="q"><p class="qt"><b>D8</b>（レストランで）店員「いらっしゃいませ。2名様ですか。」<br>客「はい。」<br>店員「こちらへどうぞ。お席にご案内（ ）。」<br>1 いたします<br>2 なさいます<br>3 うかがいます<br>4 いらっしゃいます</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">いたします</span>）</span><br>谦譲：由我们带您入座（ご案内いたします）。</p></details></div>
+  <div class="q"><p class="qt"><b>D9</b>私はダンスが大好きで、毎日練習している。私より上手な人はたくさんいるが、ダンスが好きだという気持ちは（ ）負けない。<br>1 誰には<br>2 誰にも<br>3 誰かは<br>4 誰かも</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（誰にも）</span><br>「<span class="aw">誰にも</span>負けない」<br>＝谁也不输（全面否定呼应）。</p></details></div>
+  <div class="q"><p class="qt"><b>D10</b>（さくらホテルのホームページで）さくらホテルの会員に（ ）、「ホームページからのお申し込み」、または、「郵送でのお申し込み」の二つの方法があります。<br>1 なるには<br>2 するよりは<br>3 なるかどうかは<br>4 することは</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（なるには）</span><br>「会員に<span class="aw">なるには</span>」<br>＝要成为会员（的话）。</p></details></div>
+  <div class="q"><p class="qt"><b>D11</b>自分のレストランを（ ）実際に店をオープンするまで5年以上かかったが、自分の店が持ててとてもうれしい。<br>1 開こうと思えば<br>2 開こうと思ってから<br>3 開くようになれば<br>4 開くなるようになってから</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（<span class="aw">開こうと思ってから</span>）</span><br>从决定开（店）到真正开业用了5年多。</p></details></div>
+  <div class="q"><p class="qt"><b>D12</b>（会社で）前川「森さん、この書類、ここにもサインを（ ）ですか。」<br>森「あ、忘れてました。すぐします。」<br>1 してあげてもいい<br>2 してくれたらいい<br>3 してやったらしい<br>4 してもらってもいい</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（してもらってもいい）</span><br>「サイン<span class="aw">してもらってもいい</span>ですか」<br>＝可以请您也签个名吗（请求对方行动）。</p></details></div>
+  <div class="q"><p class="qt"><b>D13</b>（会社で）青木「南さん、今日もお帰りですか。」<br>南「ええ、これから子供を保育園に迎えます（ ）。お先に失礼します。」<br>1 行っているところなんです<br>2 行っているところですね<br>3 行かなければならないんです<br>4 行かなければならないですね</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">行かなければならないんです</span>）</span><br>必须去接孩子（说明理由，んだ体）。</p></details></div>
+
+  <div class="dayh">問題2（★排序拼句，5题）</div>
+  <div class="q"><p class="qt"><b>D14</b>なかなか英語の単語が覚えられないので、英語の得意な友達が＿＿＿＿した。<br><span class="k1">1 ことに</span><br><span class="k2">2 やっていい</span><br><span class="k3">3 ように</span><br><span class="k4">4 何度も書いてみる</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→3→2→1</span><br><span class="tag q">(疑)</span>「友達が<span class="jp"><span class="k4">何度も書いてみる</span><span class="k3">ように</span><span class="k2">やっていい</span></span><span class="k1">ことに</span>した」<br>拼合略勉强——以试卷答案/老师为准。</p></details></div>
+  <div class="q"><p class="qt"><b>D15</b>半年前から＿＿＿＿終わってしまった。<br><span class="k1">1 とうとう</span><br><span class="k2">2 見ていた</span><br><span class="k3">3 毎週</span><br><span class="k4">4 大好きなドラマが</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3→2→4→1</span><br>「半年前から<span class="jp"><span class="k3">毎週</span><span class="k2">見ていた</span><span class="k4">大好きなドラマが</span></span><span class="k1">とうとう</span>終わってしまった。」<br>（追了半年的剧终于完结）</p></details></div>
+  <div class="q"><p class="qt"><b>D16</b>大川橋は＿＿＿＿「めがね猫」とも呼ばれている。<br><span class="k1">1 している</span><br><span class="k2">2 形を</span><br><span class="k3">3 ことから</span><br><span class="k4">4 めがねのような</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→2→1→3</span><br>「<span class="jp"><span class="k4">めがねのような</span><span class="k2">形を</span><span class="k1">している</span><span class="k3">ことから</span></span>『めがね猫』とも呼ばれている。」<br>（因形状像眼镜而得名；〜ことから＝由于…）</p></details></div>
+  <div class="q"><p class="qt"><b>D17</b>田中「木村さん、仕事はどうですか。」<br>木村「会社に入ってまだ少ししか＿＿＿＿ですが、毎日楽しいです。」<br><span class="k1">1 ので</span><br><span class="k2">2 たっていない</span><br><span class="k3">3 ばかり</span><br><span class="k4">4 わからないこと</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2→3→1</span><br><span class="tag q">(疑)</span>核心「<span class="jp">入ってまだ少ししか経っていない<span class="k3">ばかり</span>で</span>」<br>——选项4「わからないこと」位置不明，以试卷答案为准。</p></details></div>
+  <div class="q"><p class="qt"><b>D18</b>（会社で）西川「林さん、来週のセミナーのポスター、知りませんか。さっき＿＿＿＿入ってたんですけど、気づいたら箱がなくなってて。」<br>林「ああ、山下さんがどこかに持っていきましたよ。」<br><span class="k1">1 まで</span><br><span class="k2">2 あった</span><br><span class="k3">3 あそこに</span><br><span class="k4">4 白い段ボール箱に</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3→4→2</span><br><span class="tag q">(疑)</span>核心「<span class="jp">さっき<span class="k3">あそこに</span><span class="k4">白い段ボール箱に</span>入って</span><span class="k2">あった</span>」<br>——选项1「まで」位置不明，以试卷答案为准。</p></details></div>
+
+  <h3 class="vol">E卷 · 课堂卷2（2026.10.21，17题）</h3>
+  <p class="volinfo">题号33–49（题库节选）。問題1单选答案依语法推导；問題2★按「排序拼句」。</p>
+
+  <div class="dayh">問題1（单选，12题）</div>
+  <div class="q"><p class="qt"><b>E33</b>昨日泊まったホテルの部屋は、シングルルーム（ ）広かった。<br>1 ばかりか<br>2 をとわず<br>3 にしては<br>4 かというとう</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（にしては）</span><br>「シングルルーム<span class="aw">にしては</span>広かった」<br>＝作为单人间算宽的（出乎意料）。</p></details></div>
+  <div class="q"><p class="qt"><b>E34</b>（店の前で）客「すみません、閉店はまだですか。」<br>店員「（ ）閉店いたしますので、もう少々お待ちください。」<br>1 いまにも<br>2 まもなく<br>3 ほどなく<br>4 いつのまに</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（まもなく）</span><br>「<span class="aw">まもなく</span>閉店いたします」<br>＝马上要打烊了。</p></details></div>
+  <div class="q"><p class="qt"><b>E35</b>北山には、初心者でも楽しめるハイキングコースや上級者（ ）コースなど、いくつかの登山コースがあります。<br>1 ほどの<br>2 向けの<br>3 ぎりの<br>4 どおりの</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（向けの）</span><br>「上級者<span class="aw">向けの</span>コース」<br>＝面向高级者的路线。</p></details></div>
+  <div class="q"><p class="qt"><b>E36</b>昨日、高熱が出たので病院に行った（ ）、インフルエンザと診断された。<br>1 場合<br>2 以上<br>3 ことに<br>4 ところ</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（ところ）</span><br>「病院に行った<span class="aw">ところ</span>」<br>＝一到医院（就被诊断）。</p></details></div>
+  <div class="q"><p class="qt"><b>E37</b>散歩が好きなうちの犬が、今日は散歩に（ ）。具合でも悪いのだろうかな。<br>1 行きたがらなかった<br>2 行かなければよかった<br>3 行ってほしくなかった<br>4 行きたくなかった</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">行きたがらなかった</span>）</span><br>「〜たがらない」<br>＝第三人称（狗）不愿意：今天不想去散步。</p></details></div>
+  <div class="q"><p class="qt"><b>E38</b>市長は、記者会見で「高速道路建設に反対している市民も少なくないのだから、市長として、そのことを無視して建設計画を（ ）。」と述べた。<br>1 進めそうにない<br>2 進めてもかまわない<br>3 進めにはいられない<br>4 進めるわけにはいかない</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（<span class="aw">進めるわけにはいかない</span>）</span><br>不能无视市民反对硬推（社会常理「わけにはいかない」）。</p></details></div>
+  <div class="q"><p class="qt"><b>E39</b>（スピーチで）「本日は弊社創立50周年記念パーティーにお越しくださりありがとうございます。社長の小林でございます。社を代表して、私から一言ごあいさつ（ ）。」<br>1 されます<br>2 うかがいます<br>3 申し上げます<br>4 おっしゃいます</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">申し上げます</span>）</span><br>谦譲：请允许我致辞（ごあいさつ申し上げます）。</p></details></div>
+  <div class="q"><p class="qt"><b>E40</b>そのバッグは、どこにでも［ある］物なのに、人気歌手が愛用している（ ）、1万個も売れたそうだ。<br>1 とすると<br>2 とだけ<br>3 ことを<br>4 とするだけで</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（とするだけで）</span><br>「愛用する<span class="aw">とするだけで</span>」<br>＝只是说人气歌手在用，就卖了一万个。</p></details></div>
+  <div class="q"><p class="qt"><b>E41</b>ホテルのフロント係として働き始めたころは、「どんなに忙しくてもお客様には疲れた顔を（ ）」と先輩によく注意された。<br>1 見せないために<br>2 見えないこと<br>3 見せないように<br>4 見えないもの</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">見せないように</span>）</span><br>注意的内容：「不要露出疲态」<br>（〜ように注意された）。</p></details></div>
+  <div class="q"><p class="qt"><b>E42</b>母「たかし、寝る前に必ず明日の準備を（ ）。朝、慌てて準備すると絶対忘れ物するから。」<br>たかし「大丈夫、もう終わってるよ。」<br>1 してあるんだよ<br>2 しておきなさいよ<br>3 してあるんじゃないの<br>4 しておいたの</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（<span class="aw">しておきなさいよ</span>）</span><br>长辈指示：睡前一定准备好（〜なさい）。</p></details></div>
+  <div class="q"><p class="qt"><b>E43</b>X社に入社すると、新入社員は、まず電話の応対の練習を2週間（ ）。<br>1 させられるそうだ<br>2 させるつもりだ<br>3 させられたままだ<br>4 させているところだ</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">させられるそうだ</span>）</span><br>使役被动：新员工要（被安排）练两周电话应答。</p></details></div>
+  <div class="q"><p class="qt"><b>E44</b>田中「次回の勉強会のテーマは何にしましょうか。」<br>山下「私は消費者心理に興味があります。」<br>石川「それも面白そうですが、私はアンケートの分析方法を（ ）。」<br>1 取り上げようとするでしょうか<br>2 取り上げるようになるでしょうか<br>3 取り上げたいのだろうと思います<br>4 取り上げてみてはどうかと思います</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（<span class="aw">取り上げてみてはどうかと思います</span>）</span><br>委婉建议：要不要试着分析一下问卷方法？（〜てはどうか）</p></details></div>
+
+  <div class="dayh">問題2（★排序拼句，5题）</div>
+  <div class="q"><p class="qt"><b>E45</b>どんなスポーツでも、日々の練習が＿＿＿＿行くと時間をかけてもなかなか上達しない。<br><span class="k1">1 もちろんだ</span><br><span class="k2">2 欠かせないのは</span><br><span class="k3">3 上達に</span><br><span class="k4">4 間違った方法で</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2→3→1→4</span><br>「日々の練習が<span class="jp"><span class="k3">上達に</span><span class="k2">欠かせないのは</span><span class="k1">もちろんだ</span></span>、<span class="jp"><span class="k4">間違った方法で</span></span>行くと時間をかけてもなかなか上達しない。」<span class="tag q">(疑：语块1位置以转录为准)</span></p></details></div>
+  <div class="q"><p class="qt"><b>E46</b>姉は歌手の赤川ケイの大ファンで、彼女の＿＿＿＿知りたいと言っている。<br><span class="k1">1 ことなら</span><br><span class="k2">2 小さな</span><br><span class="k3">3 ことでも</span><br><span class="k4">4 どんなに</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1→4→2→3</span><br>「彼女<span class="jp">の<span class="k1">ことなら</span><span class="k4">どんなに</span><span class="k2">小さな</span><span class="k3">ことでも</span></span>知りたいと言っている。」<br>（她的事，再小都想知道）</p></details></div>
+  <div class="q"><p class="qt"><b>E47</b>明日の夕方が締め切りのレポートがまだ終わっていない。明日は一日中授業があって時間がとれないので、今晩＿＿＿＿いない。<br><span class="k1">1 終わらせて</span><br><span class="k2">2 徹夜して</span><br><span class="k3">3 しまわないと</span><br><span class="k4">4 でも</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2→1→3</span><br>「今晩<span class="jp"><span class="k2">徹夜して</span><span class="k1">終わらせて</span><span class="k3">しまわないと</span></span>いけない。」<br>（今晚必须通宵写完）<span class="tag q">(疑：选项4「でも」位置不明)</span></p></details></div>
+  <div class="q"><p class="qt"><b>E48</b>田中さんは＿＿＿＿、冬はいつもみかんを大量に買うそうだ。<br><span class="k1">1 食べ出すと</span><br><span class="k2">2 一度</span><br><span class="k3">3 みかんが好きらしく</span><br><span class="k4">4 止まらないほど</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3→2→1→4</span><br>「田中さんは<span class="jp"><span class="k3">みかんが好きらしく</span>、<span class="k2">一度</span><span class="k1">食べ出すと</span><span class="k4">止まらないほど</span></span>、冬はいつもみかんを大量に買うそうだ。」<br>（似乎爱吃橘子，一吃就停不下来）</p></details></div>
+  <div class="q"><p class="qt"><b>E49</b>私は、中学生になったころから＿＿＿＿医者になろうと決めていた。<br><span class="k1">1 将来</span><br><span class="k2">2 医学に興味を持ち始め</span><br><span class="k3">3 高校に入ったときには</span><br><span class="k4">4 次第に</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→2→3→1</span><br>「中学生になったころから<span class="jp"><span class="k4">次第に</span><span class="k2">医学に興味を持ち始め</span>、<span class="k3">高校に入ったときには</span><span class="k1">将来</span></span>医者になろうと決めていた。」<span class="tag q">(疑：语块3位置以转录为准)</span></p></details></div>
+
+  <h3 class="vol">F卷 · 课堂卷3（2026.11.04，17题）</h3>
+  <p class="volinfo">题号31–47（题库节选）。問題1单选答案依语法推导；問題2★按「排序拼句」。</p>
+
+  <div class="dayh">問題1（单选，12题）</div>
+  <div class="q"><p class="qt"><b>F31</b>あの人は、人の意見を聞き［たこと］（ ）しないで、自分の主張ばかりする。<br>1 まで<br>2 も<br>3 と<br>4 を</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（も）</span><br><span class="note">「聞いたこと<span class="aw">も</span>しないで」<br>＝连听都不听（も＋否定）；题干扫描不清，以试卷为准。</span></p></details></div>
+  <div class="q"><p class="qt"><b>F32</b>さっき、買い物（ ）、コンビニに寄ってATMでお金を下ろしてきた。<br>1 の場合<br>2 にしては<br>3 のついでに<br>4 というのは</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">のついでに</span>）</span><br>购物时顺便取了钱。</p></details></div>
+  <div class="q"><p class="qt"><b>F33</b>（テレビ番組で）「私たちが住んでいる地球は、（ ）どうやってきたのでしょうか。地球誕生の秘密を見てみましょう。」<br>1 とうとう<br>2 おそらく<br>3 まもなく<br>4 いったい</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（いったい）</span><br>「<span class="aw">いったい</span>どうやってきたのでしょうか」<br>＝到底是怎么来的（疑问强调）。</p></details></div>
+  <div class="q"><p class="qt"><b>F34</b>X社の調査によると、共働き夫婦における夫の家事負担の割合は、夫の年齢が（ ）にしたがって増加しているという。<br>1 下がる<br>2 下がっている<br>3 下がった<br>4 下がっていた</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（下がる）</span><br>「年齢が<span class="aw">下がる</span>にしたがって」<br>＝随年龄降低而增加（〜にしたがって前用原形/辞书形）。</p></details></div>
+  <div class="q"><p class="qt"><b>F35</b>12月に入り、インフルエンザの患者数は増える（ ）。<br>1 ほどだ<br>2 までだ<br>3 一方だ<br>4 次第だ</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（一方だ）</span><br>「増える<span class="aw">一方だ</span>」<br>＝一个劲增加（持续恶化）。</p></details></div>
+  <div class="q"><p class="qt"><b>F36</b>わが国は、石油や石炭などのエネルギー資源がほとんどないため、多くを海外からの輸入に（ ）。<br>1 頼らざるを得ない<br>2 頼るわけにはいかない<br>3 頼らないに越えない<br>4 頼ることにほかならない</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">頼らざるを得ない</span>）</span><br>不得不大量依赖进口（双重否定＝必须）。</p></details></div>
+  <div class="q"><p class="qt"><b>F37</b>（会社で）受付「A社の山田様が受付で（ ）。」<br>田中「あ、わかりました。すぐ行きます。」<br>1 お待ちです<br>2 待っております<br>3 お待ちください<br>4 待っていただけますか</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">お待ちです</span>）</span><br>尊敬语（对方＝客人）：山田先生在等候。2「待っております」是谦譲（自方），方向反了。</p></details></div>
+  <div class="q"><p class="qt"><b>F38</b>レストランハヤマのランチは、AランチかBランチの2種類（ ）選べるのが、安くてとてもおいしい。<br>1 にしか<br>2 にだけ<br>3 からしか<br>4 からだけ</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（からだけ）</span><br>「2種類<span class="aw">からだけ</span>選べる」<br>＝只能从两种里选（肯定形配だけ；しか需接否定）。</p></details></div>
+  <div class="q"><p class="qt"><b>F39</b>昨日私が乗った飛行機は、今まで乗ったどの（ ）小さかった。<br>1 飛行機のわりに<br>2 飛行機よりも<br>3 飛行機がいちばん<br>4 飛行機のほうが</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（飛行機よりも）</span><br>「どの<span class="aw">飛行機よりも</span>小さかった」<br>＝比坐过的任何一架都小。</p></details></div>
+  <div class="q"><p class="qt"><b>F40</b>髪が傷んでいますので、髪を乾いた後は、ぬれた（ ）、しっかり乾かしましょう。<br>1 まめにせず<br>2 ようになっても<br>3 だけにするれば<br>4 ことにならなくて</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">ままにせず</span>）</span><br> 别把湿发放着不管，彻底吹干（〜たままにせず＝不要保持〜状态）。</p></details></div>
+  <div class="q"><p class="qt"><b>F41</b>A「最近元気ないみたいだけど、どうしたの?」<br>B「別れた彼のことがなかなか忘れられなくて……。 」<br>A「忘れられないなら、そんなに無理に（ ）と思うよ。」<br>1 忘れてしまいたくない<br>2 忘れようとしているんだ<br>3 忘れてしまうんだろう<br>4 忘れようとしなくてもいい</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（<span class="aw">忘れようとしなくてもいい</span>）</span><br>劝慰：忘不掉的话，何必强迫自己忘记。</p></details></div>
+  <div class="q"><p class="qt"><b>F42</b>私は両親に子供のころから自分がやりたいことを自由に（ ）。<br>1 やらせてもらってくる<br>2 やらせてくれている<br>3 やらせてもらってきた<br>4 やらせてくれていた</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">やらせてもらってきた</span>）</span><br>从小到大一直（被允许）做想做的事（至今回顾）。</p></details></div>
+
+  <div class="dayh">問題2（★排序拼句，5题）</div>
+  <div class="q"><p class="qt"><b>F43</b>山や植物の写真家＿＿＿＿写真展が15日から ABC デパートで開催される。<br><span class="k1">1 として</span><br><span class="k2">2 の</span><br><span class="k3">3 岩本まさき氏</span><br><span class="k4">4 有名な</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→3→1→2</span><br>「山や植物<span class="k2">の</span>写真家<span class="jp"><span class="k4">有名な</span><span class="k3">岩本まさき氏</span><span class="k1">として</span>の</span>写真展が15日からABCデパートで開催される。」</p></details></div>
+  <div class="q"><p class="qt"><b>F44</b>子供の頃は、1年が長く感じられたのに、年をとる＿＿＿＿だろうか。<br><span class="k1">1 のは</span><br><span class="k2">2 について</span><br><span class="k3">3 なぜ</span><br><span class="k4">4 短く感じるようになる</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3→4→1</span><br>「年をとる<span class="jp"><span class="k3">なぜ</span><span class="k4">短く感じるようになる</span>の</span>だろうか。」<span class="tag q">(疑：选项2「について」位置不明)</span></p></details></div>
+  <div class="q"><p class="qt"><b>F45</b>情報をどのような＿＿＿＿が変わってくるので、順番を意識して話す必要がある。<br><span class="k1">1 相手の受け止め方</span><br><span class="k2">2 提示するか</span><br><span class="k3">3 によって</span><br><span class="k4">4 順番で</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→2→1→3</span><br>「情報をどのような<span class="jp"><span class="k4">順番で</span><span class="k2">提示するか</span>、<span class="k1">相手の受け止め方</span><span class="k3">によって</span></span>変わってくるので、順番を意識して話す必要がある。」</p></details></div>
+  <div class="q"><p class="qt"><b>F46</b>日本では、99歳のお祝いを「白寿」と言います。「百」の字から「一」をとる＿＿＿＿そう呼ばれています。<br><span class="k1">1 と</span><br><span class="k2">2 字になる</span><br><span class="k3">3 ことから</span><br><span class="k4">4 「白」という</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1→4→2→3</span><br>「『百』の字から『一』を<span class="k1">と</span>る<span class="jp">と『白』という<span class="k2">字になる</span><span class="k3">ことから</span></span>そう呼ばれています。」</p></details></div>
+  <div class="q"><p class="qt"><b>F47</b>講師「最初は＿＿＿＿気になってくるということはありませんか。このような心理現象を『ザイオンス効果』と言います。」<br><span class="k1">1 うちに</span><br><span class="k2">2 全く興味がなかった</span><br><span class="k3">3 商品なのに</span><br><span class="k4">4 CMなどで何度か見ている</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2→3→4→1</span><br><span class="tag q">(疑)</span>「最初は<span class="jp"><span class="k2">全く興味がなかった</span>商品が、<span class="k4">CMなどで何度か見ている</span><span class="k1">うちに</span></span>気になってくる」<br>——选项3扫描不清（疑「商品が」），以试卷答案为准。</p></details></div>
+
+  <h3 class="vol">G卷 · 课堂卷4（2026.11.18，17题）</h3>
+  <p class="volinfo">题号33–49（题库节选）。問題1单选答案依语法推导；問題2★按「排序拼句」。</p>
+
+  <div class="dayh">問題1（单选，12题）</div>
+  <div class="q"><p class="qt"><b>G33</b>（大学のホームページで）ABC大学には六つのゼミがあります。ゼミでの活動（ ）、物事を論理的に考える力を身につけることができます。<br>1 とは<br>2 にも<br>3 にとって<br>4 を通して</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（を通して）</span><br>「ゼミでの活動<span class="aw">を通して</span>」<br>＝透过 seminars 活动。</p></details></div>
+  <div class="q"><p class="qt"><b>G34</b>（会社で）A「ねえ、昨日できたパンフレットってどこにある？」<br>B「えっと、どこだろう。」<br>C「ああ、（ ）、あの棚の中にあるよ。」<br>1 パンフレットなら<br>2 パンフレットでも<br>3 パンフレットについて<br>4 パンフレットことで</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">パンフレットなら</span>）</span><br>提示话题：「（你说）パンフレット的话，在那个架子里。」</p></details></div>
+  <div class="q"><p class="qt"><b>G35</b>（テレビ番組で）司会「森さん、第五回X文学賞受賞おめでとうございます。今のお気持ちはいかがですか。」<br>森「ありがとうございます。（ ）受賞できるとは思わなかったの、すごくうれしいです。」<br>1 たとえ<br>2 まさか<br>3 せめて<br>4 かりに</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（まさか）</span><br>「<span class="aw">まさか</span>受賞できるとは思わなかった」<br>＝没想到真能获奖。</p></details></div>
+  <div class="q"><p class="qt"><b>G36</b>毎朝体操を（ ）、硬かった体が柔らかくなった。<br>1 続けるうちに<br>2 続けるからには<br>3 続けるとすると<br>4 続けると言うと</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">続けるうちに</span>）</span><br>做着做着（自然而然）身体变软了。</p></details></div>
+  <div class="q"><p class="qt"><b>G37</b>囲碁・将棋クラブに入って半年。初めは（ ）が、最近少し勝つできるようになってきた。<br>1 負けてばかりだった<br>2 負けたばかりだった<br>3 負けるところだった<br>4 負けているところだった</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1（<span class="aw">負けてばかりだった</span>）</span><br><span class="note">与「最近开始能赢」对照：起初总输。选项2「負けたばかり」<br>＝刚输过，语感不合（故选「負けてばかり」<br>＝老是在输）。</span></p></details></div>
+  <div class="q"><p class="qt"><b>G38</b>政府の発表によると、景気は回復しつつある（ ）が、そうした実感はない。<br>1 つもりだ<br>2 おかげだ<br>3 ということだ<br>4 というものだ</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">ということだ</span>）</span><br>据政府发表（听说）景气在恢复，但没有实感。</p></details></div>
+  <div class="q"><p class="qt"><b>G39</b>客「すみません、『山の中で』っていう本を探しているんですけど。」<br>店員「はい、新刊コーナーに（ ）。ご案内しますよ。」<br>1 いたします<br>2 おります<br>3 ございます<br>4 なさいます</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（<span class="aw">ございます</span>）</span><br>物（书）在→ございます（丁重语）。</p></details></div>
+  <div class="q"><p class="qt"><b>G40</b>先生「田中さん、この問題をどうやって（ ）、みんなの前で説明してください。」<br>田中「はい、わかりました。」<br>1 解いたか<br>2 解いたのを<br>3 解いたとは<br>4 解いたことも</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（解いたのを）</span><br>「どうやって<span class="aw">解いたのを</span>説明してください」<br>＝请把你是怎么解的讲一下（の＝事，を＝宾语）。</p></details></div>
+  <div class="q"><p class="qt"><b>G41</b>先生「皆さん、海や川に落ちてしまったときは、無理に（ ）、仰向けになって、浮かんで助けを待つことが大切です。」<br>1 泳げなくなると<br>2 泳ごうとしないので<br>3 泳げなくなって<br>4 泳ごうとしないで</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4（<span class="aw">泳ごうとしないで</span>）</span><br>不要勉强游（〜ないで＝别…），仰面漂浮等待救援。</p></details></div>
+  <div class="q"><p class="qt"><b>G42</b>春子「えりちゃん、みかん、好き？」<br>えり「うん、好きだけど。なんで？」<br>春子「親戚がたくさん送ってきてくれたんだけど、一人じゃ食べ切れなくて。よかったら、少し（ ）?」<br>えり「いいの?ありがとう。」<br>1 あげない<br>2 くれない<br>3 もらってくれない<br>4 もらってもらわない</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（もらってくれない）</span><br>「少し<span class="aw">もらってくれない</span>?」<br>＝分我一点好吗（请对方「领情」）。</p></details></div>
+  <div class="q"><p class="qt"><b>G43</b>（夕食時に）妻「ねえ、このスープ、レシピ通りに作ったんだけど、どう?味、薄くない?もう少し塩を（ ）。」<br>夫「ううん、ちょうどいいよ。」<br>1 入れたことはよかったね<br>2 入れたからよかったなあ<br>3 入れたほうがよかったかな<br>4 入れたところがよかったよね</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 3（入れたほうがよかったかな）</span><br>「もう少し塩を<span class="aw">入れたほうがよかったかな</span>」<br>＝是不是再加点盐更好（〜たほうがよい）。</p></details></div>
+  <div class="q"><p class="qt"><b>G44</b>高校野球全国大会を前に、X高校野球部の南豊選手は「監督やコーチが私たち一人一人に毎日熱心に指導を（ ）。監督やコーチのためにも、優勝したいです。」と決意を述べた。<br>1 いらっしゃいました<br>2 してくださいました<br>3 まいりました<br>4 していただきました</p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2（<span class="aw">してくださいました</span>）</span><br><span class="note">主语是「監督やコーチが」→长辈/教练给我们指导＝してくださいました。选项4「していただきました」主语应是「我们」<br>（受了指导），方向不合（主语是教练→用「してくださいました」）。</span></p></details></div>
+
+  <div class="dayh">問題2（★排序拼句，5题）</div>
+  <div class="q"><p class="qt"><b>G45</b>（教室で）生徒「これからご紹介するのは、私が新しい単語を覚える＿＿＿＿思いついた方法です。皆さんも、ぜひ試みてください。」<br><span class="k1">1 のに</span><br><span class="k2">2 とあれこれ考えた</span><br><span class="k3">3 末に</span><br><span class="k4">4 いい方法はないか</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1→4→2→3</span><br>「私が新しい単語を覚える<span class="jp"><span class="k1">のに</span> <span class="k4">いい方法はないか</span> <span class="k2">とあれこれ考えた</span> <span class="k3">末に</span></span>思いついた方法です。」<br>背单词有没有什么好方法——这样左思右想之后才想出的方法（〜のに＝for；〜と…考えた末に＝思忖来思忖去之后终于）。</p></details></div>
+  <div class="q"><p class="qt"><b>G46</b>講師「片付けが苦手という話をよく聞きますが、それは＿＿＿＿だけなので、やり方を身につければ必ず片付けられるようになります。」<br><span class="k1">1 決して</span><br><span class="k2">2 やり方を知らない</span><br><span class="k3">3 ではなく</span><br><span class="k4">4 性格や能力の問題</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 1→4→3→2</span><br>「それは<span class="jp"><span class="k1">決して</span> <span class="k4">性格や能力の問題</span> <span class="k3">ではなく</span> <span class="k2">やり方を知らない</span></span>だけなので」<br>——那绝不是性格或能力的问题，只是不知道方法而已（決して…ではなく＝绝不…）。</p></details></div>
+  <div class="q"><p class="qt"><b>G47</b>X市には、市民のための文化施設が＿＿＿＿行っている。<br><span class="k1">1 はじめとした</span><br><span class="k2">2 二つあり</span><br><span class="k3">3 さまざまな催しを</span><br><span class="k4">4 音楽コンサートを</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 2→4→1→3</span><br>「文化施設が<span class="jp"><span class="k2">二つあり</span> <span class="k4">音楽コンサートを</span> <span class="k1">はじめとした</span> <span class="k3">さまざまな催しを</span></span>行っている」<br>＝有两个文化设施，举办以音乐会等各类活动（〜を初めとした＝以…为代表）。</p></details></div>
+  <div class="q"><p class="qt"><b>G48</b>おなかがすいている＿＿＿＿だろう。<br><span class="k1">1 どうして</span><br><span class="k2">2 おなかの鳴るのは</span><br><span class="k3">3 でもないのに</span><br><span class="k4">4 わけ</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→3→2→1</span><br>「おなかがすいている<span class="jp"><span class="k4">わけ</span><span class="k3">でもないのに</span> <span class="k2">おなかの鳴るのは</span> <span class="k1">どうして</span></span>っただろう。」<br>明明并不是饿，肚子却咕咕叫——到底是为什么呢（〜わけでもないのに＝并非…却）。<span class="note">题干原扫描「おなかのがすいている」为乱码，按文意复原为「おなかがすいている」。</span></p></details></div>
+  <div class="q"><p class="qt"><b>G49</b>＿＿＿＿先週から工事で休案中なので、今回は別のホテルに泊まることにした。<br><span class="k1">1 泊まっている</span><br><span class="k2">2 たびに</span><br><span class="k3">3 Yホテルが</span><br><span class="k4">4 出張に行く</span></p><details><summary>答案</summary><p class="ans"><span class="y">✓ 4→2→1→3</span><br>「<span class="jp"><span class="k4">出張に行く</span><span class="k2">たびに</span> <span class="k1">泊まっている</span> <span class="k3">Yホテルが</span></span>先週から工事で休案中なので、今回は別のホテルに泊まることにした。」<br>每次出差都住的Y酒店从上周起因施工停业，所以这次决定住别的酒店。</p></details></div>
+</section>
+
+<section class="card" id="s-mist">
+  <h2><span class="no">③</span>错题本 · 闭环 <span class="en">MISTAKE LOOP</span></h2>
+  <p class="lead">做错就记：卷号-题号＋错因。规则：<b>3天后重做，连对2次划掉</b>。数据存本机浏览器（与主复习页相互独立）。</p>
+  <form id="mistForm">
+    <select id="mVol">
+      <option value="D">D 课堂卷1</option><option value="E">E 课堂卷2</option><option value="F">F 课堂卷3</option><option value="G">G 课堂卷4</option>
+    </select>
+    <input id="mNo" placeholder="题号，如 13">
+    <input id="mNote" placeholder="错因/易混点（可选）">
+    <button type="submit">记一笔</button>
+  </form>
+  <ul id="mistList"></ul>
+  <button class="btn-ghost" id="mistClear" type="button">清空全部</button>
+</section>
+
+<footer class="ft">Yufa3 第4週 · 课堂练习卷 D–G ｜ 生成于 2026-12-16 ｜ 数据本机保存</footer>
+</div>
+
+<script>
+(function(){
+var RK='yufa3w4docx_rhythm_v1',MK='yufa3w4docx_mist_v1';
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+/* rhythm */
+var boxes=document.querySelectorAll('#rk input');
+var st=get(RK,{});
+boxes.forEach(function(cb){
+  cb.checked=!!st[cb.dataset.d];
+  if(cb.checked)cb.closest('label').classList.add('done');
+  cb.addEventListener('change',function(){
+    var s=get(RK,{});s[cb.dataset.d]=cb.checked;set(RK,s);
+    cb.closest('label').classList.toggle('done',cb.checked);upd();
+  });
+});
+function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});document.getElementById('rkDone').textContent=n;}
+upd();
+/* mistakes */
+function mlist(){return get(MK,[])}
+function render(){
+  var ul=document.getElementById('mistList'),L=mlist();
+  ul.innerHTML='';
+  L.forEach(function(m,i){
+    var li=document.createElement('li');
+    var a=document.createElement('span');a.className='mid';a.textContent=m.v+'-'+m.no;
+    var b=document.createElement('span');b.className='mnote';b.textContent=(m.note||'')+(m.t?('（'+m.t+'）'):'');
+    var c=document.createElement('button');c.type='button';c.textContent='✕';c.title='删除';
+    c.onclick=function(){var L2=mlist();L2.splice(i,1);set(MK,L2);render();};
+    li.appendChild(a);li.appendChild(b);li.appendChild(c);ul.appendChild(li);
+  });
+}
+document.getElementById('mistForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=document.getElementById('mVol').value,no=document.getElementById('mNo').value.trim(),note=document.getElementById('mNote').value.trim();
+  if(!no)return;
+  var L=mlist();L.push({v:v,no:no,note:note,t:new Date().toLocaleDateString('zh-CN')});set(MK,L);
+  document.getElementById('mNo').value='';document.getElementById('mNote').value='';render();
+});
+document.getElementById('mistClear').addEventListener('click',function(){if(confirm('清空全部错题记录？')){set(MK,[]);render();}});
+render();
+})();
+</script>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
