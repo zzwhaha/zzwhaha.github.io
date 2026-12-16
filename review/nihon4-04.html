@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4課 日本料理 · 复习资料V1 学习版</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第4課 日本料理</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">新编日语（修订本）第4册 · 记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon4-04_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">📘 第4册 · 第4課</span>
+      <span class="chip">⚡ 一页速览 11 语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词主题记忆组 128 条</span>
+      <span class="chip">📝 语法详卡 ×11</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「謙遜」</span>
+      <span class="chip">✅ 自测 40 题</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#story">🎬故事线</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    <b>本文①·和食的多样性：</b>近年日本人食生活<b>バラエティーに富み、多種多様</b>，料理店<b>軒を並べて</b>；传统日本料理＝<b>和食</b>；除日常食事外还有<b>行事食·宴席料理</b>，<b>依然として</b>活在现代生活中。外国以<b>すし·てんぷら·すき焼</b>为代表，但从特征说，行事食·宴席料理<b>传统色彩更浓</b>。
+    <div class="hook" style="margin-top:10px">🍱 <b>本文②·营养再评价：</b>「<b>五味五色五法</b>」＝甘·酸·辛·苦·鹹／白·黄·赤·青·黒／生·煮る·焼く·揚げる·蒸す。营养上<b>あらためて見直されて</b>——外国作<b>ダイエット食</b>に注目：欧米型は肉類·乳製品中心の<b>高カロリー・高脂質</b>であるのに対して、日本料理は<b>てんぷらを別にすれば</b>油料理が少なく<b>低カロリー・低脂質</b>、栄養バランスもよい。</div>
+    <div class="hook" style="margin-top:8px">🍶 <b>会話「日本料理をもてなす」（鈴木×李）：</b>李「私は酒には<b>目がありません</b>ので」；<b>先付</b>＝前菜（タイの肝の煮付け·菊菜のひたし·芋を煮たもの）；盛りつけは<b>丸い料理は角形の器に·四角い料理は丸形の器に</b>が基本；<b>汁碗</b>＝ハモ·松茸·人参·三つ葉＋ユズ皮的な香り；<b>刺し身</b>＝タイ·伊勢エビ·イカを盛り合わせ；「<b>はし休め</b>」＝口直しの<b>あっさり</b>料理（山芋とご飯を蒸してカニの甲羅に）；味つけは塩·醤油·酢·砂糖＋カツオ節·昆布·シイタケで旨味出し、<b>ゴテゴテ</b>はしない；<b>焼き物</b>＝松葉を敷き詰めてカマス＋生ウニ；カブと穴子の<b>炊き合わせ</b>；<b>しめくり</b>は汁物（すまし汁＋シイタケ·かまぼこ）；ご飯は汁物と香の物と一緒に終わりに；家庭料理＝「<b>おふくろの味</b>」（ご飯＋おかず＋汁＋漬物）。李「ごちそうさまでした。本当に楽しかったです」。</div>
+    <div class="hook" style="margin-top:8px">📝 <b>応用文「自然食ブーム――『無農薬』を信じる消費者」：</b>岩手県の標高千メートル開拓村で<b>農薬や化学肥料なし</b>の野菜作りに取り組む<b>沼沢さん</b>は牧畜の<b>傍ら</b>約70世帯で「岩手有機農産物ネットワーク・<b>チャンス</b>」を結成。東京の自然食品店社長が洋ナシジュースを依頼→農協から低農薬の洋ナシを仕入れ100%果汁に加工→だが缶のラベルは「岩手<b>無農薬</b>有機農法洋梨」と<b>ミスプリント</b>。今春上京し不正を知って抗議も、九月末まで白い缶が店頭に。社長は「張り替えるのも<b>手間</b>なのでそのまま売った」と認め<b>引き上げた</b>。沼沢さんの動機は「農家が大型機械や農薬を買うために<b>借金を重ねる悪循環を断ち</b>たかっただけ」；「<b>使ったら使ったと書くことが最低のモラル</b>」。チャンスは取引を続ける——「やめようと思っても<b>よそに比べるとまだまし</b>。売ってくれなきゃ農家は<b>どうにもならない</b>し…」；店に大きな<b>幟が掲げられ</b>、消費者はブランドを信じて自然食を求める。</div>
+    <div class="hook" style="margin-top:8px">🙇 <b>機能用語「謙遜」：</b>朱が黄のスピーチを称賛「わたしなんかとてもできませんよ」→黄「そんなことないよ」→朱「本当に勉強になりました」→黄「そんなに言われると、てれちゃうなあ」→朱「準備がたいへんだったでしょうね」→黄「いや、それほどでもないよ」。</div>
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 11 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、…に富む</td><td>富于…·…很丰富</td><td class="jp">名＋に富む（地下資源·変化·示唆に富む）；第3課既出</td></tr>
+        <tr><td class="jp">二、軒を並べる</td><td>鳞次栉比·一溜排开</td><td class="jp">惯用；变体「軒を連ねる」「軒を争う」</td></tr>
+        <tr><td class="jp">三、「として」构成的副词</td><td>…地（样子·状态）</td><td class="jp">词尾「と」副词＋して（依然·平然·茫然…として）；＋する构成动词（ほっとした），连体用「…とした」</td></tr>
+        <tr><td class="jp">四、…とは…のことだ</td><td>所谓…指的是…</td><td class="jp">…とは…のことを指す／…のことだ／…のことをいう；「…のこと」也表相关事项</td></tr>
+        <tr><td class="jp">五、…に対して</td><td>与…相对·对比</td><td class="jp">これ·それ·句子＋の；连接两事物表对比·相反</td></tr>
+        <tr><td class="jp">六、慣用句「目がない」</td><td>①非常喜爱 ②不会甄别</td><td class="jp">名＋に／は目がない（甘いものに目がない·人を見る目がない）</td></tr>
+        <tr><td class="jp">七、慣用句「うなぎ登り」</td><td>像蒸鳗鱼一样直线上升</td><td class="jp">うなぎ登り（＋に上がる·になる）；需要はうなぎ登りだ</td></tr>
+        <tr><td class="jp">八、（名詞）なし</td><td>没有…·不含…</td><td class="jp">名＋なし（の＋名）；なしに＝ないで·（せ）ずに；なしには＝なくは＋可能否定；何の…もなしに（书面）</td></tr>
+        <tr><td class="jp">九、接尾詞「ごと」</td><td>连…带…·包括…在内</td><td class="jp">名＋ごと（丸ごと·皮ごと·自転車ごと）</td></tr>
+        <tr><td class="jp">十、…かたわら</td><td>在…之余·一边…一边…</td><td class="jp">動詞連体形＋かたわら／名＋のかたわら；＝一方で·…すると同時に（书面）</td></tr>
+        <tr><td class="jp">十一、副詞「どうにも」</td><td>①完全（不能） ②非常为难</td><td class="jp">どうにも＋否定（どうにもならない·どうにも困った）；どうにもならない＝没有办法</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 11 个语法（按课本编号顺序）｜想不起句型时「过一遍日本料理」</span></div>
+  <div class="bigchain jp">
+    日本食生活<b>富于（一·に富む）</b> variety、多种多様，料理店<b>鳞次栉比（二·軒を並べる）</b>，和食<b>依然（三·依然として）</b>活在现代生活；所谓「五味五色五法」<b>指的是（四·…とは…のことだ）</b>生煮焼揚蒸；欧米型高热量高脂肪<b>相对于（五·に対して）</b>，日本料理低热量低脂肪——李说「我对酒<b>不喜爱（六·目がない）</b>」，但作为减肥食的注目度<b>直线上升（七·うなぎ登り）</b>；応用文：岩手県開拓村的沼沢さん<b>没有（八·なし）</b>农薬化学肥料地种菜，水果<b>连（九·ごと）</b>皮一起吃，<b>牧畜之余（十·かたわら）</b>约70世帯结成「チャンス」——社长印错标签事件后他想<b>想终止</b>交易，「可比别处强，不卖的话农家<b>毫无办法（十一·どうにも）</b>…」，幟依然高悬。
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+    <div class="sec-h"><h2>📚 单词主题记忆组 · 128 条</h2><span class="note">11 组（出处节×主题）｜ ★＝易错读音/教材无振假名 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+    <div class="card grp">
+    <h3>组1 · 和食与宴席（本文①·P48）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">多種多様 <span class="star">★</span></td><td class="jp">たしゅたよう</td><td>形動</td><td>多种多样的</td></tr>
+        <tr><td class="jp">軒を並べる</td><td class="jp">のきならべる</td><td>组</td><td>鳞次栉比（教材词性印「组」）</td></tr>
+        <tr><td class="jp">食材</td><td class="jp">しょくざい</td><td>名</td><td>食材</td></tr>
+        <tr><td class="jp">和食</td><td class="jp">わしょく</td><td>名</td><td>日式饭菜</td></tr>
+        <tr><td class="jp">宴席</td><td class="jp">えんせき</td><td>名</td><td>宴席</td></tr>
+        <tr><td class="jp">依然</td><td class="jp">いぜん</td><td>副</td><td>依然、仍旧</td></tr>
+        <tr><td class="jp">てんぷら</td><td class="jp">—</td><td>名</td><td>天麸罗（一种油炸食品）</td></tr>
+        <tr><td class="jp">色彩</td><td class="jp">しきさい</td><td>名</td><td>色彩</td></tr>
+        <tr><td class="jp">濃い</td><td class="jp">こい</td><td>形</td><td>浓的；密的</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>料理店<b>多種多様</b>、<b>軒を並べる</b>；<b>和食</b>以丰富<b>食材</b>做<b>宴席</b>，<b>依然</b>活在现代生活；外国ではすし·<b>てんぷら</b>·すき焼，但行事食·宴席料理<b>色彩</b>传统更浓、味道更<b>濃い</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组2 · 营养再评价（本文②·P49）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">揚げる</td><td class="jp">あげる</td><td>他一</td><td>油炸</td></tr>
+        <tr><td class="jp">見直す</td><td class="jp">みなおす</td><td>他五</td><td>重新评价、重新研究</td></tr>
+        <tr><td class="jp">注目</td><td class="jp">ちゅうもく</td><td>名・自他サ</td><td>注目、注视</td></tr>
+        <tr><td class="jp">理想的</td><td class="jp">りそうてき</td><td>形动</td><td>理想的</td></tr>
+        <tr><td class="jp">欧米型</td><td class="jp">おうべいがた</td><td>名</td><td>欧美型</td></tr>
+        <tr><td class="jp">肉類</td><td class="jp">にくるい</td><td>名</td><td>肉类</td></tr>
+        <tr><td class="jp">高カロリー</td><td class="jp">こうカロリー</td><td>名</td><td>高热量</td></tr>
+        <tr><td class="jp">高脂質</td><td class="jp">こうししつ</td><td>名</td><td>高脂肪</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>五法里有<b>揚げる</b>；营养上被重新<b>見直す</b>、作为<b>理想的</b>饮食之一获<b>注目</b>——<b>欧米型</b>以<b>肉類</b>·乳製品为中心<b>高カロリー·高脂質</b>，日本料理则相反。</div>
+  </div>
+  <div class="card grp">
+    <h3>组3 · 怀石先付与摆盘（会話·P49–50）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">先付</td><td class="jp">さきづけ</td><td>名</td><td>小吃；简单的下酒菜</td></tr>
+        <tr><td class="jp">前菜</td><td class="jp">ぜんさい</td><td>名</td><td>前菜、开胃菜</td></tr>
+        <tr><td class="jp">肝</td><td class="jp">きも</td><td>名</td><td>肝脏</td></tr>
+        <tr><td class="jp">煮付け <span class="star">★</span></td><td class="jp">にづけ</td><td>名</td><td>干烧；炖煮（教材振假名印「に つ」无浊点）</td></tr>
+        <tr><td class="jp">菊菜 <span class="star">★</span></td><td class="jp">きくな</td><td>名</td><td>茼蒿、春菊（植物名）</td></tr>
+        <tr><td class="jp">ひたし（浸し）</td><td class="jp">—</td><td>名</td><td>凉拌菜</td></tr>
+        <tr><td class="jp">芋</td><td class="jp">いも</td><td>名</td><td>芋头、马铃薯、红薯、山药等的通称</td></tr>
+        <tr><td class="jp">配置</td><td class="jp">はいち</td><td>名・他サ</td><td>安置；配置；部署</td></tr>
+        <tr><td class="jp">素材</td><td class="jp">そざい</td><td>名</td><td>素材</td></tr>
+        <tr><td class="jp">持ち味 <span class="star">★</span></td><td class="jp">もちあじ</td><td>名</td><td>原汁原味</td></tr>
+        <tr><td class="jp">器</td><td class="jp">うつわ</td><td>名</td><td>器皿</td></tr>
+        <tr><td class="jp">季節感</td><td class="jp">きせつかん</td><td>名</td><td>季节感</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>先付</b>相当于<b>前菜</b>——タイの<b>肝</b>の<b>煮付け</b>·<b>菊菜</b>の<b>ひたし</b>·<b>芋</b>を煮たもの；日本料理发挥季节<b>素材</b>的<b>持ち味</b>，调和<b>器</b>与料理的色彩，重视<b>配置</b>与<b>季節感</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组4 · 盛付样式与汤碗（会話·P50）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">パターン</td><td class="jp">—</td><td>名</td><td>样式</td></tr>
+        <tr><td class="jp">角形</td><td class="jp">かくがた</td><td>名</td><td>四方形、方形（也读「かくけい」）</td></tr>
+        <tr><td class="jp">四角い</td><td class="jp">しかくい</td><td>形</td><td>四角、四方</td></tr>
+        <tr><td class="jp">丸形</td><td class="jp">まるがた</td><td>名</td><td>圆形</td></tr>
+        <tr><td class="jp">盛る</td><td class="jp">もる</td><td>他五</td><td>盛；堆、装满</td></tr>
+        <tr><td class="jp">ハモ（鱧）</td><td class="jp">—</td><td>名</td><td>海鳗（教材无振假名）</td></tr>
+        <tr><td class="jp">人参</td><td class="jp">にんじん</td><td>名</td><td>胡萝卜</td></tr>
+        <tr><td class="jp">三つ葉</td><td class="jp">みつば</td><td>名</td><td>三片叶子；鸭儿芹（植物名）</td></tr>
+        <tr><td class="jp">汁碗 <span class="star">★</span></td><td class="jp">しるわん</td><td>名</td><td>汤碗</td></tr>
+        <tr><td class="jp">ユズ（柚子）</td><td class="jp">—</td><td>名</td><td>柚子（教材无振假名）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>盛付<b>パターン</b>：<b>丸</b>い料理は<b>角形</b>の器に、<b>四角い</b>料理は<b>丸形</b>の器に<b>盛る</b>；<b>汁碗</b>＝<b>ハモ</b>·松茸·<b>人参</b>·<b>三つ葉</b>，碗里放一点<b>ユズ</b>皮出独特香气。</div>
+  </div>
+  <div class="card grp">
+    <h3>组5 · 刺身与口直し（会話·P50）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">刺し身</td><td class="jp">さしみ</td><td>名</td><td>生鱼片</td></tr>
+        <tr><td class="jp">伊勢海老 <span class="star">★</span></td><td class="jp">いせえび</td><td>名</td><td>龙虾（教材无振假名）</td></tr>
+        <tr><td class="jp">イカ（烏賊）</td><td class="jp">—</td><td>名</td><td>乌贼鱼、目鱼</td></tr>
+        <tr><td class="jp">盛り合わせる</td><td class="jp">もりあわせる</td><td>他一</td><td>几种食物合盛在一个器皿里</td></tr>
+        <tr><td class="jp">口直し <span class="star">★</span></td><td class="jp">くちなおし</td><td>名</td><td>换口味、清口</td></tr>
+        <tr><td class="jp">あっさり（と/する）</td><td class="jp">—</td><td>副</td><td>清淡；素雅；淡泊；坦率</td></tr>
+        <tr><td class="jp">山芋</td><td class="jp">やまいも</td><td>名</td><td>山芋</td></tr>
+        <tr><td class="jp">甲羅</td><td class="jp">こうら</td><td>名</td><td>甲壳</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>刺し身</b>を<b>盛り合わせる</b>——タイ·<b>伊勢海老</b>·<b>イカ</b>；「はし休め」是<b>口直し</b>的<b>あっさり</b>料理——<b>山芋</b>とご飯を蒸してカニの<b>甲羅</b>に盛る。</div>
+  </div>
+  <div class="card grp">
+    <h3>组6 · 调味与焼き物（会話·P50）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">味付け</td><td class="jp">あじつけ</td><td>名・自サ</td><td>调味、加作料</td></tr>
+        <tr><td class="jp">酢</td><td class="jp">す</td><td>名</td><td>醋</td></tr>
+        <tr><td class="jp">うまみ（旨味）</td><td class="jp">—</td><td>名</td><td>美味</td></tr>
+        <tr><td class="jp">鰹節</td><td class="jp">かつおぶし</td><td>名</td><td>干制鲣鱼</td></tr>
+        <tr><td class="jp">昆布</td><td class="jp">こんぶ</td><td>名</td><td>海带</td></tr>
+        <tr><td class="jp">しいたけ（椎茸）</td><td class="jp">—</td><td>名</td><td>香菇</td></tr>
+        <tr><td class="jp">ゴテゴテ（と）</td><td class="jp">—</td><td>副</td><td>过多、过浓</td></tr>
+        <tr><td class="jp">焼き物</td><td class="jp">やきもの</td><td>名</td><td>烤的菜肴；陶瓷器</td></tr>
+        <tr><td class="jp">松葉</td><td class="jp">まつば</td><td>名</td><td>松叶、松针</td></tr>
+        <tr><td class="jp">敷き詰める <span class="star">★</span></td><td class="jp">しきつめる</td><td>他一</td><td>垫、铺满</td></tr>
+        <tr><td class="jp">カマス</td><td class="jp">—</td><td>名</td><td>梭子鱼（鱼名）（教材书注存疑）</td></tr>
+        <tr><td class="jp">ウニ（海胆）</td><td class="jp">—</td><td>名</td><td>海胆；海胆酱</td></tr>
+        <tr><td class="jp">飾りつけ <span class="star">★</span></td><td class="jp">かざりつけ</td><td>名</td><td>装饰；装饰品</td></tr>
+        <tr><td class="jp">惜しい</td><td class="jp">おしい</td><td>形</td><td>可惜、舍不得；值得爱惜</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>味付け</b>は塩·醤油·<b>酢</b>·砂糖＋<b>鰹節</b>·<b>昆布</b>·<b>しいたけ</b>で<b>うまみ</b>を出し、<b>ゴテゴテ</b>はしない；<b>焼き物</b>は<b>松葉</b>を<b>敷き詰める</b>——<b>カマス</b>を焼いて上に生<b>ウニ</b>，<b>飾りつけ</b>が美しく食べのを<b>惜しい</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组7 · 炊き合わせ与收尾（会話·P51）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">カブ（蕪）</td><td class="jp">—</td><td>名</td><td>芜菁、萝菁（植物名）</td></tr>
+        <tr><td class="jp">穴子</td><td class="jp">あなご</td><td>名</td><td>康吉鳗（鱼名）</td></tr>
+        <tr><td class="jp">炊き合わせ <span class="star">★</span></td><td class="jp">たきあわせ</td><td>名</td><td>拼盘</td></tr>
+        <tr><td class="jp">しめくり</td><td class="jp">—</td><td>名</td><td>结束、总结</td></tr>
+        <tr><td class="jp">汁物</td><td class="jp">しるもの</td><td>名</td><td>汤菜</td></tr>
+        <tr><td class="jp">すまし汁 <span class="star">★</span></td><td class="jp">すましじる</td><td>名</td><td>清汤、高汤</td></tr>
+        <tr><td class="jp">かまぼこ（蒲鉾）</td><td class="jp">—</td><td>名</td><td>鱼糕</td></tr>
+        <tr><td class="jp">おふくろ（御袋）</td><td class="jp">—</td><td>名</td><td>成年男子对自己母亲的昵称</td></tr>
+        <tr><td class="jp">汁</td><td class="jp">しる</td><td>名</td><td>汤、汁</td></tr>
+        <tr><td class="jp">漬物</td><td class="jp">つけもの</td><td>名</td><td>酱菜</td></tr>
+        <tr><td class="jp">添える</td><td class="jp">そえる</td><td>他一</td><td>加上，附加</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>カブ</b>と<b>穴子</b>の<b>炊き合わせ</b>；<b>しめくり</b>は<b>汁物</b>——<b>すまし汁</b>にシイタケ·<b>かまぼこ</b>；ご飯は<b>汁</b>と<b>漬物</b>を<b>添える</b>て終わりに；家庭料理＝「<b>おふくろ</b>の味」。</div>
+  </div>
+  <div class="card grp">
+    <h3>组8 · 自然食ブーム（応用文導入·P51）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">自然食</td><td class="jp">しぜんしょく</td><td>名</td><td>自然食品、健康食品</td></tr>
+        <tr><td class="jp">無農薬</td><td class="jp">むのうやく</td><td>名</td><td>无农药、不使用农药</td></tr>
+        <tr><td class="jp">消費者</td><td class="jp">しょうひしゃ</td><td>名</td><td>消费者</td></tr>
+        <tr><td class="jp">有機</td><td class="jp">ゆうき</td><td>名</td><td>有机</td></tr>
+        <tr><td class="jp">うなぎ登り <span class="star">★</span></td><td class="jp">うなぎのぼり</td><td>名</td><td>（喻指）直线上升</td></tr>
+        <tr><td class="jp">信頼</td><td class="jp">しんらい</td><td>名・他サ</td><td>相信、信赖</td></tr>
+        <tr><td class="jp">収穫物</td><td class="jp">しゅうかくぶつ</td><td>名</td><td>收获物</td></tr>
+        <tr><td class="jp">触手 <span class="star">★</span></td><td class="jp">しょくしゅ</td><td>名</td><td>触手、触器</td></tr>
+        <tr><td class="jp">群がり</td><td class="jp">むらがかり</td><td>名</td><td>成群</td></tr>
+        <tr><td class="jp">まがいもの <span class="star">★</span></td><td class="jp">—</td><td>名</td><td>仿制品（教材无振假名·汉字注「紛い物」）</td></tr>
+        <tr><td class="jp">まかり通る <span class="star">★</span></td><td class="jp">まかりとおる</td><td>自五</td><td>走过、通过；横行</td></tr>
+        <tr><td class="jp">流通</td><td class="jp">りゅうつう</td><td>名・自サ</td><td>流通</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>自然食</b>ブーム——<b>無農薬</b>·<b>有機</b>品牌被<b>消費者</b><b>信頼</b>、需要<b>うなぎ登り</b>；作る者·食べる者·結ぶ者が<b>信頼し合って</b>初めて<b>収穫物</b>が生まれる；<b>触手</b>が伸び·<b>群がり</b>·<b>まがいもの</b>が<b>まかり通る</b>、生産と<b>流通</b>の現場。</div>
+  </div>
+  <div class="card grp">
+    <h3>组9 · 沼沢さん与洋ナシジュース（応用文·P52）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">ルポ</td><td class="jp">—</td><td>名・他サ</td><td>（「ルポルタージュ」的略语）现场报道；纪实文学（教材注：法 reportage）</td></tr>
+        <tr><td class="jp">洋ナシ</td><td class="jp">ようナシ</td><td>名</td><td>洋梨</td></tr>
+        <tr><td class="jp">岩手県</td><td class="jp">いわてけん</td><td>专</td><td>岩手县（地名）</td></tr>
+        <tr><td class="jp">開拓村</td><td class="jp">かいたくむら</td><td>名</td><td>开垦村、开荒村</td></tr>
+        <tr><td class="jp">化学肥料 <span class="star">★</span></td><td class="jp">かがくひりょう</td><td>名</td><td>化肥</td></tr>
+        <tr><td class="jp">沼沢</td><td class="jp">ぬまざわ</td><td>专</td><td>沼泽（姓氏）</td></tr>
+        <tr><td class="jp">ぴりっと（する）</td><td class="jp">—</td><td>副</td><td>辣乎乎（感觉）（本文印片假名「ピリッと」）</td></tr>
+        <tr><td class="jp">栽培</td><td class="jp">さいばい</td><td>名・他サ</td><td>栽培</td></tr>
+        <tr><td class="jp">標高</td><td class="jp">ひょうこう</td><td>名</td><td>海拔、标高</td></tr>
+        <tr><td class="jp">高地</td><td class="jp">こうち</td><td>名</td><td>高地、高原</td></tr>
+        <tr><td class="jp">牧畜</td><td class="jp">ぼくちく</td><td>名</td><td>畜牧</td></tr>
+        <tr><td class="jp">傍ら <span class="star">★</span></td><td class="jp">かたわら</td><td>名</td><td>旁边；一边…一边…</td></tr>
+        <tr><td class="jp">県内</td><td class="jp">けんない</td><td>名</td><td>县内</td></tr>
+        <tr><td class="jp">農産物</td><td class="jp">のうさんぶつ</td><td>名</td><td>农产品</td></tr>
+        <tr><td class="jp">ネットワーク</td><td class="jp">—</td><td>名</td><td>网络（教材注：net work）</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>ルポ</b>：<b>岩手県</b>の<b>標高</b>千メートル<b>高地</b>にある<b>開拓村</b>で、<b>沼沢</b>さんは<b>牧畜</b>の<b>傍ら</b>·<b>県内</b>近県約70世帯で<b>化学肥料</b>なしの野菜作り＋「<b>農産物ネットワーク・チャンス</b>」代表；<b>無農薬</b>の<b>洋ナシ</b>は皮ごと口にすると舌に<b>ぴりっと</b>、<b>栽培</b>は困難。</div>
+  </div>
+  <div class="card grp">
+    <h3>组10 · ラベル事件（応用文·P52）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">依頼</td><td class="jp">いらい</td><td>名・他サ</td><td>请求；依靠</td></tr>
+        <tr><td class="jp">産地</td><td class="jp">さんち</td><td>名</td><td>产地</td></tr>
+        <tr><td class="jp">農協</td><td class="jp">のうきょう</td><td>名</td><td>农协</td></tr>
+        <tr><td class="jp">缶詰</td><td class="jp">かんづめ</td><td>名</td><td>罐头食品</td></tr>
+        <tr><td class="jp">果汁</td><td class="jp">かじゅう</td><td>名</td><td>果汁</td></tr>
+        <tr><td class="jp">ラベル</td><td class="jp">—</td><td>名</td><td>标签（教材括注英文 label）</td></tr>
+        <tr><td class="jp">今春</td><td class="jp">こんしゅん</td><td>名</td><td>今春</td></tr>
+        <tr><td class="jp">上京</td><td class="jp">じょうきょう</td><td>名・自サ</td><td>赴京</td></tr>
+        <tr><td class="jp">不正</td><td class="jp">ふせい</td><td>名・形動</td><td>不正当、非法</td></tr>
+        <tr><td class="jp">抗議</td><td class="jp">こうぎ</td><td>名・他サ</td><td>抗议</td></tr>
+        <tr><td class="jp">ミスプリント</td><td class="jp">—</td><td>名</td><td>印错（教材括注英文 misprint）</td></tr>
+        <tr><td class="jp">張替える <span class="star">★</span></td><td class="jp">はりかえる</td><td>他一</td><td>重新糊上；重新挂上</td></tr>
+        <tr><td class="jp">手間</td><td class="jp">てま</td><td>名</td><td>工夫、时间</td></tr>
+        <tr><td class="jp">店頭</td><td class="jp">てんとう</td><td>名</td><td>铺面、铺子前面</td></tr>
+        <tr><td class="jp">引き揚げる <span class="star">★</span></td><td class="jp">ひきあげる</td><td>他一</td><td>撤回；收回；返回</td></tr>
+        <tr><td class="jp">一切</td><td class="jp">いっさい</td><td>名・副</td><td>一切、全部；完全不…</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>社長の<b>依頼</b>を受け——<b>産地</b>の<b>農協</b>から低農薬の<b>洋ナシ</b>を買い<b>缶詰</b>工場で100%<b>果汁</b>に加工；だが<b>ラベル</b>は「岩手無農薬有機農法洋梨」＝<b>ミスプリント</b>；<b>今春上京</b>し<b>不正</b>を知り<b>抗議</b>；社長は<b>張替える</b>のも<b>手間</b>なのでそのまま売り、<b>店頭</b>から<b>引き上げた</b>；沼沢さんは十年前から<b>一切</b>の化学肥料·農薬をやめた。</div>
+  </div>
+  <div class="card grp">
+    <h3>组11 · 悪循環与モラル（応用文尾·P53）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">大型</td><td class="jp">おおがた</td><td>名</td><td>大型的</td></tr>
+        <tr><td class="jp">借金</td><td class="jp">しゃっきん</td><td>名・自他サ</td><td>借款、贷款</td></tr>
+        <tr><td class="jp">重ねる</td><td class="jp">かさねる</td><td>他一</td><td>重叠、重复</td></tr>
+        <tr><td class="jp">悪循環 <span class="star">★</span></td><td class="jp">あくじゅんかん</td><td>名</td><td>恶性循环</td></tr>
+        <tr><td class="jp">断つ</td><td class="jp">たつ</td><td>他五</td><td>切、断；断绝</td></tr>
+        <tr><td class="jp">強制</td><td class="jp">きょうせい</td><td>名・他サ</td><td>强制</td></tr>
+        <tr><td class="jp">最低</td><td class="jp">さいてい</td><td>名・形动</td><td>最低</td></tr>
+        <tr><td class="jp">モラル</td><td class="jp">—</td><td>名</td><td>道德、伦理（教材括注英文 moral）</td></tr>
+        <tr><td class="jp">取引</td><td class="jp">とりひき</td><td>名・他サ</td><td>交易</td></tr>
+        <tr><td class="jp">よそ</td><td class="jp">—</td><td>名</td><td>别处</td></tr>
+        <tr><td class="jp">どうにもならない</td><td class="jp">—</td><td>组</td><td>毫无办法、走投无路</td></tr>
+        <tr><td class="jp">幟 <span class="star">★</span></td><td class="jp">のぼり</td><td>名</td><td>旗帜</td></tr>
+        <tr><td class="jp">掲げる <span class="star">★</span></td><td class="jp">かかげる</td><td>他一</td><td>挂起、举起；刊登；提出</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>動機は<b>大型</b>機械や農薬を買うために<b>借金</b>を<b>重ねる</b><b>悪循環</b>を<b>断つ</b>こと；グループに<b>強制</b>はしない——「使ったら使ったと書くことが<b>最低</b>の<b>モラル</b>」；「チャンス」は<b>取引</b>を続け「<b>よそ</b>に比べるとまだまし。売ってくれなきゃ農家は<b>どうにもならない</b>し…」；店に大きな<b>幟</b>が<b>掲げ</b>られる。</div>
+  </div>
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×11</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+
+  <div class="gcard">
+    <h3>一、…に富む（本文）</h3>
+    <div class="kouke">🎯 <b>富于…·…很丰富</b>｜名＋に富む；第3課既出（表示"富于……""……很丰富"）</div>
+    <div class="ex jp">①近年、日本人の食生活はバラエティーに<b>富み</b>、多種多様になってきた。<span class="zh">（近年来，日本人的饮食生活内容丰富、多种多样。→本文原句）</span></div>
+    <div class="ex jp">②オーストラリアは、鉱石、石炭などの地下資源に<b>富んだ</b>国です。<span class="zh">（澳大利亚是有着丰富的矿石、煤炭等地下资源的国家。→教材例句）</span></div>
+    <div class="ex jp">③日本は、気候が湿潤（しつじゅん）で、四季がはっきりし、変化に<b>富む</b>美しい自然に恵まれている。<span class="zh">（日本气候湿润，四季分明，自然美丽且富于变化。→教材例句）</span></div>
+    <div class="warn">⚠ 书面语色彩；常接 地下資源·変化·示唆（この意見は…示唆に富むものです）。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、軒を並べる（本文）</h3>
+    <div class="kouke">🎯 <b>鳞次栉比·一溜排开</b>｜「軒」＝屋檐；形容房屋·店铺一排排连接；变体「軒を連ねる」「軒を争う」</div>
+    <div class="ex jp">①街にはいろいろな料理店が<b>軒を並べて</b>いる。<span class="zh">（街上各种料理店鳞次栉比。→本文原句）</span></div>
+    <div class="ex jp">②通りの両側には店が<b>軒を並べて</b>いて、毎日買い物客で賑わっている。<span class="zh">（马路两侧商店鳞次栉比，每天挤满购物的人。→教材例句）</span></div>
+    <div class="ex jp">③神保町（じんぼうちょう）の交差点を中心に、東西五百メートルの間、文字通り古本屋が<b>軒を並べて</b>いる。<span class="zh">（以神保町十字路口为中心，东西五百米内旧书店鳞次栉比。→教材例句）</span></div>
+    <div class="warn">⚠ 教材例3主语印片假名「バンド」（8x 三读一致），中文注「海滨大道」——语义不完全对应，照录教材原文 (疑)。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、「として」构成的副词（本文）</h3>
+    <div class="kouke">🎯 <b>…地（样子·状态）</b>｜词尾带「と」的副词＋「して」；还可＋「する」构成动词（连体修饰用「…とした」）</div>
+    <div class="ex jp">①日本料理には…があり、<b>依然として</b>、現代の日本人の生活の中に生きている。<span class="zh">（日本料理依然活在现代日本人生活中。→本文原句）</span></div>
+    <div class="ex jp">②真夜中の電話の音に<b>はっとして</b>目が覚めた。<span class="zh">（半夜里的电话铃声把我惊醒了。→教材例句）</span></div>
+    <div class="ex jp">③どんなに頼まれても<b>断固として</b>拒絶してください。<span class="zh">（无论怎么求你，你都要坚决拒绝。→教材例句）</span></div>
+    <div class="ex jp">④ぎりぎりで合格して、<b>ほっとした</b>。<span class="zh">（我松了口气，总算勉强及格。→教材例句；＋する构成动词）</span></div>
+    <div class="ex jp">⑤記者の質問に対し<b>堂々とした</b>態度で応対した。<span class="zh">（对于记者的提问，他坦坦荡荡地作了回答。→教材例句；连体用「…とした」）</span></div>
+    <div class="warn">⚠ 汉语词＋として：依然·平然·茫然·黙然·画然（かく）·愕然（がく）として；＋する：ほっとする·平然としている（非「平常」）。「きっとして」一字存疑 (疑)。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、…とは…のことだ（本文）</h3>
+    <div class="kouke">🎯 <b>所谓…指的是…·…是指…</b>｜…とは…のことを指す／…とは…のことだ（意味だ）／…とは…のことをいう／…とは…ということだ</div>
+    <div class="ex jp">①「五法」とは生・煮る・焼く・揚げる・蒸すという料理法の<b>ことを指す</b>。<span class="zh">（「五法」指的是生、煮、烤、炸、蒸等烹饪方法。→本文原句）</span></div>
+    <div class="ex jp">②週刊誌<b>とは</b>週一回発行される雑誌の<b>ことだ</b>。<span class="zh">（所谓周刊就是每周发行一次的杂志。→教材例句）</span></div>
+    <div class="ex jp">③今の話の日本人留学生<b>とは</b>田中さんのことを<b>指す</b>のですか。<span class="zh">（刚才谈话中说到的日本留学生指的是田中吧。→教材例句）</span></div>
+    <div class="warn">⚠ 「…のこと」形式也可表与某事物相关联的事、或行为心情所系的对象：「彼女のことはもう話すのも嫌だ」「私のことは心配するな」「彼は彼女のが好きらしい」(の字写法存疑，照录)。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、「…に対して」表示对比关系（本文）</h3>
+    <div class="kouke">🎯 <b>与…相对·对比</b>｜接「これ」「それ」及「句子＋の」；连接的两个事物之间的关系是对比·相反</div>
+    <div class="ex jp">①欧米型の食事は肉類、乳製品などを中心とした高カロリー・高脂質である<b>のに対して</b>、日本料理はてんぷらを別にすれば、油を使った料理が少なく、低カロリー、低脂質であり、かつ栄養のバランスもよい。<span class="zh">（欧美型饮食高热量高脂肪，相比之下日本料理除天麸罗外油少低热量低脂、营养均衡。→本文原句）</span></div>
+    <div class="ex jp">②アジア人は古くから主に農業によって生活していた<b>のに対して</b>、ヨーロッパ人は主に牧畜によって生活してきた。<span class="zh">（亚洲人自古以农业为生，而欧洲人主要靠畜牧业。→教材例句）</span></div>
+    <div class="ex jp">③飛行機で行くと三時間しかかからない<b>のに対して</b>、船で行くと三日間かかる。<span class="zh">（坐飞机只要三小时，而坐船却要三天。→教材例句）</span></div>
+    <div class="warn">⚠ お兄さんはおしゃべりだ。<b>それに対して</b>、弟さんのほうは無口だ。——「それに対して」可连接两个句子。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、慣用句「目がない」（会話）</h3>
+    <div class="kouke">🎯 <b>①非常喜欢 ②没有能力区分好坏·价值</b>｜名＋に／は目がない</div>
+    <div class="ex jp">①私は酒には<b>目がありません</b>ので。<span class="zh">（我对酒不怎么喜爱/酒量不行。→会話原句·李の台詞，谦逊表达）</span></div>
+    <div class="ex jp">②わたしは甘いものに<b>目がない</b>ので、やせたいけれどやせられない。<span class="zh">（我特别爱吃甜食，想瘦却瘦不下来。→教材例句·义①）</span></div>
+    <div class="ex jp">③あんな人と結婚するなんて彼女は<b>人を見る目がない</b>ね。<span class="zh">（和那样的人结婚，她真是不会看人。→教材例句·义②）</span></div>
+    <div class="warn">⚠ 两义：①＝非常喜爱（甘いもの·お酒に目がない）；②＝不会甄别（人を見る目がない·見る目がない＝不识货）。会話引句＝谦逊说法。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、慣用句「うなぎ登り」（応用文）</h3>
+    <div class="kouke">🎯 <b>像蒸鳗鱼一样直线上升</b>｜表示程度上升的速度非常快；うなぎ登り（＋に上がる·になる）</div>
+    <div class="ex jp">①健康ブームも手伝い、需要は<b>うなぎ登り</b>だ。<span class="zh">（在健康热潮的帮助下，需求直线上升。→応用文原句）</span></div>
+    <div class="ex jp">②最近、物価は<b>うなぎのぼり</b>に上がっている。<span class="zh">（最近物价直线上升。→教材例句）</span></div>
+    <div class="ex jp">③この歌手は人気が上がって、レコードの売り上げが<b>うなぎのぼり</b>になった。<span class="zh">（这个歌手人气正旺，唱片销量直线上升。→教材例句）</span></div>
+    <div class="warn">⚠ 語い框头名印汉字「うなぎ登り」，例句多写「うなぎのぼり」——教材两形并存。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、（名詞）なし（応用文）</h3>
+    <div class="kouke">🎯 <b>没有…·不含…</b>｜名＋なし；「なしの」修饰名词；「なしに」＝ないで·（せ）ずに；「なしには（ではな）」＝なくは·（し）なければ＋可能否定；「何の（名詞）もなしに」书面语</div>
+    <div class="ex jp">①岩手県のある開拓村で農薬や化学肥料<b>なし</b>の野菜作りに取り組んでいる沼沢さん…<span class="zh">（在岩手县某开拓村致力于不用农药化肥种菜的沼沢さん…→応用文原句）</span></div>
+    <div class="ex jp">②約束<b>なし</b>のご訪問はご遠慮ください。<span class="zh">（恕不接待没有预约的来访。→教材例句）</span></div>
+    <div class="ex jp">③家族の支え<b>なしには</b>、うまくいかないんだ。<span class="zh">（没有家里人的支持，不可能这么顺利。→教材例句；なしには＋可能否定）</span></div>
+    <div class="ex jp">④田舎にいる母が<b>何の連絡もなしに</b>突然訪ねてきました。<span class="zh">（乡下的母亲事先没有任何联系突然来了。→教材例句；书面语，口语用しないで）</span></div>
+    <div class="warn">⚠ 惯用句「虫が良すぎる」＝太会打如意算盘：苦労することなしに金儲けをしようなんて、ちょっと虫が良すぎんじゃないか。动词接「なし」时要体言化。「なしには（ではな）」括号内写法存疑 (疑)。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、接尾詞「ごと」（応用文）</h3>
+    <div class="kouke">🎯 <b>包括在内·和…一起（连…带…）</b>｜接尾詞「ごと」接在名詞后面；常用「丸ごと、皮ごと」</div>
+    <div class="ex jp">①農薬のかかった果物は<b>皮ごと</b>口にすると、舌にピリッとくる刺激を感じる。<span class="zh">（沾农药的水果连皮一起吃，舌头感到刺痛。→応用文原句）</span></div>
+    <div class="ex jp">②自転車に乗っているとき突風が起こり、自転車<b>ごと</b>吹き飛ばされた。<span class="zh">（正骑自行车时突然刮起一阵风，连车带人被刮了起来。→教材例句）</span></div>
+    <div class="ex jp">③ちょっとした不注意で<b>梯子ごと</b>転倒しました。<span class="zh">（稍不注意连人带梯子跌倒了。→教材例句）</span></div>
+    <div class="warn">⚠ 車ごとフェリーボートに乗ってわずか20分で川の向こうに到着しました——「フェリーボート」连写语义叠床，照录教材 (疑)。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十、…かたわら（応用文）</h3>
+    <div class="kouke">🎯 <b>在…之余·一边…一边…</b>｜動詞連体形＋かたわら／名＋の かたわら；利用主要工作之外的空余时间从事其他活动；＝一方で·…すると同時に（书面语）</div>
+    <div class="ex jp">①沼沢さんは牧畜の<b>傍ら</b>、県内、近県の約70世帯で「岩手有機農産物ネットワーク・チャンス」を作り、代表でもある。<span class="zh">（沼沢さん畜牧之余，与县内近县约70户结成「岩手有机农产品网络·Chance」并任代表。→応用文原句）</span></div>
+    <div class="ex jp">②サラリーマンの<b>かたわら</b>、小説や随想などを書いている。<span class="zh">（在公司工作之余写小说和随笔。→教材例句）</span></div>
+    <div class="ex jp">③山田さんは、小さな店を経営する<b>かたわら</b>、留学生のためのボランティア活動をしている。<span class="zh">（山田经营小店的同时参加帮助留学生的志愿活动。→教材例句）</span></div>
+    <div class="warn">⚠ 言葉と表現框引句与応用文本文原句存在「チャンネル/チャンス」差异——本文 10x 三读定「チャンス」，框从本文。あの神社は本業のかたわら、駐車場経営で儲けているらしい。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>十一、副詞「どうにも」（応用文）</h3>
+    <div class="kouke">🎯 <b>①完全（不能）·怎么也 ②非常困惑·为难</b>｜どうにも＋否定；「どうにもならない」＝どうすることもできない·物事を進める方法がまったくない</div>
+    <div class="ex jp">①売ってくれなきゃ、農家はどうにも<b>ならない</b>し……<span class="zh">（不卖的话，农民就毫无办法了…→応用文原句，品红强调）</span></div>
+    <div class="ex jp">②安月給で、どうにも<b>暮らせない</b>。<span class="zh">（微薄的工资，实在无法生活下去。→教材例句·义①）</span></div>
+    <div class="ex jp">③もう九月だというのに、暑くてどうにも<b>やりきれない</b>。<span class="zh">（虽说已是九月，还热得让人受不了。→教材例句）</span></div>
+    <div class="ex jp">④どうにも<b>困った</b>。<span class="zh">（我可非常为难。→教材例句·义②）</span></div>
+    <div class="warn">⚠ 三义：①どうにも＋否定＝まったく·どうしても（cannot）；②どうにも困った·弱った＝非常为难；③どうにもならない＝没法子·无法推进。そんなことをしてもどうにもならないでしょう。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<!-- ⑤ 易混点对决 -->
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="vs">
+      <h4>① …として（状态） vs …とする（动词化）</h4>
+      <div class="a jp"><b>＋して</b>：作副词表样子·状态——依然として再開されていない</div>
+      <div class="b jp"><b>＋する</b>：构成动词——ぎりぎりで合格して、ほっとした</div>
+      <div class="tip">💡 连体修饰用「…とした」：堂々とした態度；平然としている（非「平常」）。</div>
+    </div>
+    <div class="vs">
+      <h4>② 目がない①喜爱 vs ②不会甄别</h4>
+      <div class="a jp"><b>①非常喜爱</b>：わたしは甘いものに目がない（很爱甜食）</div>
+      <div class="b jp"><b>②不会甄别</b>：人を見る目がないね（不会看人）·見る目がない（不识货）</div>
+      <div class="tip">💡 会話「酒には目がありません」＝谦逊说法（不怎么喜爱/酒量不行）；按语境判义。</div>
+    </div>
+    <div class="vs">
+      <h4>③ なし vs ない</h4>
+      <div class="a jp"><b>なし</b>：名词连接「无X」——農薬や化学肥料なしの野菜作り；約束なしのご訪問</div>
+      <div class="b jp"><b>ない</b>：形容词谓语「没有」——金がない</div>
+      <div class="tip">💡 なしの修饰名词；なしに＝ないで·（せ）ずに；动词接なし要体言化。</div>
+    </div>
+    <div class="vs">
+      <h4>④ ごと vs ずつ</h4>
+      <div class="a jp"><b>ごと</b>：连…带…·包括——皮ごと食べる；自転車ごと吹き飛ばされた</div>
+      <div class="b jp"><b>ずつ</b>：分配·依次——二人ずつ前行って；一杯ずつ</div>
+      <div class="tip">💡 ごと＝「连…带…」（整体 involved）；ずつ＝「每…」（分配）。</div>
+    </div>
+    <div class="vs">
+      <h4>⑤ かたわら vs 一方で</h4>
+      <div class="a jp"><b>かたわら</b>：正业之余兼做其他——牧畜のかたわらネットワーク代表；サラリーマンのかたわら小説を書く</div>
+      <div class="b jp"><b>一方で</b>：两面对比——人気はある一方で、批判も多い</div>
+      <div class="tip">💡 かたわら强调「主业之外的空余时间从事其他工作」（书面）；一方で强调「另一面」。</div>
+    </div>
+    <div class="vs">
+      <h4>⑥ どうにも vs どうしても</h4>
+      <div class="a jp"><b>どうにも</b>：＋否定＝完全不能·非常为难——どうにもならない；どうにも困った</div>
+      <div class="b jp"><b>どうしても</b>：无论如何（愿望·努力）——どうしても会いたい</div>
+      <div class="tip">💡 どうにも＋否定＝まったく…ない；どうしても＝不顾一切也要…。応用文「农家はどうにもならない」＝毫无办法。</div>
+    </div>
+</section>
+
+<!-- ⑥ 機能用語 -->
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「謙遜」 · 表达谦逊</h2><span class="note">称赞·自谦·推辞的使用公式（朱·黄 課題对话）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">朱</div><div class="jp"><b>黄さん、きょうのスピーチ、すばらしかったですね。わたしなんかとてもできませんよ。</b><span style="color:var(--ink3);font-size:12.5px">（黄先生，今天的演讲太精彩了。我可做不到。）</span></div></div>
+    <div class="line"><div class="who">黄</div><div class="jp"><b>そんなことないよ。</b><span style="color:var(--ink3);font-size:12.5px">（没有那回事。）</span></div></div>
+    <div class="line"><div class="who">朱</div><div class="jp"><b>いえ、本当に勉強になりました。</b><span style="color:var(--ink3);font-size:12.5px">（不，真的学到很多。）</span></div></div>
+    <div class="line"><div class="who">黄</div><div class="jp"><b>そんなに言われると、てれちゃうなあ。</b><span style="color:var(--ink3);font-size:12.5px">（您这么说，我会不好意思的。）</span></div></div>
+    <div class="line"><div class="who">朱</div><div class="jp"><b>準備がたいへんだったでしょうね。</b><span style="color:var(--ink3);font-size:12.5px">（准备费了一番工夫吧。）</span></div></div>
+    <div class="line"><div class="who">黄</div><div class="jp"><b>いや、それほどでもないよ。</b><span style="color:var(--ink3);font-size:12.5px">（不，没有那么啦。）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 称赞＋自贬「わたしなんかとてもできませんよ」（なんか＝自我压低）② 被赞方推辞「そんなことないよ」「それほどでもないよ」（不直接接受称赞）③ 被追问时表不好意思「そんなに言われると、てれちゃうなあ」④ 体恤对方 effort「準備がたいへんだったでしょうね」。核心＝<b>称赞＋谦逊是日式社交的礼仪往返</b>：称赞方用「わたしなんか」自贬，被赞方用「そんなことない／それほどでもない」推辞。</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 -->
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20· B语法填空13 · C辨析判断7</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+    <details><summary>1. 多種多様</summary><div class="ans"><span class="a">たしゅたよう</span>（形動）多种多样的</div></details>
+<details><summary>2. 宴席</summary><div class="ans"><span class="a">えんせき</span>（名）宴席</div></details>
+<details><summary>3. 高脂質</summary><div class="ans"><span class="a">こうししつ</span>（名）高脂肪</div></details>
+<details><summary>4. 煮付け</summary><div class="ans"><span class="a">にづけ</span>（名）干烧；炖煮（教材振假名印「に つ」无浊点）</div></details>
+<details><summary>5. 菊菜</summary><div class="ans"><span class="a">きくな</span>（名）茼蒿、春菊</div></details>
+<details><summary>6. 汁碗</summary><div class="ans"><span class="a">しるわん</span>（名）汤碗</div></details>
+<details><summary>7. ハモ</summary><div class="ans"><span class="a">—</span>（名）海鳗（教材无振假名·汉字注「鱧」）</div></details>
+<details><summary>8. 伊勢海老</summary><div class="ans"><span class="a">いせえび</span>（名）龙虾（教材无振假名）</div></details>
+<details><summary>9. 口直し</summary><div class="ans"><span class="a">くちなおし</span>（名）换口味、清口</div></details>
+<details><summary>10. 敷き詰める</summary><div class="ans"><span class="a">しきつめる</span>（他一）垫、铺满</div></details>
+<details><summary>11. 炊き合わせ</summary><div class="ans"><span class="a">たきあわせ</span>（名）拼盘</div></details>
+<details><summary>12. すまし汁</summary><div class="ans"><span class="a">すましじる</span>（名）清汤、高汤</div></details>
+<details><summary>13. うなぎ登り</summary><div class="ans"><span class="a">うなぎのぼり</span>（名）（喻指）直线上升</div></details>
+<details><summary>14. 触手</summary><div class="ans"><span class="a">しょくしゅ</span>（名）触手、触器</div></details>
+<details><summary>15. 傍ら</summary><div class="ans"><span class="a">かたわら</span>（名）旁边；一边…一边…</div></details>
+<details><summary>16. 化学肥料</summary><div class="ans"><span class="a">かがくひりょう</span>（名）化肥</div></details>
+<details><summary>17. 張替える</summary><div class="ans"><span class="a">はりかえる</span>（他一）重新糊上；重新挂上</div></details>
+<details><summary>18. 引き揚げる</summary><div class="ans"><span class="a">ひきあげる</span>（他一）撤回；收回；返回</div></details>
+<details><summary>19. 悪循環</summary><div class="ans"><span class="a">あくじゅんかん</span>（名）恶性循环</div></details>
+<details><summary>20. 幟</summary><div class="ans"><span class="a">のぼり</span>（名）旗帜</div></details>
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>近年、日本人の食生活はバラエティーに（　）、多種多様になってきた。</summary><div class="ans"><span class="a">富み</span>（…に富む＝富于…）</div></details>
+  <details><summary>街にはいろいろな料理店が軒を（　）いる。</summary><div class="ans"><span class="a">並べて</span>（軒を並べる＝鳞次栉比）</div></details>
+  <details><summary>日本料理には…があり、（　）、現代の日本人の生活の中に生きている。</summary><div class="ans"><span class="a">依然として</span>（「として」构成的副词＝依然·仍旧）</div></details>
+  <details><summary>「五法」とは生・煮る・焼く・揚げる・蒸すという料理法の（　）を指す。</summary><div class="ans"><span class="a">こと</span>（…とは…のことだ＝所谓…指的是…）</div></details>
+  <details><summary>欧米型の食事は…高カロリー・高脂質であるの（　）、日本料理はてんぷらを別にすれば低カロリー・低脂質だ。</summary><div class="ans"><span class="a">対して</span>（…に対して＝与…相对·对比）</div></details>
+  <details><summary>きょうは李さんも、日本酒を召しあがってはいかがですか。——私は酒には目が（　）のです。</summary><div class="ans"><span class="a">ありません</span>（慣用句「目がない」＝①非常喜爱②不会甄别；此处谦逊说法）</div></details>
+  <details><summary>健康ブームも手伝い、需要は（　）だ。</summary><div class="ans"><span class="a">うなぎ登り</span>（慣用句＝直线上升）</div></details>
+  <details><summary>岩手県のある開拓村で農薬や化学肥料（　）の野菜作りに取り組んでいる沼沢さん…</summary><div class="ans"><span class="a">なし</span>（名＋なしの＋名＝没有…的…）</div></details>
+  <details><summary>農薬のかかった果物は皮（　）口にすると、舌にピリッとくる刺激を感じる。</summary><div class="ans"><span class="a">ごと</span>（接尾詞＝连…带…·包括在内）</div></details>
+  <details><summary>沼沢さんは牧畜の（　）、県内、近県の約70世帯で「岩手有機農産物ネットワーク・チャンス」を作り、代表でもある。</summary><div class="ans"><span class="a">傍ら</span>（…かたわら＝在…之余）</div></details>
+  <details><summary>売ってくれなきゃ、農家はどうにも（　）し……</summary><div class="ans"><span class="a">ならない</span>（どうにもならない＝毫无办法）</div></details>
+  <details><summary>オーストラリアは、鉱石、石炭などの地下資源に（　）国です。</summary><div class="ans"><span class="a">富んだ</span>（…に富む＝富于…）</div></details>
+  <details><summary>家族の支え（　）は、うまくいかないんだ。</summary><div class="ans"><span class="a">なしには</span>（なしには＝なくは；后接可能意义的否定）</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>「に富む」表示什么？接什么词？</summary><div class="ans">＝<b>富于…·…很丰富</b>（书面语）；名＋に富む——地下資源に富む·変化に富む·示唆に富む。第3課既出。</div></details>
+  <details><summary>「軒を並べる」的变体有哪些？表示什么？</summary><div class="ans">＝<b>鳞次栉比·一溜排开</b>（形容房屋·店铺一排排）；变体「<b>軒を連ねる</b>」「<b>軒を争う</b>」。</div></details>
+  <details><summary>「…として」副词的两类用法？</summary><div class="ans">①词尾「と」的副词＋<b>して</b>表样子·状态（依然·平然·茫然·黙然·画然·愕然として）；②＋<b>する</b>构成动词（ほっとした），连体修饰用「…とした」（堂々とした態度）。</div></details>
+  <details><summary>「目がない」的两义？会話引句是哪义？</summary><div class="ans">①<b>非常喜爱</b>（甘いものに目がない）；②<b>不会甄别好坏·价值</b>（人を見る目がない·見る目がない）。会話「酒には目がありません」＝<b>谦逊说法</b>（①的否定形/酒量不行）。</div></details>
+  <details><summary>「なしに」和「なしには」有何不同？</summary><div class="ans">なしの＝修饰名词（約束なしのご訪問）；なしに＝ないで·（せ）ずに（没做前项就进入下项）；なしには＝なくは·（し）なければ，一般后接<b>可能意义的否定</b>（支えなしにはうまくいかない）；何の…もなしに＝书面语。</div></details>
+  <details><summary>接尾詞「ごと」和「ずつ」差别？</summary><div class="ans">ごと＝<b>连…带…·包括在内</b>（丸ごと·皮ごと·自転車ごと·梯子ごと）；ずつ＝<b>分配·依次</b>（二人ずつ前行って）。</div></details>
+  <details><summary>「かたわら」和「一方で」有何不同？</summary><div class="ans">かたわら＝<b>正业之余兼做其他活动</b>（動詞連体形＋かたわら／名＋の かたわら，书面，＝…すると同時に）；一方で＝<b>两面对比</b>（另一面）。</div></details>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第4課「日本料理」（物理页 p061–p076／印刷48–63）｜ V1 学习版 · 2026-12-16 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon4-04_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；个别存疑处已在词条内标（疑）；練習一～八（p072–p076）未收录于本页。本文·会話·応用文出处括注（『日本タテコク／タテヨコ』『日本を語る』）存疑未引用。
+</footer>
+
+</div>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
