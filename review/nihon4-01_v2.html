@@ -173,23 +173,23 @@ footer a{color:var(--ai)}
 
 <!-- 节奏表 -->
 <section id="schedule">
-  <div class="sec-h"><h2>📅 7 天节奏表</h2><span class="note">点卡片打勾＝完成（自动保存）｜本课考试日期待定——确认后注入真实日期（同 L16–18 机制）</span></div>
+  <div class="sec-h"><h2>📅 7 天节奏表</h2><span class="note">点卡片打勾＝完成（自动保存）｜本课周期 12-22–12-29 ｜ 考试 2027-01-17（周日）· 复习截止 1-16（周六）</span></div>
   <div class="progress">
     <span id="ptext">0 / 11 天</span>
     <div class="pbar"><i id="pfill"></i></div>
     <button class="reset" id="rstdays">重置</button>
   </div>
-  <div class="day" id="day-d0"><input type="checkbox" class="dc" id="d0"><label for="d0"><span class="dtag">D0</span><span class="ddate">启动日</span><span class="dtime">20 min · 整块时间</span><span class="dtask">初学：通读 V1 学习版「一页速览→串联句→单词主题组→语法10卡」</span><span class="dsub">只求看懂不求记住，难词标 ★</span></label></div>
-  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">启动+1</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1（本文·国土自然词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）召回批 1（本文·国土与自然 15 词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）<span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
-  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">启动+2</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测 ＋ 召回批 2（会話·建国皇室词）＋ 语法卡 4–6（それが／…とされている／参る）D1 的 ✗ 重测 ＋ 召回批 2（本文·经济与灾害 10 词）＋ 语法卡 4–6（それが／…とされている／参る）<span class="dsub">连续 ✗ 的词重点对待</span></label></div>
-  <div class="day" id="day-d3"><input type="checkbox" class="dc" id="d3"><label for="d3"><span class="dtag">D3</span><span class="ddate">启动+3</span><span class="dtime">5 min · 碎片</span><span class="dtask">D2 的 ✗ ＋ 自测 A 卷「单词快答」</span><span class="dsub">先想后点答案</span></label></div>
-  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">启动+4</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 3（応用文·名字词）＋ 语法卡 7–10（限りでは／なぜかというと…からだ／…とする／ねばならぬ）召回批 3（会話·建国与历史文献 16 词）＋ 语法卡 7–8（限りでは／なぜかというと…からだ）<span class="dsub">用応用文时间轴回忆：无名字→身分きまり→明治三年許可→明治八年命令→名字由来→同姓・別姓用会話时间轴回忆：无文字记录→しだいに統一→「日本国だったとされる」→紀元前660→皇室1500年</label></div>
-  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">启动+5</span><span class="dtime">5 min · 睡前</span><span class="dtask">D4 的 ✗ ＋ 自测 B 卷「语法填空 10 题」D4 的 ✗ ＋ 召回批 4（会話·皇室与国旗国章 16 词）＋ 自测 B 卷「语法填空 13 题」<span class="dsub">错题归因：接续错？意义错？语体错？错题归因：接续错？意义错？语体错？</label></div>
-  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">启动+6</span><span class="dtime">5 min · 通勤（无书）</span><span class="dtask">全链串诵：默想串联句 ＋ 10 句输出自测（中→日）全链串诵：默想串联句 ＋ 10 句输出自测（中→日）＋ 召回批 5（政治体制 9 词）<span class="dsub">见下方「串诵」节</span></label></div>
-  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">启动+7</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋ 错题本全部重测全真模拟：召回批 6（国歌与「君が代」13 词）＋ 自测 C 卷「辨析判断 7 题」＋ 错题本全部重测<span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
-  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">启动+15</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本 ＋ 记忆串联句只看错题本 ＋ 记忆串联句 ＋ 召回批 7（身分与名字制度 14 词）<span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
-  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">启动+30</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本召回批 8（名字由来与现代 16 词）＋ 只看错题本<span class="dsub">维护节点</span></label></div>
-  <div class="day" id="day-exam"><input type="checkbox" class="dc" id="dex"><label for="dex"><span class="dtag" style="background:var(--shu)">考前</span><span class="ddate">考试前一天</span><span class="dtime">10 min · 临考包</span><span class="dtask">记忆串联句过一遍 ＋ 错题本清零确认</span><span class="dsub">不再新学任何东西</span></label></div>
+  <div class="day" id="day-d0"><input type="checkbox" class="dc" id="d0"><label for="d0"><span class="dtag">D0</span><span class="ddate">12-22 周二</span><span class="dtime">20 min · 整块时间</span><span class="dtask">初学：通读 V1 学习版「一页速览→串联句→单词主题组→语法10卡」</span><span class="dsub">只求看懂不求记住，难词标 ★</span></label></div>
+  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">12-23 周三</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1（本文·国土自然词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）召回批 1（本文·国土与自然 15 词）＋ 语法卡 1–3（必ずしも…ない／引子「と」／どうも）<span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
+  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">12-24 周四</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测 ＋ 召回批 2（会話·建国皇室词）＋ 语法卡 4–6（それが／…とされている／参る）D1 的 ✗ 重测 ＋ 召回批 2（本文·经济与灾害 10 词）＋ 语法卡 4–6（それが／…とされている／参る）<span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d3"><input type="checkbox" class="dc" id="d3"><label for="d3"><span class="dtag">D3</span><span class="ddate">12-25 周五</span><span class="dtime">5 min · 碎片</span><span class="dtask">D2 的 ✗ ＋ 自测 A 卷「单词快答」</span><span class="dsub">先想后点答案</span></label></div>
+  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">12-26 周六</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 3（応用文·名字词）＋ 语法卡 7–10（限りでは／なぜかというと…からだ／…とする／ねばならぬ）召回批 3（会話·建国与历史文献 16 词）＋ 语法卡 7–8（限りでは／なぜかというと…からだ）<span class="dsub">用応用文时间轴回忆：无名字→身分きまり→明治三年許可→明治八年命令→名字由来→同姓・別姓用会話时间轴回忆：无文字记录→しだいに統一→「日本国だったとされる」→紀元前660→皇室1500年</label></div>
+  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">12-27 周日</span><span class="dtime">5 min · 睡前</span><span class="dtask">D4 的 ✗ ＋ 自测 B 卷「语法填空 10 题」D4 的 ✗ ＋ 召回批 4（会話·皇室与国旗国章 16 词）＋ 自测 B 卷「语法填空 13 题」<span class="dsub">错题归因：接续错？意义错？语体错？错题归因：接续错？意义错？语体错？</label></div>
+  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">12-28 周一</span><span class="dtime">5 min · 通勤（无书）</span><span class="dtask">全链串诵：默想串联句 ＋ 10 句输出自测（中→日）全链串诵：默想串联句 ＋ 10 句输出自测（中→日）＋ 召回批 5（政治体制 9 词）<span class="dsub">见下方「串诵」节</span></label></div>
+  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">12-29 周二</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋ 错题本全部重测全真模拟：召回批 6（国歌与「君が代」13 词）＋ 自测 C 卷「辨析判断 7 题」＋ 错题本全部重测<span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
+  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">1-6 周三</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本 ＋ 记忆串联句只看错题本 ＋ 记忆串联句 ＋ 召回批 7（身分与名字制度 14 词）<span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
+  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">并入综合轮换</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本召回批 8（名字由来与现代 16 词）＋ 只看错题本<span class="dsub">维护节点</span></label></div>
+  <div class="day" id="day-exam"><input type="checkbox" class="dc" id="dex"><label for="dex"><span class="dtag" style="background:var(--shu)">考前</span><span class="ddate">1-16 周六</span><span class="dtime">10 min · 临考包</span><span class="dtask">记忆串联句过一遍 ＋ 错题本清零确认</span><span class="dsub">不再新学任何东西</span></label></div>
 </section>
 
 <!-- 微任务 -->
@@ -444,7 +444,7 @@ footer a{color:var(--ai)}
 
 <footer>
   来源：nihon_L4.pdf · 第4册 第1課「日本について」（物理页 P014–P028／印刷1–15）｜ V2 记忆工程版 · 2026-12-14 ｜ 学习材料请用 <a href="./nihon4-01.html">V1 学习版</a>，本页是练习层<br>
-  间隔重复节点：D0→D1→D2→D4→D7→D15→D30；召回优先（先想后看）；错题闭环（☆→错题本→考前清零）。声调从略（OCR 不可靠，以课本为准）。本课考试日期待定——节奏表为相对版，确认后注入真实日期。
+  间隔重复节点：D0→D1→D2→D4→D7→D15→D30；召回优先（先想后看）；错题闭环（☆→错题本→考前清零）。声调从略（OCR 不可靠，以课本为准）。节奏表已锚定真实日期（本课周期 12-22–12-29）；考试 2027-01-17（周日）· 复习截止 1-16（周六）；超考期的 D15/D30 维护并入综合轮换（1-11–15）＋临考包（1-16）。
 </footer>
 
 <script>
