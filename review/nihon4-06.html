@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4册 第6課 早く早く · 期末复习（记忆版）</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>📘 第四册 第6課 <span class="jp">早く早く</span> · 复习资料</h1>
+  <div class="sub">单词主题组 ＋ 语法口诀 ＋ 易混对决 ＋ 折叠自测 ｜ 学习请用本页，碎片练习用 <a href="./nihon4-06_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+</div></header>
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a><a href="#story">故事线</a><a href="#sheet">速览</a><a href="#chain">串联句</a><a href="#vocab">单词</a><a href="#grammar">语法</a><a href="#versus">易混</a><a href="#func">機能用語</a><a href="#quiz">自测</a>
+</div></nav>
+<div class="wrap">
+
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card">杂志比实际季节<b>早</b>出刊——十月号九月就上摊，暑气未消就宣传暖房，正月未完就开始卖女儿节人偶。大众传媒把四季「早早」地塞给我们，连母亲催促幼儿说得最多的也是「早く」。但广告催得人急，购物未必划算；応用文里那位上班族一天被时间追着跑，连堵车时都忍不住想抽烟——结尾一句「いらいらしたところで早く行けるわけじゃない」点题：<b>急也快不了</b>。</div>
+</section>
+
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 9 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、…やいなや</td><td>一…就…（书面语）</td><td class="jp">动词终止形＋やいなや；后项不接意志・命令・推量・否定</td></tr>
+        <tr><td class="jp">二、接尾詞「目」</td><td>…一点儿／…一些的</td><td class="jp">形容词词干・动词连用形＋目（早目・大目・上目）</td></tr>
+        <tr><td class="jp">三、それにしても</td><td>即便如此／话虽如此</td><td class="jp">逆态接续；承认前项但难以理解，近义 とはいえ</td></tr>
+        <tr><td class="jp">四、词语「先」</td><td>尖端／前面／首先／将来／目的地</td><td class="jp">名词＋接尾词；先に・行き先・先を争う</td></tr>
+        <tr><td class="jp">五、からといって</td><td>虽说是…但未必…</td><td class="jp">提出理由＋否定结论；后项常用 〜とは限らない／わけではない</td></tr>
+        <tr><td class="jp">六、副词「つい」</td><td>不由自主／不知不觉</td><td class="jp">表禁不住 〜てしまう；另表时间距离不远</td></tr>
+        <tr><td class="jp">七、并列助詞「に」</td><td>…和…／加上</td><td class="jp">名词に名词；列举添加，可由 と 替换</td></tr>
+        <tr><td class="jp">八、お互い様</td><td>彼此彼此</td><td class="jp">固定表达；双方同一立场</td></tr>
+        <tr><td class="jp">九、（た）ところで</td><td>即使…也（没用）</td><td class="jp">动词た形＋ところで；①无结果 ②不过如此</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">按课本 9 条语法顺序串成一句话，想不起句型时「过一遍电影」</span></div>
+  <div class="bigchain jp">十二月が来る<b>やいなや</b>、マスコミは季節を<b>早め目</b>に売り、<b>それにしても</b>早すぎる。<b>先</b>の先まで宣伝し、早い<b>からといって</b>損とは限らないのに、<b>つい</b>買ってしまう。黒いスーツ<b>に</b>黒いネクタイで来た客とは<b>お互い様</b>。いらいらし<b>たところで</b>早く行けるわけではない。</div>
+</section>
+
+<section id="vocab">
+  <div class="sec-h"><h2>📚 单词主题记忆组 · 51 条</h2><span class="note">8 组（出处节×主题）｜ ★＝易错读音/教材无振假名 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+  <div class="card grp">
+    <h3>组1 · 杂志与早出版（本文①·P80）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">本屋</td><td class="jp">ほんや</td><td>名</td><td>书店</td></tr>
+        <tr><td class="jp">月刊誌</td><td class="jp">げっかんし</td><td>名</td><td>月刊杂志</td></tr>
+        <tr><td class="jp">週刊誌</td><td class="jp">しゅうかんし</td><td>名</td><td>周刊杂志</td></tr>
+        <tr><td class="jp">季刊誌</td><td class="jp">きかんし</td><td>名</td><td>季刊杂志</td></tr>
+        <tr><td class="jp">時には</td><td class="jp">ときには</td><td>组</td><td>有时</td></tr>
+        <tr><td class="jp">太陽</td><td class="jp">たいよう</td><td>名</td><td>太阳</td></tr>
+        <tr><td class="jp">ギラギラ（と／する） <span class="star">★</span></td><td class="jp">ギラギラ（と／する）</td><td>副</td><td>闪耀、灿烂夺目（本文印キラキラ，浊点存疑）</td></tr>
+        <tr><td class="jp">光る</td><td class="jp">ひかる</td><td>自五</td><td>发亮、发光；出众</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组2 · 暖房与宣传（本文①·P80）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">暖房器具</td><td class="jp">だんぼうきぐ</td><td>名</td><td>取暖器具</td></tr>
+        <tr><td class="jp">呼びかける</td><td class="jp">よびかける</td><td>他一</td><td>招呼；号召、呼吁</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组3 · 四季与心理（本文②·P81）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">移り変わり</td><td class="jp">うつりがわり</td><td>名</td><td>変化、变迁</td></tr>
+        <tr><td class="jp">精神的</td><td class="jp">せいしんてき</td><td>形动</td><td>精神上的</td></tr>
+        <tr><td class="jp">心理学者</td><td class="jp">しんりがくしゃ</td><td>名</td><td>心理学家</td></tr>
+        <tr><td class="jp">母親</td><td class="jp">ははおや</td><td>名</td><td>母亲</td></tr>
+        <tr><td class="jp">幼児</td><td class="jp">ようじ</td><td>名</td><td>幼儿</td></tr>
+        <tr><td class="jp">頻度</td><td class="jp">ひんど</td><td>名</td><td>频率、出现率</td></tr>
+        <tr><td class="jp">声</td><td class="jp">こえ</td><td>名</td><td>声音</td></tr>
+        <tr><td class="jp">せきたてる（急き立てる）</td><td class="jp">せきたてる</td><td>他一</td><td>催促、催逼</td></tr>
+        <tr><td class="jp">耳にする</td><td class="jp">みみにする</td><td>组</td><td>听到</td></tr>
+        <tr><td class="jp">あまりに <span class="star">★</span></td><td class="jp">あまりに</td><td>副</td><td>太过</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组4 · 会話（一）人物与毛皮（会話·P81–82）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">男女</td><td class="jp">だんじょ</td><td>名</td><td>男女</td></tr>
+        <tr><td class="jp">毛皮</td><td class="jp">けがわ</td><td>名</td><td>毛皮</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组5 · 会話（二）购物与忍耐（会話·P82）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">あら</td><td class="jp">あら</td><td>叹</td><td>哎呀</td></tr>
+        <tr><td class="jp">損</td><td class="jp">そん</td><td>名・形动</td><td>亏损、亏</td></tr>
+        <tr><td class="jp">ワンピース（one-piece）</td><td class="jp">ワンピース</td><td>名</td><td>连衣裙</td></tr>
+        <tr><td class="jp">例外</td><td class="jp">れいがい</td><td>名</td><td>例外</td></tr>
+        <tr><td class="jp">とにかく（兎に角）</td><td class="jp">とにかく</td><td>副</td><td>总之；无论如何</td></tr>
+        <tr><td class="jp">乗せる</td><td class="jp">のせる</td><td>他一</td><td>使上当</td></tr>
+        <tr><td class="jp">我慢強い</td><td class="jp">がまんづよい</td><td>形</td><td>忍耐力强</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组6 · 通勤与压力（応用文·P83）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">いらいら（苛々）（と／する）</td><td class="jp">いらいら</td><td>副・名</td><td>着急、焦躁</td></tr>
+        <tr><td class="jp">トースト(toast) <span class="star">★</span></td><td class="jp">トースト</td><td>名</td><td>烤面包(片)、吐司</td></tr>
+        <tr><td class="jp">朝刊 <span class="star">★</span></td><td class="jp">ちょうかん</td><td>名</td><td>晨报</td></tr>
+        <tr><td class="jp">それなのに</td><td class="jp">それなのに</td><td>接</td><td>尽管那样</td></tr>
+        <tr><td class="jp">ゴルフ(golf)</td><td class="jp">ゴルフ</td><td>名</td><td>高尔夫球</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组7 · 工作接待与住宅（応用文·P83）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">契約</td><td class="jp">けいやく</td><td>名・他サ</td><td>契约、合同</td></tr>
+        <tr><td class="jp">代理 <span class="star">★</span></td><td class="jp">だいり</td><td>名・他サ</td><td>代理</td></tr>
+        <tr><td class="jp">中小企業</td><td class="jp">ちゅうしょうきぎょう</td><td>名</td><td>中小企业</td></tr>
+        <tr><td class="jp">セミナー（seminar）</td><td class="jp">セミナー</td><td>名</td><td>(教授指导下的大学)研究小组；小型研讨会</td></tr>
+        <tr><td class="jp">部下</td><td class="jp">ぶか</td><td>名</td><td>部下</td></tr>
+        <tr><td class="jp">ネオン</td><td class="jp">ネオン</td><td>名</td><td>(neon) 霓虹灯</td></tr>
+        <tr><td class="jp">商売</td><td class="jp">しょうばい</td><td>名・自サ</td><td>买卖、经商</td></tr>
+        <tr><td class="jp">潤滑油 <span class="star">★</span></td><td class="jp">じゅんかつゆ</td><td>名</td><td>润滑油</td></tr>
+        <tr><td class="jp">あきらめる（諦める）</td><td class="jp">あきらめる</td><td>他一</td><td>断念、死心</td></tr>
+        <tr><td class="jp">拾う</td><td class="jp">ひろう</td><td>他五</td><td>拾起、挑出；雇(车)</td></tr>
+        <tr><td class="jp">一戸建て</td><td class="jp">いっこだて</td><td>名</td><td>独幢住宅</td></tr>
+        <tr><td class="jp">公団住宅</td><td class="jp">こうだんじゅうたく</td><td>名</td><td>公营住宅</td></tr>
+        <tr><td class="jp">社宅</td><td class="jp">しゃたく</td><td>名</td><td>公司职工住宅</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card grp">
+    <h3>组8 · 归宅一刻（応用文尾·P84）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">宝くじ <span class="star">★</span></td><td class="jp">たからくじ</td><td>名</td><td>彩票</td></tr>
+        <tr><td class="jp">茶漬け <span class="star">★</span></td><td class="jp">ちゃづけ</td><td>名</td><td>茶泡饭</td></tr>
+        <tr><td class="jp">すする（啜る）</td><td class="jp">すする</td><td>他五</td><td>啜饮、吮吸</td></tr>
+        <tr><td class="jp">クラクション（klaxon）</td><td class="jp">クラクション</td><td>名</td><td>汽车喇叭</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×9</h2><span class="note">每条＝🎯口诀＋接续＋教材原句＋⚠易错；出处标注于卡底</span></div>
+  <div class="gcard">
+    <h3>一、…やいなや（本文）</h3>
+    <div class="kouke">🎯 <b>一…就…</b>｜动词终止形＋やいなや；表示前项刚发生，后项随即发生；书面语，后项不能用意志・命令・推量・否定结句</div>
+    <div class="ex jp">正月が終わる<b>やいなや</b>、ひな人形の宣伝が始まる。<span class="zh">（正月刚结束，人形娃娃的宣传就开始了。→本文原句）</span></div>
+    <div class="ex jp">桜の花が咲く<b>やいなや</b>、雨が降って散った。<span class="zh">（樱花刚开，一场雨后就凋谢了。）</span></div>
+    <div class="ex jp">朝食をすます<b>やいなや</b>、散歩に出た。<span class="zh">（刚吃完早饭就出去散步了。）</span></div>
+    <div class="ex jp">老人が風呂から出る<b>やいなや</b>、倒れたそうだ。<span class="zh">（听说老人从浴缸里出来的一瞬间倒在了地上。）</span></div>
+    <div class="warn">⚠ 文言色彩浓；与「〜とたん（に）」「〜が早いか」近义，但接续与语体不同。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>二、接尾詞「目」（本文）</h3>
+    <div class="kouke">🎯 <b>……一点儿／……一些的</b>｜形容词词干・动词连用形＋目；表倾向、程度或连接处、转变点（早目・大目・遠目・縫目・上目）</div>
+    <div class="ex jp">マスコミが四季の移り変わりを<b>早め早め</b>に教えている。<span class="zh">（大众传媒早早地把四季的变迁告诉我们。→本文原句）</span></div>
+    <div class="ex jp">今度の君のやり方は<b>大目</b>に見てやる。<span class="zh">（对于你的所作所为，这次我就原谅你了，下不为例。）</span></div>
+    <div class="ex jp">景気が悪く、今年の伸び率は<b>大目</b>に見積もってもあの数字には及ばない。<span class="zh">（经济不景气，今年增长率即便估计得高一些也到不了那个数字。）</span></div>
+    <div class="ex jp">この試合は勝てないと思うが、出る<b>目</b>があるか。<span class="zh">（我以为这次比赛没有胜的可能，即便如此，还是要参加吗？）</span></div>
+    <div class="warn">⚠ 读「め」；「目」还可表顺序（一回目）、眼睛，勿混。教材例词表部分字 OCR 不清，此处取常见词形。</div>
+    <div class="src">出处：本文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>三、それにしても（会話）</h3>
+    <div class="kouke">🎯 <b>即便如此／话虽如此</b>｜逆态接续；承认前项，但表示道理或感情上仍难以理解；后句多为说话人自己的看法；近义「とはいえ」</div>
+    <div class="ex jp">雑誌ってみんな早く出ますからね。<b>それにしても</b>、ちょっと早すぎますね。<span class="zh">（杂志都出得早。不过这也太早了吧。→会話原句）</span></div>
+    <div class="ex jp">今夜遅くなるって言ってたわ。<b>それにしても</b>、もう一時半だよ。<span class="zh">（她是说了今晚要晚点回来。不过这也太晚了，已经一点半了。）</span></div>
+    <div class="ex jp">小高さんは日本生まれだそうです。<b>それにしても</b>、日本語が上手ですね。<span class="zh">（听说小高是在日本出生的。即便如此，他的日语也实在太棒了。）</span></div>
+    <div class="ex jp">家具屋からカタログが届いたんです。<b>それにしても</b>、どうして娘の結婚を知ったのです。<span class="zh">（家具店寄来了商品目录。可是他们怎么知道女儿要结婚的呢？）</span></div>
+    <div class="warn">⚠ 例4 末字疑为识别误差（依中文括注还原）；标题经高倍确证。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>四、词语「先」（会話）</h3>
+    <div class="kouke">🎯 <b>尖端／前面／首先／将来／目的地</b>｜名词与接尾词两用；另有 先に・先立つ・先を争う・目と鼻の先 等词组</div>
+    <div class="ex jp">冬はまだまだ<b>先</b>だよ。<span class="zh">（冬天还早呢。→会話原句）</span></div>
+    <div class="ex jp"><b>先</b>に帰って。／健康が何より<b>先</b>だ。<span class="zh">（请先回去。／健康最重要。）</span></div>
+    <div class="ex jp">王君は毎日一番<b>先</b>に教室に来る。<span class="zh">（班里每天就数小王最早到教室。）</span></div>
+    <div class="ex jp">課長の行き<b>先</b>を知っていますか。／出張<b>先</b>・取引<b>先</b><span class="zh">（你知道科长去哪儿了吗？／出差地・交易对象）</span></div>
+    <div class="warn">⚠ 多义：鉛筆の先（尖端）／駅の先（前方）／十年先（将来）／行き先（目的地）；「先に」还表「先做某事」。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>五、からといって（否定）（会話）</h3>
+    <div class="kouke">🎯 <b>虽说是…但未必…</b>｜接续助词；提出理由并否定由该理由推出的结论；后项常接「〜とは限らない／わけではない」</div>
+    <div class="ex jp">まだ早い<b>からといって</b>、買って損をするわけじゃないでしょ。<span class="zh">（就因为还早，买了也未必吃亏吧。→会話原句）</span></div>
+    <div class="ex jp">見かけは簡単<b>からといって</b>、すぐできるとは限らない。<span class="zh">（看上去很简单，但并不意味着马上就能做好。）</span></div>
+    <div class="ex jp">体が丈夫<b>からといって</b>、働き過ぎても病気にならないとは限らない。<span class="zh">（身体很健康，但不等于工作过头了也不会生病。）</span></div>
+    <div class="ex jp">喉が渇いた<b>からといって</b>、冷たい水を飲み続けるとお腹をこわすよ。<span class="zh">（口渴就一个劲喝冷水，那会拉肚子的。）</span></div>
+    <div class="warn">⚠ 与「とはいえ」区别：本项否定的是「由理由推出的结论」，后项多为「限らない」类；「とはいえ」是承认后转折。</div>
+    <div class="src">出处：会話</div>
+  </div>
+
+  <div class="gcard">
+    <h3>六、副詞「つい」（応用文）</h3>
+    <div class="kouke">🎯 <b>不由自主地／不知不觉</b>｜控制不住、出于习惯或本能；句末常用「〜てしまう」。另可表主观认为时间・距离不远</div>
+    <div class="ex jp">いらいらして、<b>つい</b>タバコに手が行く。<span class="zh">（焦躁起来，不由自主地伸手去拿烟。→応用文原句）</span></div>
+    <div class="ex jp">友達の家へ行くと、<b>つい</b>飲みすぎてしまう。<span class="zh">（每次去朋友家都会不知不觉多喝酒。）</span></div>
+    <div class="ex jp">笑うまいと思っても、<b>つい</b>笑ってしまった。<span class="zh">（提醒自己不能笑，但还是不由自主笑了起来。）</span></div>
+    <div class="ex jp"><b>つい</b>さっきまで元気だった李さんが突然倒れた。／<b>つい</b>そこへ買い物に行ってきた。<span class="zh">（刚才还那么健康的小李突然倒下了。／去不远处买了点东西。）</span></div>
+    <div class="warn">⚠ 两个用法：①不禁（＝思わず）②刚刚/近在咫尺（＝たった今・すぐそば）。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>七、并列助詞「に」（応用文）</h3>
+    <div class="kouke">🎯 <b>……和……／加上</b>｜名词＋に＋名词，表示并列、添加；列举三项以上可连用</div>
+    <div class="ex jp">黒いスーツ<b>に</b>黒いネクタイの男が突然訪ねてきた。<span class="zh">（一个身穿黑色套装、系黑色领带的男人突然来访。）</span></div>
+    <div class="ex jp">「昨日の飲み会に誰が来た？」「増田<b>に</b>北村、それに佐藤。」<span class="zh">（“昨天的聚餐谁来了？”“增田、北村，还有佐藤。”）</span></div>
+    <div class="ex jp">日本では朝ご飯にご飯<b>に</b>味噌汁、漬物という家が多い。<span class="zh">（在日本，很多家庭早饭吃米饭、酱汤和咸菜。）</span></div>
+    <div class="ex jp">学校では英語<b>に</b>国語<b>に</b>歴史を習う。<span class="zh">（在学校学英语、国语和历史。→練習五改写）</span></div>
+    <div class="warn">⚠ 标题助词字形 OCR 缺失；由練習五「「に」を使って次の文を書き直しなさい」及例句列举用法裁定为「に」。与「と」近义但「に」更偏累加。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>八、お互い様（応用文）</h3>
+    <div class="kouke">🎯 <b>彼此彼此／大家一样</b>｜表示双方处于同一立场或状态；多用于自嘲、宽慰</div>
+    <div class="ex jp">おいおい、<b>お互い様</b>じゃないか。<span class="zh">（喂，彼此彼此吧。→応用文原句）</span></div>
+    <div class="ex jp">困っているのは<b>お互い様</b>だ。不景気で困っているのは私たちだけじゃない。<span class="zh">（你我一样都觉得无奈。经济不景气，感到无奈的并不是只有我们。）</span></div>
+    <div class="ex jp">貧乏なのは<b>お互い様</b>だ。働き者の娘が嫁に来てくれたら助かるのだが。<span class="zh">（穷也是彼此彼此。若能娶到勤劳的姑娘做媳妇，真不知有多大帮助。）</span></div>
+    <div class="ex jp">忙しいのは<b>お互い様</b>だよ。僕も仕事で疲れて早く寝たいんだ。<span class="zh">（也不是只有你忙。我也干活干得很累，想早点睡。）</span></div>
+    <div class="warn">⚠ 标题词形 OCR 作「拓互樸」不可读；由応用文原句「お互い様じゃないか」裁定。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+  <div class="gcard">
+    <h3>九、（た）ところで（応用文）</h3>
+    <div class="kouke">🎯 <b>即使…也（没用／不过如此）</b>｜动词过去式＋ところで，逆态连接；①得不到期待结果 ②即便如此程度数量也有限</div>
+    <div class="ex jp">そんなにいらいら<b>したところで</b>早く行けるわけじゃない。<span class="zh">（那么急躁也快不了。→応用文原句）</span></div>
+    <div class="ex jp">これ以上議論<b>したところで</b>、結論は出ないだろう。<span class="zh">（再这么讨论下去也得不出结论吧。）</span></div>
+    <div class="ex jp">いくら催促<b>したところで</b>、今日中にはできない。<span class="zh">（无论怎么催，今天也不可能完成。）</span></div>
+    <div class="ex jp">遅れて<b>も</b>2、3分<b>のところ</b>だ。／泥棒に取られ<b>たところで</b>、布団くらいのものだ。<span class="zh">（即便迟到也不过两三分钟。／即便是遭小偷，能拿走的也就是被子之类。）</span></div>
+    <div class="warn">⚠ 与「〜ても」近义但语气更强，多含「无济于事」；前项常与「いくら・どんなに」呼应。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+
+</section>
+
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2></div>
+  <div class="card">
+    <div class="vr"><b>やいなや vs 〜とたんに</b><br>やいなや接动词终止形、书面语、后项不接意志；とたんに接「た」形，可接过去事实叙述。例：正月が終わるやいなや／ドアを開けたとたんに。</div>
+    <div class="vr"><b>それにしても vs とはいえ</b><br>都表逆态承认。それにしても偏说话人惊讶・不满的评价；とはいえ偏让步后转入正面看法。</div>
+    <div class="vr"><b>からといって vs からには</b><br>からといって＝不能因理由就下结论（后接限らない）；からには＝既然…就（后接决心・义务）。</div>
+    <div class="vr"><b>つい vs うっかり</b><br>つい＝抑制不住（习惯/本能）；うっかり＝不留神、疏忽。</div>
+    <div class="vr"><b>お互い様 vs 同じだ</b><br>お互い様带自嘲与体谅语感，多用于回应对方的抱怨或感谢；「同じだ」只是客观等同。</div>
+    <div class="vr"><b>（た）ところで vs 〜ても</b><br>ところで更强调「做了也无济于事」，常配 いくら・どんなに；ても只是普通逆接。</div>
+  </div>
+</section>
+
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「助言」 · 给建议／帮人拿主意</h2><span class="note">李・王 課題对话（p097）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">李</div><div class="jp"><b>ねえ、どっちがいいと思う、赤と白。</b><span style="color:var(--ink3);font-size:12.5px">（喂，你觉得哪个好，红的还是白的？）</span></div></div>
+    <div class="line"><div class="who">王</div><div class="jp"><b>そうね、最近赤いシャツがはやってるわね。</b><span style="color:var(--ink3);font-size:12.5px">（嗯，最近红衬衫挺流行的呢。）</span></div></div>
+    <div class="line"><div class="who">李</div><div class="jp"><b>どっちにしよう。迷っちゃうな。</b><span style="color:var(--ink3);font-size:12.5px">（选哪个好呢。真拿不定主意。）</span></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><b>使用公式：</b>「どっちがいいと思う？」问偏好 → 「〜がはやってる／〜のほうがいいわね」给依据 → 「迷っちゃうな」表犹豫。<br><b>相关表达：</b>「〜たらどうですか」「〜たほうがいいですよ」「どちらがおすすめですか」。</div>
+</section>
+
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20 · B语法填空13 · C辨析判断7</span></div>
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+    <details><summary>1. 本屋</summary><div class="ans"><span class="a">ほんや</span>（名）书店</div></details>
+    <details><summary>2. 月刊誌</summary><div class="ans"><span class="a">げっかんし</span>（名）月刊杂志</div></details>
+    <details><summary>3. 季刊誌</summary><div class="ans"><span class="a">きかんし</span>（名）季刊杂志</div></details>
+    <details><summary>4. 時には</summary><div class="ans"><span class="a">ときには</span>（组）有时</div></details>
+    <details><summary>5. 光る</summary><div class="ans"><span class="a">ひかる</span>（自五）发亮、发光；出众</div></details>
+    <details><summary>6. 呼びかける</summary><div class="ans"><span class="a">よびかける</span>（他一）招呼；号召、呼吁</div></details>
+    <details><summary>7. 移り変わり</summary><div class="ans"><span class="a">うつりがわり</span>（名）変化、变迁</div></details>
+    <details><summary>8. 心理学者</summary><div class="ans"><span class="a">しんりがくしゃ</span>（名）心理学家</div></details>
+    <details><summary>9. 母親</summary><div class="ans"><span class="a">ははおや</span>（名）母亲</div></details>
+    <details><summary>10. 幼児</summary><div class="ans"><span class="a">ようじ</span>（名）幼儿</div></details>
+    <details><summary>11. 頻度</summary><div class="ans"><span class="a">ひんど</span>（名）频率、出现率</div></details>
+    <details><summary>12. 耳にする</summary><div class="ans"><span class="a">みみにする</span>（组）听到</div></details>
+    <details><summary>13. 男女</summary><div class="ans"><span class="a">だんじょ</span>（名）男女</div></details>
+    <details><summary>14. 毛皮</summary><div class="ans"><span class="a">けがわ</span>（名）毛皮</div></details>
+    <details><summary>15. あら</summary><div class="ans"><span class="a">あら</span>（叹）哎呀</div></details>
+    <details><summary>16. 損</summary><div class="ans"><span class="a">そん</span>（名・形动）亏损、亏</div></details>
+    <details><summary>17. ワンピース（one-piece）</summary><div class="ans"><span class="a">ワンピース</span>（名）连衣裙</div></details>
+    <details><summary>18. 例外</summary><div class="ans"><span class="a">れいがい</span>（名）例外</div></details>
+    <details><summary>19. とにかく（兎に角）</summary><div class="ans"><span class="a">とにかく</span>（副）总之；无论如何</div></details>
+    <details><summary>20. 我慢強い</summary><div class="ans"><span class="a">がまんづよい</span>（形）忍耐力强</div></details>
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+    <details><summary>1. 一…就…（书面语，接动词终止形）</summary><div class="ans"><span class="a jp">やいなや</span></div></details>
+    <details><summary>2. ……一点儿／一些的（接形容词词干）</summary><div class="ans"><span class="a jp">目</span></div></details>
+    <details><summary>3. 即便如此、话虽如此</summary><div class="ans"><span class="a jp">それにしても</span></div></details>
+    <details><summary>4. 尖端／前面／首先／将来／目的地</summary><div class="ans"><span class="a jp">先</span></div></details>
+    <details><summary>5. 虽说是…但未必…（后接〜とは限らない）</summary><div class="ans"><span class="a jp">からといって</span></div></details>
+    <details><summary>6. 不由自主地；近在咫尺</summary><div class="ans"><span class="a jp">つい</span></div></details>
+    <details><summary>7. 名词＋名词表列举添加</summary><div class="ans"><span class="a jp">に</span></div></details>
+    <details><summary>8. 彼此彼此</summary><div class="ans"><span class="a jp">お互い様</span></div></details>
+    <details><summary>9. 即使做了也无济于事</summary><div class="ans"><span class="a jp">（た）ところで</span></div></details>
+    <details><summary>10. 正月刚结束，宣传就开始了。</summary><div class="ans"><span class="a jp">正月が終わるやいなや</span></div></details>
+    <details><summary>11. 就因为还早，买了也未必吃亏。</summary><div class="ans"><span class="a jp">からといって</span></div></details>
+    <details><summary>12. 不由自主地伸手去拿烟。</summary><div class="ans"><span class="a jp">つい</span></div></details>
+    <details><summary>13. 那么急躁也快不了。</summary><div class="ans"><span class="a jp">（た）ところで</span></div></details>
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+    <details><summary>1. 「からといって」的后项常接「〜とは限らない」，表示由理由推出的结论不成立。</summary><div class="ans">对</div></details>
+    <details><summary>2. 「やいなや」后项可以是「〜ましょう」这类意志表达。</summary><div class="ans">错（后项不能用意志・命令・推量・否定结句）</div></details>
+    <details><summary>3. 「つい」只能表示「不由自主」，不能表示时间或距离近。</summary><div class="ans">错（还可表主观判断时间・距离不远）</div></details>
+    <details><summary>4. 「お互い様」表示双方处于同一立场，常带自嘲、体谅语气。</summary><div class="ans">对</div></details>
+    <details><summary>5. 「接尾詞「目」」接形容词词干，表示「有一点儿…的倾向」。</summary><div class="ans">对</div></details>
+    <details><summary>6. 「（た）ところで」接动词终止形，表示「一…就…」。</summary><div class="ans">错（接过去式，表即使…也…）</div></details>
+    <details><summary>7. 「それにしても」与「とはいえ」意思完全相同，可无条件互换。</summary><div class="ans">错（语感不同：前者偏惊讶评价，后者偏让步转折）</div></details>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第6課「早く早く」（物理页 p093–p105／印刷80–92）｜ 单词 51 条 · 语法 9 条 · 自测 40 题｜ 更新：2026-12-16<br>
+  部分日文例句因扫描 OCR 缺字，依其中文括注还原并核以教材文脉；读音存疑处标 ★，声调从略（OCR 不可靠，以课本为准）。语法标题一～三经高倍确证，四～九由 OCR 骨架＋練習七提示裁定，标 (疑) 处待与原书复核。<br>
+  学习材料用本页，碎片练习用 <a href="./nihon4-06_v2.html">V2 闲暇练</a>。
+</footer>
+
+</div>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
