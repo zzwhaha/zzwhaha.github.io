@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4册 第5課 着物 · 复习资料V1「学习版」</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ai-soft);color:var(--ai-deep);text-align:left;padding:7px 9px;border:1px solid var(--ai-line);font-size:13px}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf7ee}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+.grp h3{font-size:16.5px;color:var(--ai-deep);margin-bottom:8px}
+.grp .clue{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.grp .clue b{color:var(--ok)}
+.star{color:var(--shu);font-weight:700}
+.gcard{background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.gcard h3{font-size:16px;color:var(--momo);margin-bottom:6px}
+.gcard .kouke{background:var(--momo-soft);border-radius:6px;padding:6px 10px;font-size:13.5px;margin:6px 0}
+.gcard .ex{font-size:14px;margin:5px 0;padding-left:10px;border-left:3px solid var(--momo-line)}
+.gcard .ex .zh{color:var(--ink3);font-size:12.5px}
+.gcard .warn{background:var(--shu-soft);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:6px;color:var(--shu)}
+.gcard .src{font-size:12px;color:var(--ink3);margin-top:6px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.vs h4{font-size:15px;color:var(--ai-deep);margin-bottom:6px}
+.vs .a{border-left:3px solid var(--ai);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .b{border-left:3px solid var(--shu);padding-left:8px;margin:6px 0;font-size:13.5px}
+.vs .tip{font-size:12.5px;color:var(--ok);margin-top:6px}
+.func{background:var(--card);border:1px solid var(--ai-line);border-radius:10px;padding:16px 18px}
+.func .line{display:flex;gap:10px;margin-bottom:8px;font-size:14.5px}
+.func .who{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.func .formula{background:var(--ai-soft);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .card,.func{padding:12px}
+  /* 表格堆叠化：手机整屏可读，彻底消除左右滑动 */
+  thead{display:none}
+  table.t-vocab,table.t-vocab tbody,table.t-sheet,table.t-sheet tbody,table.t-func,table.t-func tbody{display:block}
+  table.t-vocab tr,table.t-sheet tr,table.t-func tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+  table.t-vocab td,table.t-sheet td,table.t-func td{border:none;padding:2px 6px}
+  table.t-vocab td:nth-child(1){width:52%;font-weight:600}
+  table.t-vocab td:nth-child(2){width:48%;color:var(--ink3);font-size:12px}
+  table.t-vocab td:nth-child(3){width:28%;color:var(--ai);font-size:12px}
+  table.t-vocab td:nth-child(4){width:72%;font-size:13px}
+  table.t-sheet td:nth-child(1){width:46%;font-weight:600}
+  table.t-sheet td:nth-child(2){width:54%}
+  table.t-sheet td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  table.t-func td:nth-child(1){width:22%;color:var(--ink2)}
+  table.t-func td:nth-child(2){width:78%}
+  table.t-func td:nth-child(3){width:100%;color:var(--ink2);font-size:12.5px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  .gcard{padding:12px}
+  .versus{grid-template-columns:1fr}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第5課 着物</span> · 复习资料V1「学习版」</h1>
+    <div class="sub">新编日语（修订本）第4册 · 记忆型重组 · 主题记忆组＋串联句＋易混对决＋折叠自测 ｜ 按记忆曲线练习请用 <a href="./nihon4-05_v2.html" style="color:#f0d78a">V2 闲暇练 →</a></div>
+    <div class="chips">
+      <span class="chip">📘 第4册 · 第5課</span>
+      <span class="chip">⚡ 一页速览 11 语法</span>
+      <span class="chip">🔗 记忆串联句</span>
+      <span class="chip">📚 单词主题记忆组 133 条</span>
+      <span class="chip">📝 语法详卡 ×11</span>
+      <span class="chip">⚔️ 易混对决 ×6</span>
+      <span class="chip">💬 機能用語「意志」</span>
+      <span class="chip">✅ 自测 40 题</span>
+      <span class="chip">🎎 会話·金ピカ 场景可视化 ↗ <a href="../index.html" style="color:#f0d78a">着物会話</a> · <a href="../kinpika.html" style="color:#f0d78a">金ピカ</a></span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#story">🎬故事线</a>
+  <a href="#sheet">⚡速览</a>
+  <a href="#chain">🔗串联句</a>
+  <a href="#vocab">📚单词</a>
+  <a href="#grammar">📝语法卡</a>
+  <a href="#versus">⚔️对决</a>
+  <a href="#func">💬機能用語</a>
+  <a href="#quiz">✅自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ⓪ 本文故事线 -->
+<section id="story">
+  <div class="sec-h"><h2>🎬 本文故事线（30秒懂课文）</h2></div>
+  <div class="card" style="font-size:14.5px">
+    <b>本文①·和服与日常：</b>日本女性の着物姿は珍しがられるが、国内でも事情はあまり<b>変わらなくなってきている</b>——現代の日本人は洋服が一般的で、着物を日常的に着るのは<b>茶道、華道といった</b>伝統芸能のお師匠さん・落語家・力士などの<b>特殊な職業の人に限られ</b>、ほかの人にとっては結婚式・成人式・正月などの式に着る<b>装飾的なもの</b>に。したがって自分で着られる人も少なくなり、若い女性の中には着付けを「<b>嫁入り修行</b>」の一つとしている<b>くらいである</b>。
+    <div class="hook" style="margin-top:10px">👘 <b>本文②·洋服化：</b>洋服に対して在来の日本の衣服＝<b>和服</b>を<b>総称</b>して着物といい、一般には<b>羽織</b>やコートを除いた<b>長着</b>を指す。明治時代に<b>入ると</b>徐々に洋服化が進み、今では世界の一流<b>デザイナー</b>の<b>プレタポルテ</b>を着ることも特別でないほど洋服が定着。需要の高さからファッションショーの舞台もパリ・ニューヨークから東京へ移りつつあると言われる<b>ほどである</b>。（学習研究社『日本タテヨコ』にもとづく）</div>
+    <div class="hook" style="margin-top:8px">💬 <b>会話「成人の日の着物」（李×鈴木）：</b>今日は<b>成人の日</b>——満二十歳の人をお祝いする日、女性は<b>晴れ着</b>で式典へ、その後<b>思い思い</b>に街を歩く。あの長いそでは<b>振りそで</b>（結婚前の女性の晴れ着）で、既婚者は短い；「未婚者か既婚者か」「どういう場合に着ていくか」で<b>布地·模様·色合い·仕立て</b>が違う。<b>帯</b>は着物を体に<b>固定</b>し、背の<b>結び目</b>は<b>アクセント</b>と装飾。<b>打ち掛け</b>＝花嫁の<b>豪華</b>な着物、<b>絹</b>の布地に<b>箔</b>を<b>織り込んだ</b><b>金糸·銀糸</b>で<b>刺繍</b>、<b>髪型</b>も<b>日本髪</b>に。着物の美しさは色や模様が<b>かもし出す</b><b>優雅</b>な雰囲気に。着付けは<b>体形に合わせて</b>作る洋服と違い難しく、<b>着付け師</b>に依頼、たいてい<b>美容院</b>で。男性は<b>茶色</b>系の<b>地味</b>な色、<b>はかま</b>·<b>羽織</b>を重ねる。夏はお風呂のあと<b>浴衣</b>——<b>木綿地</b>に簡単な<b>模様</b>を<b>染め抜いた</b><b>くつろぎ</b>着。そして<b>真夏</b>の<b>盆踊り</b><b>大会</b>では皆浴衣で<b>民謡に合わせて</b>踊る。（日鉄ヒューマンデベロプメント著『日本を語る』にもとづく）</div>
+    <div class="hook" style="margin-top:8px">📝 <b>応用文「女も男も金ピカ――時ならぬゴールドラッシュ」：</b>世の中が<b>キラキラ</b>——女性は耳から首·腕·腰·足首から靴の先まで<b>金色のメタリック・アクセサリー</b>を<b>あしらう</b>；若い男も<b>負けじと</b><b>胸元</b>を<b>きらり</b>と光らせる。<b>紺ブレ</b>（<b>紺色</b>の<b>ブレザー</b>）の金ボタンが<b>もてはやす</b>され銀ボタンは<b>敬遠</b>されがち、<b>パチンコ</b>の<b>景品</b>に<b>純金</b>の<b>インゴット</b>。十九世紀の米国<b>ならぬ</b>この「<b>平成</b>の<b>ゴールドラッシュ</b>」。<b>原宿</b>·<b>六本木</b>といった<b>ファッショナブル</b>な街で<b>いやらしくない</b>程度に観察を：<b>ピアス</b>は大きく、<b>片方</b>の耳に三つつける<b>ギャル</b>も；首の<b>ネックレス</b>·腰の<b>メタリック</b><b>ベルト</b>·<b>アンクレット</b>の金の<b>輪</b>を<b>セクシー</b>に<b>フィット</b>させ、<b>視線</b>を下げると靴にも金。<b>百貨店</b>の一階入り口近くは<b>婦人バッグ</b>·ネクタイというのが<b>通り相場</b>だったが、今はアクセサリー売り場が若い女性で<b>埋め尽くす</b>ほど。小田急百貨店はこの三年、売り上げが毎年<b>２ケタ</b>の伸び<b>を見せている</b>。</div>
+    <div class="hook" style="margin-top:8px">💥 <b>応用文④⑤⑥·金ボタンとみつぐ君：</b>「金ブーム」に<b>悲鳴を上げる</b>のは金ボタンメーカー——<b>折から</b>の世界的な紺ブレブーム<b>と重なって</b>生産が追い付かない。<b>東南アジア</b>製は洗濯すると<b>黒ずむ</b>·<b>めっき</b>の色が<b>不揃い</b>、日本製は色·形とも<b>均一</b>で<b>色あせ</b>もなく<b>引っ張りだこ</b>。紺ブレブームは若者が<b>リード役</b>だったが中年の男女にも広がり、<b>伊勢丹</b><b>婦人服</b>の<b>課長</b>は「紺ブレは<b>おしゃれ</b>っぽさも<b>ミセス</b>を引き付け、今が<b>ピーク</b>かもしれないが当分続きそう」と見る。銀座に<b>ゴールドジュエリー</b>の<b>直営店</b>を<b>出店</b>する<b>貴金属</b><b>事業部</b>の<b>部長</b>は「野球選手が<b>ユニホーム</b>から<b>チェーン</b>を<b>のぞか</b>せているのが格好良い；若い女性には『<b>みつぐ君</b>』からのプレゼントという背景も<b>見逃せない</b>。金ブームの<b>行方</b>は『みつぐ君』の<b>懐具合</b>にもかかっているようだ」。（『毎日新聞』にもとづく）</div>
+    <div class="hook" style="margin-top:8px">🗣 <b>機能用語「意志」：</b>A「どうぞ、タバコはいかがですか」→B「私はタバコをやめる<b>ことにしている</b>んです」→A「苦しいでしょう？」→B「どんなに苦しくてもやめる<b>つもりです</b>」。</div>
+  </div>
+</section>
+
+<!-- ① 一页速览 -->
+<section id="sheet">
+  <div class="sec-h"><h2>⚡ 一页速览 · 11 语法</h2><span class="note">考前 3 分钟过一遍 ｜ 详卡见下方「语法详卡」</span></div>
+  <div class="card">
+    <table class="t-sheet">
+      <thead><tr><th style="width:180px">句型</th><th>一句话意思</th><th style="width:250px">接续 / 要点</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">一、…といった</td><td>…之类的（举例）</td><td class="jp">名＋といった＋名；举两个以上同类例子，＝などの·のような</td></tr>
+        <tr><td class="jp">二、…は…に限られる</td><td>……仅限于……</td><td class="jp">名＋は＋名＋に限られる；「に」表范围</td></tr>
+        <tr><td class="jp">三、…くらいだ</td><td>…到…的地步</td><td class="jp">用言连体形＋くらいだ／ぐらいだ；程度（夸张语气）</td></tr>
+        <tr><td class="jp">四、「と」确定条件</td><td>一…就…（已实现）</td><td class="jp">動詞辞書形＋と＋た；前后既定事实，书面叙述</td></tr>
+        <tr><td class="jp">五、…に合わせる</td><td>使之适合·配合</td><td class="jp">名＋に合わせる／に合わせて；随B变化</td></tr>
+        <tr><td class="jp">六、程度</td><td>程度·大约·限度</td><td class="jp">名·接尾（十人程度＝大约）；程度がある＝有限度</td></tr>
+        <tr><td class="jp">七、文語助動詞「じ」</td><td>不想…·绝不…</td><td class="jp">動詞未然形＋じ＝まい；じと／じとばかりに</td></tr>
+        <tr><td class="jp">八、「ほど」比例変化</td><td>越…越…</td><td class="jp">用言连体形＋ほど；＝…ば…ほど·…につれて</td></tr>
+        <tr><td class="jp">九、ずくめ</td><td>净是…·清一色</td><td class="jp">名＋ずくめ（の＋名）；好坏都用</td></tr>
+        <tr><td class="jp">十、…を見せる</td><td>显示出·显得</td><td class="jp">名＋を＋見せる；他動詞（見える是自动词）</td></tr>
+        <tr><td class="jp">十一、…と重なって</td><td>与…赶在一起</td><td class="jp">名＋と重なって；＝同時に·重なる</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ② 记忆串联句 -->
+<section id="chain">
+  <div class="sec-h"><h2>🔗 记忆串联句</h2><span class="note">一条故事句串住全部 11 个语法（按课本编号顺序）｜想不起句型时「过一遍着物」</span></div>
+  <div class="bigchain jp">
+    和服を日常的に着るのは茶道、華道<b>といった（一·…といった）</b>伝統芸能の師匠や落語家、力士など特殊な職業の人<b>に限られ（二·…は…に限られる）</b>、若い女性は着付けを「嫁入り修行」の一つとする<b>くらい（三·…くらいだ）</b>——明治時代<b>に入ると（四·「と」确定条件）</b>洋服化が進み、洋服は体形<b>に合わせて（五·…に合わせる）</b>作られ、着物は正装として着る<b>程度（六·程度）</b>に；応用文：若い男も<b>負けじと（七·文語助動詞「じ」）</b>胸元をキラリと光らせ、平和な時代<b>ほど（八·「ほど」比例変化）</b>金は売れ、金ボタン<b>ずくめ（九·ずくめ）</b>の紺ブレが毎年２桁の伸び<b>を見せ（十·…を見せる）</b>、世界的なブーム<b>と重なって（十一·…と重なって）</b>生産が追い付かない。
+  </div>
+</section>
+
+<!-- ③ 单词主题记忆组 -->
+<section id="vocab">
+  <div class="sec-h"><h2>📚 单词主题记忆组 · 133 条</h2><span class="note">8 组（出处节×主题）｜ ★＝易错读音/教材无振假名 ｜ 声调从略（OCR不可靠，以课本为准）</span></div>
+  <div class="card grp">
+    <h3>组1 · 和服与日常（本文①·P64）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">茶道</td><td class="jp">ちゃどう</td><td>名</td><td>茶道</td></tr>
+        <tr><td class="jp">華道</td><td class="jp">かどう</td><td>名</td><td>花道、日本式插花艺术</td></tr>
+        <tr><td class="jp">成人式</td><td class="jp">せいじんしき</td><td>名</td><td>成人仪式</td></tr>
+        <tr><td class="jp">儀式</td><td class="jp">ぎしき</td><td>名</td><td>仪式</td></tr>
+        <tr><td class="jp">装飾</td><td class="jp">そうしょく</td><td>名・他サ</td><td>装饰</td></tr>
+        <tr><td class="jp">着付け <span class="star">★</span></td><td class="jp">きつけ</td><td>名</td><td>穿衣方法；给…穿上衣服</td></tr>
+        <tr><td class="jp">嫁入り <span class="star">★</span></td><td class="jp">よめいり</td><td>名・自サ</td><td>出嫁</td></tr>
+        <tr><td class="jp">修行</td><td class="jp">しゅぎょう</td><td>名・他サ</td><td>修行、修炼</td></tr>
+        <tr><td class="jp">在来</td><td class="jp">ざいらい</td><td>名</td><td>原有、以往</td></tr>
+        <tr><td class="jp">衣服</td><td class="jp">いふく</td><td>名</td><td>衣服</td></tr>
+        <tr><td class="jp">総称</td><td class="jp">そうしょう</td><td>名・他サ</td><td>总称</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>料理店<b>軒を並べる</b>？不——本课：和服<b>総称</b>为着物，<b>着付け</b>被年轻女性当成「<b>嫁入り修行</b>」之一；<b>茶道·華道</b>的<b>お師匠さん</b>·落語家·力士是<b>在来</b>的<b>衣服</b>（和服）的日常穿着者，仅限<b>成人式</b>等<b>儀式</b>的<b>装飾</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组2 · 和服的结构（本文②·P65）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">羽織</td><td class="jp">はおり</td><td>名</td><td>(和服)短外套、外褂</td></tr>
+        <tr><td class="jp">長着 <span class="star">★</span></td><td class="jp">ながぎ</td><td>名</td><td>长衣服（教材振假名印「ながぎ」；疑：规范读音「ながき」）</td></tr>
+        <tr><td class="jp">徐々に</td><td class="jp">じょじょに</td><td>副</td><td>渐渐地</td></tr>
+        <tr><td class="jp">デザイナー</td><td class="jp">—</td><td>名</td><td>服装设计师</td></tr>
+        <tr><td class="jp">プレタポルテ</td><td class="jp">—</td><td>名</td><td>著名服装设计师设计的高级成衣</td></tr>
+        <tr><td class="jp">晴れ着 <span class="star">★</span></td><td class="jp">はれぎ</td><td>名</td><td>盛装</td></tr>
+        <tr><td class="jp">式典</td><td class="jp">しきてん</td><td>名</td><td>仪式、典礼</td></tr>
+        <tr><td class="jp">思い思い</td><td class="jp">おもいおもい</td><td>副</td><td>各行其是</td></tr>
+        <tr><td class="jp">青春</td><td class="jp">せいしゅん</td><td>名</td><td>青春</td></tr>
+        <tr><td class="jp">袖</td><td class="jp">そで</td><td>名</td><td>衣袖</td></tr>
+        <tr><td class="jp">振袖</td><td class="jp">ふりそで</td><td>名</td><td>(和服)长袖</td></tr>
+        <tr><td class="jp">未婚者</td><td class="jp">みこんしゃ</td><td>名</td><td>未婚者</td></tr>
+        <tr><td class="jp">既婚者</td><td class="jp">きこんしゃ</td><td>名</td><td>已婚者</td></tr>
+        <tr><td class="jp">布地</td><td class="jp">ぬのじ</td><td>名</td><td>衣料、布料</td></tr>
+        <tr><td class="jp">模様</td><td class="jp">もよう</td><td>名</td><td>花样；情况；样子、动静</td></tr>
+        <tr><td class="jp">色合い <span class="star">★</span></td><td class="jp">いろあい</td><td>名</td><td>色调、色彩；倾向</td></tr>
+        <tr><td class="jp">仕立て <span class="star">★</span></td><td class="jp">したて</td><td>名</td><td>缝纫、做工</td></tr>
+        <tr><td class="jp">結び目 <span class="star">★</span></td><td class="jp">むすびめ</td><td>名</td><td>结扣</td></tr>
+        <tr><td class="jp">帯</td><td class="jp">おび</td><td>名</td><td>腰带</td></tr>
+        <tr><td class="jp">固定</td><td class="jp">こてい</td><td>名・自他サ</td><td>固定</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>羽織</b>·コートを除いた<b>長着</b>が着物；<b>徐々に</b>洋服化が進み、<b>デザイナー</b>の<b>プレタポルテ</b>も特別でない。式典では<b>晴れ着</b>、<b>式典</b>のあとは<b>思い思い</b>に；<b>袖</b>の長いのが<b>振袖</b>、<b>未婚者</b>·<b>既婚者</b>で<b>布地</b>·<b>模様</b>·<b>色合い</b>·<b>仕立て</b>が違う；<b>帯</b>の<b>結び目</b>は<b>固定</b>と装飾。</div>
+  </div>
+  <div class="card grp">
+    <h3>组3 · 婚礼盛装与着付け（会話·P66）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">アクセント</td><td class="jp">—</td><td>名</td><td>(文章、设计)重点、亮点</td></tr>
+        <tr><td class="jp">豪華</td><td class="jp">ごうか</td><td>名・形動</td><td>豪华</td></tr>
+        <tr><td class="jp">打ち掛け</td><td class="jp">うちかけ</td><td>名</td><td>和式长罩衫(江户时代武家妇女的一种礼服)</td></tr>
+        <tr><td class="jp">絹</td><td class="jp">きぬ</td><td>名</td><td>绸、绸缎</td></tr>
+        <tr><td class="jp">箔</td><td class="jp">はく</td><td>名</td><td>箔</td></tr>
+        <tr><td class="jp">織り込む</td><td class="jp">おりこむ</td><td>他五</td><td>织入；采纳(要求、意见)</td></tr>
+        <tr><td class="jp">金糸</td><td class="jp">きんし</td><td>名</td><td>金线、金丝</td></tr>
+        <tr><td class="jp">銀糸</td><td class="jp">ぎんし</td><td>名</td><td>银线、银丝</td></tr>
+        <tr><td class="jp">刺繍</td><td class="jp">ししゅう</td><td>名・他サ</td><td>刺绣</td></tr>
+        <tr><td class="jp">髪型</td><td class="jp">かみがた</td><td>名</td><td>发型</td></tr>
+        <tr><td class="jp">日本髪</td><td class="jp">にほんがみ</td><td>名</td><td>日本发型</td></tr>
+        <tr><td class="jp">与る <span class="star">★</span></td><td class="jp">あずかる</td><td>自五</td><td>承蒙</td></tr>
+        <tr><td class="jp">かもし出す</td><td class="jp">かもしだす</td><td>他五</td><td>营造(气氛、感觉)</td></tr>
+        <tr><td class="jp">優雅</td><td class="jp">ゆうが</td><td>形動</td><td>优雅</td></tr>
+        <tr><td class="jp">体形</td><td class="jp">たいけい</td><td>名</td><td>体形</td></tr>
+        <tr><td class="jp">正装</td><td class="jp">せいそう</td><td>名・自サ</td><td>(穿)正装、礼服</td></tr>
+        <tr><td class="jp">着付け師</td><td class="jp">きつけし</td><td>名</td><td>帮别人穿和服的师傅</td></tr>
+        <tr><td class="jp">美容院</td><td class="jp">びよういん</td><td>名</td><td>美容院</td></tr>
+        <tr><td class="jp">茶色</td><td class="jp">ちゃいろ</td><td>名</td><td>茶色、咖啡色</td></tr>
+        <tr><td class="jp">地味</td><td class="jp">じみ</td><td>名・形動</td><td>(生活)质朴；(外表)朴素、朴实</td></tr>
+        <tr><td class="jp">はかま（袴）</td><td class="jp">—</td><td>名</td><td>和式裙裤</td></tr>
+        <tr><td class="jp">浴衣</td><td class="jp">ゆかた</td><td>名</td><td>夏天的和服单衣；浴衣</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>花嫁の<b>豪華</b>な<b>打ち掛け</b>は<b>絹</b>の<b>布地</b>に<b>箔</b>を<b>織り込む</b>——<b>金糸</b>·<b>銀糸</b>で<b>刺繍</b>、<b>髪型</b>も<b>日本髪</b>；「お褒めに<b>与る</b>」=承蒙夸奖；着物の美しさは色と<b>模様</b>が<b>かもし出す</b><b>優雅</b>な雰囲気；<b>体形</b>に合わせて作る洋服と違い着物は<b>着付け</b>で体に合わせるから<b>着付け師</b>に依頼、たいてい<b>美容院</b>で；男性は<b>茶色</b>系の<b>地味</b>な色で<b>はかま</b>·羽織；夏は<b>浴衣</b>。</div>
+  </div>
+  <div class="card grp">
+    <h3>组4 · 浴衣与盛夏（会話尾·P67）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">木綿地</td><td class="jp">もめんじ</td><td>名</td><td>棉布</td></tr>
+        <tr><td class="jp">染め抜く</td><td class="jp">そめぬく</td><td>他五</td><td>除花样外其余染上颜色</td></tr>
+        <tr><td class="jp">くつろぎ（寛ぎ）</td><td class="jp">—</td><td>名</td><td>轻松、舒适</td></tr>
+        <tr><td class="jp">真夏</td><td class="jp">まなつ</td><td>名</td><td>盛夏</td></tr>
+        <tr><td class="jp">盆踊り</td><td class="jp">ぼんおどり</td><td>名</td><td>盂兰盆舞</td></tr>
+        <tr><td class="jp">大会</td><td class="jp">たいかい</td><td>名</td><td>大会</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>浴衣は<b>木綿地</b>に簡単な模様を<b>染め抜く</b>——着物の形の<b>くつろぎ</b>着；<b>真夏</b>に<b>盆踊り</b><b>大会</b>で皆浴衣を着て民謡に合わせて踊る。</div>
+  </div>
+  <div class="card grp">
+    <h3>组5 · 金ピカブーム（応用文①·P67）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">金ぴか</td><td class="jp">きんぴか</td><td>名・形動</td><td>金光闪闪、亮晶晶</td></tr>
+        <tr><td class="jp">ならぬ</td><td class="jp">—</td><td>組</td><td>不是…、非…</td></tr>
+        <tr><td class="jp">ゴールドラッシュ</td><td class="jp">—</td><td>名</td><td>淘金热、黄金热</td></tr>
+        <tr><td class="jp">足首</td><td class="jp">あしくび</td><td>名</td><td>脚脖子</td></tr>
+        <tr><td class="jp">金色</td><td class="jp">こんじき</td><td>名</td><td>金色（也读「きんいろ」）</td></tr>
+        <tr><td class="jp">メタリック・アクセサリー</td><td class="jp">—</td><td>名</td><td>金属饰品</td></tr>
+        <tr><td class="jp">あしらう</td><td class="jp">—</td><td>他五</td><td>配上；对待</td></tr>
+        <tr><td class="jp">胸元</td><td class="jp">むなもと</td><td>名</td><td>胸口、心口</td></tr>
+        <tr><td class="jp">きらり（と）</td><td class="jp">—</td><td>副</td><td>一闪、一晃</td></tr>
+        <tr><td class="jp">紺ブレ</td><td class="jp">こんブレ</td><td>名</td><td>藏青色轻便西装夹克</td></tr>
+        <tr><td class="jp">紺色</td><td class="jp">こんいろ</td><td>名</td><td>藏青色</td></tr>
+        <tr><td class="jp">ブレザー</td><td class="jp">—</td><td>名</td><td>西装夹克</td></tr>
+        <tr><td class="jp">もてはやす</td><td class="jp">—</td><td>他五</td><td>受欢迎</td></tr>
+        <tr><td class="jp">敬遠</td><td class="jp">けいえん</td><td>名・他サ</td><td>敬而远之</td></tr>
+        <tr><td class="jp">パチンコ</td><td class="jp">—</td><td>名</td><td>(赌博游戏机之一)弹钢球、(俗称)扒金库</td></tr>
+        <tr><td class="jp">景品</td><td class="jp">けいひん</td><td>名</td><td>赠品</td></tr>
+        <tr><td class="jp">純金</td><td class="jp">じゅんきん</td><td>名</td><td>纯金</td></tr>
+        <tr><td class="jp">インゴット</td><td class="jp">—</td><td>名</td><td>铸锭</td></tr>
+        <tr><td class="jp">平成</td><td class="jp">へいせい</td><td>专</td><td>平成(日本年号)</td></tr>
+        <tr><td class="jp">原宿</td><td class="jp">はらじゅく</td><td>专</td><td>原宿(地名，位于东京涩谷区)</td></tr>
+        <tr><td class="jp">六本木</td><td class="jp">ろっぽんぎ</td><td>专</td><td>六本木(地名，位于东京港区)</td></tr>
+        <tr><td class="jp">ファッショナブル</td><td class="jp">—</td><td>形動</td><td>引领时尚</td></tr>
+        <tr><td class="jp">いやらしい</td><td class="jp">—</td><td>形</td><td>令人作呕、卑鄙、下流</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>世の中<b>金ぴか</b>——<b>足首</b>から靴の先まで<b>金色</b>の<b>メタリック・アクセサリー</b>を<b>あしらう</b>；<b>胸元</b>を<b>きらり</b>と光らせる；<b>紺ブレ</b>（<b>紺色</b>の<b>ブレザー</b>）の金ボタンが<b>もてはやす</b>う倾向、銀ボタンは<b>敬遠</b>；<b>パチンコ</b>の<b>景品</b>に<b>純金</b>の<b>インゴット</b>；十九世紀の米国<b>ならぬ</b>この「<b>平成</b>の<b>ゴールドラッシュ</b>」；<b>原宿</b>·<b>六本木</b>といった<b>ファッショナブル</b>な街で<b>いやらしく</b>ない程度に観察を。</div>
+  </div>
+  <div class="card grp">
+    <h3>组6 · 街の観察と百貨店（応用文②③·P68）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">ピアス</td><td class="jp">—</td><td>名</td><td>耳环</td></tr>
+        <tr><td class="jp">片方</td><td class="jp">かたほう</td><td>名</td><td>一方</td></tr>
+        <tr><td class="jp">ギャル</td><td class="jp">—</td><td>名</td><td>女孩</td></tr>
+        <tr><td class="jp">ネックレス</td><td class="jp">—</td><td>名</td><td>项链</td></tr>
+        <tr><td class="jp">幾重</td><td class="jp">いくえ</td><td>名</td><td>几层</td></tr>
+        <tr><td class="jp">巻き付ける</td><td class="jp">まきつける</td><td>他一</td><td>缠上、绕上、卷住</td></tr>
+        <tr><td class="jp">メタリック</td><td class="jp">—</td><td>名・形動</td><td>金属的</td></tr>
+        <tr><td class="jp">ベルト</td><td class="jp">—</td><td>名</td><td>皮带、传送带；地带</td></tr>
+        <tr><td class="jp">アンクレット</td><td class="jp">—</td><td>名</td><td>脚环</td></tr>
+        <tr><td class="jp">輪</td><td class="jp">わ</td><td>名</td><td>环、圈</td></tr>
+        <tr><td class="jp">セクシー</td><td class="jp">—</td><td>形動</td><td>性感的</td></tr>
+        <tr><td class="jp">フィット</td><td class="jp">—</td><td>名・自サ</td><td>合身、适合</td></tr>
+        <tr><td class="jp">視線</td><td class="jp">しせん</td><td>名</td><td>视线</td></tr>
+        <tr><td class="jp">婦人バッグ</td><td class="jp">ふじん</td><td>名</td><td>妇女用包</td></tr>
+        <tr><td class="jp">通り相場</td><td class="jp">とおりそうば</td><td>名</td><td>公认的行市；公认</td></tr>
+        <tr><td class="jp">埋め尽くす</td><td class="jp">うめつくす</td><td>他一</td><td>填满</td></tr>
+        <tr><td class="jp">小田急</td><td class="jp">おだきゅう</td><td>专</td><td>小田急(轨道交通线路名)</td></tr>
+        <tr><td class="jp">百貨店</td><td class="jp">ひゃっかてん</td><td>名</td><td>百货商店</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b><b>ピアス</b>はどれも大きい、<b>片方</b>の耳に三つつける<b>ギャル</b>も；首に<b>ネックレス</b>を<b>幾重</b>にも<b>巻き付ける</b>；<b>メタリック</b>の<b>ベルト</b>、<b>アンクレット</b>といわれる金の<b>輪</b>を<b>セクシー</b>さを強調するかのように<b>フィット</b>させ、<b>視線</b>を下げると靴にも；<b>百貨店</b>の一階入り口近くは<b>婦人バッグ</b>·ネクタイというのが<b>通り相場</b>だったが、今はアクセサリー売り場が若い女性で<b>埋め尽くす</b>ほど；<b>小田急</b>百貨店は３年、毎年２ケタの伸び。</div>
+  </div>
+  <div class="card grp">
+    <h3>组7 · 金ボタンと紺ブレ（応用文④⑤·P68）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">桁</td><td class="jp">けた</td><td>名</td><td>位数；(建筑物)横梁</td></tr>
+        <tr><td class="jp">悲鳴を上げる</td><td class="jp">ひめいをあげる</td><td>組</td><td>发出悲鸣</td></tr>
+        <tr><td class="jp">折から</td><td class="jp">おりから</td><td>組</td><td>恰好在那时；正当…季节</td></tr>
+        <tr><td class="jp">東南アジア</td><td class="jp">とうなんアジア</td><td>名</td><td>东南亚</td></tr>
+        <tr><td class="jp">黒ずむ</td><td class="jp">くろずむ</td><td>自五</td><td>发黑、带黑色的</td></tr>
+        <tr><td class="jp">めっき（鍍金）</td><td class="jp">めっき</td><td>名・他サ</td><td>镀</td></tr>
+        <tr><td class="jp">不揃い</td><td class="jp">ふぞろい</td><td>名・形動</td><td>不均匀、不整齐</td></tr>
+        <tr><td class="jp">均一</td><td class="jp">きんいつ</td><td>名・形動</td><td>均等、均匀</td></tr>
+        <tr><td class="jp">色あせ</td><td class="jp">いろあせ</td><td>名</td><td>退色</td></tr>
+        <tr><td class="jp">引っ張りだこ</td><td class="jp">ひっぱりだこ</td><td>名</td><td>抢手货</td></tr>
+        <tr><td class="jp">リード役</td><td class="jp">リードやく</td><td>名</td><td>带头人、领袖作用</td></tr>
+        <tr><td class="jp">伊勢丹</td><td class="jp">いせたん</td><td>专</td><td>伊势丹(商店名)</td></tr>
+        <tr><td class="jp">婦人服</td><td class="jp">ふじんふく</td><td>名</td><td>妇女服装</td></tr>
+        <tr><td class="jp">課長</td><td class="jp">かちょう</td><td>名</td><td>科长</td></tr>
+        <tr><td class="jp">ブラウス</td><td class="jp">—</td><td>名</td><td>罩衣；衬衫</td></tr>
+        <tr><td class="jp">スカート</td><td class="jp">—</td><td>名</td><td>裙子</td></tr>
+        <tr><td class="jp">おしゃれ（お洒落）</td><td class="jp">おしゃれ</td><td>名・形動・自サ</td><td>好打扮、爱漂亮</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>「金ブーム」に<b>悲鳴を上げる</b>のは金ボタンメーカー——<b>折から</b>の世界的な紺ブレブームと重なって生産が追い付かない；<b>東南アジア</b>製は洗濯すると<b>黒ずむ</b>·<b>めっき</b>の色が<b>不揃い</b>、日本製は<b>均一</b>で<b>色あせ</b>もなく<b>引っ張りだこ</b>；<b>リード役</b>は若者、<b>伊勢丹</b><b>婦人服</b>の<b>課長</b>は<b>ブラウス</b>·<b>スカート</b>に<b>おしゃれ</b>っぽさを…。<b>桁</b>＝毎年２<b>桁</b>の伸び。</div>
+  </div>
+  <div class="card grp">
+    <h3>组8 · みつぐ君と行方（応用文⑥·P69）</h3>
+    <table class="t-vocab">
+      <thead><tr><th>词头</th><th>读音</th><th>词性</th><th>释义</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">ミセス</td><td class="jp">—</td><td>名</td><td>夫人、主妇、太太</td></tr>
+        <tr><td class="jp">ピーク</td><td class="jp">—</td><td>名</td><td>顶峰、最高潮</td></tr>
+        <tr><td class="jp">ゴールドジュエリー</td><td class="jp">—</td><td>名</td><td>黄金珠宝饰品</td></tr>
+        <tr><td class="jp">直営店</td><td class="jp">ちょくえいてん</td><td>名</td><td>直销店</td></tr>
+        <tr><td class="jp">出店</td><td class="jp">しゅってん</td><td>名・他サ</td><td>开分店</td></tr>
+        <tr><td class="jp">貴金属</td><td class="jp">ききんぞく</td><td>名</td><td>贵金属</td></tr>
+        <tr><td class="jp">事業部</td><td class="jp">じぎょうぶ</td><td>名</td><td>事业部</td></tr>
+        <tr><td class="jp">部長</td><td class="jp">ぶちょう</td><td>名</td><td>部长</td></tr>
+        <tr><td class="jp">ユニホーム</td><td class="jp">—</td><td>名</td><td>制服、运动服</td></tr>
+        <tr><td class="jp">チェーン</td><td class="jp">—</td><td>名</td><td>链条；连锁店</td></tr>
+        <tr><td class="jp">のぞく</td><td class="jp">—</td><td>自他五</td><td>露出；窥视</td></tr>
+        <tr><td class="jp">みつぐ</td><td class="jp">—</td><td>他五</td><td>供养、赠送(钱物)；纳贡</td></tr>
+        <tr><td class="jp">みつぐ君</td><td class="jp">みつぐくん</td><td>組</td><td>日本上世纪九十年代初流行语，喻爱给女性赠送钱物的男性</td></tr>
+        <tr><td class="jp">見逃す</td><td class="jp">みのがす</td><td>他五</td><td>看漏；错过看的机会；宽恕</td></tr>
+        <tr><td class="jp">行方</td><td class="jp">ゆくえ</td><td>名</td><td>去向</td></tr>
+        <tr><td class="jp">懐具合</td><td class="jp">ふところぐあい</td><td>組</td><td>手头、经济情况</td></tr>
+      </tbody>
+    </table>
+    <div class="clue">💡 <b>记忆线索：</b>金のおしゃれっぽさは<b>ミセス</b>も引き付け、今が<b>ピーク</b>かも；銀座に<b>ゴールドジュエリー</b>の<b>直営店</b>を<b>出店</b>する<b>貴金属</b><b>事業部</b>の<b>部長</b>いわく、野球選手が<b>ユニホーム</b>から<b>チェーン</b>を<b>のぞか</b>せているのが格好良い；女子には『<b>みつぐ君</b>』からのプレゼントという背景も<b>見逃す</b>な；金ブームの<b>行方</b>はみつぐ君の<b>懐具合</b>にかかっている。</div>
+  </div>
+</section>
+
+<!-- ④ 语法详卡 -->
+<section id="grammar">
+  <div class="sec-h"><h2>📝 语法详卡 ×11</h2><span class="note">🎯口诀＋接续＋教材原句＋⚠易错 ｜ 出处＝教材标注</span></div>
+  <div class="gcard">
+    <h3>一、…といった（名詞）（本文）</h3>
+    <div class="kouke">🎯 <b>…之类的（举例）</b>｜名＋といった＋名；举两个以上同类例子，＝などの·のような</div>
+    <div class="ex jp">①着物を日常的に着るのは茶道、華道<b>といった</b>日本の伝統芸能のお師匠さんや落語家、力士などの特殊な職業の人に限られ…<span class="zh">（日常穿和服仅限于茶道、花道等日本传统艺能的师傅、落语家、力士等特殊职业的人→本文原句）</span></div>
+    <div class="ex jp">②お茶、お花<b>といった</b>習い事は一通りしましたけど、どれもみな月並みでした。<span class="zh">（茶道、花道之类的东西我都学过一点儿。但都很一般。→教材例句）</span></div>
+    <div class="ex jp">③機会があれば、ネパール、ブータン<b>といった</b>アジア高原地帯に行って、のんびりしたいですね。<span class="zh">（有机会的话，我想去尼泊尔、不丹等高原地区玩。→教材例句）</span></div>
+    <div class="warn">⚠ 「…といった」暗示两个以上同类例子的列举；「…という」可只举一例，也表名称·内容。</div>
+    <div class="src">出处：本文（p082底–p083）</div>
+  </div>
+  <div class="gcard">
+    <h3>二、…は…に限られる（本文）</h3>
+    <div class="kouke">🎯 <b>……仅限于……</b>｜名＋は＋名＋に限られる；「に」表范围</div>
+    <div class="ex jp">①着物を日常的に着るのは…特殊な職業の人<b>に限られ</b>、ほかの人にとっては儀式に着る装飾的なものになってしまっている。<span class="zh">（日常穿和服仅限于特殊职业的人，对其他人来说成了仪式时穿的装饰→本文原句）</span></div>
+    <div class="ex jp">②利用できる資源は、石油、石炭<b>に限られている</b>。<span class="zh">（可以利用的资源仅限于石油和煤炭。→教材例句）</span></div>
+    <div class="ex jp">③患者の命を取り留められる時間は心臓が停止するまでの数秒<b>に限られている</b>。<span class="zh">（可以拯救患者生命的时间只有心脏停止跳动之前的几秒钟。→教材例句）</span></div>
+    <div class="warn">⚠ 「限られる」也常作连体修饰：限られた資金·限られた命（limited）。</div>
+    <div class="src">出处：本文</div>
+  </div>
+  <div class="gcard">
+    <h3>三、…くらいだ（本文）</h3>
+    <div class="kouke">🎯 <b>…到…的地步</b>｜用言连体形＋くらいだ／ぐらいだ；表程度（带夸张语气）</div>
+    <div class="ex jp">①若い女性の中には着付けを「嫁入り修行」の一つとしている<b>くらいである</b>。<span class="zh">（年轻女性中甚至有人把学穿和服当作“嫁入修行”之一→本文原句）</span></div>
+    <div class="ex jp">②また失敗しました。くやしくて泣きたい<b>くらいでした</b>。<span class="zh">（又失败了。我难受得想哭。→教材例句）</span></div>
+    <div class="ex jp">③彼女の潔癖（けっぺき）はほんとうに病的な<b>くらいです</b>。<span class="zh">（她的洁癖可以说有些病态。→教材例句）</span></div>
+    <div class="warn">⚠ 也可写「ぐらいだ」；与「ほど」相近，但「くらいだ」更主观·口语。</div>
+    <div class="src">出处：本文</div>
+  </div>
+  <div class="gcard">
+    <h3>四、「と」表示确定条件（本文）</h3>
+    <div class="kouke">🎯 <b>一…就…（已实现）</b>｜動詞辞書形＋と＋過去式；表相继发生的既定事实（书面·叙述体）</div>
+    <div class="ex jp">①明治時代に入る<b>と</b>、徐々に洋服化が進み、一般にも普及した。<span class="zh">（进入明治时代后，渐渐洋服化并普及到一般民众→本文原句）</span></div>
+    <div class="ex jp">②男は受話器を取った。「もしもし…」と応答する<b>と</b>、相手は名前を告げた。<span class="zh">（男人拿起电话听筒，应答道“喂，喂”，于是对方报上了自己的名字。→教材例句）</span></div>
+    <div class="ex jp">③十八世紀後半になる<b>と</b>、日本との通商を求める諸外国の艦船（かんせん）が日本近海にしばしば現れるようになった。<span class="zh">（到了十八世纪后叶，要求与日本通商的各国舰船开始经常出现在日本近海。→教材例句）</span></div>
+    <div class="warn">⚠ ①前后项都是已实现的事，句末一般用「た」；②同行为者相继动作时「と」多可与「て」替换，但不能换成「たら」。</div>
+    <div class="src">出处：本文</div>
+  </div>
+  <div class="gcard">
+    <h3>五、…に合わせる（会話）</h3>
+    <div class="kouke">🎯 <b>使之适合·配合</b>｜名＋に合わせる／に合わせて；使A配合B、随B变化</div>
+    <div class="ex jp">①洋服は着る人の体形<b>に合わせて</b>作られていますが、着物は着付けによって体に合わせていくのです。<span class="zh">（洋服是按穿者的体形做的，而和服靠穿法来适应身体→会話原句）</span></div>
+    <div class="ex jp">②ぼくはいつでもいい。君の都合のいい日に<b>合わせる</b>から、君の方で決めてくれ。<span class="zh">（我什么时候都行。只要合着你的方便就行，你决定好了。→教材例句）</span></div>
+    <div class="ex jp">③寝る時、ライトの強弱<b>にあわせて</b>深呼吸をすると、体がリラックスした状態になり、眠りにつきやすくなるそうだ。<span class="zh">（据说睡觉时，合着灯光的一亮一暗做深呼吸，身体就会进入放松状态，容易入眠。→教材例句）</span></div>
+    <div class="warn">⚠ 「合わせる」＝他动词“使…合”；「Aに合わせてB」＝“按A调整B”；本课引句为被动形「合わせて作られている」。</div>
+    <div class="src">出处：会話</div>
+  </div>
+  <div class="gcard">
+    <h3>六、词语「程度」（会話）</h3>
+    <div class="kouke">🎯 <b>程度·大约·限度</b>｜名（程度）／接尾（数量＋程度＝大约）；「程度がある」表限度</div>
+    <div class="ex jp">①それも結婚式、お正月などの正装として着る<b>程度です</b>。<span class="zh">（那也只在婚礼、新年等场合作为正装穿→会話原句）</span></div>
+    <div class="ex jp">②この<b>程度</b>の補償金で、はたして被害者は納得するだろうか。<span class="zh">（就这些补偿金，不知道受害人能接受吗？→教材例句）</span></div>
+    <div class="ex jp">③いくら人がいいといっても<b>程度</b>がある。<span class="zh">（做好人也要有个度。→教材例句）</span></div>
+    <div class="warn">⚠ 「十人程度」的「程度」是接尾词＝“大约”；「程度がある」＝“有个限度”；「〜程度だ」＝“不过是…的程度”。</div>
+    <div class="src">出处：会話</div>
+  </div>
+  <div class="gcard">
+    <h3>七、文语助动词「じ」（応用文）</h3>
+    <div class="kouke">🎯 <b>不想…·绝不…（文语）</b>｜動詞未然形＋じ；＝现代语「まい」，表意志否定</div>
+    <div class="ex jp">①若い男も負け<b>じ</b>と胸元をキラリと光らせる。<span class="zh">（年轻男子也不甘示弱，让胸口闪闪发光→応用文原句）</span></div>
+    <div class="ex jp">②彼は、遅れをとってはなら<b>じ</b>と、懸命に走った。<span class="zh">（他拼命地跑，不愿意落在后面。→教材例句）</span></div>
+    <div class="ex jp">③サルスベリの花が猛暑に負け<b>じ</b>とばかりに咲き誇っている。<span class="zh">（百日红怒放着，像是不愿意输给酷暑一般。→教材例句）</span></div>
+    <div class="warn">⚠ 「じ」只有终止形·连体形·已然形，且都是「じ」；「じと」＝まいとして、「じとばかりに」＝まいとするかのように。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+  <div class="gcard">
+    <h3>八、「ほど」表示比例变化（応用文）</h3>
+    <div class="kouke">🎯 <b>越…越…</b>｜用言连体形＋ほど；前项程度提高，后项也相应提高（＝…ば…ほど·…につれて）</div>
+    <div class="ex jp">①平和な時代<b>ほど</b>金は売れるという。<span class="zh">（据说越是和平的时代金子越好卖→応用文原句）</span></div>
+    <div class="ex jp">②パソコンの習得は若い<b>ほど</b>上達が早いです。<span class="zh">（学习电脑是年纪越轻进步越快。→教材例句）</span></div>
+    <div class="ex jp">③規則が煩雑（はんざつ）である<b>ほど</b>、暗記するのに手間がかかる。<span class="zh">（规则越是复杂，记起来越是费时间。→教材例句）</span></div>
+    <div class="warn">⚠ 与表程度的「ほど」不同，这里的前后项是同一方向的比例变化；也可说「…ば…ほど」。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+  <div class="gcard">
+    <h3>九、接尾词「ずくめ」（応用文）</h3>
+    <div class="kouke">🎯 <b>净是…·清一色…</b>｜名＋ずくめ（の＋名）；好事坏事都可用</div>
+    <div class="ex jp">①これでもかこれでもかといった金<b>ずくめ</b>なのだ。<span class="zh">（简直是满眼金色、令人惊叹的程度→応用文原句）</span></div>
+    <div class="ex jp">②この学校は規則<b>ずくめ</b>で、窮屈でしかたがない。<span class="zh">（这个学校的规矩太多，让人觉得窒息，真受不了。→教材例句）</span></div>
+    <div class="ex jp">③彼の話はいつも結構<b>ずくめ</b>だが、どこまで信用できることやら。<span class="zh">（他的话总是说得很漂亮，不知道可以相信多少。→教材例句）</span></div>
+    <div class="warn">⚠ 「ずくめ」好坏都可用；「だらけ」「まみれ」多用于不好的事（傷だらけ·泥まみれ）。连体修饰用「ずくめの」。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+  <div class="gcard">
+    <h3>十、…を見せる（応用文）</h3>
+    <div class="kouke">🎯 <b>显示出·显得…</b>｜名＋を＋見せる；他动词，表“显示·露出·让人看”</div>
+    <div class="ex jp">①売り上げが毎年２桁の伸び<b>を見せている</b>そうだ。<span class="zh">（据说销售额每年呈两位数的增长→応用文原句，语法板块引句作「２桁」）</span></div>
+    <div class="ex jp">②優雅な言葉遣いは彼女を上品に<b>見せて</b>いる。<span class="zh">（优雅的谈吐使她显得很高贵。→教材例句）</span></div>
+    <div class="ex jp">③科学的な調査の結果<b>を見せられて</b>、企業側も水質汚染を認めないわけにはいかなかった。<span class="zh">（看到科学的调查结果之后，企业不能不承认水被污染的事实。→教材例句）</span></div>
+    <div class="warn">⚠ 「見せる」是他动词（让别人看）；「見える」是自动词（看得见·显得）。「伸びを見せる」＝“呈现增长”。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+  <div class="gcard">
+    <h3>十一、…と重なって（応用文）</h3>
+    <div class="kouke">🎯 <b>与…赶在一起·重叠</b>｜名＋と重なって；＝同时发生·重合</div>
+    <div class="ex jp">①折からの世界的な紺ブレブーム<b>と重なって</b>生産が追い付かない状態。<span class="zh">（与一直以来的世界性藏青西装夹克热潮重叠，生产供不应求→応用文原句）</span></div>
+    <div class="ex jp">②同窓会当日は重要な仕事<b>と重なって</b>、残念ですが、出席できません。<span class="zh">（开同窗会那天正好有一项重要的工作要做。很遗憾我不能出席了。→教材例句）</span></div>
+    <div class="ex jp">③静香という名前は活発で明るい彼女のイメージ<b>と重なり</b>ませんね。<span class="zh">（静香这个名字和她活泼开朗的形象对不起来。→教材例句）</span></div>
+    <div class="warn">⚠ 「重なる」也表“重叠·重复”（二度も事故が重なって起こった）；「…と重なって」＝“与…赶在一起”。</div>
+    <div class="src">出处：応用文</div>
+  </div>
+</section>
+
+<section id="versus">
+  <div class="sec-h"><h2>⚔️ 易混点对决 ×6</h2><span class="note">本课最高频的六组「二选一」</span></div>
+  <div class="vs">
+      <h4>① 「と」确定条件 vs 「と」假定条件</h4>
+      <div class="a jp"><b>＋と＋た</b>：前后都已实现——明治時代に入ると、洋服化が進んだ（叙述体）</div>
+      <div class="b jp"><b>＋と</b>：前项未实现（假定·恒常）——春になると桜が咲く；口语多用「たら」</div>
+      <div class="tip">💡 本课的「と」是小说·故事里的“既定事实”，句末常用「た」＝「歴史的現在」的叙述法。</div>
+    </div>
+  <div class="vs">
+      <h4>② …くらいだ vs …ほど</h4>
+      <div class="a jp"><b>くらいだ</b>：表程度（夸张）——泣きたいくらいだ</div>
+      <div class="b jp"><b>ほど</b>：表比例变化——“越…越…”——若いほど上達が早い</div>
+      <div class="tip">💡 「くらいだ」主观；「ほど」常用于「…ば…ほど」「…につれて」的同类意义。</div>
+    </div>
+  <div class="vs">
+      <h4>③ に合わせる vs に合う</h4>
+      <div class="a jp"><b>に合わせる</b>（他动词）：使…配合…——体形に合わせて作る</div>
+      <div class="b jp"><b>に合う</b>（自动词）：与…相合·合适——この色は彼女に合う</div>
+      <div class="tip">💡 「合わせる」是“调整使相合”，所以可带宾语；「合う」只是“相合”。</div>
+    </div>
+  <div class="vs">
+      <h4>④ 見せる vs 見える</h4>
+      <div class="a jp"><b>見せる</b>（他动词）：让人看·显示出——伸びを見せている</div>
+      <div class="b jp"><b>見える</b>（自动词）：看得见·显得——山が見える</div>
+      <div class="tip">💡 「…を見せる」＝“显示出…”，多接 伸び·勢い·好奇 等抽象名词。</div>
+    </div>
+  <div class="vs">
+      <h4>⑤ ずくめ vs だらけ·まみれ</h4>
+      <div class="a jp"><b>ずくめ</b>：净是…（好坏皆可）——金ずくめ・規則ずくめ</div>
+      <div class="b jp"><b>だらけ·まみれ</b>：多表不好的堆积·沾染——傷だらけ・泥まみれ</div>
+      <div class="tip">💡 连体修饰：ずくめの／だらけの；「ずくめ」还可表清一色同一状态。</div>
+    </div>
+  <div class="vs">
+      <h4>⑥ 文語「じ」 vs 現代語「まい」</h4>
+      <div class="a jp"><b>じ</b>（文语）：動詞未然形＋じ——負けじと胸元を光らせる</div>
+      <div class="b jp"><b>まい</b>（现代语）：表意志否定——負けるまいと思って</div>
+      <div class="tip">💡 じ只有终止形·连体形·已然形（同形）；じと＝まいとして、じとばかりに＝まいとするかのように。</div>
+    </div>
+</section>
+
+<section id="func">
+  <div class="sec-h"><h2>💬 機能用語「意志」 · 表达意志</h2><span class="note">婉转劝诱→表明决心→强意志的对话公式（A·B 課題对话）</span></div>
+  <div class="func">
+    <div class="line"><div class="who">A</div><div class="jp"><b>どうぞ、タバコはいかがですか。</b><span style="color:var(--ink3);font-size:12.5px">（请，来支烟怎么样？）</span></div></div>
+    <div class="line"><div class="who">B</div><div class="jp"><b>私はタバコをやめることにしているんです。</b><span style="color:var(--ink3);font-size:12.5px">（我是决定要戒烟的。）</span></div></div>
+    <div class="line"><div class="who">A</div><div class="jp"><b>そうですか。苦しいでしょう？</b><span style="color:var(--ink3);font-size:12.5px">（是吗。很难受吧？）</span></div></div>
+    <div class="line"><div class="who">B</div><div class="jp"><b>どんなに苦しくてもやめるつもりです。</b><span style="color:var(--ink3);font-size:12.5px">（不管多么难受我都打算戒。）</span></div></div>
+    <div class="formula">🧮 <b>使用公式：</b>① 婉转劝诱「どうぞ、〜はいかがですか」；② 表明已定的决心「〜ことにしている」（＝习惯·决定）；③ 表打算「〜つもりだ」；④ 强意志让步「どんなに〜ても〜つもりだ」。核心＝<b>「ことにしている」（既定方针）＋「つもりだ」（打算）</b>。</div>
+  </div>
+</section>
+
+<!-- ⑦ 自测 --><section id="quiz">
+  <div class="sec-h"><h2>✅ 自测 · 主动回忆 40 题</h2><span class="note">先想后点答案 ｜ A单词快答20· B语法填空13 · C辨析判断7</span></div>
+
+  <h3 class="sub-h">A 卷 · 单词快答（看词说音义）</h3>
+    <details><summary>1. 着付け</summary><div class="ans"><span class="a">きつけ</span>（名）穿衣方法</div></details>
+    <details><summary>2. 嫁入り</summary><div class="ans"><span class="a">よめいり</span>（名・自サ）出嫁</div></details>
+    <details><summary>3. 晴れ着</summary><div class="ans"><span class="a">はれぎ</span>（名）盛装</div></details>
+    <details><summary>4. 振袖</summary><div class="ans"><span class="a">ふりそで</span>（名）(和服)长袖</div></details>
+    <details><summary>5. 色合い</summary><div class="ans"><span class="a">いろあい</span>（名）色调、色彩；倾向</div></details>
+    <details><summary>6. 仕立て</summary><div class="ans"><span class="a">したて</span>（名）缝纫、做工</div></details>
+    <details><summary>7. 結び目</summary><div class="ans"><span class="a">むすびめ</span>（名）结扣</div></details>
+    <details><summary>8. 打ち掛け</summary><div class="ans"><span class="a">うちかけ</span>（名）和式长罩衫</div></details>
+    <details><summary>9. 織り込む</summary><div class="ans"><span class="a">おりこむ</span>（他五）织入；采纳</div></details>
+    <details><summary>10. 与る</summary><div class="ans"><span class="a">あずかる</span>（自五）承蒙</div></details>
+    <details><summary>11. かもし出す</summary><div class="ans"><span class="a">かもしだす</span>（他五）营造(气氛、感觉)</div></details>
+    <details><summary>12. はかま</summary><div class="ans"><span class="a">—</span>（名）和式裙裤</div></details>
+    <details><summary>13. 木綿地</summary><div class="ans"><span class="a">もめんじ</span>（名）棉布</div></details>
+    <details><summary>14. 染め抜く</summary><div class="ans"><span class="a">そめぬく</span>（他五）除花样外其余染上颜色</div></details>
+    <details><summary>15. 金ぴか</summary><div class="ans"><span class="a">きんぴか</span>（名・形動）金光闪闪、亮晶晶</div></details>
+    <details><summary>16. あしらう</summary><div class="ans"><span class="a">—</span>（他五）配上；对待</div></details>
+    <details><summary>17. 桁</summary><div class="ans"><span class="a">けた</span>（名）位数；（建筑物）横梁</div></details>
+    <details><summary>18. 不揃い</summary><div class="ans"><span class="a">ふぞろい</span>（名・形動）不均匀、不整齐</div></details>
+    <details><summary>19. 引っ張りだこ</summary><div class="ans"><span class="a">ひっぱりだこ</span>（名）抢手货</div></details>
+    <details><summary>20. 懐具合</summary><div class="ans"><span class="a">ふところぐあい</span>（組）手头、经济情况</div></details>
+
+  <h3 class="sub-h">B 卷 · 语法填空（填入句型）</h3>
+  <details><summary>着物を日常的に着るのは茶道、華道（　）日本の伝統芸能のお師匠さんや落語家、力士などだ。</summary><div class="ans"><span class="a">といった</span>（…之类的（举例））</div></details>
+  <details><summary>ほかの人にとっては結婚式、成人式、正月などの儀式に着る装飾的なものになってしまっている。日常的に着るのは特殊な職業の人に（　）。</summary><div class="ans"><span class="a">限られ</span>（…は…に限られる＝仅限于…）</div></details>
+  <details><summary>若い女性の中には着付けを「嫁入り修行」の一つとしている（　）である。</summary><div class="ans"><span class="a">くらい</span>（…くらいだ＝到…的地步）</div></details>
+  <details><summary>明治時代に（　）、徐々に洋服化が進み、一般にも普及した。</summary><div class="ans"><span class="a">入ると</span>（「と」确定条件（已实现））</div></details>
+  <details><summary>洋服は着る人の体形に（　）作られていますが、着物は着付けによって体に合わせていくのです。</summary><div class="ans"><span class="a">合わせて</span>（…に合わせる＝使之适合）</div></details>
+  <details><summary>それも結婚式、お正月などの正装として着る（　）です。</summary><div class="ans"><span class="a">程度</span>（程度＝…程度·不过是…）</div></details>
+  <details><summary>若い男も負け（　）と胸元をキラリと光らせる。</summary><div class="ans"><span class="a">じ</span>（文語助動詞「じ」＝まい（意志否定））</div></details>
+  <details><summary>平和な時代（　）金は売れるという。</summary><div class="ans"><span class="a">ほど</span>（「ほど」表比例变化＝越…越…）</div></details>
+  <details><summary>これでもかこれでもかといった金（　）なのだ。</summary><div class="ans"><span class="a">ずくめ</span>（ずくめ＝净是…、清一色）</div></details>
+  <details><summary>小田急百貨店のアクセサリー売り場ではこの三年、売り上げが毎年２桁の伸びを（　）いるそうだ。</summary><div class="ans"><span class="a">見せて</span>（…を見せる＝显示出）</div></details>
+  <details><summary>折からの世界的な紺ブレブームと（　）生産が追い付かない状態。</summary><div class="ans"><span class="a">重なって</span>（…と重なって＝与…赶在一起）</div></details>
+  <details><summary>静香という名前は活発で明るい彼女のイメージと（　）ませんね。</summary><div class="ans"><span class="a">重なり</span>（重なる＝与…相合·重叠）</div></details>
+  <details><summary>接尾词「ずくめ」接在（　）后面，表示「全く…ばかりだ」。</summary><div class="ans"><span class="a">名词</span>（名＋ずくめ（の＋名））</div></details>
+
+  <h3 class="sub-h">C 卷 · 辨析判断</h3>
+  <details><summary>「と」表确定条件时，句末通常怎么结句？前后项是什么性质？</summary><div class="ans">句末多用「<b>た</b>」；前后项都是<b>已经实现的事</b>。这种用法多见于小说·故事（歴史的現在），口语常用「たら」。</div></details>
+  <details><summary>「くらいだ」和「ほど」表程度时有什么区别？</summary><div class="ans">くらいだ＝<b>主观夸张</b>“到…的地步”（泣きたいくらいでした）；ほど＝<b>比例变化</b>“越…越…”（若いほど上達が早い），＝…ば…ほど·…につれて。</div></details>
+  <details><summary>「に合わせる」和「に合う」有什么不同？</summary><div class="ans">に合わせる＝<b>他动词</b>“使…配合…”（体形に合わせて作る）；に合う＝<b>自动词</b>“与…相合·合适”（この色は彼女に合う）。</div></details>
+  <details><summary>「見せる」和「見える」有什么不同？</summary><div class="ans">見せる＝<b>他动词</b>（让人看·显示出：伸びを見せている）；見える＝<b>自动词</b>（看得见·显得：山が見える）。</div></details>
+  <details><summary>「ずくめ」和「だらけ」「まみれ」用法有什么区别？</summary><div class="ans">ずくめ＝<b>净是…（清一色）</b>，好事坏事都可用（金ずくめ·規則ずくめ）；だらけ·まみれ多表<b>不好的堆积·沾染</b>（傷だらけ·泥まみれ）。</div></details>
+  <details><summary>文语助动词「じ」相当于现代语的什么？有哪两个派生形？</summary><div class="ans">「じ」＝现代语「<b>まい</b>」，接动词未然形，表<b>意志否定</b>；「じと」＝まいとして、「じとばかりに」＝まいとするかのように。</div></details>
+  <details><summary>「…といった」和「…という」有什么不同？</summary><div class="ans">「といった」用于举<b>两个以上</b>同类例子（＝などの·のような）；「という」可只举一例，也表名称·内容说明。</div></details>
+</section>
+
+
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第5課「着物」（物理页 p077–p092／印刷64–79）｜ V1 学习版 · 2026-12-16 ｜ 按记忆曲线碎片化练习请用 <a href="./nihon4-05_v2.html">V2 闲暇练 (到我脑海里)</a><br>
+  声调数字从略（OCR 不可靠，以课本为准）；个别存疑处已在词条内标（疑）；練習一～七（p088–p091）与学習の窓（p092）未收录于本页。語い 133 条＝6 框逐条转录（见 l4s5_vocab.md）；言葉と表現 11 条（p082下–p087）。
+</footer>
+
+</div>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

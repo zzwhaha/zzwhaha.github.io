@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4册 第5課 着物 · V2 闲暇练 (到我脑海里)</title>
+<style>
+:root{
+  --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
+  --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
+  --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
+  --momo:#b53a6e; --momo-soft:#f6e3ec; --momo-line:#e3b9cd;
+  --kin:#a8862d; --kin-soft:#f0e6cc; --kin-bright:#c9a227;
+  --shu:#b0432f; --shu-soft:#f3e0da;
+  --ok:#3d7a4e; --ok-soft:#e2efe4;
+  --line:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;padding-bottom:60px}
+.jp{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--ai-deep),var(--ai));color:#f5efe2;padding:34px 0 26px;border-bottom:4px solid var(--kin-bright)}
+header h1{font-size:29px;letter-spacing:1px}
+header h1 .jp{color:#f0d78a}
+header .sub{margin-top:8px;color:#cdd8e8;font-size:14px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(240,215,138,.5);color:#f0d78a;border-radius:999px;padding:3px 14px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--washi2);border-bottom:1px solid var(--line);padding:8px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;color:var(--ai);background:var(--card);border:1px solid var(--ai-line);border-radius:999px;padding:4px 14px;font-size:13px}
+nav a:hover{background:var(--ai-soft)}
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--kin);padding-bottom:6px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:22px;color:var(--ai-deep)}
+.sec-h .note{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.hook{background:var(--kin-soft);border-left:4px solid var(--kin-bright);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.hook b{color:var(--kin)}
+.rules{counter-reset:r}
+.rules .rule{display:flex;gap:12px;margin-bottom:10px;font-size:14.5px}
+.rules .rule::before{counter-increment:r;content:counter(r);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+/* ===== 节奏表 ===== */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px}
+.pbar{flex:1;height:10px;background:var(--washi2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),#5a9e6d);transition:width .3s}
+.reset{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 10px;font-size:12px;color:var(--ink3);cursor:pointer}
+.day{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day label{flex:1;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dtag{flex:0 0 auto;background:var(--ai);color:#f0ead8;border-radius:6px;padding:1px 9px;font-weight:700;font-size:13.5px}
+.ddate{flex:0 0 auto;color:var(--ai);background:var(--ai-soft);border-radius:5px;padding:0 7px;font-size:11.5px;font-weight:700}
+.dtime{flex:0 0 auto;color:var(--kin);font-size:12.5px;font-weight:700}
+.dtask{flex:1 1 100%;font-size:14px}
+.dsub{flex:1 1 100%;font-size:12.5px;color:var(--ink3)}
+.day.done{opacity:.55}
+.day.done .dtask{text-decoration:line-through}
+.day.done .dtag{background:var(--ok)}
+/* ===== 微任务卡 ===== */
+.micros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--kin-bright);border-radius:8px;padding:12px 14px;font-size:14px}
+.mcard b{color:var(--ai-deep)}
+.mcard .scene{font-size:12.5px;color:var(--kin);font-weight:700}
+/* ===== 召回批 ===== */
+.batch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.batch h3{font-size:16px;color:var(--ai-deep);margin-bottom:8px}
+.wrow{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:7px 4px}
+.wrow:last-child{border-bottom:none}
+.rev{position:absolute;opacity:0;pointer-events:none}
+.wrow label{flex:1;cursor:pointer;display:block}
+.wq{font-weight:600;font-size:14.5px}
+.wq .st{color:var(--shu);font-style:normal;font-size:12px}
+.wa{display:none;margin-left:10px;color:var(--ink2);font-size:13px}
+.rev:checked + label .wa{display:inline}
+.rev:checked + label .wq{color:var(--ai)}
+.mk{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;padding:2px 9px;font-size:13px;color:var(--ink3)}
+.mk:hover{border-color:var(--shu);color:var(--shu)}
+.mk.on{background:var(--shu-soft);color:var(--shu);border-color:var(--shu)}
+/* ===== 语法卡 ===== */
+.gk{position:relative;margin-bottom:10px}
+.gk .flip{position:absolute;opacity:0;pointer-events:none}
+.gk label{display:block;background:var(--card);border:1px solid var(--momo-line);border-left:5px solid var(--momo);border-radius:8px;padding:12px 46px 12px 16px;cursor:pointer}
+.gk .gno{display:inline-block;background:var(--momo);color:#fff;border-radius:6px;padding:0 9px;font-size:13px;margin-right:8px}
+.gk .front{font-size:14.5px}
+.gk .front em{color:var(--ink3);font-size:12px;font-style:normal;margin-left:8px}
+.gk .back{display:none;font-size:14px;border-top:1px dashed var(--momo-line);margin-top:8px;padding-top:8px}
+.gk .back b{color:var(--momo)}
+.flip:checked + label .front{display:none}
+.flip:checked + label .back{display:block}
+.flip:checked + label{background:#fdf3f7;border-color:var(--momo)}
+.gk .mk{position:absolute;top:10px;right:10px}
+/* ===== 串诵 ===== */
+.bigchain{background:linear-gradient(135deg,#fdf6e3,#f6ecd2);border:2px solid var(--kin-bright);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:2.1}
+.bigchain b{color:var(--momo)}
+/* ===== 自测 ===== */
+details{background:var(--card);border:1px solid var(--ai-line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details summary{cursor:pointer;padding:9px 14px;font-size:14.5px;background:var(--ai-soft);color:var(--ai-deep);list-style:none}
+details summary::before{content:"？ ";font-weight:700}
+details[open] summary::before{content:"✔ "}
+details .ans{padding:10px 16px;font-size:14px;border-top:1px dashed var(--ai-line)}
+details .ans .a{color:var(--ok);font-weight:700}
+.daytag{display:inline-block;background:var(--kin-soft);color:var(--kin);border-radius:5px;padding:0 8px;font-size:12px;font-weight:700;margin-right:8px}
+h3.sub-h{margin:16px 0 8px;color:var(--ai-deep);font-size:17px}
+/* ===== 错题本 ===== */
+.mist-empty{color:var(--ink3);font-size:14px;padding:8px 2px}
+.mist-list{display:flex;flex-wrap:wrap;gap:8px}
+.mist-chip{background:var(--shu-soft);border:1px solid var(--shu);color:var(--shu);border-radius:999px;padding:3px 6px 3px 12px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.mist-chip button{border:none;background:transparent;color:var(--shu);cursor:pointer;font-size:15px;line-height:1;padding:0 4px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ai)}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  header{padding:24px 0 18px}
+  header h1{font-size:21px}
+  header .sub{font-size:12.5px}
+  .chip{font-size:11.5px;padding:2px 10px}
+  nav a{padding:3px 10px;font-size:12px}
+  .sec-h h2{font-size:18px}
+  .card,.batch{padding:12px}
+  .bigchain{font-size:15px;line-height:1.95;padding:14px 15px}
+  details summary{padding:8px 10px;font-size:13.5px}
+  details .ans{padding:8px 12px;font-size:13px}
+  .gk label{padding:10px 40px 10px 12px}
+  .micros{grid-template-columns:1fr}
+  .wq{font-size:13.5px}
+  .wa{display:none;margin:4px 0 0 0;flex-basis:100%}
+  .rev:checked + label .wa{display:block}
+  .wrow label{display:flex;flex-wrap:wrap}
+}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="jp">第4册 第5課 着物</span> · V2 闲暇练 (到我脑海里)</h1>
+    <div class="sub">记忆工程版 · 召回优先 ＋ 间隔重复 ＋ 碎片微任务 ｜ 学习请用 <a href="./nihon4-05.html" style="color:#f0d78a">V1 学习版 →</a></div>
+    <div class="chips">
+      <span class="chip">📅 7天节奏表</span>
+      <span class="chip">🔁 单词召回批 8×133</span>
+      <span class="chip">🃏 语法11卡 翻面</span>
+      <span class="chip">🔗 全链串诵</span>
+      <span class="chip">✅ 分散自测 40 题</span>
+      <span class="chip">📌 错题本（自动保存）</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="./">🏠 复习中心</a>
+  <a href="#howto">怎么用</a>
+  <a href="#schedule">节奏表</a>
+  <a href="#micro">微任务</a>
+  <a href="#recall">单词召回</a>
+  <a href="#gcards">语法卡</a>
+  <a href="#chain">串诵</a>
+  <a href="#quiz">自测</a>
+  <a href="#mistakes">错题本</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="howto">
+  <div class="sec-h"><h2>🧭 怎么用（30 秒学会）</h2></div>
+  <div class="card rules">
+    <div class="rule"><div><b>V1 学习版＝教材，V2 闲暇练＝健身。</b>先按 D0 在 <a href="./nihon4-05.html">V1 学习版</a>通读一遍（20 分钟），之后每天回到这里做 2–10 分钟的召回练习。</div></div>
+    <div class="rule"><div><b>召回优先：</b>每个词/每张卡先自己答（遮住答案回想），再点一下核对。<b>先想后看</b>——想不出来的才是你真正要记的。</div></div>
+    <div class="rule"><div><b>标错闭环：</b>答不出的点行尾 <b>☆</b> 收进错题本（自动保存在本机）；每次练习开头先复习上次 ✗；考前只看错题本＋串诵句，10 分钟瘦身。</div></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="sec-h"><h2>📅 7 天节奏表</h2><span class="note">点卡片打勾＝完成（自动保存）｜本课考试日期待定——确认后注入真实日期（同 L16–18 机制）</span></div>
+  <div class="progress">
+    <span id="ptext">0 / 11 天</span>
+    <div class="pbar"><i id="pfill"></i></div>
+    <button class="reset" id="rstdays">重置</button>
+  </div>
+  <div class="day" id="day-d0"><input type="checkbox" class="dc" id="d0"><label for="d0"><span class="dtag">D0</span><span class="ddate">启动日</span><span class="dtime">20 min · 整块时间</span><span class="dtask">初学：通读 V1 学习版「一页速览→串联句→单词主题组→语法11卡」</span><span class="dsub">只求看懂不求记住，难词标 ★</span></label></div>
+  <div class="day" id="day-d1"><input type="checkbox" class="dc" id="d1"><label for="d1"><span class="dtag">D1</span><span class="ddate">启动+1</span><span class="dtime">5 min · 早晨/通勤</span><span class="dtask">召回批 1–2（本文①·和服与日常／本文②·和服的结构）＋语法卡 1–3（…といった／…は…に限られる／…くらいだ）</span><span class="dsub">遮住答案自答，标 ✓/?/✗；✗ 点 ☆</span></label></div>
+  <div class="day" id="day-d2"><input type="checkbox" class="dc" id="d2"><label for="d2"><span class="dtag">D2</span><span class="ddate">启动+2</span><span class="dtime">5 min · 睡前</span><span class="dtask">D1 的 ✗ 重测＋召回批 3–4（会話·婚礼盛装与着付け／浴衣与盛夏）＋语法卡 4–6（と确定条件／に合わせる／程度）</span><span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d3"><input type="checkbox" class="dc" id="d3"><label for="d3"><span class="dtag">D3</span><span class="ddate">启动+3</span><span class="dtime">5 min · 碎片</span><span class="dtask">自测 A 卷「单词快答 20 题」＋召回批 5–6（応用文①·金ピカブーム／応用文②③·街の観察と百貨店）</span><span class="dsub">先想后点答案</span></label></div>
+  <div class="day" id="day-d4"><input type="checkbox" class="dc" id="d4"><label for="d4"><span class="dtag">D4</span><span class="ddate">启动+4</span><span class="dtime">5 min · 早晨</span><span class="dtask">召回批 6–7（街の観察／金ボタンと紺ブレ）＋语法卡 7–9（じ／ほど／ずくめ）</span><span class="dsub">连续 ✗ 的词重点对待</span></label></div>
+  <div class="day" id="day-d5"><input type="checkbox" class="dc" id="d5"><label for="d5"><span class="dtag">D5</span><span class="ddate">启动+5</span><span class="dtime">5 min · 碎片</span><span class="dtask">自测 B 卷「语法填空」＋召回批 7–8（金ボタンと紺ブレ／みつぐ君と行方）</span><span class="dsub">先想后点答案</span></label></div>
+  <div class="day" id="day-d6"><input type="checkbox" class="dc" id="d6"><label for="d6"><span class="dtag">D6</span><span class="ddate">启动+6</span><span class="dtime">5 min · 通勤</span><span class="dtask">全链串诵：串联句默想＋11 句输出自测＋召回批 8（応用文⑥·みつぐ君と行方）＋语法卡 10–11（…を見せる／…と重なって）</span><span class="dsub">说不出的点 ☆ 翻卡核对</span></label></div>
+  <div class="day" id="day-d7"><input type="checkbox" class="dc" id="d7"><label for="d7"><span class="dtag">D7</span><span class="ddate">启动+7</span><span class="dtime">10 min · 早晨</span><span class="dtask">全真模拟：自测 C 卷「辨析判断 7 题」＋错题本全部重测＋8 批召回快速过</span><span class="dsub">错题 &lt;10% ＝ 达标</span></label></div>
+  <div class="day" id="day-d15"><input type="checkbox" class="dc" id="d15"><label for="d15"><span class="dtag">D15</span><span class="ddate">启动+15</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本＋记忆串联句快速过</span><span class="dsub">维护节点：对抗遗忘曲线第二次回落</span></label></div>
+  <div class="day" id="day-d30"><input type="checkbox" class="dc" id="d30"><label for="d30"><span class="dtag">D30</span><span class="ddate">启动+30</span><span class="dtime">3 min · 碎片</span><span class="dtask">只看错题本＋全链串诵</span><span class="dsub">维护节点</span></label></div>
+  <div class="day" id="day-dex"><input type="checkbox" class="dc" id="dex"><label for="dex"><span class="dtag" style="background:var(--shu)">考前</span><span class="ddate">考试前一天</span><span class="dtime">10 min · 临考包</span><span class="dtask">记忆串联句过一遍＋错题本清零确认</span><span class="dsub">不再新学任何东西</span></label></div>
+</section>
+
+<section id="micro">
+  <div class="sec-h"><h2>⏱ 碎片微任务卡</h2><span class="note">按生活场景配餐，单次门槛 2 分钟</span></div>
+  <div class="micros">
+    <div class="mcard"><div class="scene">🚉 排队 / 等电梯 / 地铁 · 2 min</div><b>5 词快问快答</b>：从当日批次抽 5 词，遮答案自答</div>
+    <div class="mcard"><div class="scene">🍚 三餐前后 · 5 min</div><b>1 张语法卡</b>：看正面→口头答→翻面核对</div>
+    <div class="mcard"><div class="scene">🚌 通勤（不带书）· 5 min</div><b>脑内串诵</b>：串联句默想＋任取 3 个句型各造 1 句</div>
+    <div class="mcard"><div class="scene">🛏 睡前 · 3 min</div><b>过电影</b>：今天 ✗ 的词脑中各过一遍＋想 1 个教材例句</div>
+    <div class="mcard"><div class="scene">📅 周末整块 · 10 min</div><b>分散自测</b>：按节奏表做当周题目（A/B/C 卷）</div>
+  </div>
+</section>
+
+<section id="recall">
+  <div class="sec-h"><h2>🔁 单词召回批</h2><span class="note">8 批 × 133 条 ｜ 点词翻出音义 ｜ ☆＝收进错题本</span></div>
+  <div class="hook">💡 <b>召回优先：</b>先看词头说出读音＋释义，再点。想不起来的点 ☆——它们才是你复习的重点。★＝易错读音提示。声调从略（OCR 不可靠，以课本为准）。</div>
+  <div class="batch"><h3>批 1 · 和服与日常（本文①·P64）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w1"><label for="w1"><span class="wq jp">1. 茶道</span><span class="wa jp">ちゃどう ｜ 名 ｜ 茶道</span></label><button class="mk" data-id="w1" data-label="茶道">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w2"><label for="w2"><span class="wq jp">2. 華道</span><span class="wa jp">かどう ｜ 名 ｜ 花道、日本式插花艺术</span></label><button class="mk" data-id="w2" data-label="華道">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w3"><label for="w3"><span class="wq jp">3. 成人式</span><span class="wa jp">せいじんしき ｜ 名 ｜ 成人仪式</span></label><button class="mk" data-id="w3" data-label="成人式">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w4"><label for="w4"><span class="wq jp">4. 儀式</span><span class="wa jp">ぎしき ｜ 名 ｜ 仪式</span></label><button class="mk" data-id="w4" data-label="儀式">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w5"><label for="w5"><span class="wq jp">5. 装飾</span><span class="wa jp">そうしょく ｜ 名・他サ ｜ 装饰</span></label><button class="mk" data-id="w5" data-label="装飾">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w6"><label for="w6"><span class="wq jp">6. 着付け <i class="st">★</i></span><span class="wa jp">きつけ ｜ 名 ｜ 穿衣方法；给…穿上衣服</span></label><button class="mk" data-id="w6" data-label="着付け">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w7"><label for="w7"><span class="wq jp">7. 嫁入り <i class="st">★</i></span><span class="wa jp">よめいり ｜ 名・自サ ｜ 出嫁</span></label><button class="mk" data-id="w7" data-label="嫁入り">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w8"><label for="w8"><span class="wq jp">8. 修行</span><span class="wa jp">しゅぎょう ｜ 名・他サ ｜ 修行、修炼</span></label><button class="mk" data-id="w8" data-label="修行">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w9"><label for="w9"><span class="wq jp">9. 在来</span><span class="wa jp">ざいらい ｜ 名 ｜ 原有、以往</span></label><button class="mk" data-id="w9" data-label="在来">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w10"><label for="w10"><span class="wq jp">10. 衣服</span><span class="wa jp">いふく ｜ 名 ｜ 衣服</span></label><button class="mk" data-id="w10" data-label="衣服">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w11"><label for="w11"><span class="wq jp">11. 総称</span><span class="wa jp">そうしょう ｜ 名・他サ ｜ 总称</span></label><button class="mk" data-id="w11" data-label="総称">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 2 · 和服的结构（本文②·P65）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w12"><label for="w12"><span class="wq jp">12. 羽織</span><span class="wa jp">はおり ｜ 名 ｜ (和服)短外套、外褂</span></label><button class="mk" data-id="w12" data-label="羽織">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w13"><label for="w13"><span class="wq jp">13. 長着 <i class="st">★</i></span><span class="wa jp">ながぎ ｜ 名 ｜ 长衣服（教材振假名印「ながぎ」；疑：规范读音「ながき」）</span></label><button class="mk" data-id="w13" data-label="長着">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w14"><label for="w14"><span class="wq jp">14. 徐々に</span><span class="wa jp">じょじょに ｜ 副 ｜ 渐渐地</span></label><button class="mk" data-id="w14" data-label="徐々に">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w15"><label for="w15"><span class="wq jp">15. デザイナー</span><span class="wa jp">名 ｜ 服装设计师</span></label><button class="mk" data-id="w15" data-label="デザイナー">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w16"><label for="w16"><span class="wq jp">16. プレタポルテ</span><span class="wa jp">名 ｜ 著名服装设计师设计的高级成衣</span></label><button class="mk" data-id="w16" data-label="プレタポルテ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w17"><label for="w17"><span class="wq jp">17. 晴れ着 <i class="st">★</i></span><span class="wa jp">はれぎ ｜ 名 ｜ 盛装</span></label><button class="mk" data-id="w17" data-label="晴れ着">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w18"><label for="w18"><span class="wq jp">18. 式典</span><span class="wa jp">しきてん ｜ 名 ｜ 仪式、典礼</span></label><button class="mk" data-id="w18" data-label="式典">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w19"><label for="w19"><span class="wq jp">19. 思い思い</span><span class="wa jp">おもいおもい ｜ 副 ｜ 各行其是</span></label><button class="mk" data-id="w19" data-label="思い思い">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w20"><label for="w20"><span class="wq jp">20. 青春</span><span class="wa jp">せいしゅん ｜ 名 ｜ 青春</span></label><button class="mk" data-id="w20" data-label="青春">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w21"><label for="w21"><span class="wq jp">21. 袖</span><span class="wa jp">そで ｜ 名 ｜ 衣袖</span></label><button class="mk" data-id="w21" data-label="袖">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w22"><label for="w22"><span class="wq jp">22. 振袖</span><span class="wa jp">ふりそで ｜ 名 ｜ (和服)长袖</span></label><button class="mk" data-id="w22" data-label="振袖">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w23"><label for="w23"><span class="wq jp">23. 未婚者</span><span class="wa jp">みこんしゃ ｜ 名 ｜ 未婚者</span></label><button class="mk" data-id="w23" data-label="未婚者">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w24"><label for="w24"><span class="wq jp">24. 既婚者</span><span class="wa jp">きこんしゃ ｜ 名 ｜ 已婚者</span></label><button class="mk" data-id="w24" data-label="既婚者">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w25"><label for="w25"><span class="wq jp">25. 布地</span><span class="wa jp">ぬのじ ｜ 名 ｜ 衣料、布料</span></label><button class="mk" data-id="w25" data-label="布地">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w26"><label for="w26"><span class="wq jp">26. 模様</span><span class="wa jp">もよう ｜ 名 ｜ 花样；情况；样子、动静</span></label><button class="mk" data-id="w26" data-label="模様">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w27"><label for="w27"><span class="wq jp">27. 色合い <i class="st">★</i></span><span class="wa jp">いろあい ｜ 名 ｜ 色调、色彩；倾向</span></label><button class="mk" data-id="w27" data-label="色合い">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w28"><label for="w28"><span class="wq jp">28. 仕立て <i class="st">★</i></span><span class="wa jp">したて ｜ 名 ｜ 缝纫、做工</span></label><button class="mk" data-id="w28" data-label="仕立て">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w29"><label for="w29"><span class="wq jp">29. 結び目 <i class="st">★</i></span><span class="wa jp">むすびめ ｜ 名 ｜ 结扣</span></label><button class="mk" data-id="w29" data-label="結び目">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w30"><label for="w30"><span class="wq jp">30. 帯</span><span class="wa jp">おび ｜ 名 ｜ 腰带</span></label><button class="mk" data-id="w30" data-label="帯">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w31"><label for="w31"><span class="wq jp">31. 固定</span><span class="wa jp">こてい ｜ 名・自他サ ｜ 固定</span></label><button class="mk" data-id="w31" data-label="固定">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 3 · 婚礼盛装与着付け（会話·P66）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w32"><label for="w32"><span class="wq jp">32. アクセント</span><span class="wa jp">名 ｜ (文章、设计)重点、亮点</span></label><button class="mk" data-id="w32" data-label="アクセント">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w33"><label for="w33"><span class="wq jp">33. 豪華</span><span class="wa jp">ごうか ｜ 名・形動 ｜ 豪华</span></label><button class="mk" data-id="w33" data-label="豪華">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w34"><label for="w34"><span class="wq jp">34. 打ち掛け</span><span class="wa jp">うちかけ ｜ 名 ｜ 和式长罩衫(江户时代武家妇女的一种礼服)</span></label><button class="mk" data-id="w34" data-label="打ち掛け">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w35"><label for="w35"><span class="wq jp">35. 絹</span><span class="wa jp">きぬ ｜ 名 ｜ 绸、绸缎</span></label><button class="mk" data-id="w35" data-label="絹">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w36"><label for="w36"><span class="wq jp">36. 箔</span><span class="wa jp">はく ｜ 名 ｜ 箔</span></label><button class="mk" data-id="w36" data-label="箔">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w37"><label for="w37"><span class="wq jp">37. 織り込む</span><span class="wa jp">おりこむ ｜ 他五 ｜ 织入；采纳(要求、意见)</span></label><button class="mk" data-id="w37" data-label="織り込む">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w38"><label for="w38"><span class="wq jp">38. 金糸</span><span class="wa jp">きんし ｜ 名 ｜ 金线、金丝</span></label><button class="mk" data-id="w38" data-label="金糸">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w39"><label for="w39"><span class="wq jp">39. 銀糸</span><span class="wa jp">ぎんし ｜ 名 ｜ 银线、银丝</span></label><button class="mk" data-id="w39" data-label="銀糸">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w40"><label for="w40"><span class="wq jp">40. 刺繍</span><span class="wa jp">ししゅう ｜ 名・他サ ｜ 刺绣</span></label><button class="mk" data-id="w40" data-label="刺繍">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w41"><label for="w41"><span class="wq jp">41. 髪型</span><span class="wa jp">かみがた ｜ 名 ｜ 发型</span></label><button class="mk" data-id="w41" data-label="髪型">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w42"><label for="w42"><span class="wq jp">42. 日本髪</span><span class="wa jp">にほんがみ ｜ 名 ｜ 日本发型</span></label><button class="mk" data-id="w42" data-label="日本髪">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w43"><label for="w43"><span class="wq jp">43. 与る <i class="st">★</i></span><span class="wa jp">あずかる ｜ 自五 ｜ 承蒙</span></label><button class="mk" data-id="w43" data-label="与る">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w44"><label for="w44"><span class="wq jp">44. かもし出す</span><span class="wa jp">かもしだす ｜ 他五 ｜ 营造(气氛、感觉)</span></label><button class="mk" data-id="w44" data-label="かもし出す">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w45"><label for="w45"><span class="wq jp">45. 優雅</span><span class="wa jp">ゆうが ｜ 形動 ｜ 优雅</span></label><button class="mk" data-id="w45" data-label="優雅">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w46"><label for="w46"><span class="wq jp">46. 体形</span><span class="wa jp">たいけい ｜ 名 ｜ 体形</span></label><button class="mk" data-id="w46" data-label="体形">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w47"><label for="w47"><span class="wq jp">47. 正装</span><span class="wa jp">せいそう ｜ 名・自サ ｜ (穿)正装、礼服</span></label><button class="mk" data-id="w47" data-label="正装">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w48"><label for="w48"><span class="wq jp">48. 着付け師</span><span class="wa jp">きつけし ｜ 名 ｜ 帮别人穿和服的师傅</span></label><button class="mk" data-id="w48" data-label="着付け師">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w49"><label for="w49"><span class="wq jp">49. 美容院</span><span class="wa jp">びよういん ｜ 名 ｜ 美容院</span></label><button class="mk" data-id="w49" data-label="美容院">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w50"><label for="w50"><span class="wq jp">50. 茶色</span><span class="wa jp">ちゃいろ ｜ 名 ｜ 茶色、咖啡色</span></label><button class="mk" data-id="w50" data-label="茶色">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w51"><label for="w51"><span class="wq jp">51. 地味</span><span class="wa jp">じみ ｜ 名・形動 ｜ (生活)质朴；(外表)朴素、朴实</span></label><button class="mk" data-id="w51" data-label="地味">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w52"><label for="w52"><span class="wq jp">52. はかま（袴）</span><span class="wa jp">名 ｜ 和式裙裤</span></label><button class="mk" data-id="w52" data-label="はかま（袴）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w53"><label for="w53"><span class="wq jp">53. 浴衣</span><span class="wa jp">ゆかた ｜ 名 ｜ 夏天的和服单衣；浴衣</span></label><button class="mk" data-id="w53" data-label="浴衣">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 4 · 浴衣与盛夏（会話尾·P67）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w54"><label for="w54"><span class="wq jp">54. 木綿地</span><span class="wa jp">もめんじ ｜ 名 ｜ 棉布</span></label><button class="mk" data-id="w54" data-label="木綿地">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w55"><label for="w55"><span class="wq jp">55. 染め抜く</span><span class="wa jp">そめぬく ｜ 他五 ｜ 除花样外其余染上颜色</span></label><button class="mk" data-id="w55" data-label="染め抜く">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w56"><label for="w56"><span class="wq jp">56. くつろぎ（寛ぎ）</span><span class="wa jp">名 ｜ 轻松、舒适</span></label><button class="mk" data-id="w56" data-label="くつろぎ（寛ぎ）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w57"><label for="w57"><span class="wq jp">57. 真夏</span><span class="wa jp">まなつ ｜ 名 ｜ 盛夏</span></label><button class="mk" data-id="w57" data-label="真夏">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w58"><label for="w58"><span class="wq jp">58. 盆踊り</span><span class="wa jp">ぼんおどり ｜ 名 ｜ 盂兰盆舞</span></label><button class="mk" data-id="w58" data-label="盆踊り">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w59"><label for="w59"><span class="wq jp">59. 大会</span><span class="wa jp">たいかい ｜ 名 ｜ 大会</span></label><button class="mk" data-id="w59" data-label="大会">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 5 · 金ピカブーム（応用文①·P67）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w60"><label for="w60"><span class="wq jp">60. 金ぴか</span><span class="wa jp">きんぴか ｜ 名・形動 ｜ 金光闪闪、亮晶晶</span></label><button class="mk" data-id="w60" data-label="金ぴか">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w61"><label for="w61"><span class="wq jp">61. ならぬ</span><span class="wa jp">組 ｜ 不是…、非…</span></label><button class="mk" data-id="w61" data-label="ならぬ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w62"><label for="w62"><span class="wq jp">62. ゴールドラッシュ</span><span class="wa jp">名 ｜ 淘金热、黄金热</span></label><button class="mk" data-id="w62" data-label="ゴールドラッシュ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w63"><label for="w63"><span class="wq jp">63. 足首</span><span class="wa jp">あしくび ｜ 名 ｜ 脚脖子</span></label><button class="mk" data-id="w63" data-label="足首">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w64"><label for="w64"><span class="wq jp">64. 金色</span><span class="wa jp">こんじき ｜ 名 ｜ 金色（也读「きんいろ」）</span></label><button class="mk" data-id="w64" data-label="金色">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w65"><label for="w65"><span class="wq jp">65. メタリック・アクセサリー</span><span class="wa jp">名 ｜ 金属饰品</span></label><button class="mk" data-id="w65" data-label="メタリック・アクセサリー">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w66"><label for="w66"><span class="wq jp">66. あしらう</span><span class="wa jp">他五 ｜ 配上；对待</span></label><button class="mk" data-id="w66" data-label="あしらう">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w67"><label for="w67"><span class="wq jp">67. 胸元</span><span class="wa jp">むなもと ｜ 名 ｜ 胸口、心口</span></label><button class="mk" data-id="w67" data-label="胸元">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w68"><label for="w68"><span class="wq jp">68. きらり（と）</span><span class="wa jp">副 ｜ 一闪、一晃</span></label><button class="mk" data-id="w68" data-label="きらり（と）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w69"><label for="w69"><span class="wq jp">69. 紺ブレ</span><span class="wa jp">こんブレ ｜ 名 ｜ 藏青色轻便西装夹克</span></label><button class="mk" data-id="w69" data-label="紺ブレ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w70"><label for="w70"><span class="wq jp">70. 紺色</span><span class="wa jp">こんいろ ｜ 名 ｜ 藏青色</span></label><button class="mk" data-id="w70" data-label="紺色">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w71"><label for="w71"><span class="wq jp">71. ブレザー</span><span class="wa jp">名 ｜ 西装夹克</span></label><button class="mk" data-id="w71" data-label="ブレザー">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w72"><label for="w72"><span class="wq jp">72. もてはやす</span><span class="wa jp">他五 ｜ 受欢迎</span></label><button class="mk" data-id="w72" data-label="もてはやす">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w73"><label for="w73"><span class="wq jp">73. 敬遠</span><span class="wa jp">けいえん ｜ 名・他サ ｜ 敬而远之</span></label><button class="mk" data-id="w73" data-label="敬遠">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w74"><label for="w74"><span class="wq jp">74. パチンコ</span><span class="wa jp">名 ｜ (赌博游戏机之一)弹钢球、(俗称)扒金库</span></label><button class="mk" data-id="w74" data-label="パチンコ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w75"><label for="w75"><span class="wq jp">75. 景品</span><span class="wa jp">けいひん ｜ 名 ｜ 赠品</span></label><button class="mk" data-id="w75" data-label="景品">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w76"><label for="w76"><span class="wq jp">76. 純金</span><span class="wa jp">じゅんきん ｜ 名 ｜ 纯金</span></label><button class="mk" data-id="w76" data-label="純金">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w77"><label for="w77"><span class="wq jp">77. インゴット</span><span class="wa jp">名 ｜ 铸锭</span></label><button class="mk" data-id="w77" data-label="インゴット">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w78"><label for="w78"><span class="wq jp">78. 平成</span><span class="wa jp">へいせい ｜ 专 ｜ 平成(日本年号)</span></label><button class="mk" data-id="w78" data-label="平成">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w79"><label for="w79"><span class="wq jp">79. 原宿</span><span class="wa jp">はらじゅく ｜ 专 ｜ 原宿(地名，位于东京涩谷区)</span></label><button class="mk" data-id="w79" data-label="原宿">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w80"><label for="w80"><span class="wq jp">80. 六本木</span><span class="wa jp">ろっぽんぎ ｜ 专 ｜ 六本木(地名，位于东京港区)</span></label><button class="mk" data-id="w80" data-label="六本木">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w81"><label for="w81"><span class="wq jp">81. ファッショナブル</span><span class="wa jp">形動 ｜ 引领时尚</span></label><button class="mk" data-id="w81" data-label="ファッショナブル">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w82"><label for="w82"><span class="wq jp">82. いやらしい</span><span class="wa jp">形 ｜ 令人作呕、卑鄙、下流</span></label><button class="mk" data-id="w82" data-label="いやらしい">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 6 · 街の観察と百貨店（応用文②③·P68）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w83"><label for="w83"><span class="wq jp">83. ピアス</span><span class="wa jp">名 ｜ 耳环</span></label><button class="mk" data-id="w83" data-label="ピアス">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w84"><label for="w84"><span class="wq jp">84. 片方</span><span class="wa jp">かたほう ｜ 名 ｜ 一方</span></label><button class="mk" data-id="w84" data-label="片方">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w85"><label for="w85"><span class="wq jp">85. ギャル</span><span class="wa jp">名 ｜ 女孩</span></label><button class="mk" data-id="w85" data-label="ギャル">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w86"><label for="w86"><span class="wq jp">86. ネックレス</span><span class="wa jp">名 ｜ 项链</span></label><button class="mk" data-id="w86" data-label="ネックレス">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w87"><label for="w87"><span class="wq jp">87. 幾重</span><span class="wa jp">いくえ ｜ 名 ｜ 几层</span></label><button class="mk" data-id="w87" data-label="幾重">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w88"><label for="w88"><span class="wq jp">88. 巻き付ける</span><span class="wa jp">まきつける ｜ 他一 ｜ 缠上、绕上、卷住</span></label><button class="mk" data-id="w88" data-label="巻き付ける">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w89"><label for="w89"><span class="wq jp">89. メタリック</span><span class="wa jp">名・形動 ｜ 金属的</span></label><button class="mk" data-id="w89" data-label="メタリック">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w90"><label for="w90"><span class="wq jp">90. ベルト</span><span class="wa jp">名 ｜ 皮带、传送带；地带</span></label><button class="mk" data-id="w90" data-label="ベルト">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w91"><label for="w91"><span class="wq jp">91. アンクレット</span><span class="wa jp">名 ｜ 脚环</span></label><button class="mk" data-id="w91" data-label="アンクレット">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w92"><label for="w92"><span class="wq jp">92. 輪</span><span class="wa jp">わ ｜ 名 ｜ 环、圈</span></label><button class="mk" data-id="w92" data-label="輪">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w93"><label for="w93"><span class="wq jp">93. セクシー</span><span class="wa jp">形動 ｜ 性感的</span></label><button class="mk" data-id="w93" data-label="セクシー">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w94"><label for="w94"><span class="wq jp">94. フィット</span><span class="wa jp">名・自サ ｜ 合身、适合</span></label><button class="mk" data-id="w94" data-label="フィット">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w95"><label for="w95"><span class="wq jp">95. 視線</span><span class="wa jp">しせん ｜ 名 ｜ 视线</span></label><button class="mk" data-id="w95" data-label="視線">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w96"><label for="w96"><span class="wq jp">96. 婦人バッグ</span><span class="wa jp">ふじん ｜ 名 ｜ 妇女用包</span></label><button class="mk" data-id="w96" data-label="婦人バッグ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w97"><label for="w97"><span class="wq jp">97. 通り相場</span><span class="wa jp">とおりそうば ｜ 名 ｜ 公认的行市；公认</span></label><button class="mk" data-id="w97" data-label="通り相場">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w98"><label for="w98"><span class="wq jp">98. 埋め尽くす</span><span class="wa jp">うめつくす ｜ 他一 ｜ 填满</span></label><button class="mk" data-id="w98" data-label="埋め尽くす">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w99"><label for="w99"><span class="wq jp">99. 小田急</span><span class="wa jp">おだきゅう ｜ 专 ｜ 小田急(轨道交通线路名)</span></label><button class="mk" data-id="w99" data-label="小田急">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w100"><label for="w100"><span class="wq jp">100. 百貨店</span><span class="wa jp">ひゃっかてん ｜ 名 ｜ 百货商店</span></label><button class="mk" data-id="w100" data-label="百貨店">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 7 · 金ボタンと紺ブレ（応用文④⑤·P68）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w101"><label for="w101"><span class="wq jp">101. 桁</span><span class="wa jp">けた ｜ 名 ｜ 位数；(建筑物)横梁</span></label><button class="mk" data-id="w101" data-label="桁">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w102"><label for="w102"><span class="wq jp">102. 悲鳴を上げる</span><span class="wa jp">ひめいをあげる ｜ 組 ｜ 发出悲鸣</span></label><button class="mk" data-id="w102" data-label="悲鳴を上げる">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w103"><label for="w103"><span class="wq jp">103. 折から</span><span class="wa jp">おりから ｜ 組 ｜ 恰好在那时；正当…季节</span></label><button class="mk" data-id="w103" data-label="折から">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w104"><label for="w104"><span class="wq jp">104. 東南アジア</span><span class="wa jp">とうなんアジア ｜ 名 ｜ 东南亚</span></label><button class="mk" data-id="w104" data-label="東南アジア">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w105"><label for="w105"><span class="wq jp">105. 黒ずむ</span><span class="wa jp">くろずむ ｜ 自五 ｜ 发黑、带黑色的</span></label><button class="mk" data-id="w105" data-label="黒ずむ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w106"><label for="w106"><span class="wq jp">106. めっき（鍍金）</span><span class="wa jp">めっき ｜ 名・他サ ｜ 镀</span></label><button class="mk" data-id="w106" data-label="めっき（鍍金）">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w107"><label for="w107"><span class="wq jp">107. 不揃い</span><span class="wa jp">ふぞろい ｜ 名・形動 ｜ 不均匀、不整齐</span></label><button class="mk" data-id="w107" data-label="不揃い">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w108"><label for="w108"><span class="wq jp">108. 均一</span><span class="wa jp">きんいつ ｜ 名・形動 ｜ 均等、均匀</span></label><button class="mk" data-id="w108" data-label="均一">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w109"><label for="w109"><span class="wq jp">109. 色あせ</span><span class="wa jp">いろあせ ｜ 名 ｜ 退色</span></label><button class="mk" data-id="w109" data-label="色あせ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w110"><label for="w110"><span class="wq jp">110. 引っ張りだこ</span><span class="wa jp">ひっぱりだこ ｜ 名 ｜ 抢手货</span></label><button class="mk" data-id="w110" data-label="引っ張りだこ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w111"><label for="w111"><span class="wq jp">111. リード役</span><span class="wa jp">リードやく ｜ 名 ｜ 带头人、领袖作用</span></label><button class="mk" data-id="w111" data-label="リード役">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w112"><label for="w112"><span class="wq jp">112. 伊勢丹</span><span class="wa jp">いせたん ｜ 专 ｜ 伊势丹(商店名)</span></label><button class="mk" data-id="w112" data-label="伊勢丹">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w113"><label for="w113"><span class="wq jp">113. 婦人服</span><span class="wa jp">ふじんふく ｜ 名 ｜ 妇女服装</span></label><button class="mk" data-id="w113" data-label="婦人服">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w114"><label for="w114"><span class="wq jp">114. 課長</span><span class="wa jp">かちょう ｜ 名 ｜ 科长</span></label><button class="mk" data-id="w114" data-label="課長">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w115"><label for="w115"><span class="wq jp">115. ブラウス</span><span class="wa jp">名 ｜ 罩衣；衬衫</span></label><button class="mk" data-id="w115" data-label="ブラウス">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w116"><label for="w116"><span class="wq jp">116. スカート</span><span class="wa jp">名 ｜ 裙子</span></label><button class="mk" data-id="w116" data-label="スカート">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w117"><label for="w117"><span class="wq jp">117. おしゃれ（お洒落）</span><span class="wa jp">おしゃれ ｜ 名・形動・自サ ｜ 好打扮、爱漂亮</span></label><button class="mk" data-id="w117" data-label="おしゃれ（お洒落）">☆</button></div>
+  </div>
+  <div class="batch"><h3>批 8 · みつぐ君と行方（応用文⑥·P69）</h3>
+    <div class="wrow"><input type="checkbox" class="rev" id="w118"><label for="w118"><span class="wq jp">118. ミセス</span><span class="wa jp">名 ｜ 夫人、主妇、太太</span></label><button class="mk" data-id="w118" data-label="ミセス">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w119"><label for="w119"><span class="wq jp">119. ピーク</span><span class="wa jp">名 ｜ 顶峰、最高潮</span></label><button class="mk" data-id="w119" data-label="ピーク">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w120"><label for="w120"><span class="wq jp">120. ゴールドジュエリー</span><span class="wa jp">名 ｜ 黄金珠宝饰品</span></label><button class="mk" data-id="w120" data-label="ゴールドジュエリー">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w121"><label for="w121"><span class="wq jp">121. 直営店</span><span class="wa jp">ちょくえいてん ｜ 名 ｜ 直销店</span></label><button class="mk" data-id="w121" data-label="直営店">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w122"><label for="w122"><span class="wq jp">122. 出店</span><span class="wa jp">しゅってん ｜ 名・他サ ｜ 开分店</span></label><button class="mk" data-id="w122" data-label="出店">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w123"><label for="w123"><span class="wq jp">123. 貴金属</span><span class="wa jp">ききんぞく ｜ 名 ｜ 贵金属</span></label><button class="mk" data-id="w123" data-label="貴金属">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w124"><label for="w124"><span class="wq jp">124. 事業部</span><span class="wa jp">じぎょうぶ ｜ 名 ｜ 事业部</span></label><button class="mk" data-id="w124" data-label="事業部">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w125"><label for="w125"><span class="wq jp">125. 部長</span><span class="wa jp">ぶちょう ｜ 名 ｜ 部长</span></label><button class="mk" data-id="w125" data-label="部長">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w126"><label for="w126"><span class="wq jp">126. ユニホーム</span><span class="wa jp">名 ｜ 制服、运动服</span></label><button class="mk" data-id="w126" data-label="ユニホーム">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w127"><label for="w127"><span class="wq jp">127. チェーン</span><span class="wa jp">名 ｜ 链条；连锁店</span></label><button class="mk" data-id="w127" data-label="チェーン">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w128"><label for="w128"><span class="wq jp">128. のぞく</span><span class="wa jp">自他五 ｜ 露出；窥视</span></label><button class="mk" data-id="w128" data-label="のぞく">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w129"><label for="w129"><span class="wq jp">129. みつぐ</span><span class="wa jp">他五 ｜ 供养、赠送(钱物)；纳贡</span></label><button class="mk" data-id="w129" data-label="みつぐ">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w130"><label for="w130"><span class="wq jp">130. みつぐ君</span><span class="wa jp">みつぐくん ｜ 組 ｜ 日本上世纪九十年代初流行语，喻爱给女性赠送钱物的男性</span></label><button class="mk" data-id="w130" data-label="みつぐ君">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w131"><label for="w131"><span class="wq jp">131. 見逃す</span><span class="wa jp">みのがす ｜ 他五 ｜ 看漏；错过看的机会；宽恕</span></label><button class="mk" data-id="w131" data-label="見逃す">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w132"><label for="w132"><span class="wq jp">132. 行方</span><span class="wa jp">ゆくえ ｜ 名 ｜ 去向</span></label><button class="mk" data-id="w132" data-label="行方">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="w133"><label for="w133"><span class="wq jp">133. 懐具合</span><span class="wa jp">ふところぐあい ｜ 組 ｜ 手头、经济情况</span></label><button class="mk" data-id="w133" data-label="懐具合">☆</button></div>
+  </div>
+</section>
+
+<section id="gcards">
+  <div class="sec-h"><h2>🃏 语法 11 卡（翻面式）</h2><span class="note">看正面口头答 → 点卡翻面对答案 ｜ ☆＝收进错题本</span></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g1"><label for="g1"><div class="front jp"><span class="gno">卡1</span>…といった（名詞）——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>…之类的（举例）</b>｜名＋といった＋名；举两个以上同类例子，＝などの·のような<br>着物を日常的に着るのは茶道、華道<b>といった</b>日本の伝統芸能のお師匠さんや落語家、力士などの特殊な職業の人に限られ… <span style="color:var(--ink3);font-size:12.5px">（日常穿和服仅限于茶道、花道等日本传统艺能的师傅、落语家、力士等特殊职业的人）</span><br>⚠ 「…といった」暗示两个以上同类例子的列举；「…という」可只举一例，也表名称·内容。</div></label><button class="mk" data-id="g1" data-label="语法卡1·…といった（名詞）">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g2"><label for="g2"><div class="front jp"><span class="gno">卡2</span>…は…に限られる——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>……仅限于……</b>｜名＋は＋名＋に限られる；「に」表范围<br>着物を日常的に着るのは…特殊な職業の人<b>に限られ</b>、ほかの人にとっては儀式に着る装飾的なものになってしまっている。 <span style="color:var(--ink3);font-size:12.5px">（日常穿和服仅限于特殊职业的人，对其他人来说成了仪式时穿的装饰）</span><br>⚠ 「限られる」也常作连体修饰：限られた資金·限られた命（limited）。</div></label><button class="mk" data-id="g2" data-label="语法卡2·…は…に限られる">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g3"><label for="g3"><div class="front jp"><span class="gno">卡3</span>…くらいだ——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>…到…的地步</b>｜用言连体形＋くらいだ／ぐらいだ；表程度（带夸张语气）<br>若い女性の中には着付けを「嫁入り修行」の一つとしている<b>くらいである</b>。 <span style="color:var(--ink3);font-size:12.5px">（年轻女性中甚至有人把学穿和服当作“嫁入修行”之一）</span><br>⚠ 也可写「ぐらいだ」；与「ほど」相近，但「くらいだ」更主观·口语。</div></label><button class="mk" data-id="g3" data-label="语法卡3·…くらいだ">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g4"><label for="g4"><div class="front jp"><span class="gno">卡4</span>「と」表示确定条件——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>一…就…（已实现）</b>｜動詞辞書形＋と＋過去式；表相继发生的既定事实（书面·叙述体）<br>明治時代に入る<b>と</b>、徐々に洋服化が進み、一般にも普及した。 <span style="color:var(--ink3);font-size:12.5px">（进入明治时代后，渐渐洋服化并普及到一般民众）</span><br>⚠ ①前后项都是已实现的事，句末一般用「た」；②同行为者相继动作时「と」多可与「て」替换，但不能换成「たら」。</div></label><button class="mk" data-id="g4" data-label="语法卡4·「と」表示确定条件">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g5"><label for="g5"><div class="front jp"><span class="gno">卡5</span>…に合わせる——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>使之适合·配合</b>｜名＋に合わせる／に合わせて；使A配合B、随B变化<br>洋服は着る人の体形<b>に合わせて</b>作られていますが、着物は着付けによって体に合わせていくのです。 <span style="color:var(--ink3);font-size:12.5px">（洋服是按穿者的体形做的，而和服靠穿法来适应身体）</span><br>⚠ 「合わせる」＝他动词“使…合”；「Aに合わせてB」＝“按A调整B”；本课引句为被动形「合わせて作られている」。</div></label><button class="mk" data-id="g5" data-label="语法卡5·…に合わせる">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g6"><label for="g6"><div class="front jp"><span class="gno">卡6</span>词语「程度」——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>程度·大约·限度</b>｜名（程度）／接尾（数量＋程度＝大约）；「程度がある」表限度<br>それも結婚式、お正月などの正装として着る<b>程度です</b>。 <span style="color:var(--ink3);font-size:12.5px">（那也只在婚礼、新年等场合作为正装穿）</span><br>⚠ 「十人程度」的「程度」是接尾词＝“大约”；「程度がある」＝“有个限度”；「〜程度だ」＝“不过是…的程度”。</div></label><button class="mk" data-id="g6" data-label="语法卡6·词语「程度」">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g7"><label for="g7"><div class="front jp"><span class="gno">卡7</span>文语助动词「じ」——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>不想…·绝不…（文语）</b>｜動詞未然形＋じ；＝现代语「まい」，表意志否定<br>若い男も負け<b>じ</b>と胸元をキラリと光らせる。 <span style="color:var(--ink3);font-size:12.5px">（年轻男子也不甘示弱，让胸口闪闪发光）</span><br>⚠ 「じ」只有终止形·连体形·已然形，且都是「じ」；「じと」＝まいとして、「じとばかりに」＝まいとするかのように。</div></label><button class="mk" data-id="g7" data-label="语法卡7·文语助动词「じ」">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g8"><label for="g8"><div class="front jp"><span class="gno">卡8</span>「ほど」表示比例变化——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>越…越…</b>｜用言连体形＋ほど；前项程度提高，后项也相应提高（＝…ば…ほど·…につれて）<br>平和な時代<b>ほど</b>金は売れるという。 <span style="color:var(--ink3);font-size:12.5px">（据说越是和平的时代金子越好卖）</span><br>⚠ 与表程度的「ほど」不同，这里的前后项是同一方向的比例变化；也可说「…ば…ほど」。</div></label><button class="mk" data-id="g8" data-label="语法卡8·「ほど」表示比例变化">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g9"><label for="g9"><div class="front jp"><span class="gno">卡9</span>接尾词「ずくめ」——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>净是…·清一色…</b>｜名＋ずくめ（の＋名）；好事坏事都可用<br>これでもかこれでもかといった金<b>ずくめ</b>なのだ。 <span style="color:var(--ink3);font-size:12.5px">（简直是满眼金色、令人惊叹的程度）</span><br>⚠ 「ずくめ」好坏都可用；「だらけ」「まみれ」多用于不好的事（傷だらけ·泥まみれ）。连体修饰用「ずくめの」。</div></label><button class="mk" data-id="g9" data-label="语法卡9·接尾词「ずくめ」">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g10"><label for="g10"><div class="front jp"><span class="gno">卡10</span>…を見せる——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>显示出·显得…</b>｜名＋を＋見せる；他动词，表“显示·露出·让人看”<br>売り上げが毎年２桁の伸び<b>を見せている</b>そうだ。 <span style="color:var(--ink3);font-size:12.5px">（据说销售额每年呈两位数的增长）</span><br>⚠ 「見せる」是他动词（让别人看）；「見える」是自动词（看得见·显得）。「伸びを見せる」＝“呈现增长”。</div></label><button class="mk" data-id="g10" data-label="语法卡10·…を見せる">☆</button></div>
+  <div class="gk"><input type="checkbox" class="flip" id="g11"><label for="g11"><div class="front jp"><span class="gno">卡11</span>…と重なって——含义？接续？例句？<em>点击翻面</em></div><div class="back jp">🎯 <b>与…赶在一起·重叠</b>｜名＋と重なって；＝同时发生·重合<br>折からの世界的な紺ブレブーム<b>と重なって</b>生産が追い付かない状態。 <span style="color:var(--ink3);font-size:12.5px">（与一直以来的世界性藏青西装夹克热潮重叠，生产供不应求）</span><br>⚠ 「重なる」也表“重叠·重复”（二度も事故が重なって起こった）；「…と重なって」＝“与…赶在一起”。</div></label><button class="mk" data-id="g11" data-label="语法卡11·…と重なって">☆</button></div>
+</section>
+
+<section id="chain">
+  <div class="sec-h"><h2>🔗 全链串诵（D6 任务）</h2><span class="note">第一步默想串联句 → 第二步 11 句输出自测（中→日）</span></div>
+  <div class="bigchain jp">
+    和服を日常的に着るのは茶道、華道<b>といった（一·…といった）</b>伝統芸能の師匠や落語家、力士など特殊な職業の人<b>に限られ（二·…は…に限られる）</b>、若い女性は着付けを「嫁入り修行」の一つとする<b>くらい（三·…くらいだ）</b>——明治時代<b>に入ると（四·「と」确定条件）</b>洋服化が進み、洋服は体形<b>に合わせて（五·…に合わせる）</b>作られ、着物は正装として着る<b>程度（六·程度）</b>に；応用文：若い男も<b>負けじと（七·文語助動詞「じ」）</b>胸元をキラリと光らせ、平和な時代<b>ほど（八·「ほど」比例変化）</b>金は売れ、金ボタン<b>ずくめ（九·ずくめ）</b>の紺ブレが毎年２桁の伸び<b>を見せ（十·…を見せる）</b>、世界的なブーム<b>と重なって（十一·…と重なって）</b>生産が追い付かない。
+  </div>
+  <h3 class="sub-h">11 句输出自测（看中文说出日文句型，说不出的点 ☆ 旁的词翻面核对）</h3>
+  <div class="batch">
+    <div class="wrow"><input type="checkbox" class="rev" id="c1"><label for="c1"><span class="wq">1. 日常穿和服仅限于茶道、花道等日本传统艺能的师傅、落语家、力士等特殊职业的人</span><span class="wa jp">→ 着物を日常的に着るのは茶道、華道<b>といった</b>日本の伝統芸能のお師匠さんや落語家、力士などの特殊な職業の人に限られ…</span></label><button class="mk" data-id="c1" data-label="串诵1">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c2"><label for="c2"><span class="wq">2. 日常穿和服仅限于特殊职业的人，对其他人来说成了仪式时穿的装饰</span><span class="wa jp">→ 着物を日常的に着るのは…特殊な職業の人<b>に限られ</b>、ほかの人にとっては儀式に着る装飾的なものになってしまっている。</span></label><button class="mk" data-id="c2" data-label="串诵2">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c3"><label for="c3"><span class="wq">3. 年轻女性中甚至有人把学穿和服当作“嫁入修行”之一</span><span class="wa jp">→ 若い女性の中には着付けを「嫁入り修行」の一つとしている<b>くらいである</b>。</span></label><button class="mk" data-id="c3" data-label="串诵3">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c4"><label for="c4"><span class="wq">4. 进入明治时代后，渐渐洋服化并普及到一般民众</span><span class="wa jp">→ 明治時代に入る<b>と</b>、徐々に洋服化が進み、一般にも普及した。</span></label><button class="mk" data-id="c4" data-label="串诵4">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c5"><label for="c5"><span class="wq">5. 洋服是按穿者的体形做的，而和服靠穿法来适应身体</span><span class="wa jp">→ 洋服は着る人の体形<b>に合わせて</b>作られていますが、着物は着付けによって体に合わせていくのです。</span></label><button class="mk" data-id="c5" data-label="串诵5">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c6"><label for="c6"><span class="wq">6. 那也只在婚礼、新年等场合作为正装穿</span><span class="wa jp">→ それも結婚式、お正月などの正装として着る<b>程度です</b>。</span></label><button class="mk" data-id="c6" data-label="串诵6">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c7"><label for="c7"><span class="wq">7. 年轻男子也不甘示弱，让胸口闪闪发光</span><span class="wa jp">→ 若い男も負け<b>じ</b>と胸元をキラリと光らせる。</span></label><button class="mk" data-id="c7" data-label="串诵7">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c8"><label for="c8"><span class="wq">8. 据说越是和平的时代金子越好卖</span><span class="wa jp">→ 平和な時代<b>ほど</b>金は売れるという。</span></label><button class="mk" data-id="c8" data-label="串诵8">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c9"><label for="c9"><span class="wq">9. 简直是满眼金色、令人惊叹的程度</span><span class="wa jp">→ これでもかこれでもかといった金<b>ずくめ</b>なのだ。</span></label><button class="mk" data-id="c9" data-label="串诵9">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c10"><label for="c10"><span class="wq">10. 据说销售额每年呈两位数的增长</span><span class="wa jp">→ 売り上げが毎年２桁の伸び<b>を見せている</b>そうだ。</span></label><button class="mk" data-id="c10" data-label="串诵10">☆</button></div>
+    <div class="wrow"><input type="checkbox" class="rev" id="c11"><label for="c11"><span class="wq">11. 与一直以来的世界性藏青西装夹克热潮重叠，生产供不应求</span><span class="wa jp">→ 折からの世界的な紺ブレブーム<b>と重なって</b>生産が追い付かない状態。</span></label><button class="mk" data-id="c11" data-label="串诵11">☆</button></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-h"><h2>✅ 分散自测</h2><span class="note">按节奏表拆天做：D3→A卷 ｜ D5→B卷 ｜ D7→C卷＋错题重测</span></div>
+  <h3 class="sub-h"><span class="daytag">D3</span>A 卷 · 单词快答（20 题：看词说音义）</h3>
+    <details><summary>1. 着付け</summary><div class="ans"><span class="a">きつけ</span>（名）穿衣方法</div></details>
+    <details><summary>2. 嫁入り</summary><div class="ans"><span class="a">よめいり</span>（名・自サ）出嫁</div></details>
+    <details><summary>3. 晴れ着</summary><div class="ans"><span class="a">はれぎ</span>（名）盛装</div></details>
+    <details><summary>4. 振袖</summary><div class="ans"><span class="a">ふりそで</span>（名）(和服)长袖</div></details>
+    <details><summary>5. 色合い</summary><div class="ans"><span class="a">いろあい</span>（名）色调、色彩；倾向</div></details>
+    <details><summary>6. 仕立て</summary><div class="ans"><span class="a">したて</span>（名）缝纫、做工</div></details>
+    <details><summary>7. 結び目</summary><div class="ans"><span class="a">むすびめ</span>（名）结扣</div></details>
+    <details><summary>8. 打ち掛け</summary><div class="ans"><span class="a">うちかけ</span>（名）和式长罩衫</div></details>
+    <details><summary>9. 織り込む</summary><div class="ans"><span class="a">おりこむ</span>（他五）织入；采纳</div></details>
+    <details><summary>10. 与る</summary><div class="ans"><span class="a">あずかる</span>（自五）承蒙</div></details>
+    <details><summary>11. かもし出す</summary><div class="ans"><span class="a">かもしだす</span>（他五）营造(气氛、感觉)</div></details>
+    <details><summary>12. はかま</summary><div class="ans"><span class="a">—</span>（名）和式裙裤</div></details>
+    <details><summary>13. 木綿地</summary><div class="ans"><span class="a">もめんじ</span>（名）棉布</div></details>
+    <details><summary>14. 染め抜く</summary><div class="ans"><span class="a">そめぬく</span>（他五）除花样外其余染上颜色</div></details>
+    <details><summary>15. 金ぴか</summary><div class="ans"><span class="a">きんぴか</span>（名・形動）金光闪闪、亮晶晶</div></details>
+    <details><summary>16. あしらう</summary><div class="ans"><span class="a">—</span>（他五）配上；对待</div></details>
+    <details><summary>17. 桁</summary><div class="ans"><span class="a">けた</span>（名）位数；（建筑物）横梁</div></details>
+    <details><summary>18. 不揃い</summary><div class="ans"><span class="a">ふぞろい</span>（名・形動）不均匀、不整齐</div></details>
+    <details><summary>19. 引っ張りだこ</summary><div class="ans"><span class="a">ひっぱりだこ</span>（名）抢手货</div></details>
+    <details><summary>20. 懐具合</summary><div class="ans"><span class="a">ふところぐあい</span>（組）手头、经济情况</div></details>
+  <h3 class="sub-h"><span class="daytag">D5</span>B 卷 · 语法填空（填入句型）</h3>
+    <details><summary>着物を日常的に着るのは茶道、華道（　）日本の伝統芸能のお師匠さんや落語家、力士などだ。</summary><div class="ans"><span class="a">といった</span>（…之类的（举例））</div></details>
+    <details><summary>ほかの人にとっては結婚式、成人式、正月などの儀式に着る装飾的なものになってしまっている。日常的に着るのは特殊な職業の人に（　）。</summary><div class="ans"><span class="a">限られ</span>（…は…に限られる＝仅限于…）</div></details>
+    <details><summary>若い女性の中には着付けを「嫁入り修行」の一つとしている（　）である。</summary><div class="ans"><span class="a">くらい</span>（…くらいだ＝到…的地步）</div></details>
+    <details><summary>明治時代に（　）、徐々に洋服化が進み、一般にも普及した。</summary><div class="ans"><span class="a">入ると</span>（「と」确定条件（已实现））</div></details>
+    <details><summary>洋服は着る人の体形に（　）作られていますが、着物は着付けによって体に合わせていくのです。</summary><div class="ans"><span class="a">合わせて</span>（…に合わせる＝使之适合）</div></details>
+    <details><summary>それも結婚式、お正月などの正装として着る（　）です。</summary><div class="ans"><span class="a">程度</span>（程度＝…程度·不过是…）</div></details>
+    <details><summary>若い男も負け（　）と胸元をキラリと光らせる。</summary><div class="ans"><span class="a">じ</span>（文語助動詞「じ」＝まい（意志否定））</div></details>
+    <details><summary>平和な時代（　）金は売れるという。</summary><div class="ans"><span class="a">ほど</span>（「ほど」表比例变化＝越…越…）</div></details>
+    <details><summary>これでもかこれでもかといった金（　）なのだ。</summary><div class="ans"><span class="a">ずくめ</span>（ずくめ＝净是…、清一色）</div></details>
+    <details><summary>小田急百貨店のアクセサリー売り場ではこの三年、売り上げが毎年２桁の伸びを（　）いるそうだ。</summary><div class="ans"><span class="a">見せて</span>（…を見せる＝显示出）</div></details>
+    <details><summary>折からの世界的な紺ブレブームと（　）生産が追い付かない状態。</summary><div class="ans"><span class="a">重なって</span>（…と重なって＝与…赶在一起）</div></details>
+    <details><summary>静香という名前は活発で明るい彼女のイメージと（　）ませんね。</summary><div class="ans"><span class="a">重なり</span>（重なる＝与…相合·重叠）</div></details>
+    <details><summary>接尾词「ずくめ」接在（　）后面，表示「全く…ばかりだ」。</summary><div class="ans"><span class="a">名词</span>（名＋ずくめ（の＋名））</div></details>
+  <h3 class="sub-h"><span class="daytag">D7</span>C 卷 · 辨析判断</h3>
+    <details><summary>「と」表确定条件时，句末通常怎么结句？前后项是什么性质？</summary><div class="ans">句末多用「<b>た</b>」；前后项都是<b>已经实现的事</b>。这种用法多见于小说·故事（歴史的現在），口语常用「たら」。</div></details>
+    <details><summary>「くらいだ」和「ほど」表程度时有什么区别？</summary><div class="ans">くらいだ＝<b>主观夸张</b>“到…的地步”（泣きたいくらいでした）；ほど＝<b>比例变化</b>“越…越…”（若いほど上達が早い），＝…ば…ほど·…につれて。</div></details>
+    <details><summary>「に合わせる」和「に合う」有什么不同？</summary><div class="ans">に合わせる＝<b>他动词</b>“使…配合…”（体形に合わせて作る）；に合う＝<b>自动词</b>“与…相合·合适”（この色は彼女に合う）。</div></details>
+    <details><summary>「見せる」和「見える」有什么不同？</summary><div class="ans">見せる＝<b>他动词</b>（让人看·显示出：伸びを見せている）；見える＝<b>自动词</b>（看得见·显得：山が見える）。</div></details>
+    <details><summary>「ずくめ」和「だらけ」「まみれ」用法有什么区别？</summary><div class="ans">ずくめ＝<b>净是…（清一色）</b>，好事坏事都可用（金ずくめ·規則ずくめ）；だらけ·まみれ多表<b>不好的堆积·沾染</b>（傷だらけ·泥まみれ）。</div></details>
+    <details><summary>文语助动词「じ」相当于现代语的什么？有哪两个派生形？</summary><div class="ans">「じ」＝现代语「<b>まい</b>」，接动词未然形，表<b>意志否定</b>；「じと」＝まいとして、「じとばかりに」＝まいとするかのように。</div></details>
+    <details><summary>「…といった」和「…という」有什么不同？</summary><div class="ans">「といった」用于举<b>两个以上</b>同类例子（＝などの·のような）；「という」可只举一例，也表名称·内容说明。</div></details>
+</section>
+
+<section id="mistakes">
+  <div class="sec-h"><h2>📌 错题本</h2><span class="note">召回/翻卡时点 ☆ 收进来 ｜ 自动保存在本机浏览器 ｜ 考前只看这里</span></div>
+  <div class="card">
+    <div id="mistbox" class="mist-list"></div>
+    <div id="mistempty" class="mist-empty">还没有错题 —— 召回时点行尾 ☆ 把答不出的收进来。</div>
+    <div style="margin-top:10px"><button class="reset" id="rstmist">清空错题本</button></div>
+  </div>
+</section>
+
+<footer>
+  来源：nihon_L4.pdf · 第4册 第5課「着物」（物理页 p077–p092／印刷64–79）｜ V2 记忆工程版 · 2026-12-16 ｜ 学习材料请用 <a href="./nihon4-05.html">V1 学习版</a>，本页是练习层<br>
+  间隔重复节点：D0→D1→D2→D4→D7→D15→D30；召回优先（先想后看）；错题闭环（☆→错题本→考前清零）。声调从略（OCR 不可靠，以课本为准）。本课考试日期待定——节奏表为相对版，确认后注入真实日期。
+</footer>
+
+</div>
+<script>
+(function(){
+  var MKEY='l405v2_mist_v1', DKEY='l405v2_days_v1';
+  function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  /* ---- 错题本 ---- */
+  var mist=load(MKEY,[]);
+  var mistbox=document.getElementById('mistbox');
+  var mistempty=document.getElementById('mistempty');
+  function renderMist(){
+    mistbox.innerHTML='';
+    mistempty.style.display=mist.length?'none':'block';
+    mist.forEach(function(m){
+      var c=document.createElement('span'); c.className='mist-chip';
+      c.appendChild(document.createTextNode(m.label));
+      var b=document.createElement('button'); b.textContent='×'; b.title='移除';
+      b.addEventListener('click',function(){
+        mist=mist.filter(function(x){return x.id!==m.id;});
+        save(MKEY,mist);
+        var btn=document.querySelector('.mk[data-id="'+m.id+'"]');
+        if(btn){btn.classList.remove('on');btn.textContent='☆';}
+        renderMist();
+      });
+      c.appendChild(b); mistbox.appendChild(c);
+    });
+    document.querySelectorAll('.mk').forEach(function(btn){
+      var on=mist.some(function(x){return x.id===btn.dataset.id;});
+      btn.classList.toggle('on',on); btn.textContent=on?'★':'☆';
+    });
+  }
+  document.querySelectorAll('.mk').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.dataset.id, label=btn.dataset.label;
+      var i=mist.findIndex(function(x){return x.id===id;});
+      if(i>=0){ mist.splice(i,1); } else { mist.push({id:id,label:label}); }
+      save(MKEY,mist); renderMist();
+    });
+  });
+  document.getElementById('rstmist').addEventListener('click',function(){
+    if(confirm('清空错题本？')){ mist=[]; save(MKEY,mist); renderMist(); }
+  });
+  renderMist();
+
+  /* ---- 节奏表进度 ---- */
+  var days=['d0','d1','d2','d3','d4','d5','d6','d7','d15','d30','dex'];
+  var done=load(DKEY,[]);
+  function refreshDays(){
+    var n=0;
+    days.forEach(function(id){
+      var cb=document.getElementById(id); if(!cb) return;
+      cb.checked=done.indexOf(id)>=0;
+      var card=document.getElementById('day-'+id);
+      if(card) card.classList.toggle('done',cb.checked);
+      if(cb.checked) n++;
+    });
+    document.getElementById('ptext').textContent=n+' / '+days.length+' 天';
+    document.getElementById('pfill').style.width=(n/days.length*100)+'%';
+  }
+  days.forEach(function(id){
+    var cb=document.getElementById(id); if(!cb) return;
+    cb.addEventListener('change',function(){
+      var i=done.indexOf(id);
+      if(cb.checked&&i<0) done.push(id);
+      if(!cb.checked&&i>=0) done.splice(i,1);
+      save(DKEY,done); refreshDays();
+    });
+  });
+  document.getElementById('rstdays').addEventListener('click',function(){
+    if(confirm('重置节奏表进度？')){ done=[]; save(DKEY,done); refreshDays(); }
+  });
+  refreshDays();
+})();
+</script>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
