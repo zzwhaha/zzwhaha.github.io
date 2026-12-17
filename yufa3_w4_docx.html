@@ -81,7 +81,7 @@ h3.vol:first-of-type{border-top:none;margin-top:8px}
 #mistList li button:hover{color:var(--shu)}
 .btn-ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
 .btn-ghost:hover{border-color:var(--shu);color:var(--shu)}
-.volbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 14px;padding:8px 10px;background:var(--washi2);border:1px solid var(--line);border-radius:10px}
+.volbar{position:sticky;z-index:8;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 14px;padding:8px 10px;background:var(--washi2);border:1px solid var(--line);border-radius:10px}
 .volbar .vlab{font-size:12.5px;color:var(--ink2);font-weight:700;margin-right:2px}
 .volbar button{border:1px solid var(--ai-line);background:#fff;color:var(--ai);border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer;font-weight:600}
 .volbar button:hover{background:var(--ai-soft)}
@@ -323,6 +323,9 @@ render();
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.v===fv);});
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.v);});});
+  var nav=document.querySelector('nav.nav');
+  function syncTop(){if(nav)bar.style.top=nav.offsetHeight+'px';}
+  syncTop();window.addEventListener('resize',syncTop);window.addEventListener('load',syncTop);
 })();
 </script>
 <script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
