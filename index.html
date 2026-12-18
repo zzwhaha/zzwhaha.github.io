@@ -40,6 +40,7 @@ nav{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:cen
 nav a,nav button{font-family:var(--cn);font-size:13px;padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);text-decoration:none;cursor:pointer;transition:.15s;white-space:nowrap}
 nav a:hover,nav button:hover{border-color:var(--kin);color:var(--kin2);transform:translateY(-1px)}
 nav button.on{background:var(--ai);border-color:var(--ai);color:#fff}
+nav a.on{background:var(--ai);border-color:var(--ai);color:#fff}
 nav .sep{flex-basis:100%;height:0}
 
 /* ============ LAYOUT ============ */
@@ -57,6 +58,12 @@ section{scroll-margin-top:118px}
 .fallback3d{position:absolute;inset:0;display:none}
 .fallback3d img{width:100%;height:100%;object-fit:cover}
 .fallback3d p{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;color:#f5efe2;background:linear-gradient(transparent,rgba(16,22,36,.85));font-size:13px}
+.poster3d{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;color:#f0e8d8;padding:24px;background:linear-gradient(rgba(15,21,40,.72),rgba(15,21,40,.88)),url('img/kimono/hero-banner.jpg') center/cover}
+.poster3d h3{font-family:var(--jp);font-size:clamp(18px,3vw,24px);letter-spacing:.18em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.poster3d p{font-size:13px;line-height:1.8;opacity:.9;max-width:440px}
+.poster3d .pbtn{font-size:14.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:linear-gradient(135deg,#a8862d,#c9a227);border:2px solid #8a6d20;border-radius:999px;padding:10px 26px;cursor:pointer;box-shadow:0 4px 14px rgba(168,134,45,.5);transition:.15s}
+.poster3d .pbtn:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(168,134,45,.65)}
+.poster3d .pnote{font-size:11.5px;opacity:.62;letter-spacing:.05em}
 .hud3d{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px;padding:26px 12px 12px;background:linear-gradient(transparent,rgba(14,19,32,.72));z-index:5}
 .chip3d{font-size:12.5px;padding:5px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(20,28,46,.66);color:#eee6d2;cursor:pointer;transition:.15s;backdrop-filter:blur(3px)}
 .chip3d:hover{border-color:#ffd766;color:#ffd766}
@@ -205,7 +212,7 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
 
 <!-- ================= 导航 ================= -->
 <nav>
-  <a href="#scene3d">🏮 3D城镇</a>
+  <a href="#scene3d" id="nav3d" title="点击启动 / 暂停 3D 场景（默认关闭以减轻浏览器负担）">🏮 3D城镇</a>
   <a href="#map">场景图</a>
   <a href="#p1">① 街</a>
   <a href="#p2">② 振袖</a>
@@ -233,14 +240,21 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
     <span class="tag">会话七幕，一条街 —— 点击发光的标记或人物，镜头飞过去，弹出该幕台词</span>
   </div>
   <div class="stage3d" id="stage3d">
-    <div class="load3d" id="load3d">正在搭建 3D 城镇…</div>
+    <div class="load3d" id="load3d" style="display:none">正在加载 3D 引擎…</div>
+    <div class="poster3d" id="poster3d">
+      <h3>🏮 3D 祭典街景 · 待启动</h3>
+      <p>为减轻浏览器负担，3D 场景默认关闭、不占资源。点击下方按钮按需加载，即可进入成人之夜的祭典街道——灯笼长廊、朱红鸟居与盛装的人群。</p>
+      <button class="pbtn" id="btnPlay3d" type="button">▶ 启动 3D 场景</button>
+      <span class="pnote">首次加载约需数秒 · 之后再开关即时响应</span>
+    </div>
     <div class="fallback3d" id="fallback3d">
       <img src="img/kimono/hero-banner.jpg" alt="真实照片场景">
       <p>当前浏览器不支持 3D（WebGL），请先浏览下方的真实照片场景。</p>
     </div>
-    <div class="tools3d">
+    <div class="tools3d" id="tools3d" style="display:none">
       <button class="tool3d" id="btnNight" type="button">🌙 夜景</button>
       <button class="tool3d" id="btnReset" type="button">⟲ 全景</button>
+      <button class="tool3d" id="btnOff3d" type="button">⏸ 关闭</button>
     </div>
     <div class="tip3d" id="tip3d" hidden>
       <span class="tx" id="tipClose">✕</span>
@@ -249,7 +263,7 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
       <div class="t-zh"></div>
       <a href="#p1">进入这一幕 →</a>
     </div>
-    <div class="hud3d" id="hud3d"></div>
+    <div class="hud3d" id="hud3d" style="display:none"></div>
   </div>
   <p class="hint3d">拖动旋转 · 滚轮缩放 · 点击金色标记或人物 → 镜头飞行＋台词卡 · 右上角可切换黄昏/夜景</p>
 </section>
@@ -898,15 +912,7 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
 </footer>
 
 <!-- ================= SCRIPTS ================= -->
-<script src="js/three.min.js"></script>
-<script src="js/CopyShader.js"></script>
-<script src="js/LuminosityHighPassShader.js"></script>
-<script src="js/EffectComposer.js"></script>
-<script src="js/MaskPass.js"></script>
-<script src="js/ShaderPass.js"></script>
-<script src="js/RenderPass.js"></script>
-<script src="js/UnrealBloomPass.js"></script>
-<script src="js/OrbitControls.js"></script>
+<!-- three.js 与后处理依赖改为按需懒加载（见 buildScene3D / loadScript3D），减轻首屏负担 -->
 <script>
 /* ---------- 导航：注解 & 盲测 ---------- */
 (function(){
@@ -939,12 +945,14 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
   });
 })();
 
-/* ---------- 3D 微缩城镇 · 成人式祭典街景（依构图设计文档重构） ---------- */
-(function(){
+/* ---------- 3D 微缩城镇 · 成人式祭典街景（懒加载构建函数，首次启动时调用） ---------- */
+function buildScene3D(){
   var stage=document.getElementById('stage3d');
   var loadEl=document.getElementById('load3d');
   function fallback(){
+    scene3D.failed=true;
     loadEl.style.display='none';
+    document.getElementById('poster3d').style.display='none';
     document.getElementById('fallback3d').style.display='block';
     document.getElementById('hud3d').style.display='none';
     document.querySelector('.tools3d').style.display='none';
@@ -1597,7 +1605,8 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
   window.addEventListener('resize',resize);resize();
   var clock=new THREE.Clock();
   function animate(){
-    requestAnimationFrame(animate);
+    if(!scene3D.running)return;
+    scene3D.raf=requestAnimationFrame(animate);
     var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
     if(tween){
       tween.t+=dt/tween.dur;
@@ -1635,9 +1644,85 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
     positionTip();
     if(composer)composer.render();else renderer.render(scene,camera);
   }
-  animate();
-  loadEl.style.display='none';
-})();
+  scene3D.canvas=renderer.domElement;
+  scene3D.api={
+    start:function(){if(scene3D.running)return;scene3D.running=true;clock.getDelta();animate();},
+    stop:function(){scene3D.running=false;if(scene3D.raf){cancelAnimationFrame(scene3D.raf);scene3D.raf=0;}}
+  };
+  scene3D.built=true;
+}
+
+/* ---------- 3D 开关：懒加载 + 启停 ---------- */
+var scene3D={built:false,active:false,running:false,raf:0,loading:false,failed:false,api:null,canvas:null};
+var SCRIPTS3D=['js/three.min.js','js/CopyShader.js','js/LuminosityHighPassShader.js','js/EffectComposer.js','js/MaskPass.js','js/ShaderPass.js','js/RenderPass.js','js/UnrealBloomPass.js','js/OrbitControls.js'];
+var poster3d=document.getElementById('poster3d');
+var loadEl3d=document.getElementById('load3d');
+var nav3d=document.getElementById('nav3d');
+var tools3dEl=document.getElementById('tools3d');
+var hud3dEl=document.getElementById('hud3d');
+function loadScript3D(i,cb){
+  if(i>=SCRIPTS3D.length){cb(true);return;}
+  var s=document.createElement('script');
+  s.src=SCRIPTS3D[i];
+  s.onload=function(){loadScript3D(i+1,cb);};
+  s.onerror=function(){cb(false);};
+  document.body.appendChild(s);
+}
+function set3DControls(on){
+  tools3dEl.style.display=on?'flex':'none';
+  hud3dEl.style.display=on?'flex':'none';
+  if(!on)document.getElementById('tip3d').hidden=true;
+  nav3d.classList.toggle('on',on);
+  nav3d.title=on?'点击暂停 3D 场景':'点击启动 3D 场景';
+}
+function show3D(){
+  scene3D.active=true;
+  poster3d.style.display='none';
+  if(scene3D.canvas)scene3D.canvas.style.display='block';
+  set3DControls(true);
+  scene3D.api.start();
+}
+function hide3D(){
+  if(!scene3D.built)return;
+  scene3D.active=false;
+  scene3D.api.stop();
+  if(scene3D.canvas)scene3D.canvas.style.display='none';
+  poster3d.style.display='flex';
+  set3DControls(false);
+}
+function enable3D(scrollTo){
+  if(scene3D.failed)return;
+  if(scene3D.built){show3D();if(scrollTo)document.getElementById('scene3d').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(scene3D.loading)return;
+  scene3D.loading=true;
+  loadEl3d.style.display='grid';
+  loadEl3d.textContent='正在加载 3D 引擎…';
+  loadScript3D(0,function(ok){
+    scene3D.loading=false;
+    function fail(){
+      scene3D.failed=true;
+      loadEl3d.style.display='none';
+      poster3d.style.display='none';
+      document.getElementById('fallback3d').style.display='block';
+      nav3d.classList.add('on');nav3d.textContent='🏮 3D不可用';
+    }
+    if(!ok||!window.THREE){fail();return;}
+    try{buildScene3D();}catch(e){fail();return;}
+    if(scene3D.failed||!scene3D.built){loadEl3d.style.display='none';return;}
+    loadEl3d.style.display='none';
+    show3D();
+    if(scrollTo)document.getElementById('scene3d').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+function toggle3D(){
+  if(scene3D.active)hide3D();
+  else enable3D(true);
+}
+nav3d.addEventListener('click',function(e){e.preventDefault();toggle3D();});
+document.getElementById('btnPlay3d').addEventListener('click',function(){enable3D(false);});
+document.getElementById('btnOff3d').addEventListener('click',function(){hide3D();});
+var hero3d=document.querySelector('.hbtn.gold[href="#scene3d"]');
+if(hero3d)hero3d.addEventListener('click',function(){if(!scene3D.active)enable3D(false);});
 </script>
 <!-- GoatCounter 访问统计 -->
 <script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
