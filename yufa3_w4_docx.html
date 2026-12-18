@@ -87,7 +87,7 @@ h3.vol:first-of-type{border-top:none;margin-top:8px}
 .volbar button.on{background:var(--ai);color:#fff;border-color:var(--ai-deep)}
 footer.ft{text-align:center;font-size:11.5px;color:var(--ink3);margin-top:18px}
 @media (max-width:520px){header.hd h1{font-size:21px}.wrap{padding:10px 8px 50px}section.card{padding:14px 12px 10px}}
-.k1{color:#4a148c;font-weight:600}.k2{color:#274a78;font-weight:600}.k3{color:#2e7d46;font-weight:600}.k4{color:#b53a6e;font-weight:600}.aw{color:#c0392b;font-weight:700}</style>
+.k1{color:#4a148c;font-weight:600}.k2{color:#274a78;font-weight:600}.k3{color:#2e7d46;font-weight:600}.k4{color:#b53a6e;font-weight:600}.aw{color:#c0392b;font-weight:700}.qt .bf{color:#c0392b;font-weight:700}.qt .co{color:#c0392b;font-weight:700}.qt .co::after{content:" ✓";color:#c0392b;font-weight:700}</style>
 </head>
 
 <body>
@@ -325,6 +325,32 @@ render();
   var nav=document.querySelector('nav.nav');
   function syncTop(){if(nav)bar.style.top=nav.offsetHeight+'px';}
   syncTop();window.addEventListener('resize',syncTop);window.addEventListener('load',syncTop);
+})();
+/* 答案标注样品（仅F38）：点开答案后，正确项填入题干括号（红）＋正确候选右侧标✓（红）；收起还原 */
+(function(){
+  function markup(q){
+    var details=q.querySelector('details'),qt=q.querySelector('.qt'),y=q.querySelector('.ans .y');
+    if(!details||!qt||!y)return;
+    var atxt=y.textContent;
+    if(/✓\s*\d+\s*→/.test(atxt))return;              // 排序题跳过
+    var m=atxt.match(/✓\s*(\d+)/);if(!m)return;      // 取正确选项号 N
+    var N=m[1],orig=qt.innerHTML;
+    function build(){
+      var parts=qt.innerHTML.split('<br>'),optText=null,optIdx=-1,i,t;
+      for(i=0;i<parts.length;i++){t=parts[i].replace(/^\s+/,'');if(t.indexOf(N+' ')===0){optIdx=i;optText=t.slice(N.length+1);break;}}
+      if(optIdx<0||!optText)return null;             // 没找到该选项
+      var filled=false;
+      for(i=0;i<parts.length;i++){if(i===optIdx)continue;
+        if(/（\s*）/.test(parts[i])){parts[i]=parts[i].replace(/（\s*）/,function(){return '（<span class="bf">'+optText+'</span>）';});filled=true;break;}}
+      if(!filled)return null;                        // 题干没有空括号
+      parts[optIdx]=parts[optIdx].replace(/(\d+\s+)([\s\S]*)$/,function(mm,a,b){return a+'<span class="co">'+b+'</span>';});
+      return parts.join('<br>');
+    }
+    details.addEventListener('toggle',function(){
+      if(details.open){var h=build();if(h!=null)qt.innerHTML=h;}else{qt.innerHTML=orig;}
+    });
+  }
+  document.querySelectorAll('.q').forEach(function(q){var b=q.querySelector('.qt b');if(b&&b.textContent.trim()==='F38')markup(q);});
 })();
 </script>
 <script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
