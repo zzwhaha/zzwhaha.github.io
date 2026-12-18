@@ -66,6 +66,8 @@ section{scroll-margin-top:118px}
 .tool3d:hover{border-color:#ffd766;color:#ffd766}
 .tip3d{position:absolute;max-width:280px;background:rgba(255,253,247,.97);border:2px solid var(--ink);border-radius:13px;padding:11px 14px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:6;transform:translate(-50%,calc(-100% - 14px));transition:opacity .2s}
 .tip3d::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.tip3d.below{transform:translate(-50%,18px)}
+.tip3d.below::after{bottom:auto;top:-9px;border-top:0;border-bottom:8px solid var(--ink)}
 .tip3d .t-no{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--shu);border-radius:999px;padding:1px 9px;margin-bottom:5px}
 .tip3d .t-jp{font-family:var(--jp);font-size:15.5px;font-weight:700;color:var(--ai)}
 .tip3d .t-zh{font-size:12.5px;color:var(--ink2);margin:4px 0 7px;line-height:1.6}
@@ -1283,8 +1285,11 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
     tip.style.opacity='1';
     var r=renderer.domElement.getBoundingClientRect();
     var x=(v.x*0.5+0.5)*r.width,y=(-v.y*0.5+0.5)*r.height;
-    x=Math.max(130,Math.min(r.width-130,x));y=Math.max(96,y);
-    tip.style.left=x+'px';tip.style.top=y+'px';
+    var tw=tip.offsetWidth||240,th=tip.offsetHeight||110,m=10,gap=16;
+    x=Math.max(tw/2+m,Math.min(r.width-tw/2-m,x));
+    if(y-th-gap>=m){tip.classList.remove('below');tip.style.top=y+'px';}
+    else{tip.classList.add('below');tip.style.top=Math.min(y,r.height-th-gap-m)+'px';}
+    tip.style.left=x+'px';
   }
 
   /* 点击拾取 */
