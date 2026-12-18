@@ -947,6 +947,7 @@ footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
 
 /* ---------- 3D 微缩城镇 · 成人式祭典街景（懒加载构建函数，首次启动时调用） ---------- */
 function buildScene3D(){
+  var T=window.__town3d;
   var stage=document.getElementById('stage3d');
   var loadEl=document.getElementById('load3d');
   function fallback(){
@@ -957,556 +958,21 @@ function buildScene3D(){
     document.getElementById('hud3d').style.display='none';
     document.querySelector('.tools3d').style.display='none';
   }
-  if(!window.THREE){fallback();return;}
-  var renderer;
-  try{renderer=new THREE.WebGLRenderer({antialias:true});}
-  catch(e){fallback();return;}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  if(THREE.sRGBEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
-  stage.insertBefore(renderer.domElement,stage.firstChild);
+  if(!T||!T.scene){fallback();return;}
+  var scene=T.scene,camera=T.camera,renderer=T.renderer;
+  scene3D.canvas=renderer.domElement;
 
-  /* ===== 七幕 · 重新落位到祭典街景 ===== */
+  /* ===== 七幕 · 落位到新祭典街景（坐标按 scene.js 人物落位校准） ===== */
   var ACTS=[
-    {n:1,t:'成人式 · 本通',zh:'成人之日的石板本通，振袖少女三五成群。',p:'#p1',cam:[0,2.0,8.2],tgt:[0,1.2,-3],anch:[0,2.5,2.0]},
-    {n:2,t:'振袖 · 长袖垂膝',zh:'袖口垂膝的振袖，是未婚少女的礼服。',p:'#p2',cam:[2.4,1.7,3.6],tgt:[0.5,1.0,0.8],anch:[0.5,2.1,0.8]},
-    {n:3,t:'帯の結び目',zh:'转身之间的帯结，是和服最美的角度。',p:'#p3',cam:[-2.4,1.8,2.4],tgt:[-1.3,1.0,-0.4],anch:[-1.3,2.1,-0.4]},
-    {n:4,t:'神社的花嫁',zh:'鸟居尽头石阶之上，白无垢花嫁如雪。',p:'#p4',cam:[2.4,2.4,-1.6],tgt:[0,1.7,-7.8],anch:[0,2.9,-7.8]},
-    {n:5,t:'着付 · 町屋檐下',zh:'町屋檐下，着付师为新娘更衣挽发。',p:'#p5',cam:[-3.2,1.9,5.2],tgt:[-4.3,1.0,3.4],anch:[-4.3,2.3,3.4]},
-    {n:6,t:'纹付羽织袴',zh:'纹付羽织袴的年轻人，挺拔而精神。',p:'#p6',cam:[3.0,1.8,-0.2],tgt:[1.4,1.0,-1.4],anch:[1.4,2.2,-1.4]},
-    {n:7,t:'浴衣盆踊り',zh:'祭典之夜，浴衣人群随民谣跳盆踊。',p:'#p7',cam:[-3.0,2.2,-2.6],tgt:[-2.2,1.0,-5.6],anch:[-2.2,2.6,-5.6]}
+    {n:1,t:'成人式 · 本通',zh:'成人之日的石板本通，振袖少女三五成群。',p:'#p1',cam:[0.2,1.6,8.3],tgt:[0.1,1.15,5.7],anch:[0.2,2.0,5.8]},
+    {n:2,t:'振袖 · 长袖垂膝',zh:'袖口垂膝的振袖，是未婚少女的礼服。',p:'#p2',cam:[-0.28,1.25,7.5],tgt:[0.45,1.0,6.25],anch:[0.45,1.15,6.25]},
+    {n:3,t:'帯の結び目',zh:'转身之间的帯结，是和服最美的角度。',p:'#p3',cam:[-1.25,1.4,4.25],tgt:[-0.62,1.05,5.3],anch:[-0.6,1.15,5.35]},
+    {n:4,t:'神社的花嫁',zh:'鸟居尽头石阶之上，白无垢花嫁如雪。',p:'#p4',cam:[0.4,2.2,-8.5],tgt:[0,3.0,-16.5],anch:[0.5,2.5,-16.0]},
+    {n:5,t:'着付 · 町屋檐下',zh:'町屋檐下，着付师为新娘更衣挽发。',p:'#p5',cam:[1.5,2.2,7.0],tgt:[-4.0,2.2,-2.0],anch:[-4.2,2.5,1.0]},
+    {n:6,t:'纹付羽织袴',zh:'纹付羽织袴的年轻人，挺拔而精神。',p:'#p6',cam:[1.2,1.45,2.0],tgt:[0.08,1.2,0.86],anch:[0.08,1.45,0.86]},
+    {n:7,t:'浴衣盆踊り',zh:'祭典之夜，浴衣人群随民谣跳盆踊。',p:'#p7',cam:[1.8,2.3,-0.8],tgt:[-1.8,1.5,-5.8],anch:[-1.2,2.0,-4.8]}
   ];
   var CIRC=['①','②','③','④','⑤','⑥','⑦'];
-
-  var scene=new THREE.Scene();
-  var fogDay=new THREE.Color(0x241f38),fogNight=new THREE.Color(0x14101f);
-  scene.fog=new THREE.FogExp2(0x241f38,0.015);
-  var camera=new THREE.PerspectiveCamera(52,1,0.1,240);
-  camera.position.set(0,1.7,9.5);
-  var controls=new THREE.OrbitControls(camera,renderer.domElement);
-  controls.target.set(0,1.3,-1);
-  controls.enableDamping=true;controls.dampingFactor=0.08;
-  controls.maxPolarAngle=1.53;controls.minDistance=2.2;controls.maxDistance=32;
-  controls.autoRotate=false;
-
-  /* ===== 蓝调时刻天空（渐变 Shader 球） ===== */
-  var skyUni={
-    uTop:{value:new THREE.Color(0x141a38)},
-    uMid:{value:new THREE.Color(0x2e2a52)},
-    uHor:{value:new THREE.Color(0xc97a4a)}
-  };
-  var sky=new THREE.Mesh(
-    new THREE.SphereGeometry(110,24,24),
-    new THREE.ShaderMaterial({
-      side:THREE.BackSide,fog:false,uniforms:skyUni,
-      vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader:'varying vec3 vP;uniform vec3 uTop,uMid,uHor;void main(){float h=normalize(vP).y;vec3 c=h>0.0?mix(uMid,uTop,smoothstep(0.0,0.55,h)):mix(uMid,uHor,smoothstep(0.0,-0.2,h));gl_FragColor=vec4(c,1.0);}'
-    }));
-  scene.add(sky);
-
-  /* ===== 灯光：冷色主光 + 暖色点光 ===== */
-  var hemi=new THREE.HemisphereLight(0x6a7aa8,0x2a2018,0.85);scene.add(hemi);
-  var dir=new THREE.DirectionalLight(0x9fb4dd,0.72);
-  dir.position.set(-9,4.5,7);
-  dir.castShadow=true;
-  dir.shadow.mapSize.set(2048,2048);
-  dir.shadow.camera.left=-14;dir.shadow.camera.right=14;
-  dir.shadow.camera.top=14;dir.shadow.camera.bottom=-14;
-  dir.shadow.camera.near=1;dir.shadow.camera.far=40;
-  dir.shadow.bias=-0.0015;
-  scene.add(dir);scene.add(dir.target);
-  var warmPts=[];
-  function addWarm(x,y,z,inten,dist){var p=new THREE.PointLight(0xff9a4d,inten,dist||7,2);p.position.set(x,y,z);scene.add(p);warmPts.push(p);return p;}
-
-  /* ===== 材质工具 ===== */
-  function lam(c,e,ei){var m=new THREE.MeshLambertMaterial({color:c});if(e!==undefined){m.emissive=new THREE.Color(e);m.emissiveIntensity=(ei===undefined?1:ei);}return m;}
-  function std(c,rough,metal){return new THREE.MeshStandardMaterial({color:c,roughness:(rough===undefined?0.8:rough),metalness:(metal||0)});}
-  var lanternRed=lam(0xc0392b,0xff5a3c,0.55);
-  var lanternWhite=lam(0xf0e8d8,0xffd9a0,0.4);
-  var winMat=lam(0x2f3547,0xffd9a0,0.45);
-  var shadowOn=function(m){m.castShadow=true;return m;};
-
-  /* =====  canvas 贴图  ===== */
-  function flagstoneTex(){
-    var c=document.createElement('canvas');c.width=256;c.height=256;var g=c.getContext('2d');
-    g.fillStyle='#77747f';g.fillRect(0,0,256,256);
-    for(var y=0;y<4;y++)for(var x=0;x<4;x++){
-      var off=(y%2)*32;
-      g.fillStyle='hsl(240,7%,'+(42+((x*7+y*13)%14))+'%)';
-      g.fillRect(x*64+off+2,y*64+2,60,60);
-    }
-    g.strokeStyle='rgba(15,13,22,0.85)';g.lineWidth=4;
-    for(var i=0;i<=4;i++){g.beginPath();g.moveTo(0,i*64);g.lineTo(256,i*64);g.stroke();}
-    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
-  }
-  function norenTex(bg,fg,txt){
-    var c=document.createElement('canvas');c.width=128;c.height=96;var g=c.getContext('2d');
-    g.fillStyle=bg;g.fillRect(0,0,128,96);
-    g.fillStyle=fg;g.font='bold 44px "Yu Mincho","MS Mincho",serif';g.textAlign='center';g.textBaseline='middle';
-    g.fillText(txt,64,48);
-    g.strokeStyle=fg;g.lineWidth=2;g.strokeRect(6,6,116,84);
-    return new THREE.CanvasTexture(c);
-  }
-  function signTex(txt,bg,fg){
-    var c=document.createElement('canvas');c.width=128;c.height=64;var g=c.getContext('2d');
-    g.fillStyle=bg;g.fillRect(0,0,128,64);
-    g.fillStyle=fg;g.font='bold 34px "Yu Mincho","MS Mincho",serif';g.textAlign='center';g.textBaseline='middle';
-    g.fillText(txt,64,32);
-    g.strokeStyle=fg;g.lineWidth=3;g.strokeRect(4,4,120,56);
-    return new THREE.CanvasTexture(c);
-  }
-  function stripeTex(a,b){
-    var c=document.createElement('canvas');c.width=64;c.height=64;var g=c.getContext('2d');
-    for(var i=0;i<8;i++){g.fillStyle=i%2?a:b;g.fillRect(i*8,0,8,64);}
-    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1);return t;
-  }
-  function glowTex(){
-    var c=document.createElement('canvas');c.width=64;c.height=64;var g=c.getContext('2d');
-    var gr=g.createRadialGradient(32,32,0,32,32,32);
-    gr.addColorStop(0,'rgba(255,200,120,0.9)');gr.addColorStop(0.4,'rgba(255,150,70,0.35)');gr.addColorStop(1,'rgba(255,120,50,0)');
-    g.fillStyle=gr;g.fillRect(0,0,64,64);
-    return new THREE.CanvasTexture(c);
-  }
-  var GLOW=glowTex();
-  function glow(x,y,z,s,op){
-    var m=new THREE.SpriteMaterial({map:GLOW,color:0xffb066,transparent:true,opacity:(op||0.4),blending:THREE.AdditiveBlending,depthWrite:false});
-    var sp=new THREE.Sprite(m);sp.position.set(x,y,z);sp.scale.set(s,s,1);scene.add(sp);return sp;
-  }
-  function noboriTex(){
-    var c=document.createElement('canvas');c.width=128;c.height=320;var g=c.getContext('2d');
-    g.fillStyle='#f7f3e8';g.fillRect(0,0,128,320);
-    g.strokeStyle='#b0432f';g.lineWidth=6;g.strokeRect(9,9,110,302);
-    g.fillStyle='#b0432f';g.font='bold 62px "Yu Mincho","MS Mincho",serif';g.textAlign='center';
-    g.fillText('成',64,88);g.fillText('人',64,172);g.fillText('式',64,256);
-    return new THREE.CanvasTexture(c);
-  }
-
-  /* ===== 地面 + 微曲青石板本通 ===== */
-  var base=new THREE.Mesh(new THREE.BoxGeometry(24,0.7,24),std(0x3a332c,0.95));base.position.y=-0.36;base.receiveShadow=true;scene.add(base);
-  var ground=new THREE.Mesh(new THREE.BoxGeometry(23,0.14,23),std(0x55504a,0.9));ground.position.y=-0.05;ground.receiveShadow=true;scene.add(ground);
-  function roadRibbon(pts,width){
-    var curve=new THREE.CatmullRomCurve3(pts);var N=48;
-    var verts=[],uvs=[],idx=[];
-    for(var i=0;i<=N;i++){
-      var t=i/N,p=curve.getPoint(t),tan=curve.getTangent(t);
-      var nx=-tan.z,nz=tan.x,L=Math.sqrt(nx*nx+nz*nz)||1;nx/=L;nz/=L;
-      var hw=width/2;
-      verts.push(p.x+nx*hw,0.03,p.z+nz*hw);verts.push(p.x-nx*hw,0.03,p.z-nz*hw);
-      uvs.push(0,t*10);uvs.push(1,t*10);
-      if(i<N){var a=i*2,b=a+1,c2=a+2,d=a+3;idx.push(a,b,c2,b,d,c2);}
-    }
-    var geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
-    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
-    geo.setIndex(idx);geo.computeVertexNormals();return geo;
-  }
-  var roadMat=new THREE.MeshStandardMaterial({map:flagstoneTex(),color:0xa8a6b2,roughness:0.3,metalness:0.25});
-  var road=new THREE.Mesh(roadRibbon([
-    new THREE.Vector3(0,0,10),new THREE.Vector3(0.7,0,6),new THREE.Vector3(-0.5,0,2),
-    new THREE.Vector3(0.4,0,-2),new THREE.Vector3(0,0,-6.6)
-  ],3.6),roadMat);
-  road.receiveShadow=true;scene.add(road);
-
-  /* ===== 町屋（二层木造 · 格子戸・瓦屋顶・阳台・暖帘） ===== */
-  var swayList=[]; // {obj,axis,amp,speed,phase,base}
-  function tileRoof(w,d,y){
-    var g=new THREE.Group();
-    var roof=new THREE.Mesh(new THREE.BoxGeometry(w+0.5,0.16,d+0.5),std(0x6a6f78,0.7));roof.position.y=y;g.add(roof);
-    // 屋瓦（InstancedMesh 批量瓦垄）
-    var tileGeo=new THREE.CylinderGeometry(0.06,0.06,w+0.5,6,1,false,0,Math.PI);
-    var rows=Math.floor((d+0.5)/0.3);
-    var inst=new THREE.InstancedMesh(tileGeo,std(0x7a8089,0.65),rows);
-    var m4=new THREE.Matrix4();
-    for(var i=0;i<rows;i++){
-      m4.makeRotationZ(Math.PI/2);
-      m4.setPosition(0,y+0.1,-(d+0.5)/2+i*0.3);
-      inst.setMatrixAt(i,m4);
-    }
-    inst.instanceMatrix.needsUpdate=true;g.add(inst);
-    var ridge=new THREE.Mesh(new THREE.BoxGeometry(w+0.6,0.12,0.2),std(0x4a4f58,0.7));ridge.position.y=y+0.16;g.add(ridge);
-    return g;
-  }
-  function machiya(w,h,d,face,norenTxt,norenBg){
-    var g=new THREE.Group();
-    var wall=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(0x8a7a62,0.85));wall.position.y=h/2;wall.castShadow=true;wall.receiveShadow=true;g.add(wall);
-    // 木格栅（格子戸）一层
-    var slatMat=std(0x4a3a28,0.8);
-    var nSlat=Math.floor(w/0.22);
-    for(var i=0;i<nSlat;i++){
-      var slat=new THREE.Mesh(new THREE.BoxGeometry(0.06,h*0.42,0.05),slatMat);
-      slat.position.set(-w/2+0.15+i*0.22,h*0.24,face*(d/2+0.02));g.add(slat);
-    }
-    // 二楼凸出阳台
-    var bal=new THREE.Mesh(new THREE.BoxGeometry(w*0.8,0.1,d*0.3),std(0x5a4a34,0.8));
-    bal.position.set(0,h*0.62,face*(d/2+0.12));bal.castShadow=true;g.add(bal);
-    var rail=new THREE.Mesh(new THREE.BoxGeometry(w*0.8,0.3,0.05),std(0x4a3a28,0.8));
-    rail.position.set(0,h*0.62+0.2,face*(d/2+0.24));g.add(rail);
-    // 二楼窗（发光）
-    var nWin=Math.max(2,Math.floor(w/1.2));
-    for(var j=0;j<nWin;j++){
-      var win=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.55),winMat);
-      win.position.set(-w/2+(j+0.5)*(w/nWin),h*0.78,face*(d/2+0.02));
-      if(face<0)win.rotation.y=Math.PI;g.add(win);
-    }
-    // 瓦屋顶
-    g.add(tileRoof(w,d,h+0.08));
-    // 暖帘（一层门口，可摆动）
-    if(norenTxt){
-      var noren=new THREE.Mesh(new THREE.PlaneGeometry(w*0.6,0.55),new THREE.MeshLambertMaterial({map:norenTex(norenBg,'#f5f1e6',norenTxt),side:THREE.DoubleSide}));
-      noren.geometry.translate(0,-0.275,0); // 原点在顶边便于摆动
-      noren.position.set(0,h*0.5,face*(d/2+0.15));
-      if(face<0)noren.rotation.y=Math.PI;
-      g.add(noren);
-      swayList.push({obj:noren,axis:'x',amp:0.06,speed:1.3,phase:Math.random()*6,base:0});
-    }
-    return g;
-  }
-  // 南排（面向街道 -z... 街道沿z轴，町屋在两侧 x=±5）
-  var mRows=[
-    {x:-5,face:1,zs:[7.5,4.5,1.5,-1.5]},
-    {x:5,face:-1,zs:[7.5,4.5,1.5,-1.5]}
-  ];
-  var norenOpts=[['酒',' #2a3a5c'],['茶','#5c2a3a'],['祭','#2a3a5c'],['甘','#5c2a3a'],['物','#2a3a5c'],['処','#5c2a3a']];
-  mRows.forEach(function(row,ri){
-    row.zs.forEach(function(z,i){
-      var h=3.2+((i+ri)%2)*0.5;
-      var no=norenOpts[(i+ri*2)%norenOpts.length];
-      var m=machiya(2.8,h,2.4,row.face,no[0],no[1].trim());
-      m.position.set(row.x,0,z);scene.add(m);
-    });
-  });
-  // 背景层叠町屋（远景）
-  [[-8,-8],[8,-8],[-8,4],[8,4],[0,-10]].forEach(function(p,i){
-    var m=machiya(3,3.4+((i%2)*0.6),2.4,p[0]>0?-1:1,null,null);
-    m.position.set(p[0],0,p[1]);scene.add(m);
-  });
-
-  /* ===== 朱红大鸟居 + 石阶 + 神社本殿 +  moss石灯笼 + 注连绳 ===== */
-  function toriiBig(){
-    var g=new THREE.Group();
-    var red=new THREE.MeshStandardMaterial({color:0xc0392b,roughness:0.35,metalness:0.1});
-    [-1.6,1.6].forEach(function(x){
-      var p=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,3.4,10),red);
-      p.position.set(x,1.7,0);p.castShadow=true;g.add(p);
-    });
-    var kasagi=new THREE.Mesh(new THREE.BoxGeometry(4.6,0.22,0.3),red);kasagi.position.y=3.5;g.add(kasagi);
-    var kasagi2=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.12,0.24),std(0x2a2a30,0.6));kasagi2.position.y=3.66;g.add(kasagi2);
-    var nuki=new THREE.Mesh(new THREE.BoxGeometry(3.8,0.16,0.2),red);nuki.position.y=2.7;g.add(nuki);
-    var gakuzuka=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.6,0.12),std(0x2a2a30,0.6));gakuzuka.position.y=3.1;g.add(gakuzuka);
-    // 注连绳 + 纸垂
-    var rope=new THREE.Mesh(new THREE.TorusGeometry(1.3,0.09,8,20,Math.PI),std(0xc9b26a,0.9));
-    rope.position.y=2.55;rope.rotation.z=Math.PI;g.add(rope);
-    for(var i=-2;i<=2;i++){
-      var shide=new THREE.Mesh(new THREE.PlaneGeometry(0.12,0.3),lam(0xf5f1e6));
-      shide.position.set(i*0.5,2.3,0);shide.rotation.z=(i%2?0.2:-0.2);g.add(shide);
-    }
-    return g;
-  }
-  var toriiG=toriiBig();toriiG.position.set(0,0,-6.6);scene.add(toriiG);
-  function stoneSteps(){
-    var g=new THREE.Group();var m=std(0x8a8578,0.85);
-    for(var i=0;i<5;i++){
-      var st=new THREE.Mesh(new THREE.BoxGeometry(4-i*0.1,0.24,0.7),m);
-      st.position.set(0,0.12+i*0.24,-0.4-i*0.7);st.receiveShadow=true;st.castShadow=true;g.add(st);
-    }
-    return g;
-  }
-  var steps=stoneSteps();steps.position.set(0,0,-7.4);scene.add(steps);
-  function shrine(){
-    var g=new THREE.Group();
-    var plat=new THREE.Mesh(new THREE.BoxGeometry(3.4,0.5,2.6),std(0x6a5a44,0.85));plat.position.y=0.25;g.add(plat);
-    var hall=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.5,1.8),std(0xb0432f,0.6));hall.position.y=1.25;hall.castShadow=true;g.add(hall);
-    var door=new THREE.Mesh(new THREE.PlaneGeometry(0.8,1.0),lam(0x3a2a1a,0xffd9a0,0.3));door.position.set(0,1.1,0.91);g.add(door);
-    var roof=new THREE.Mesh(new THREE.ConeGeometry(2.2,1.0,4),std(0x3a4048,0.7));roof.position.y=2.5;roof.rotation.y=Math.PI/4;roof.castShadow=true;g.add(roof);
-    var chigi=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.5,0.1),std(0xc9a227,0.5));chigi.position.set(0,3.1,0);g.add(chigi);
-    addWarm(0,1.4,1.4,0.7,5);glow(0,1.3,1.2,1.6,0.5);
-    return g;
-  }
-  var shrineG=shrine();shrineG.position.set(0,1.2,-9.6);scene.add(shrineG);
-  function ishidoroMoss(){
-    var g=new THREE.Group();var m=std(0x7a7f6a,0.9); // 带青苔灰绿
-    var b=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.24,0.16,6),m);b.position.y=0.08;g.add(b);
-    var p=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.09,0.5,6),m);p.position.y=0.4;g.add(p);
-    var box=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.26,0.3),m);box.position.y=0.78;g.add(box);
-    var fire=new THREE.Mesh(new THREE.PlaneGeometry(0.15,0.15),lam(0xffc06a,0xffa040,0.9));fire.position.set(0,0.78,0.16);g.add(fire);
-    var rf=new THREE.Mesh(new THREE.ConeGeometry(0.28,0.18,4),m);rf.position.y=1.0;rf.rotation.y=Math.PI/4;g.add(rf);
-    var tp=new THREE.Mesh(new THREE.SphereGeometry(0.06,6,6),m);tp.position.y=1.14;g.add(tp);
-    addWarm(0,0.8,0.3,0.5,3.5);glow(0,0.8,0.25,0.9,0.45);
-    return g;
-  }
-  [[-2.3,-7.6],[2.3,-7.6],[-2.8,-8.8],[2.8,-8.8]].forEach(function(p){
-    var l=ishidoroMoss();l.position.set(p[0],0,p[1]);scene.add(l);
-  });
-
-  /* ===== 远景山峦剪影 ===== */
-  [[-14,-20,7,5],[0,-24,9,6],[13,-19,6,4.5],[-7,-22,5,4],[8,-23,6,5]].forEach(function(p){
-    var mt=new THREE.Mesh(new THREE.ConeGeometry(p[2],p[3],5),lam(0x1e1a30));
-    mt.position.set(p[0],p[3]/2-1,p[1]);scene.add(mt);
-  });
-
-  /* ===== 红白纸灯笼长廊（CatmullRomCurve3 弧形麻绳） ===== */
-  function lanternArc(z,sag,halfW){
-    var g=new THREE.Group();
-    var curve=new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-halfW,3.2,z),new THREE.Vector3(0,3.2-sag,z),new THREE.Vector3(halfW,3.2,z)
-    ]);
-    var rope=new THREE.Mesh(new THREE.TubeGeometry(curve,20,0.015,4),std(0x3a3226,0.9));g.add(rope);
-    var n=9;
-    for(var i=0;i<n;i++){
-      var t=(i+0.5)/n,pt=curve.getPoint(t);
-      var isRed=i%2===0;
-      var lan=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.24,10),isRed?lanternRed:lanternWhite);
-      lan.position.set(pt.x,pt.y-0.2,pt.z);g.add(lan);
-      var capT=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.03,8),std(0x2a241e,0.8));capT.position.set(pt.x,pt.y-0.07,pt.z);g.add(capT);
-      var capB=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.03,8),std(0x2a241e,0.8));capB.position.set(pt.x,pt.y-0.33,pt.z);g.add(capB);
-      swayList.push({obj:lan,axis:'z',amp:0.08,speed:1.1+Math.random()*0.5,phase:Math.random()*6,base:0});
-      if(i%3===0)glow(pt.x,pt.y-0.2,pt.z,0.7,0.35);
-    }
-    // 暖色点光（每弧2盏代表）
-    addWarm(-halfW*0.5,2.6,z,0.5,5);addWarm(halfW*0.5,2.6,z,0.5,5);
-    scene.add(g);return g;
-  }
-  [7,4,1,-2,-5].forEach(function(z){lanternArc(z,0.5,4.6);});
-
-  /* ===== 屋台（章鱼烧·苹果糖·捞金鱼 · 条纹棚·招牌·炊烟） ===== */
-  var steamEmitters=[];
-  function yatai(x,z,rotY,type){
-    var g=new THREE.Group();
-    var counter=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.9,0.8),std(0x6a5238,0.85));counter.position.y=0.45;counter.castShadow=true;g.add(counter);
-    // 条纹帆布棚
-    var awning=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.06,1.1),new THREE.MeshLambertMaterial({map:stripeTex(type==='candy'?'#c0392b':'#2a4a7a','#f0e8d8')}));
-    awning.position.y=1.9;awning.rotation.x=0.12;awning.castShadow=true;g.add(awning);
-    [[-0.75,-0.45],[0.75,-0.45],[-0.75,0.45],[0.75,0.45]].forEach(function(p){
-      var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1.9,6),std(0x4a3a28,0.8));pole.position.set(p[0],0.95,p[1]);g.add(pole);
-    });
-    // 招牌
-    var signTxt=type==='tako'?'たこ焼き':(type==='candy'?'飴':'金魚すくい');
-    var sign=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.45),new THREE.MeshLambertMaterial({map:signTex(signTxt,'#2a241e','#f0e0b0'),side:THREE.DoubleSide}));
-    sign.position.set(0,1.55,0.56);g.add(sign);
-    // 台面道具
-    if(type==='tako'){
-      var plate=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.08,0.5),std(0x2a2a2e,0.5));plate.position.set(0,0.94,0);g.add(plate);
-      for(var i=0;i<6;i++){var tk=new THREE.Mesh(new THREE.SphereGeometry(0.05,6,6),std(0xb07030,0.6));tk.position.set(-0.3+(i%3)*0.3,1.0,-0.1+Math.floor(i/3)*0.2);g.add(tk);}
-      steamEmitters.push({x:x,y:1.1,z:z});
-    }else if(type==='candy'){
-      for(var j=0;j<5;j++){
-        var stick=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.4,4),std(0xd8c8a0,0.7));stick.position.set(-0.4+j*0.2,1.15,0);g.add(stick);
-        var apple=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),new THREE.MeshStandardMaterial({color:0xc02020,roughness:0.15,metalness:0.1}));apple.position.set(-0.4+j*0.2,1.38,0);g.add(apple);
-      }
-    }else{
-      var tub=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.35,0.3,12),std(0x3a3a40,0.6));tub.position.set(0,1.05,0);g.add(tub);
-      var water=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.36,0.02,12),new THREE.MeshStandardMaterial({color:0x4a7a9a,roughness:0.1,metalness:0.3}));water.position.set(0,1.2,0);g.add(water);
-    }
-    addWarm(x,1.6,z,0.55,4);glow(x,1.7,z,1.0,0.4);
-    g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);return g;
-  }
-  yatai(-2.7,6,0.4,'tako');yatai(2.7,4.5,-0.4,'candy');yatai(-2.7,2.5,0.4,'kingyo');
-  yatai(2.7,0.5,-0.4,'tako');yatai(-2.7,-1.5,0.4,'candy');yatai(2.7,-3.5,-0.4,'kingyo');
-
-  /* ===== 幟（成人式） ===== */
-  function nobori(x,z,ry){
-    var g=new THREE.Group();
-    var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.045,3.4,6),std(0x8a7a5f,0.8));pole.position.y=1.7;g.add(pole);
-    var flag=new THREE.Mesh(new THREE.PlaneGeometry(0.72,2.0),new THREE.MeshLambertMaterial({map:noboriTex(),side:THREE.DoubleSide}));
-    flag.geometry.translate(0.36,0,0);flag.position.set(0.02,2.2,0);g.add(flag);
-    swayList.push({obj:flag,axis:'y',amp:0.1,speed:0.9,phase:Math.random()*6,base:0});
-    g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
-  }
-  nobori(-3.6,8,0.3);nobori(3.6,7,-0.3);nobori(-3.6,-4,0.3);
-
-  /* ===== 人物 ===== */
-  var clickables=[];
-  function addAct(o,n){o.userData.act=n;clickables.push(o);}
-  function kimonoFig(o){
-    var g=new THREE.Group();var bm=std(o.body,0.7);
-    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.23,0.42,1.05,10),bm);body.position.y=0.55;body.castShadow=true;g.add(body);
-    var obi=new THREE.Mesh(new THREE.CylinderGeometry(0.255,0.255,0.17,10),std(o.obi,0.6));obi.position.y=0.92;g.add(obi);
-    var knot=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.17,0.11),std(o.obi,0.6));knot.position.set(0,0.95,-0.24);g.add(knot);
-    if(o.obijime){var oj=new THREE.Mesh(new THREE.CylinderGeometry(0.262,0.262,0.035,10),std(0xb0432f,0.6));oj.position.y=0.99;g.add(oj);}
-    var sh=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.23,0.14,10),bm);sh.position.y=1.12;g.add(sh);
-    // 白色羽毛披肩
-    if(o.stole){
-      var stole=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.09,8,16),std(0xf5f1e6,0.95));
-      stole.position.y=1.13;stole.rotation.x=Math.PI/2;stole.scale.set(1,1,0.6);g.add(stole);
-    }
-    var cm=std(0xf5f1e6,0.8);
-    var c1=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.26,0.03),cm);c1.position.set(0.05,1.06,0.19);c1.rotation.z=0.32;g.add(c1);
-    var c2=c1.clone();c2.position.x=-0.05;c2.rotation.z=-0.32;g.add(c2);
-    var sl=o.sleeveLen||0.72;var sleeves=[];
-    [-1,1].forEach(function(s){
-      var slv=new THREE.Mesh(new THREE.BoxGeometry(0.13,sl,0.24),bm);
-      slv.position.set(s*0.3,1.14-sl/2,0);slv.rotation.z=s*0.12;g.add(slv);sleeves.push(slv);
-    });
-    // 手中折扇/手袋
-    if(o.item==='fan'){var fan=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.12),std(0xd9a441,0.6));fan.position.set(0.34,0.95,0.1);fan.rotation.z=-0.4;g.add(fan);}
-    else if(o.item==='bag'){var bag=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.14,0.06),std(o.obi,0.6));bag.position.set(0.34,0.85,0.05);g.add(bag);}
-    var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,0.08,8),std(0xf3ddc8,0.8));neck.position.y=1.22;g.add(neck);
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.125,12,10),std(0xf3ddc8,0.8));head.position.y=1.34;g.add(head);
-    var hm=std(o.hairColor||0x241f1e,0.9);
-    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.132,12,10,0,Math.PI*2,0,Math.PI*0.62),hm);cap.position.y=1.36;g.add(cap);
-    if(o.hair==='bun'){
-      var bun=new THREE.Mesh(new THREE.SphereGeometry(0.06,8,8),hm);bun.position.set(0,1.44,-0.06);g.add(bun);
-      var k1=new THREE.Mesh(new THREE.SphereGeometry(0.028,6,6),std(0xd9a441,0.5));k1.position.set(0.08,1.43,0);g.add(k1);
-      var k2=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.17,4),std(0xd9a441,0.5));k2.position.set(-0.1,1.42,0);k2.rotation.z=0.9;g.add(k2);
-    }else if(o.hair==='shimada'){
-      [-1,1].forEach(function(s){var w=new THREE.Mesh(new THREE.SphereGeometry(0.075,8,8),hm);w.position.set(s*0.12,1.4,-0.02);w.scale.set(1.3,0.8,0.9);g.add(w);});
-      var tp=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),hm);tp.position.set(0,1.47,-0.03);g.add(tp);
-      var k3=new THREE.Mesh(new THREE.SphereGeometry(0.032,6,6),std(0xd9a441,0.5));k3.position.set(0,1.5,0.02);g.add(k3);
-    }
-    if(o.scale)g.scale.setScalar(o.scale);
-    // 袖摆微摆
-    sleeves.forEach(function(slv,i){swayList.push({obj:slv,axis:'z',amp:0.03,speed:1.4,phase:Math.random()*6,base:slv.rotation.z});});
-    return g;
-  }
-  function montsukiFig(o){
-    o=o||{};var g=new THREE.Group();
-    var hak=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.46,0.72,8),std(o.hakama||0x2e3440,0.75));hak.position.y=0.36;hak.castShadow=true;g.add(hak);
-    // 条纹袴（正面细条纹）
-    for(var i=0;i<5;i++){var st2=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.6,0.02),std(0x555c66,0.7));st2.position.set(-0.16+i*0.08,0.36,0.4-Math.abs(i-2)*0.03);g.add(st2);}
-    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.22,0.42,8),std(0x1d2126,0.75));body.position.y=0.93;g.add(body);
-    var haori=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.28,0.5,8),std(o.haori||0x14171b,0.75));haori.position.y=0.92;haori.castShadow=true;g.add(haori);
-    var cm=std(0xf0ece0,0.8);
-    var c1=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.2,0.03),cm);c1.position.set(0.045,1.02,0.17);c1.rotation.z=0.3;g.add(c1);
-    var c2=c1.clone();c2.position.x=-0.045;c2.rotation.z=-0.3;g.add(c2);
-    // 羽织纽（白色胸绳）
-    var himo=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.16,4),std(0xf0ece0,0.8));himo.position.set(0,0.95,0.24);himo.rotation.z=Math.PI/2;g.add(himo);
-    [-1,1].forEach(function(s){
-      var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.4,6),std(o.haori||0x14171b,0.75));
-      arm.position.set(s*0.27,0.9,0);arm.rotation.z=s*0.1;g.add(arm);
-    });
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.115,12,10),std(0xf0d8c4,0.8));head.position.y=1.28;g.add(head);
-    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8,0,Math.PI*2,0,Math.PI*0.55),std(0x201c1a,0.9));hair.position.y=1.3;g.add(hair);
-    if(o.pose==='selfie'){
-      var armU=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.4,6),std(0xf0d8c4,0.8));armU.position.set(0.2,1.35,0.1);armU.rotation.z=-0.9;g.add(armU);
-      var phone=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.09,0.015),std(0x1a1a20,0.4));phone.position.set(0.36,1.5,0.12);g.add(phone);
-    }
-    if(o.scale)g.scale.setScalar(o.scale);
-    return g;
-  }
-  function modernFig(o){
-    var g=new THREE.Group();
-    var legs=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.11,0.5,8),std(o.pants,0.8));legs.position.y=0.25;g.add(legs);
-    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.52,8),std(o.jacket,0.8));body.position.y=0.76;body.castShadow=true;g.add(body);
-    [-1,1].forEach(function(s){var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.42,6),std(o.jacket,0.8));arm.position.set(s*0.21,0.78,0);arm.rotation.z=s*0.12;g.add(arm);});
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.115,12,10),std(0xf0d8c4,0.8));head.position.y=1.14;g.add(head);
-    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.122,12,8,0,Math.PI*2,0,Math.PI*0.58),std(o.hairColor||0x2b2620,0.9));hair.position.y=1.16;g.add(hair);
-    if(o.scale)g.scale.setScalar(o.scale);
-    return g;
-  }
-  function brideFig(){
-    var g=new THREE.Group();
-    var uch=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.6,1.15,12),std(0xf3ead6,0.7));uch.position.y=0.6;uch.castShadow=true;g.add(uch);
-    for(var i=0;i<9;i++){var sp=new THREE.Mesh(new THREE.SphereGeometry(0.024,5,5),lam(0xd9a441,0xd9a441,0.5));var a=i*0.72+0.3,r=0.28+0.24*((i%3)/2);sp.position.set(Math.cos(a)*r*0.8,0.25+(i%5)*0.19,Math.sin(a)*r*0.8);g.add(sp);}
-    var sh=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.22,0.12,8),std(0xf3ead6,0.7));sh.position.y=1.2;g.add(sh);
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,10),std(0xf8f2e6,0.8));head.position.y=1.4;g.add(head);
-    var hm=std(0x241f1e,0.9);
-    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.128,12,10,0,Math.PI*2,0,Math.PI*0.6),hm);cap.position.y=1.42;g.add(cap);
-    [-1,1].forEach(function(s){var w=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8),hm);w.position.set(s*0.13,1.47,0);w.scale.set(1.35,0.8,0.9);g.add(w);});
-    var tp=new THREE.Mesh(new THREE.SphereGeometry(0.075,8,8),hm);tp.position.set(0,1.55,-0.02);g.add(tp);
-    var k=new THREE.Mesh(new THREE.SphereGeometry(0.03,6,6),lam(0xd9a441,0xd9a441,0.6));k.position.set(0,1.58,0.04);g.add(k);
-    return g;
-  }
-  function seatedFig(c){
-    var g=new THREE.Group();
-    var zab=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.07,0.62),std(0x8a3223,0.8));zab.position.y=0.035;g.add(zab);
-    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.36,0.62,10),std(c,0.7));body.position.y=0.38;g.add(body);
-    var obi=new THREE.Mesh(new THREE.CylinderGeometry(0.235,0.235,0.12,10),std(0xd9a441,0.6));obi.position.y=0.5;g.add(obi);
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.115,12,10),std(0xf3ddc8,0.8));head.position.y=0.82;g.add(head);
-    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.122,10,8,0,Math.PI*2,0,Math.PI*0.6),std(0x241f1e,0.9));hair.position.y=0.84;g.add(hair);
-    var bun=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,8),std(0x241f1e,0.9));bun.position.set(0,0.9,-0.05);g.add(bun);
-    return g;
-  }
-  function kneelingFig(){
-    var g=new THREE.Group();
-    var b=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.1,0.5),std(0x46505c,0.8));b.position.y=0.05;g.add(b);
-    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.3,0.5,8),std(0x5a6472,0.8));body.position.y=0.32;g.add(body);
-    var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.34,6),std(0x5a6472,0.8));arm.position.set(0,0.5,0.2);arm.rotation.x=1.2;g.add(arm);
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.1,10,8),std(0xf0d8c4,0.8));head.position.y=0.66;g.add(head);
-    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.106,10,8,0,Math.PI*2,0,Math.PI*0.58),std(0x2b2620,0.9));hair.position.y=0.68;g.add(hair);
-    return g;
-  }
-  function dancerFig(c){
-    var g=kimonoFig({body:c,obi:0xe8dcc0,sleeveLen:0.4,hair:'bun'});
-    var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.4,6),std(c,0.7));arm.position.set(0.26,1.3,0);arm.rotation.z=-0.7;g.add(arm);
-    var hand=new THREE.Mesh(new THREE.SphereGeometry(0.045,6,6),std(0xf3ddc8,0.8));hand.position.set(0.42,1.46,0);g.add(hand);
-    var fan=new THREE.Mesh(new THREE.PlaneGeometry(0.17,0.13),std(0xd9a441,0.6));fan.position.set(0.5,1.54,0);fan.rotation.z=-0.4;g.add(fan);
-    return g;
-  }
-
-  /* --- 中景：振袖少女群（主视觉焦点） --- */
-  var furColors=[0xc0392b,0xe8a0b4,0x2a4a8a,0xe8c860,0x8a5a9a];
-  [[0.5,0.8,0.3],[-0.3,1.4,2.2],[1.1,2.0,-0.6],[-1.0,2.6,1.0],[0.2,3.2,2.8]].forEach(function(p,i){
-    var f=kimonoFig({body:furColors[i%5],obi:0xd9a441,sleeveLen:0.78,hair:i%2?'bun':'shimada',stole:i%2===0,item:i%3===0?'fan':'bag'});
-    f.position.set(p[0],0,p[1]);f.rotation.y=p[2];scene.add(f);
-    if(i===0)addAct(f,2); // 幕②振袖
-  });
-  /* 幕③ 背向的振袖（展示帯结） */
-  var fwBack=kimonoFig({body:0x6a5a8e,obi:0xe0d8c0,sleeveLen:0.78,hair:'bun',obijime:true});
-  fwBack.position.set(-1.3,0,-0.4);fwBack.rotation.y=Math.PI;scene.add(fwBack);addAct(fwBack,3);
-  /* 幕⑥ 纹付男子（含自拍） */
-  var mont1=montsukiFig({pose:'selfie'});mont1.position.set(1.4,0,-1.4);mont1.rotation.y=-0.5;scene.add(mont1);addAct(mont1,6);
-  var mont2=montsukiFig({hakama:0x3a4048});mont2.position.set(2.0,0,-0.8);mont2.rotation.y=-0.9;scene.add(mont2);
-  var mont3=montsukiFig({haori:0x2a2e36});mont3.position.set(-1.8,0,2.0);mont3.rotation.y=0.7;scene.add(mont3);
-  /* 幕① 李与铃木（街头交谈） */
-  var li=modernFig({jacket:0x274a78,pants:0x2f333c});li.position.set(-0.6,0,4.5);li.rotation.y=Math.PI/2-0.3;scene.add(li);addAct(li,1);
-  var suz=modernFig({jacket:0x4a4438,pants:0x33302a});suz.position.set(0.7,0,4.0);suz.rotation.y=-Math.PI/2+0.2;scene.add(suz);addAct(suz,1);
-  /* 老人与孩童（路边鼓掌祝福） */
-  var old1=modernFig({jacket:0x5a5248,pants:0x44403a,hairColor:0xb0aba0,scale:0.92});old1.position.set(-2.2,0,5.5);old1.rotation.y=0.8;scene.add(old1);
-  var kid1=modernFig({jacket:0xc05a3a,pants:0x3a4a5a,scale:0.62});kid1.position.set(-1.7,0,5.8);kid1.rotation.y=0.5;scene.add(kid1);
-  var kid2=modernFig({jacket:0x4a7a9b,pants:0x44403a,scale:0.6});kid2.position.set(2.3,0,3.0);kid2.rotation.y=-0.6;scene.add(kid2);
-  /* 屋台前接过小吃的客人 */
-  var guest=kimonoFig({body:0x7a9b6a,obi:0xd9a441,sleeveLen:0.5,hair:'bun'});guest.position.set(-2.0,0,6.2);guest.rotation.y=2.6;scene.add(guest);
-  /* 幕④ 花嫁（鸟居石阶上·神社婚礼） */
-  var bride=brideFig();bride.position.set(0,1.2,-8.4);bride.rotation.y=0.2;scene.add(bride);addAct(bride,4);
-  var groom=montsukiFig();groom.position.set(0.7,1.2,-8.6);groom.rotation.y=-0.3;scene.add(groom);
-  /* 幕⑤ 着付（町屋檐下） */
-  var eng=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.18,1.4),std(0x7a6248,0.85));eng.position.set(-4.3,0.09,3.4);eng.receiveShadow=true;scene.add(eng);
-  var client=seatedFig(0xc65b7c);client.position.set(-4.5,0.18,3.4);client.rotation.y=Math.PI/2;scene.add(client);addAct(client,5);
-  var dresser=kneelingFig();dresser.position.set(-5.2,0,3.4);dresser.rotation.y=Math.PI/2;scene.add(dresser);addAct(dresser,5);
-  /* 幕⑦ 盆踊（浴衣舞者 + 围观） */
-  var yStage=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.6,0.3,12),std(0x7a6248,0.85));yStage.position.set(-2.2,0.15,-5.6);yStage.receiveShadow=true;scene.add(yStage);
-  var d1=dancerFig(0x4a7a9b);d1.position.set(-2.6,0.3,-5.3);d1.rotation.y=0.6;scene.add(d1);addAct(d1,7);
-  var d2=dancerFig(0xc65b7c);d2.position.set(-1.7,0.3,-5.9);d2.rotation.y=-0.5;scene.add(d2);addAct(d2,7);
-  var watch=kimonoFig({body:0x7a9b6a,obi:0xd9a441,sleeveLen:0.5,hair:'bun'});watch.position.set(-0.8,0,-5.0);watch.rotation.y=-1.2;scene.add(watch);
-
-  /* ===== 粒子：炊烟 + 细雪 ===== */
-  // 炊烟（屋台上方）
-  var steamN=140,steamGeo=new THREE.BufferGeometry(),sPos=new Float32Array(steamN*3),sData=[];
-  for(var i=0;i<steamN;i++){
-    var em=steamEmitters.length?steamEmitters[i%steamEmitters.length]:{x:0,y:1.2,z:0};
-    sPos[i*3]=em.x+(Math.random()-0.5)*0.4;sPos[i*3+1]=em.y+Math.random()*1.2;sPos[i*3+2]=em.z+(Math.random()-0.5)*0.4;
-    sData.push({ex:em.x,ez:em.z,spd:0.004+Math.random()*0.006,off:Math.random()*6});
-  }
-  steamGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));
-  var steam=new THREE.Points(steamGeo,new THREE.PointsMaterial({color:0xf0ece0,size:0.16,transparent:true,opacity:0.28,depthWrite:false}));
-  scene.add(steam);
-  // 细雪
-  var snowN=420,snowGeo=new THREE.BufferGeometry(),pPos=new Float32Array(snowN*3),spd=new Float32Array(snowN);
-  for(var i=0;i<snowN;i++){pPos[i*3]=Math.random()*24-12;pPos[i*3+1]=Math.random()*12;pPos[i*3+2]=Math.random()*24-12;spd[i]=0.006+Math.random()*0.014;}
-  snowGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-  var snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.06,transparent:true,opacity:0.75}));
-  scene.add(snow);
-
-  /* ===== 七幕热点标记 ===== */
-  var markers=[];
-  ACTS.forEach(function(a){
-    var mk=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,10),new THREE.MeshBasicMaterial({color:0xffd766}));
-    mk.position.set(a.anch[0],a.anch[1],a.anch[2]);mk.userData.act=a.n;scene.add(mk);clickables.push(mk);markers.push(mk);
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.02,6,20),new THREE.MeshBasicMaterial({color:0xc9a227}));
-    ring.position.copy(mk.position);ring.rotation.x=Math.PI/2;scene.add(ring);mk.userData.ring=ring;
-  });
-
-  /* ===== Bloom 后处理（梦幻柔光） ===== */
-  var composer=null;
-  try{
-    if(window.THREE.EffectComposer&&window.THREE.RenderPass&&window.THREE.UnrealBloomPass){
-      composer=new THREE.EffectComposer(renderer);
-      composer.addPass(new THREE.RenderPass(scene,camera));
-      var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(stage.clientWidth,stage.clientHeight),0.5,0.55,0.82);
-      composer.addPass(bloom);
-    }
-  }catch(e){composer=null;}
 
   /* ===== HUD ===== */
   var hud=document.getElementById('hud3d');
@@ -1514,20 +980,14 @@ function buildScene3D(){
     var b=document.createElement('button');b.type='button';b.className='chip3d'+(on?' on':'');b.textContent=label;
     b.addEventListener('click',fn);hud.appendChild(b);return b;
   }
-  var chips=[mkChip('全景',function(){flyToView([11,9,13],[0,1,-2]);hideTip();setChip(-1);},true)];
+  var chips=[mkChip('全景',function(){T.flyTo([14,13.5,16],[0,1.2,-4],1.3);hideTip();setChip(0);},true)];
   ACTS.forEach(function(a){
-    chips.push(mkChip(CIRC[a.n-1]+' '+a.t.split(' · ')[0],function(){flyTo(a.n);setChip(a.n-1);},false));
+    chips.push(mkChip(CIRC[a.n-1]+' '+a.t.split(' · ')[0],function(){flyTo(a.n);setChip(a.n);},false));
   });
   function setChip(idx){chips.forEach(function(c,i){c.classList.toggle('on',i===idx);});}
 
   /* ===== 相机飞行 ===== */
-  var tween=null;
-  function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-  function flyToView(fp,ft){
-    tween={t:0,dur:1.15,fp:camera.position.clone(),ft:controls.target.clone(),
-      tp:new THREE.Vector3(fp[0],fp[1],fp[2]),tt:new THREE.Vector3(ft[0],ft[1],ft[2])};
-  }
-  function flyTo(n){var a=ACTS[n-1];flyToView(a.cam,a.tgt);openTip(n);}
+  function flyTo(n){var a=ACTS[n-1];T.flyTo(a.cam,a.tgt,1.15);openTip(n);}
 
   /* ===== 台词卡 ===== */
   var tip=document.getElementById('tip3d'),curAct=0;
@@ -1556,6 +1016,15 @@ function buildScene3D(){
     tip.style.left=x+'px';
   }
 
+  /* ===== 七幕热点标记 ===== */
+  var markers=[],clickables=[];
+  ACTS.forEach(function(a){
+    var mk=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,10),new THREE.MeshBasicMaterial({color:0xffd766}));
+    mk.position.set(a.anch[0],a.anch[1],a.anch[2]);mk.userData.act=a.n;scene.add(mk);clickables.push(mk);markers.push(mk);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.02,6,20),new THREE.MeshBasicMaterial({color:0xc9a227}));
+    ring.position.copy(mk.position);ring.rotation.x=Math.PI/2;scene.add(ring);mk.userData.ring=ring;
+  });
+
   /* ===== 点击拾取 ===== */
   var ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),downPos=null;
   renderer.domElement.addEventListener('pointerdown',function(e){downPos=[e.clientX,e.clientY];});
@@ -1570,91 +1039,38 @@ function buildScene3D(){
     if(hits.length){
       var o=hits[0].object;
       while(o&&o.userData.act===undefined)o=o.parent;
-      if(o){flyTo(o.userData.act);setChip(o.userData.act-1);}
+      if(o){flyTo(o.userData.act);setChip(o.userData.act);}
     }else hideTip();
   });
 
-  /* ===== 黄昏 / 夜景 ===== */
-  var night=false;
+  /* ===== 夜景 / 重置（驱动新场景 API） ===== */
   var btnNight=document.getElementById('btnNight');
-  function setNight(on){
-    night=on;
-    scene.fog.color.setHex(on?0x14101f:0x241f38);
-    skyUni.uTop.value.setHex(on?0x0a0d1f:0x141a38);
-    skyUni.uMid.value.setHex(on?0x1a1730:0x2e2a52);
-    skyUni.uHor.value.setHex(on?0x6a3a2a:0xc97a4a);
-    hemi.intensity=on?0.5:0.85;
-    dir.intensity=on?0.25:0.72;
-    warmPts.forEach(function(p){p.intensity=on?p.intensity*1.6:p.intensity/1.6;});
-    lanternRed.emissiveIntensity=on?0.95:0.55;
-    lanternWhite.emissiveIntensity=on?0.8:0.4;
-    winMat.emissiveIntensity=on?0.9:0.45;
-    btnNight.textContent=on?'☀️ 黄昏':'🌙 夜景';
-  }
-  btnNight.addEventListener('click',function(){setNight(!night);});
+  function syncNightBtn(){btnNight.textContent=T.isNight()?'☀️ 黄昏':'🌙 夜景';}
+  btnNight.addEventListener('click',function(){T.toggleNight();syncNightBtn();});
   document.getElementById('btnReset').addEventListener('click',function(){
-    flyToView([0,1.7,9.5],[0,1.3,-1]);hideTip();setChip(0);
+    T.flyTo([0.4,1.7,15.4],[0,3.6,-6.5],1.2);hideTip();setChip(0);
   });
 
-  /* ===== 尺寸 & 渲染循环 ===== */
-  function resize(){
-    var w=stage.clientWidth,h=stage.clientHeight;
-    renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
-    if(composer)composer.setSize(w,h);
-  }
-  window.addEventListener('resize',resize);resize();
-  var clock=new THREE.Clock();
-  function animate(){
-    if(!scene3D.running)return;
-    scene3D.raf=requestAnimationFrame(animate);
-    var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
-    if(tween){
-      tween.t+=dt/tween.dur;
-      var k=ease(Math.min(tween.t,1));
-      camera.position.lerpVectors(tween.fp,tween.tp,k);
-      controls.target.lerpVectors(tween.ft,tween.tt,k);
-      if(tween.t>=1)tween=null;
-    }
-    controls.update();
-    // 微风摆动（灯笼·暖帘·袖摆·幟）
-    for(var i=0;i<swayList.length;i++){
-      var s=swayList[i];
-      s.obj.rotation[s.axis]=s.base+s.amp*Math.sin(t*s.speed+s.phase);
-    }
-    // 标记脉动
-    markers.forEach(function(mk,i){
-      mk.scale.setScalar(1+0.22*Math.sin(t*2.6+i));
-      mk.userData.ring.scale.setScalar(1+0.15*Math.sin(t*2.6+i+1));
-    });
-    // 炊烟上升
-    var sp=steamGeo.attributes.position.array;
-    for(var j=0;j<steamN;j++){
-      sp[j*3+1]+=sData[j].spd;
-      sp[j*3]+=Math.sin(t*0.8+sData[j].off)*0.003;
-      if(sp[j*3+1]>sData[j].y+1.6){sp[j*3]=sData[j].ex+(Math.random()-0.5)*0.4;sp[j*3+1]=sData[j].y;sp[j*3+2]=sData[j].ez+(Math.random()-0.5)*0.4;}
-    }
-    steamGeo.attributes.position.needsUpdate=true;
-    // 细雪飘落
-    var pp=snowGeo.attributes.position.array;
-    for(var k2=0;k2<snowN;k2++){
-      pp[k2*3+1]-=spd[k2];pp[k2*3]+=Math.sin(t*0.6+k2)*0.004;
-      if(pp[k2*3+1]<0.05){pp[k2*3+1]=11.5+Math.random();pp[k2*3]=Math.random()*24-12;pp[k2*3+2]=Math.random()*24-12;}
-    }
-    snowGeo.attributes.position.needsUpdate=true;
+  /* ===== 每帧钩子：台词卡跟随 + 标记脉动（由 scene.js 渲染循环驱动） ===== */
+  window.__onFrame3d=function(t){
     positionTip();
-    if(composer)composer.render();else renderer.render(scene,camera);
-  }
-  scene3D.canvas=renderer.domElement;
+    for(var i=0;i<markers.length;i++){
+      markers[i].scale.setScalar(1+0.22*Math.sin(t*2.6+i));
+      markers[i].userData.ring.scale.setScalar(1+0.15*Math.sin(t*2.6+i+1));
+    }
+  };
+
+  /* ===== 启停（委托新场景） ===== */
   scene3D.api={
-    start:function(){if(scene3D.running)return;scene3D.running=true;clock.getDelta();animate();},
-    stop:function(){scene3D.running=false;if(scene3D.raf){cancelAnimationFrame(scene3D.raf);scene3D.raf=0;}}
+    start:function(){T.start();},
+    stop:function(){T.stop();}
   };
   scene3D.built=true;
 }
 
 /* ---------- 3D 开关：懒加载 + 启停 ---------- */
 var scene3D={built:false,active:false,running:false,raf:0,loading:false,failed:false,api:null,canvas:null};
-var SCRIPTS3D=['js/three.min.js','js/CopyShader.js','js/LuminosityHighPassShader.js','js/EffectComposer.js','js/MaskPass.js','js/ShaderPass.js','js/RenderPass.js','js/UnrealBloomPass.js','js/OrbitControls.js'];
+var SCRIPTS3D=['js/three.min.js','js/CopyShader.js','js/LuminosityHighPassShader.js','js/EffectComposer.js','js/MaskPass.js','js/ShaderPass.js','js/RenderPass.js','js/UnrealBloomPass.js','js/OrbitControls.js','js/scene.js'];
 var poster3d=document.getElementById('poster3d');
 var loadEl3d=document.getElementById('load3d');
 var nav3d=document.getElementById('nav3d');
