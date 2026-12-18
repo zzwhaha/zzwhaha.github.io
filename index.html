@@ -1,837 +1,1365 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>着物会話 · 场景可视化 —— 新编日语4 第五课</title>
 <style>
-  :root{
-    --washi:#f7f2e8; --washi2:#f0e8d8; --card:#fffdf7;
-    --ink:#2a251e; --ink2:#5f574a; --ink3:#8d8375;
-    --ai:#274a78; --ai-deep:#1a3455; --ai-soft:#e2e9f2; --ai-line:#c3d0e2;
-    --shu:#b0432f; --shu-soft:#f3e0da;
-    --kin:#a8862d; --kin-soft:#f0e6cc;
-    --line:#ddd2bd; --sumi:#2b2320;
-    --jp:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif SC","Songti SC","SimSun",serif;
-    --cn:"Yu Gothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-  body{
-    background:var(--washi);
-    background-image:radial-gradient(rgba(168,134,45,.05) 1px, transparent 1px);
-    background-size:22px 22px;
-    color:var(--ink); font-family:var(--cn); font-size:15px; line-height:1.7;
-  }
-  .page{max-width:1020px;margin:0 auto;padding:26px 20px 60px}
+:root{
+  --washi:#f7f3e8; --paper:#fffdf7; --ink:#2a251e; --ink2:#5a5245; --ink3:#8a8071;
+  --ai:#1a3455; --ai2:#274a78; --shu:#b0432f; --kin:#c9a227; --kin2:#a8862d;
+  --line:#ddd2ba; --card:#fffdf7;
+  --jp:"Yu Mincho","YuMincho","Hiragino Mincho ProN","MS Mincho","SimSun",serif;
+  --cn:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:var(--cn);line-height:1.75;overflow-x:hidden}
+::selection{background:rgba(201,162,39,.35)}
 
-  /* ===== 页头 ===== */
-  .head{display:flex;gap:26px;align-items:flex-start;justify-content:space-between;
-    border-bottom:3px double var(--line);padding-bottom:22px;margin-bottom:8px}
-  .head h1{font-family:var(--jp);font-size:44px;letter-spacing:6px;font-weight:700;color:var(--ink)}
-  .head h1 em{font-style:normal;color:var(--shu)}
-  .head .sub{margin-top:8px;color:var(--ink2);font-size:14px;letter-spacing:1px}
-  .head .howto{margin-top:12px;font-size:13px;color:var(--ink3);background:var(--washi2);
-    display:inline-block;padding:5px 12px;border-radius:999px}
-  .headright{display:flex;gap:14px;align-items:flex-start;flex:none}
-  .tategaki{writing-mode:vertical-rl;font-family:var(--jp);font-size:17px;letter-spacing:5px;
-    color:var(--ai-deep);background:var(--card);border:1.5px solid var(--ai-line);
-    padding:12px 7px;border-radius:4px;height:172px}
-  .seal{width:58px;height:58px;border:3px solid var(--shu);color:var(--shu);border-radius:7px;
-    display:grid;place-items:center;font-family:var(--jp);font-size:15px;font-weight:700;
-    writing-mode:vertical-rl;letter-spacing:2px;transform:rotate(-6deg);flex:none}
+/* ============ HERO ============ */
+.hero{position:relative;height:460px;overflow:hidden;background:#141a28}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero .shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(16,22,36,.88) 0%,rgba(16,22,36,.62) 42%,rgba(16,22,36,.12) 78%,rgba(16,22,36,.25) 100%),
+  linear-gradient(0deg,rgba(16,22,36,.55) 0%,transparent 30%)}
+.hero .htxt{position:absolute;left:0;right:0;bottom:0;max-width:1060px;margin:0 auto;padding:0 28px 44px;color:#f5efe2}
+.hero .kick{font-size:13px;letter-spacing:.22em;color:#d8cfae;margin-bottom:10px}
+.hero h1{font-family:var(--jp);font-size:56px;font-weight:700;letter-spacing:.12em;line-height:1.15;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1 em{font-style:normal;color:#ffd766}
+.hero .sub{margin-top:10px;font-size:15px;color:#e8e0cc;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero .hbtns{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+.hbtn{display:inline-block;padding:9px 22px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:.2s;border:1.5px solid rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(2px)}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn.gold{background:linear-gradient(135deg,#a8862d,#c9a227);border-color:#8a6d20;color:#fff;box-shadow:0 4px 14px rgba(168,134,45,.55)}
+.hero .hcartouche{position:absolute;top:34px;right:34px;writing-mode:vertical-rl;font-family:var(--jp);font-size:21px;letter-spacing:.35em;color:#f5efe2;background:rgba(176,67,47,.92);border:2px solid #f5efe2;outline:1px solid rgba(176,67,47,.9);padding:18px 9px;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.hero .seal{position:absolute;right:40px;bottom:36px;width:52px;height:52px;border-radius:8px;background:var(--shu);color:#fff;font-family:var(--jp);font-size:15px;font-weight:700;display:grid;place-items:center;letter-spacing:.05em;writing-mode:vertical-rl;box-shadow:0 3px 10px rgba(0,0,0,.45);transform:rotate(3deg)}
 
-  /* ===== 吸顶导航 ===== */
-  nav{position:sticky;top:0;z-index:50;display:flex;gap:6px;flex-wrap:wrap;align-items:center;
-    padding:9px 2px;margin:10px 0 4px;background:rgba(247,242,232,.93);backdrop-filter:blur(4px);
-    border-bottom:1px solid var(--line)}
-  nav a{font-size:12.5px;color:var(--ink2);text-decoration:none;padding:3px 10px;border-radius:999px;
-    border:1px solid transparent}
-  nav a:hover{color:var(--ai-deep);border-color:var(--ai-line);background:var(--ai-soft)}
-  nav button{margin-left:auto;font-size:12.5px;font-family:var(--cn);color:var(--shu);background:var(--shu-soft);
-    border:1px solid #e0c4bb;border-radius:999px;padding:3px 12px;cursor:pointer}
-  body.no-notes .notes{display:none}
+/* ============ NAV ============ */
+nav{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:9px 16px;background:rgba(247,243,232,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink);box-shadow:0 2px 10px rgba(42,37,30,.12)}
+nav a,nav button{font-family:var(--cn);font-size:13px;padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);text-decoration:none;cursor:pointer;transition:.15s;white-space:nowrap}
+nav a:hover,nav button:hover{border-color:var(--kin);color:var(--kin2);transform:translateY(-1px)}
+nav button.on{background:var(--ai);border-color:var(--ai);color:#fff}
+nav .sep{flex-basis:100%;height:0}
 
-  /* ===== 场景区 ===== */
-  .sec-h{display:flex;align-items:baseline;gap:12px;margin:38px 0 16px}
-  .sec-h h2{font-family:var(--jp);font-size:24px;letter-spacing:3px;color:var(--ink)}
-  .sec-h .rule{flex:1;height:1px;background:var(--line)}
-  .sec-h .tag{font-size:12px;color:var(--ink3)}
+/* ============ LAYOUT ============ */
+.page{max-width:1060px;margin:0 auto;padding:34px 22px 60px}
+section{scroll-margin-top:118px}
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 18px}
+.sec-h h2{font-family:var(--jp);font-size:27px;letter-spacing:.08em;color:var(--ai)}
+.sec-h .rule{flex:1;height:2px;min-width:60px;background:linear-gradient(90deg,var(--kin),transparent)}
+.sec-h .tag{font-size:12.5px;color:var(--ink3)}
 
-  .act{display:flex;gap:14px;align-items:stretch;margin:12px 0}
-  .act-name{flex:none;width:92px;display:grid;place-items:center;font-family:var(--jp);font-size:15px;
-    letter-spacing:2px;border-radius:8px;color:#fffdf7;padding:10px 6px;text-align:center}
-  .act-name small{display:block;font-family:var(--cn);font-size:11px;letter-spacing:0;opacity:.85}
-  .act1 .act-name{background:var(--ai)} .act2 .act-name{background:var(--kin)} .act3 .act-name{background:var(--shu)}
-  .nodes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1}
-  .node{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--ink2)}
-  .node b{display:block;font-family:var(--jp);font-size:14.5px;color:var(--ink);letter-spacing:1px}
-  .arr{color:var(--ink3);font-size:15px}
+/* ============ 3D STAGE ============ */
+.stage3d{position:relative;height:min(64vh,580px);min-height:390px;border-radius:16px;overflow:hidden;border:2px solid var(--ink);box-shadow:0 12px 34px rgba(26,52,85,.28);background:#2e3a55}
+.stage3d canvas{display:block;width:100%;height:100%;touch-action:none}
+.load3d{position:absolute;inset:0;display:grid;place-items:center;color:#e8e0cc;background:#2e3a55;z-index:9;font-size:14px;letter-spacing:.2em}
+.fallback3d{position:absolute;inset:0;display:none}
+.fallback3d img{width:100%;height:100%;object-fit:cover}
+.fallback3d p{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;color:#f5efe2;background:linear-gradient(transparent,rgba(16,22,36,.85));font-size:13px}
+.hud3d{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px;padding:26px 12px 12px;background:linear-gradient(transparent,rgba(14,19,32,.72));z-index:5}
+.chip3d{font-size:12.5px;padding:5px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(20,28,46,.66);color:#eee6d2;cursor:pointer;transition:.15s;backdrop-filter:blur(3px)}
+.chip3d:hover{border-color:#ffd766;color:#ffd766}
+.chip3d.on{background:linear-gradient(135deg,#a8862d,#c9a227);border-color:#8a6d20;color:#fff;font-weight:700}
+.tools3d{position:absolute;top:12px;right:12px;display:flex;gap:7px;z-index:5}
+.tool3d{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(20,28,46,.66);color:#eee6d2;cursor:pointer;backdrop-filter:blur(3px)}
+.tool3d:hover{border-color:#ffd766;color:#ffd766}
+.tip3d{position:absolute;max-width:280px;background:rgba(255,253,247,.97);border:2px solid var(--ink);border-radius:13px;padding:11px 14px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:6;transform:translate(-50%,calc(-100% - 14px));transition:opacity .2s}
+.tip3d::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.tip3d .t-no{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--shu);border-radius:999px;padding:1px 9px;margin-bottom:5px}
+.tip3d .t-jp{font-family:var(--jp);font-size:15.5px;font-weight:700;color:var(--ai)}
+.tip3d .t-zh{font-size:12.5px;color:var(--ink2);margin:4px 0 7px;line-height:1.6}
+.tip3d a{font-size:12.5px;font-weight:700;color:var(--shu);text-decoration:none}
+.tip3d a:hover{text-decoration:underline}
+.tip3d .tx{position:absolute;top:6px;right:9px;cursor:pointer;color:var(--ink3);font-size:14px;line-height:1}
+.hint3d{margin-top:9px;font-size:12px;color:var(--ink3);text-align:center}
 
-  /* ===== 漫画分幕 ===== */
-  .panel{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:20px;
-    background:var(--card);border:2.5px solid var(--ink);border-radius:8px;
-    box-shadow:5px 5px 0 rgba(42,37,30,.10);padding:20px 22px;margin:26px 0}
-  .p-head{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
-    border-bottom:1.5px solid var(--line);padding-bottom:10px}
-  .p-head .no{font-family:var(--jp);font-size:26px;color:var(--shu);font-weight:700}
-  .p-head h3{font-family:var(--jp);font-size:20px;letter-spacing:2px}
-  .p-head .loc{font-size:12px;color:var(--ink2);background:var(--washi2);border:1px solid var(--line);
-    border-radius:999px;padding:2px 10px}
-  .scene{border:1.5px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;align-self:start}
-  .scene svg{display:block;width:100%;height:auto}
-  .scene .cap{font-size:11.5px;color:var(--ink3);text-align:center;padding:5px 8px;border-top:1px dashed var(--line)}
+/* ============ 场景流转图 ============ */
+.flow{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px 20px;box-shadow:0 6px 20px rgba(42,37,30,.1)}
+.flow .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flow .act{border:1.5px dashed var(--line);border-radius:12px;padding:12px 12px 14px;background:linear-gradient(180deg,rgba(201,162,39,.05),transparent)}
+.flow .act h3{font-family:var(--jp);font-size:15px;color:var(--shu);letter-spacing:.1em;margin-bottom:9px;text-align:center}
+.flow .node{display:block;text-decoration:none;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;margin-bottom:7px;transition:.15s}
+.flow .node:hover{border-color:var(--kin);transform:translateX(3px);box-shadow:0 3px 10px rgba(168,134,45,.2)}
+.flow .node b{display:block;font-size:13.5px;color:var(--ai)}
+.flow .node span{font-size:11.5px;color:var(--ink3)}
+.flow .arrow{text-align:center;color:var(--kin);font-size:15px;line-height:1;margin:-2px 0 5px}
+.flow .bridge2{text-align:center;font-size:12px;color:var(--ink3);margin-top:13px;letter-spacing:.08em}
 
-  .talk{display:flex;flex-direction:column;gap:12px;min-width:0}
-  .line{display:flex;gap:10px;align-items:flex-start}
-  .who{flex:none;width:46px;text-align:center;font-size:13px;padding:3px 0;border-radius:5px;
-    color:#fffdf7;font-family:var(--jp);letter-spacing:2px;margin-top:2px}
-  .li .who{background:var(--shu)} .suzuki .who{background:var(--ai)}
-  .bubble{flex:1;background:#fff;border:2px solid var(--ink);border-radius:13px;
-    padding:9px 14px;position:relative;font-size:15px;line-height:1.8;min-width:0}
-  .li .bubble{border-color:var(--shu)} .suzuki .bubble{border-color:var(--ai)}
-  .bubble::before{content:"";position:absolute;left:-7.5px;top:13px;width:12px;height:12px;
-    background:#fff;transform:rotate(45deg);border-left:2px solid;border-bottom:2px solid}
-  .li .bubble::before{border-color:var(--shu)} .suzuki .bubble::before{border-color:var(--ai)}
-  .bubble .jp{font-family:var(--jp)}
-  .bubble .zh{display:block;margin-top:5px;font-size:12.5px;color:var(--ink3);font-family:var(--cn)}
+/* ============ 幕面板 ============ */
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 8px 26px rgba(42,37,30,.12);overflow:hidden;margin-bottom:30px}
+.panel .phead{display:flex;align-items:center;gap:13px;padding:15px 22px;background:linear-gradient(135deg,var(--ai) 0%,var(--ai2) 100%);color:#f5efe2}
+.panel .pnum{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font-family:var(--jp);font-size:19px;font-weight:700;color:#ffd766}
+.panel .phead h2{font-family:var(--jp);font-size:21px;letter-spacing:.08em}
+.panel .phead .pen{font-size:12px;color:#c8d4e8;margin-top:1px}
+.panel .pbody{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:0}
+.panel .media{padding:18px;border-right:1.5px dashed var(--line);display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(26,52,85,.045),transparent 60%)}
+.panel .media.two{flex-direction:row}
+.panel .media.two figure{flex:1;min-width:0}
+.shot{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#eee7d6;box-shadow:0 5px 16px rgba(42,37,30,.14)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .lab{position:absolute;left:9px;top:9px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(176,67,47,.92);border-radius:999px;padding:2px 11px;box-shadow:0 2px 8px rgba(0,0,0,.3);letter-spacing:.05em}
+.shot .cap{padding:8px 12px 4px;font-size:12.5px;color:var(--ink2);line-height:1.55}
+.shot .cr{padding:0 12px 8px;font-size:10.5px;color:var(--ink3)}
+.shot .cr a{color:var(--ink3)}
+.ar34{aspect-ratio:3/4}.ar23{aspect-ratio:2/3}.ar43{aspect-ratio:4/3}.ar1610{aspect-ratio:16/10}.ar11{aspect-ratio:1/1}
 
-  .notes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;
-    padding-top:13px;border-top:1.5px dashed var(--line)}
-  .chip{font-size:12.5px;padding:4px 10px;border-radius:999px;line-height:1.5}
-  .chip.go{background:var(--ai-soft);color:var(--ai-deep);border:1px solid var(--ai-line)}
-  .chip.bun{background:var(--shu-soft);color:#8a3223;border:1px solid #e0c4bb}
-  .chip b{font-family:var(--jp);font-size:13px}
-  .chip i{font-style:normal;font-size:11px;opacity:.75;margin:0 3px}
-  .chip.warn{background:var(--kin-soft);color:#6e5a1e;border:1px solid #ddcfa4}
+.panel .talk{padding:20px 22px 16px}
+.line{display:flex;gap:11px;margin-bottom:15px}
+.line .who{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--jp);font-size:15px;font-weight:700;color:#fff;box-shadow:0 2px 7px rgba(42,37,30,.3)}
+.line.li .who{background:var(--ai2)}
+.line.suzuki .who{background:var(--shu)}
+.bubble{position:relative;flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:4px 15px 15px 15px;padding:11px 15px 12px;box-shadow:0 2px 8px rgba(42,37,30,.07);transition:.15s}
+.line.li .bubble{border-radius:15px 4px 15px 15px}
+.bubble .jp{font-family:var(--jp);font-size:15.5px;line-height:1.95;color:var(--ink)}
+.bubble .zh{margin-top:6px;font-size:12.5px;color:var(--ink3);line-height:1.65;border-top:1px dashed var(--line);padding-top:6px}
+.bubble:hover{border-color:var(--kin)}
+.gp{font-weight:700;color:#7a5f16;background:linear-gradient(transparent 60%,rgba(201,162,39,.38) 60%);border-bottom:1.5px dotted var(--kin);cursor:pointer;padding:0 1px;border-radius:2px}
+.gp:hover{background:linear-gradient(transparent 30%,rgba(201,162,39,.5) 30%)}
+.notes{display:flex;flex-wrap:wrap;gap:7px;padding:0 22px 20px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;font-size:12px;background:rgba(26,52,85,.07);border:1px solid rgba(26,52,85,.22);border-radius:999px;padding:3px 12px;color:var(--ink2)}
+.chip b{font-family:var(--jp);font-size:13px;color:var(--ai)}
+.chip i{font-style:normal;font-size:11px;color:var(--ink3)}
+.chip.warn{background:rgba(176,67,47,.08);border-color:rgba(176,67,47,.35)}
+.chip.warn b{color:var(--shu)}
+body.nonotes .notes{display:none}
+.bridge{text-align:center;font-family:var(--jp);font-size:14.5px;letter-spacing:.14em;color:var(--kin2);margin:26px 0 22px}
+.bridge::before,.bridge::after{content:"";display:inline-block;width:56px;height:1.5px;background:linear-gradient(90deg,transparent,var(--kin));vertical-align:middle;margin:0 14px}
+.bridge::after{background:linear-gradient(90deg,var(--kin),transparent)}
 
-  .bridge{text-align:center;color:var(--ink3);font-size:12.5px;letter-spacing:3px;margin:4px 0}
+/* 盲测模式 */
+body.blind .bubble .zh{display:none}
+body.blind .bubble{cursor:pointer;border-style:dashed}
+body.blind .bubble.revealed{border-style:solid;border-color:var(--kin)}
+body.blind .bubble.revealed .zh{display:block}
+body.blind .bubble:not(.revealed)::after{content:"点击看译文";position:absolute;right:10px;top:8px;font-size:10.5px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:0 8px;background:var(--washi)}
 
-  /* ===== 语言点速查 ===== */
-  .g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-  .gcard{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:13px 15px}
-  .gcard h4{font-family:var(--jp);font-size:15.5px;color:var(--ai-deep);letter-spacing:1px;margin-bottom:5px}
-  .gcard .kei{font-size:12.5px;color:var(--ink2);margin-bottom:5px}
-  .gcard .rei{font-family:var(--jp);font-size:13.5px;line-height:1.7}
-  .gcard .i{font-size:12.5px;color:var(--ink3);margin-top:4px}
-  .gcard mark{background:var(--kin-soft);color:#6e5a1e;padding:0 2px;border-radius:2px}
+/* ============ 部位图鉴 ============ */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+.pcard{background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:.18s;box-shadow:0 4px 14px rgba(42,37,30,.1);display:block}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(168,134,45,.28);border-color:var(--kin2)}
+.pcard .ph{aspect-ratio:4/3;overflow:hidden;background:#eee7d6}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .pt{padding:11px 14px 13px}
+.pcard .nm{font-family:var(--jp);font-size:17px;font-weight:700;color:var(--ai)}
+.pcard .nm i{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:7px;font-weight:400}
+.pcard .zh2{font-size:12.5px;color:var(--shu);font-weight:700;margin:1px 0 5px}
+.pcard .ds{font-size:12px;color:var(--ink2);line-height:1.65}
+.pcard .cr2{font-size:10px;color:var(--ink3);margin-top:6px}
 
-  footer{margin-top:44px;border-top:3px double var(--line);padding-top:16px;
-    font-size:12.5px;color:var(--ink3);line-height:1.9}
+/* ============ 语法速查 ============ */
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gcard{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--kin);border-radius:10px;padding:14px 16px;transition:.2s}
+.gcard h3{font-family:var(--jp);font-size:16.5px;color:var(--ai);margin-bottom:6px}
+.gcard h3 span{font-size:11.5px;color:var(--ink3);font-family:var(--cn);margin-left:8px;font-weight:400}
+.gcard .use{font-size:12.5px;color:var(--ink2);margin-bottom:8px}
+.gcard .ex{font-size:13px;font-family:var(--jp);color:var(--ink);background:rgba(26,52,85,.05);border-radius:8px;padding:8px 11px;margin-bottom:5px;line-height:1.8}
+.gcard .ex i{display:block;font-style:normal;font-family:var(--cn);font-size:11.5px;color:var(--ink3);margin-top:2px}
+.gcard.flash{animation:flash 1.5s ease}
+@keyframes flash{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 4px rgba(201,162,39,.6),0 6px 20px rgba(168,134,45,.35)}}
 
-  @media (max-width:760px){
-    .panel{grid-template-columns:1fr}
-    .head{flex-direction:column}
-    .headright{align-self:flex-end}
-    .act{flex-direction:column}
-    .act-name{width:auto;padding:6px}
-    .tategaki{height:auto}
-  }
+/* ============ FOOTER ============ */
+footer{border-top:2px solid var(--ink);background:#efe9d8;padding:26px 22px 34px;margin-top:20px}
+footer .fin{max-width:1060px;margin:0 auto;font-size:12px;color:var(--ink2);line-height:1.9}
+footer .fin b{color:var(--ai)}
+footer .fin .lic{margin-top:8px;font-size:11px;color:var(--ink3)}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .panel .pbody{grid-template-columns:1fr}
+  .panel .media{border-right:none;border-bottom:1.5px dashed var(--line)}
+  .flow .acts{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero{height:400px}
+  .hero h1{font-size:38px}
+  .hero .hcartouche{top:20px;right:18px;font-size:16px;padding:13px 7px}
+  .hero .seal{display:none}
+  .stage3d{height:56vh;min-height:340px}
+  .chip3d{font-size:11px;padding:4px 10px}
+  .tip3d{max-width:200px;padding:9px 11px}
+  .page{padding:24px 14px 46px}
+}
 </style>
 </head>
 <body>
 
-<!-- ===== 可复用人物图（defs） ===== -->
-<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-  <defs>
-    <!-- 振袖女性（胭脂色） -->
-    <g id="fig-furisode">
-      <ellipse cx="60" cy="30" rx="17" ry="16" fill="#2b2320"/>
-      <circle cx="60" cy="12" r="8" fill="#2b2320"/>
-      <line x1="60" y1="10" x2="78" y2="5" stroke="#d9a441" stroke-width="2"/>
-      <circle cx="78" cy="5" r="2.5" fill="#d9a441"/>
-      <circle cx="60" cy="33" r="12" fill="#f6e3d3"/>
-      <circle cx="55.5" cy="32" r="1.3" fill="#2b2320"/>
-      <circle cx="64.5" cy="32" r="1.3" fill="#2b2320"/>
-      <path d="M57,38 Q60,40.5 63,38" stroke="#b0432f" stroke-width="1.2" fill="none"/>
-      <rect x="56" y="43" width="8" height="7" fill="#f6e3d3"/>
-      <path d="M48,50 L30,58 L26,128 L42,124 L46,62 Z" fill="#c65b7c"/>
-      <path d="M72,50 L90,58 L94,128 L78,124 L74,62 Z" fill="#c65b7c"/>
-      <path d="M48,48 C44,72 40,122 42,172 L78,172 C80,122 76,72 72,48 Z" fill="#c65b7c"/>
-      <path d="M52,47 L60,63 L68,47" stroke="#fdfbf5" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M54.5,47 L60,59 L65.5,47" stroke="#e8b4c4" stroke-width="1.4" fill="none"/>
-      <rect x="42" y="88" width="36" height="15" fill="#d9a441"/>
-      <rect x="42" y="94" width="36" height="2.5" fill="#b0432f"/>
-      <circle cx="52" cy="130" r="3" fill="#e8a0b4"/>
-      <circle cx="66" cy="150" r="2.5" fill="#e8a0b4"/>
-      <circle cx="57" cy="161" r="2" fill="#e8a0b4"/>
-    </g>
-    <!-- 振袖女性（紫，变体） -->
-    <g id="fig-furisode-b">
-      <ellipse cx="60" cy="30" rx="17" ry="16" fill="#2b2320"/>
-      <circle cx="60" cy="12" r="8" fill="#2b2320"/>
-      <line x1="60" y1="10" x2="42" y2="5" stroke="#d9a441" stroke-width="2"/>
-      <circle cx="42" cy="5" r="2.5" fill="#d9a441"/>
-      <circle cx="60" cy="33" r="12" fill="#f6e3d3"/>
-      <circle cx="55.5" cy="32" r="1.3" fill="#2b2320"/>
-      <circle cx="64.5" cy="32" r="1.3" fill="#2b2320"/>
-      <path d="M57,38 Q60,40.5 63,38" stroke="#b0432f" stroke-width="1.2" fill="none"/>
-      <rect x="56" y="43" width="8" height="7" fill="#f6e3d3"/>
-      <path d="M48,50 L30,58 L26,128 L42,124 L46,62 Z" fill="#7a6aa0"/>
-      <path d="M72,50 L90,58 L94,128 L78,124 L74,62 Z" fill="#7a6aa0"/>
-      <path d="M48,48 C44,72 40,122 42,172 L78,172 C80,122 76,72 72,48 Z" fill="#7a6aa0"/>
-      <path d="M52,47 L60,63 L68,47" stroke="#fdfbf5" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M54.5,47 L60,59 L65.5,47" stroke="#c4b4e0" stroke-width="1.4" fill="none"/>
-      <rect x="42" y="88" width="36" height="15" fill="#e0d8c0"/>
-      <rect x="42" y="94" width="36" height="2.5" fill="#7a6aa0"/>
-      <circle cx="53" cy="132" r="2.6" fill="#b4a6d4"/>
-      <circle cx="67" cy="152" r="2.2" fill="#b4a6d4"/>
-    </g>
-    <!-- 既婚女性（留袖样，短袖·深绿） -->
-    <g id="fig-tomesode">
-      <ellipse cx="60" cy="30" rx="16" ry="15" fill="#2b2320"/>
-      <circle cx="60" cy="14" r="7" fill="#2b2320"/>
-      <circle cx="60" cy="33" r="11.5" fill="#f6e3d3"/>
-      <circle cx="55.8" cy="32" r="1.3" fill="#2b2320"/>
-      <circle cx="64.2" cy="32" r="1.3" fill="#2b2320"/>
-      <rect x="56" y="43" width="8" height="7" fill="#f6e3d3"/>
-      <path d="M48,50 L32,56 L34,86 L46,81 Z" fill="#3f6b5a"/>
-      <path d="M72,50 L88,56 L86,86 L74,81 Z" fill="#3f6b5a"/>
-      <path d="M48,48 C44,72 40,122 42,172 L78,172 C80,122 76,72 72,48 Z" fill="#3f6b5a"/>
-      <path d="M52,47 L60,62 L68,47" stroke="#fdfbf5" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <rect x="42" y="88" width="36" height="14" fill="#c9a227"/>
-      <rect x="42" y="93.5" width="36" height="2.2" fill="#8a3223"/>
-      <circle cx="55" cy="140" r="2.6" fill="#6b9484"/>
-      <circle cx="66" cy="158" r="2.2" fill="#6b9484"/>
-    </g>
-    <!-- 男性（羽織・袴） -->
-    <g id="fig-otoko">
-      <ellipse cx="60" cy="26" rx="14" ry="12" fill="#2b2320"/>
-      <circle cx="60" cy="32" r="11.5" fill="#f0d8c4"/>
-      <circle cx="56" cy="31" r="1.2" fill="#2b2320"/>
-      <circle cx="64" cy="31" r="1.2" fill="#2b2320"/>
-      <rect x="56" y="41" width="8" height="7" fill="#f0d8c4"/>
-      <path d="M50,46 L49,102 L71,102 L70,46 Z" fill="#e8e2d4"/>
-      <path d="M53,46 L60,60 L67,46" stroke="#fdfbf5" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M44,49 L32,56 L34,90 L46,85 Z" fill="#2f3a4a"/>
-      <path d="M76,49 L88,56 L86,90 L74,85 Z" fill="#2f3a4a"/>
-      <path d="M44,47 Q60,41 76,47 L76,54 Q60,48 44,54 Z" fill="#2f3a4a"/>
-      <path d="M44,47 L40,104 L57,104 L58,50 Z" fill="#2f3a4a"/>
-      <path d="M76,47 L80,104 L63,104 L62,50 Z" fill="#2f3a4a"/>
-      <path d="M42,102 L37,172 L57,172 L60,110 L63,172 L83,172 L78,102 Z" fill="#232c3a"/>
-      <line x1="48" y1="108" x2="45" y2="170" stroke="#3a4658" stroke-width="1.2"/>
-      <line x1="54" y1="108" x2="52" y2="170" stroke="#3a4658" stroke-width="1.2"/>
-      <line x1="66" y1="108" x2="68" y2="170" stroke="#3a4658" stroke-width="1.2"/>
-      <line x1="72" y1="108" x2="75" y2="170" stroke="#3a4658" stroke-width="1.2"/>
-    </g>
-    <!-- 花嫁（打掛） -->
-    <g id="fig-bride">
-      <ellipse cx="70" cy="27" rx="18" ry="15" fill="#2b2320"/>
-      <circle cx="51" cy="31" r="7.5" fill="#2b2320"/>
-      <circle cx="89" cy="31" r="7.5" fill="#2b2320"/>
-      <line x1="70" y1="12" x2="90" y2="6" stroke="#d9a441" stroke-width="2"/>
-      <line x1="90" y1="6" x2="90" y2="14" stroke="#d9a441" stroke-width="1.4"/>
-      <circle cx="90" cy="16" r="2.2" fill="#d9a441"/>
-      <line x1="70" y1="12" x2="50" y2="7" stroke="#d9a441" stroke-width="2"/>
-      <circle cx="50" cy="7" r="2.2" fill="#d9a441"/>
-      <circle cx="70" cy="33" r="11.5" fill="#f6e3d3"/>
-      <circle cx="66" cy="32" r="1.3" fill="#2b2320"/>
-      <circle cx="74" cy="32" r="1.3" fill="#2b2320"/>
-      <path d="M67,38 Q70,40.5 73,38" stroke="#b0432f" stroke-width="1.2" fill="none"/>
-      <rect x="66" y="43" width="8" height="7" fill="#f6e3d3"/>
-      <path d="M54,48 L34,56 L30,124 L50,118 Z" fill="#fdfbf5" stroke="#e4dccb" stroke-width="1.2"/>
-      <path d="M86,48 L106,56 L110,124 L90,118 Z" fill="#fdfbf5" stroke="#e4dccb" stroke-width="1.2"/>
-      <path d="M54,46 L30,176 L110,176 L86,46 Z" fill="#fdfbf5" stroke="#e4dccb" stroke-width="1.5"/>
-      <path d="M63,50 L59,176 L81,176 L77,50 Z" fill="#ecd9c9"/>
-      <path d="M60,47 L70,64 L80,47" stroke="#fdfbf5" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M63,47 L70,60 L77,47" stroke="#b0432f" stroke-width="1.5" fill="none"/>
-      <circle cx="45" cy="120" r="3" fill="#d9a441"/>
-      <circle cx="95" cy="140" r="2.6" fill="#d9a441"/>
-      <circle cx="55" cy="155" r="2.2" fill="#d9a441"/>
-      <circle cx="92" cy="100" r="2" fill="#d9a441"/>
-      <path d="M40,150 q6,-9 13,-3" stroke="#d9a441" stroke-width="1.4" fill="none"/>
-      <path d="M88,160 q7,-8 13,-2" stroke="#d9a441" stroke-width="1.4" fill="none"/>
-    </g>
-    <!-- 浴衣女性（蓝） -->
-    <g id="fig-yukata">
-      <ellipse cx="60" cy="28" rx="15" ry="14" fill="#2b2320"/>
-      <circle cx="74" cy="38" r="5.5" fill="#2b2320"/>
-      <circle cx="50" cy="21" r="3" fill="#e8a0b4"/>
-      <circle cx="50" cy="21" r="1.2" fill="#d9a441"/>
-      <circle cx="60" cy="32" r="11.5" fill="#f6e3d3"/>
-      <circle cx="56" cy="31" r="1.2" fill="#2b2320"/>
-      <circle cx="64" cy="31" r="1.2" fill="#2b2320"/>
-      <rect x="56" y="42" width="8" height="7" fill="#f6e3d3"/>
-      <path d="M48,50 L33,56 L35,84 L46,79 Z" fill="#7fa8c9"/>
-      <path d="M72,50 L87,56 L85,84 L74,79 Z" fill="#7fa8c9"/>
-      <path d="M48,48 C45,80 43,130 45,170 L75,170 C77,130 75,80 72,48 Z" fill="#7fa8c9"/>
-      <path d="M52,47 L60,61 L68,47" stroke="#fdfbf5" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <rect x="43" y="86" width="34" height="11" fill="#e0d8c0"/>
-      <circle cx="52" cy="104" r="2" fill="#fdfbf5"/>
-      <circle cx="66" cy="122" r="2" fill="#fdfbf5"/>
-      <circle cx="55" cy="142" r="2" fill="#fdfbf5"/>
-      <circle cx="69" cy="94" r="1.8" fill="#fdfbf5"/>
-      <path d="M73,62 L85,79" stroke="#f6e3d3" stroke-width="5" stroke-linecap="round"/>
-      <line x1="85" y1="79" x2="92" y2="85" stroke="#8a7a5f" stroke-width="2"/>
-      <circle cx="96" cy="89" r="8" fill="#e8b4b4" stroke="#c98a9a" stroke-width="1.2"/>
-    </g>
-    <!-- 浴衣女性（粉，变体） -->
-    <g id="fig-yukata-b">
-      <ellipse cx="60" cy="28" rx="15" ry="14" fill="#2b2320"/>
-      <circle cx="46" cy="38" r="5.5" fill="#2b2320"/>
-      <circle cx="60" cy="32" r="11.5" fill="#f6e3d3"/>
-      <circle cx="56" cy="31" r="1.2" fill="#2b2320"/>
-      <circle cx="64" cy="31" r="1.2" fill="#2b2320"/>
-      <rect x="56" y="42" width="8" height="7" fill="#f6e3d3"/>
-      <path d="M48,50 L33,56 L35,84 L46,79 Z" fill="#d98a9a"/>
-      <path d="M72,50 L87,56 L85,84 L74,79 Z" fill="#d98a9a"/>
-      <path d="M48,48 C45,80 43,130 45,170 L75,170 C77,130 75,80 72,48 Z" fill="#d98a9a"/>
-      <path d="M52,47 L60,61 L68,47" stroke="#fdfbf5" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <rect x="43" y="86" width="34" height="11" fill="#e0d8c0"/>
-      <circle cx="54" cy="108" r="2" fill="#fdfbf5"/>
-      <circle cx="66" cy="128" r="2" fill="#fdfbf5"/>
-      <circle cx="57" cy="150" r="2" fill="#fdfbf5"/>
-      <path d="M47,62 L35,79" stroke="#f6e3d3" stroke-width="5" stroke-linecap="round"/>
-      <line x1="35" y1="79" x2="28" y2="85" stroke="#8a7a5f" stroke-width="2"/>
-      <circle cx="24" cy="89" r="8" fill="#f2ead8" stroke="#c9b896" stroke-width="1.2"/>
-    </g>
-    <!-- 着付师（跪坐） -->
-    <g id="fig-kneel">
-      <ellipse cx="30" cy="15" rx="10" ry="8" fill="#2b2320"/>
-      <circle cx="21" cy="11" r="4" fill="#2b2320"/>
-      <circle cx="30" cy="20" r="9" fill="#f0d8c4"/>
-      <circle cx="27" cy="19" r="1.1" fill="#2b2320"/>
-      <circle cx="33" cy="19" r="1.1" fill="#2b2320"/>
-      <path d="M22,28 C14,40 12,58 18,66 L44,66 C48,52 44,36 38,28 Z" fill="#5a6b7a"/>
-      <path d="M40,42 L62,47" stroke="#5a6b7a" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="64" cy="47.5" r="3.2" fill="#f0d8c4"/>
-      <path d="M15,66 L49,66 L53,75 L13,75 Z" fill="#46525e"/>
-    </g>
-  </defs>
-</svg>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img src="img/kimono/hero-banner.jpg" alt="樱花下的振袖女子（真实照片）">
+  <div class="shade"></div>
+  <div class="htxt">
+    <p class="kick">新编日语4（修订本） · 第五课「着物」会话</p>
+    <h1>着物<em>会話</em></h1>
+    <p class="sub">3D微缩城镇 × 真实照片场景导览 —— 李与铃木在成人之日街头的对话</p>
+    <div class="hbtns">
+      <a class="hbtn gold" href="#scene3d">进入3D城镇 ↓</a>
+      <a class="hbtn" href="#p1">开始读会话</a>
+    </div>
+  </div>
+  <div class="hcartouche">成人式の街の会話</div>
+  <div class="seal">成人式</div>
+</header>
 
-<div class="page">
+<!-- ================= 导航 ================= -->
+<nav>
+  <a href="#scene3d">🏮 3D城镇</a>
+  <a href="#map">场景图</a>
+  <a href="#p1">① 街</a>
+  <a href="#p2">② 振袖</a>
+  <a href="#p3">③ 帯</a>
+  <a href="#p4">④ 婚礼</a>
+  <a href="#p5">⑤ 着付</a>
+  <a href="#p6">⑥ 男性</a>
+  <a href="#p7">⑦ 盆踊り</a>
+  <a href="#parts">部位图鉴</a>
+  <a href="#quick">语言点</a>
+  <a href="kinpika.html" style="color:#a8862d;background:#f0e6cc;border-color:#ddcfa4">応用文·金ピカ ↗</a>
+  <button id="toggleBlind" type="button">🙈 盲测</button>
+  <button id="toggleNotes" type="button">隐藏注解</button>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="review/" style="color:#fff;background:linear-gradient(135deg,#a8862d,#c9a227);border-color:#8a6d20;font-weight:700;box-shadow:0 2px 8px rgba(168,134,45,.5);padding:5px 16px">📚 精读复习中心 ↗</a>
+  <a href="yufa3_w4_docx.html" style="color:#fff;background:linear-gradient(135deg,#a8862d,#c9a227);border-color:#8a6d20;font-weight:700;box-shadow:0 2px 8px rgba(168,134,45,.5);padding:5px 16px">语法-课堂试卷合集 ↗</a>
+</nav>
 
-  <!-- ===== 页头 ===== -->
-  <header class="head">
+<main class="page">
+
+<!-- ================= 3D 微缩城镇 ================= -->
+<section id="scene3d">
+  <div class="sec-h">
+    <h2>3D 微缩城镇</h2><div class="rule"></div>
+    <span class="tag">会话七幕，一条街 —— 点击发光的标记或人物，镜头飞过去，弹出该幕台词</span>
+  </div>
+  <div class="stage3d" id="stage3d">
+    <div class="load3d" id="load3d">正在搭建 3D 城镇…</div>
+    <div class="fallback3d" id="fallback3d">
+      <img src="img/kimono/hero-banner.jpg" alt="真实照片场景">
+      <p>当前浏览器不支持 3D（WebGL），请先浏览下方的真实照片场景。</p>
+    </div>
+    <div class="tools3d">
+      <button class="tool3d" id="btnNight" type="button">🌙 夜景</button>
+      <button class="tool3d" id="btnReset" type="button">⟲ 全景</button>
+    </div>
+    <div class="tip3d" id="tip3d" hidden>
+      <span class="tx" id="tipClose">✕</span>
+      <span class="t-no"></span>
+      <div class="t-jp"></div>
+      <div class="t-zh"></div>
+      <a href="#p1">进入这一幕 →</a>
+    </div>
+    <div class="hud3d" id="hud3d"></div>
+  </div>
+  <p class="hint3d">拖动旋转 · 滚轮缩放 · 点击金色标记或人物 → 镜头飞行＋台词卡 · 右上角可切换黄昏/夜景</p>
+</section>
+
+<!-- ================= 场景流转图 ================= -->
+<section id="map">
+  <div class="sec-h">
+    <h2>场景流转图</h2><div class="rule"></div>
+    <span class="tag">三幕 · 七个话题 —— 从街头到夏夜的一条动线</span>
+  </div>
+  <div class="flow">
+    <div class="acts">
+      <div class="act">
+        <h3>第一幕 · 街头所见</h3>
+        <a class="node" href="#p1"><b>① 成人之日</b><span>满街振袖的缘由</span></a>
+        <div class="arrow">↓</div>
+        <a class="node" href="#p2"><b>② 振袖与留袖</b><span>袖丈＝未婚・既婚的标识</span></a>
+        <div class="arrow">↓</div>
+        <a class="node" href="#p3"><b>③ 帯の結び目</b><span>背后的结，才是重点</span></a>
+      </div>
+      <div class="act">
+        <h3>第二幕 · 礼服的世界</h3>
+        <a class="node" href="#p4"><b>④ 婚礼与打掛</b><span>金糸銀糸の刺繍</span></a>
+        <div class="arrow">↓</div>
+        <a class="node" href="#p5"><b>⑤ 着付の難しさ</b><span>专业着付师的手艺</span></a>
+      </div>
+      <div class="act">
+        <h3>第三幕 · 男性与夏</h3>
+        <a class="node" href="#p6"><b>⑥ 男性の正装</b><span>袴と羽織</span></a>
+        <div class="arrow">↓</div>
+        <a class="node" href="#p7"><b>⑦ 浴衣与盆踊り</b><span>夏最后的松弛</span></a>
+      </div>
+    </div>
+    <p class="bridge2">会话的七个话题 · 三幕 —— 每一幕都可以从上方「3D城镇」点进去，也可以按顺序读对白</p>
+  </div>
+</section>
+
+<!-- ================= ① 成人之日 ================= -->
+<section class="panel" id="p1">
+  <div class="phead">
+    <div class="pnum">①</div>
+    <div><h2>成人之日 —— 满街的振袖</h2><div class="pen">第一幕 · 街头所见</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media">
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s1-furisode-gold.jpg" alt="樱花下的振袖女子" loading="lazy"></div>
+        <figcaption class="cap">樱花树下盛装出游的振袖女子——成人之日街头的风景。</figcaption>
+        <div class="cr">照片：H.Hmoderato · CC BY-SA 4.0 · Wikimedia Commons</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar43"><img src="img/kimono/s1-seijin-kumagaya.jpg" alt="熊谷市成人式实况" loading="lazy"></div>
+        <figcaption class="cap">真实的成人式现场（群马县熊谷市）——和会话里「思い思いに街を歩く」正是同一光景。</figcaption>
+        <div class="cr">照片：Nori Norisa · CC BY 2.0 · Wikimedia Commons</div>
+      </figure>
+    </div>
     <div>
-      <h1>着物<em>会話</em> · 场景可视化</h1>
-      <div class="sub">《新编日语4（修订本）》第五课「着物」会话 · 李 と 鈴木さん · 全七幕</div>
-      <div class="howto">用法：先读气泡里的日语 → 试着自己译 → 再看幕末的蓝/红色签核对。</div>
-    </div>
-    <div class="headright">
-      <div class="tategaki">成人式の街の会話</div>
-      <div class="seal">成人式</div>
-    </div>
-  </header>
-
-  <nav>
-    <a href="#map">场景图</a>
-    <a href="#p1">① 街</a>
-    <a href="#p2">② 振袖</a>
-    <a href="#p3">③ 帯</a>
-    <a href="#p4">④ 婚礼</a>
-    <a href="#p5">⑤ 着付</a>
-    <a href="#p6">⑥ 男性</a>
-    <a href="#p7">⑦ 盆踊り</a>
-    <a href="#quick">语言点</a>
-    <a href="kinpika.html" style="color:#a8862d;background:#f0e6cc;border-color:#ddcfa4">応用文·金ピカ ↗</a>
-    <button id="toggleNotes" type="button">隐藏注解</button>
-    <span aria-hidden="true" style="flex-basis:100%;height:0"></span>
-    <a href="review/" style="color:#fff;background:linear-gradient(135deg,#a8862d,#c9a227);border-color:#8a6d20;font-weight:700;box-shadow:0 2px 8px rgba(168,134,45,.5);padding:5px 16px">📚 精读复习中心 ↗</a>
-    <a href="yufa3_w4_docx.html" style="color:#fff;background:linear-gradient(135deg,#a8862d,#c9a227);border-color:#8a6d20;font-weight:700;box-shadow:0 2px 8px rgba(168,134,45,.5);padding:5px 16px">语法-课堂试卷合集 ↗</a>
-  </nav>
-
-  <!-- ===== 场景流转图 ===== -->
-  <section id="map">
-    <div class="sec-h"><h2>场景流转图</h2><div class="rule"></div><span class="tag">会话的九个话题 · 三幕</span></div>
-    <div class="act act1">
-      <div class="act-name">第一幕<small>街で見る</small></div>
-      <div class="nodes">
-        <div class="node"><b>① 発見</b>街上の着物姿</div><span class="arr">→</span>
-        <div class="node"><b>② 成人の日</b>国民の祝日</div><span class="arr">→</span>
-        <div class="node"><b>③ 夢</b>青春時代の夢</div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">きょうは着物を着た女性をたくさん見かけますね。どうしてですか。</p>
+            <p class="zh">今天我看到很多穿着和服的女性。为什么呢？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">きょうは成人の日<span class="gp" data-g="g1">んです</span>。国民の祝日のひとつで、この一年間に満二十歳になった人たちをお祝いする日です。女性は晴れ着を着て式典に出席したあと、思い思いに街を<span class="gp" data-g="g1">歩いているんです</span>。</p>
+            <p class="zh">因为今天是成人日。它是国民祝日之一，是庆祝这一年间接满二十岁的人们的日子。女性们穿上盛装出席典礼之后，就随意地在街上散步。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">こんなにたくさんの人たちが着物を着ていて、本当にきれいですね。</p>
+            <p class="zh">这么多人都在穿和服，真是非常漂亮啊。</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">若い女性はだれでも成人式に晴れ着を着るのを楽しみにしている<span class="gp" data-g="g1">んです</span>。若い女性にとっては青春時代のひとつの<span class="gp" data-g="g1">夢なんです</span>。</p>
+            <p class="zh">年轻女性都期待着在成人式上穿盛装。对年轻女性来说，那是青春时代的一个梦想。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>成人式</b><i>せいじんのしき</i>成人之日（每年1月第二个星期一，祝贺满20岁）</span>
+        <span class="chip"><b>晴れ着</b><i>はれぎき</i>盛装、礼服</span>
+        <span class="chip"><b>思い思いに</b><i>おもいおもいに</i>随意地、各自尽情地</span>
+        <span class="chip"><b>満二十歳</b><i>まんそっさい</i>满20岁（日本成年年龄）</span>
       </div>
     </div>
-    <div class="act act2">
-      <div class="act-name">第二幕<small>着物を知る</small></div>
-      <div class="nodes">
-        <div class="node"><b>④ 振袖</b>そでの長さ</div><span class="arr">→</span>
-        <div class="node"><b>⑤ 帯の結</b>背中の結び目</div><span class="arr">→</span>
-        <div class="node"><b>⑥ 着る場面</b>お正月・卒業式…</div><span class="arr">→</span>
-        <div class="node"><b>⑦ 打ち掛け</b>花嫁の礼服</div>
+  </div>
+</section>
+
+<p class="bridge">◇ 从满街的身影，看向那长长的袖子 ◇</p>
+
+<!-- ================= ② 振袖 ================= -->
+<section class="panel" id="p2">
+  <div class="phead">
+    <div class="pnum">②</div>
+    <div><h2>振袖 —— 袖子的长度就是答案</h2><div class="pen">第一幕 · 街头所见</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media two">
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s2-furisode-seiza.jpg" alt="振袖的长袖" loading="lazy"></div>
+        <span class="lab">振袖 · 未婚</span>
+        <figcaption class="cap">振袖：袖长及踝的正式和服，未婚女性的第一礼服。</figcaption>
+        <div class="cr">照片：H.Hmoderato · CC BY-SA 4.0</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s2-tomesode-met.jpg" alt="黑留袖的短袖与家纹" loading="lazy"></div>
+        <span class="lab">留袖 · 既婚</span>
+        <figcaption class="cap">黑留袖：袖短而方正、缀有家纹，既婚女性最正式的礼服。</figcaption>
+        <div class="cr">照片：大都会艺术博物馆 · CC0 · 藏品 DP261412</div>
+      </figure>
+    </div>
+    <div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">そうでしょうね。ところであの着物はそでがずいぶん長いんですね。</p>
+            <p class="zh">是啊。不过，那件和服的袖子相当长呢。</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">あれは<span class="gp" data-g="g8">振りそでといって</span>、結婚前の女性の晴れ着です。</p>
+            <p class="zh">那个叫作振袖，是结婚前女性的盛装。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">結婚した女性の着物のそでは長くないんですか。</p>
+            <p class="zh">已婚女性的和服袖子不长吗？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">はい、もっと短いんです。女性の着物は着る人が未婚者か既婚者か<span class="gp" data-g="g3">によって</span>、あるいはどういう場合に着ていくか<span class="gp" data-g="g3">によって</span>、布地、模様、色合い、仕立て方などが違います。</p>
+            <p class="zh">是的，更短。女性和服会根据穿着者是未婚还是已婚、或者出席什么场合，在面料、花纹、色泽、做工等方面各不相同。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>振りそで</b><i>ふりそで</i>振袖（袖幅大的长袖礼服）</span>
+        <span class="chip"><b>未婚者</b><i>みこんしゃ</i>未婚者</span>
+        <span class="chip"><b>既婚者</b><i>こんけいしゃ</i>已婚者</span>
+        <span class="chip"><b>布地</b><i>ぬのじ</i>面料</span>
+        <span class="chip"><b>色合い</b><i>いろあい</i>色调、色泽</span>
+        <span class="chip"><b>仕立て方</b><i>したてかた</i>做法、做工</span>
       </div>
     </div>
-    <div class="act act3">
-      <div class="act-name">第三幕<small>着ること</small></div>
-      <div class="nodes">
-        <div class="node"><b>⑧ 着付</b>むずかしい着方</div><span class="arr">→</span>
-        <div class="node"><b>⑨ 男性の着物</b>袴・羽織</div><span class="arr">→</span>
-        <div class="node"><b>⑩ 浴衣</b>盆踊り</div>
+  </div>
+</section>
+
+<p class="bridge">◇ 袖子之外 —— 转身之间的结 ◇</p>
+
+<!-- ================= ③ 帯 ================= -->
+<section class="panel" id="p3">
+  <div class="phead">
+    <div class="pnum">③</div>
+    <div><h2>帯の結び目 —— 背后的风景</h2><div class="pen">第一幕 · 街头所见</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media">
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s3-obi-bowknot.jpg" alt="和服背后的帯结" loading="lazy"></div>
+        <figcaption class="cap">从背后看的帯结——会话里「うしろから見たときにいっそう美しく見える」正是此景。</figcaption>
+        <div class="cr">照片：H.Hmoderato · CC BY-SA 4.0 · Wikimedia Commons</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s3-kimono-back.jpg" alt="和服背部的整体线条" loading="lazy"></div>
+        <figcaption class="cap">和服背部的整体线条：帯、帯締め与衣领共同构成「背后之美」。</figcaption>
+        <div class="cr">照片：sth · CC BY 2.0 · Wikimedia Commons</div>
+      </figure>
+    </div>
+    <div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">そうですか。それからあの背中のところの結び目もとてもきれいですね。</p>
+            <p class="zh">这样啊。还有，背后那个结也非常漂亮呢。</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">帯は着物を体に固定する<span class="gp" data-g="g2">ために</span>使いますが、背中のところの結び目は着物を着たときのアクセントと装飾にも<span class="gp" data-g="g4">なります</span>。うしろから見たときにいっそう美しく見える結です。</p>
+            <p class="zh">帯是用来把和服固定在身上的，但背后打的结同时也是穿和服时的点缀和装饰。是从背后看去显得更为漂亮的结。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>帯</b><i>おび</i>腰带</span>
+        <span class="chip"><b>固定</b><i>こてい</i>固定</span>
+        <span class="chip"><b>アクセント</b><i>—</i>（源自英语 accent）点缀、亮点</span>
+        <span class="chip"><b>装飾</b><i>そうしょく</i>装饰</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== 第一幕 ① 街 ===== -->
-  <section class="panel" id="p1">
-    <div class="p-head"><span class="no">①</span><h3>成人式の街</h3><span class="loc">第一幕 · 街の通り</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 420 240" role="img" aria-label="成人式の街の情景">
-        <defs>
-          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#dfe9f3"/><stop offset="1" stop-color="#f3ede0"/>
-          </linearGradient>
-        </defs>
-        <rect width="420" height="172" fill="url(#sky1)"/>
-        <rect x="14" y="62" width="72" height="110" fill="#c9d4de"/>
-        <rect x="24" y="74" width="12" height="14" fill="#eef3f7"/><rect x="44" y="74" width="12" height="14" fill="#eef3f7"/>
-        <rect x="24" y="98" width="12" height="14" fill="#eef3f7"/><rect x="44" y="98" width="12" height="14" fill="#eef3f7"/>
-        <rect x="96" y="84" width="58" height="88" fill="#d8dee4"/>
-        <rect x="106" y="96" width="10" height="12" fill="#eef3f7"/><rect x="124" y="96" width="10" height="12" fill="#eef3f7"/>
-        <rect x="300" y="56" width="82" height="116" fill="#c9d4de"/>
-        <rect x="312" y="70" width="12" height="14" fill="#eef3f7"/><rect x="334" y="70" width="12" height="14" fill="#eef3f7"/>
-        <rect x="312" y="96" width="12" height="14" fill="#eef3f7"/><rect x="334" y="96" width="12" height="14" fill="#eef3f7"/>
-        <rect x="392" y="88" width="28" height="84" fill="#d8dee4"/>
-        <line x1="212" y1="28" x2="212" y2="176" stroke="#8a7a5f" stroke-width="3"/>
-        <rect x="216" y="32" width="36" height="88" fill="#fdfbf5" stroke="#b0432f" stroke-width="1.5"/>
-        <text x="234" y="56" text-anchor="middle" font-size="16" fill="#b0432f" font-family="Yu Mincho,serif">成</text>
-        <text x="234" y="78" text-anchor="middle" font-size="16" fill="#b0432f" font-family="Yu Mincho,serif">人</text>
-        <text x="234" y="100" text-anchor="middle" font-size="16" fill="#b0432f" font-family="Yu Mincho,serif">式</text>
-        <rect y="172" width="420" height="68" fill="#d8cdb8"/>
-        <line x1="0" y1="172" x2="420" y2="172" stroke="#c4b696" stroke-width="2"/>
-        <g transform="translate(28,49) scale(0.78)"><use href="#fig-furisode"/></g>
-        <g transform="translate(168,72) scale(0.6)"><use href="#fig-tomesode"/></g>
-        <g transform="translate(300,58) scale(0.7)"><use href="#fig-furisode-b"/></g>
-        <g fill="#e8a0b4">
-          <rect x="70" y="40" width="5" height="5" transform="rotate(30 72 42)"/>
-          <rect x="150" y="26" width="4" height="4" transform="rotate(-20 152 28)"/>
-          <rect x="262" y="44" width="5" height="5" transform="rotate(45 264 46)"/>
-          <rect x="330" y="24" width="4" height="4" transform="rotate(15 332 26)"/>
-        </g>
-        <g fill="#d9a441">
-          <circle cx="110" cy="52" r="2.4"/><circle cx="196" cy="34" r="2"/><circle cx="290" cy="60" r="2.2"/>
-        </g>
-      </svg>
-      <div class="cap">成人式の街 — のぼりとかざし、振袖の女性たち</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">きょうは着物を着た女性をたくさん見かけますね。どうしてですか。</span>
-        <span class="zh">今天看到很多穿和服的女性呢。这是为什么呢？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">きょうは成人の日なんです。国民の祝日のひとつで、この一年間に満二十歳になった人たちをお祝いする日です。女性は晴れ着を着て式典に出席したあと、思い思いに街を歩いているんです。</span>
-        <span class="zh">因为今天是成人日。是国民节日之一，祝贺这一年内满二十岁的人们的日子。女性们穿上盛装出席典礼之后，就各自随心意地在街上走着。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">こんなにたくさんの人たちが着物を着ていて、本当にきれいですね。</span>
-        <span class="zh">这么多人穿着和服，真是漂亮啊。</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">若い女性はだれでも成人式に晴れ着を着るのを楽しみにしているんです。若い女性にとっては青春時代のひとつの夢なんです。</span>
-        <span class="zh">年轻的女性谁都盼着在成人式上穿盛装呢。对年轻女性来说，这是青春时代的一个梦想啊。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>成人の日</b><i>せいじんの日</i>成人日</span>
-      <span class="chip go"><b>晴れ着</b><i>はれぎ</i>盛装</span>
-      <span class="chip go"><b>式典</b><i>しきてん</i>典礼</span>
-      <span class="chip go"><b>思い思いに</b>各自随心意</span>
-      <span class="chip bun">〜んです＝〜のです：说明・解释</span>
-      <span class="chip bun">〜たあと：做完…之后</span>
-      <span class="chip bun">だれでも：谁都…（＋肯定）</span>
-      <span class="chip bun">〜にとっては：对…来说</span>
-    </div>
-  </section>
+<p class="bridge">◇ 结的余韵，引向更隆重的华服 ◇</p>
 
-  <div class="bridge">◇ 从满街的身影，看向那长长的袖子 ◇</div>
+<!-- ================= ④ 婚礼 ================= -->
+<section class="panel" id="p4">
+  <div class="phead">
+    <div class="pnum">④</div>
+    <div><h2>婚礼 —— 打掛与日本髪</h2><div class="pen">第二幕 · 礼服的世界</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media">
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s4-bride.jpg" alt="传统新娘" loading="lazy"></div>
+        <figcaption class="cap">传统新娘——正是会话里「結婚式に花嫁が着る」的装束。</figcaption>
+        <div class="cr">照片：Eli Shany · CC BY-SA 3.0 · Wikimedia Commons</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s4-uchikake.jpg" alt="白打掛（金糸銀糸刺繍）" loading="lazy"></div>
+        <figcaption class="cap">白打掛实物：绢地上以金糸银糸织入的刺繍，鹤与松树纹样。</figcaption>
+        <div class="cr">照片：荷兰国家博物馆 · CC0 · AK-RAK-2009-3-11</div>
+      </figure>
+    </div>
+    <div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">日本の女性はどんなときに着物を着るのですか。</p>
+            <p class="zh">日本女性什么时候穿和服呢？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">むかしはふだん着ていたけれど、今では、お正月、成人式、大学の卒業式、結婚式、お茶やお花の会などが主な機会に<span class="gp" data-g="g4">なりました</span>。</p>
+            <p class="zh">以前是日常就穿的，如今则变成了新年、成人式、大学毕业典礼、婚礼、茶道花道等场合的主要服装。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">結婚式の着物はどんな特色がありますか。</p>
+            <p class="zh">婚礼的和服有什么特色呢？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">結婚式に花嫁が着る豪華な着物は<span class="gp" data-g="g8">打ち掛けといいます</span>。これは絹の布地に、金、銀の箔を織り込んだ金糸、銀糸で刺繍されています。打ち掛けを着るときには、髪型も伝統的な<span class="gp" data-g="g8">日本髪にします</span>。</p>
+            <p class="zh">新娘在婚礼上穿的华丽和服叫作打掛。它是在丝绸面料上用织入金箔、银箔的金线银线刺绣而成的。穿打掛的时候，发型也要梳成传统的日本发。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">着物は世界でも最も美しい民族衣装の<span class="gp" data-g="g8">ひとつですね</span>。</p>
+            <p class="zh">和服是世界上最美丽的民族服装之一啊。</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp"><span class="gp" data-g="g7">お褒めにあずかって</span>うれしいです。着物の美しさは色や模様など<span class="gp" data-g="g3">によって</span>かもし出される優雅な雰囲気によると<span class="gp" data-g="g8">言われています</span>。</p>
+            <p class="zh">过奖了，我很高兴。据说和服之美，在于由色彩、花纹等营造出的优雅氛围。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>打ち掛け</b><i>うちかけ</i>打掛（新娘最外层的华丽和服）</span>
+        <span class="chip"><b>箔</b><i>はく</i>箔（金箔银箔）</span>
+        <span class="chip"><b>刺繍</b><i>ししゅう</i>刺绣</span>
+        <span class="chip"><b>日本髪</b><i>にほんかみ</i>日本发（传统发髻）</span>
+        <span class="chip"><b>かもし出される</b><i>—</i>营造出、散发出</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== 第二幕 ② 振袖 ===== -->
-  <section class="panel" id="p2">
-    <div class="p-head"><span class="no">②</span><h3>振袖 — 袖の長さ</h3><span class="loc">第二幕 · 街の路地</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 420 240" role="img" aria-label="振袖と既婚者のそでの長さ比較">
-        <rect width="420" height="240" fill="#f0e8d8"/>
-        <rect x="0" y="196" width="420" height="44" fill="#d8cdb8"/>
-        <line x1="0" y1="196" x2="420" y2="196" stroke="#c4b696" stroke-width="2"/>
-        <g transform="translate(48,30) scale(0.86)"><use href="#fig-furisode"/></g>
-        <g transform="translate(252,58) scale(0.7)"><use href="#fig-tomesode"/></g>
-        <line x1="30" y1="88" x2="30" y2="152" stroke="#b0432f" stroke-width="1.6"/>
-        <line x1="26" y1="88" x2="34" y2="88" stroke="#b0432f" stroke-width="1.6"/>
-        <line x1="26" y1="152" x2="34" y2="152" stroke="#b0432f" stroke-width="1.6"/>
-        <text x="18" y="124" font-size="12" fill="#b0432f" font-family="Yu Mincho,serif" writing-mode="tb" style="writing-mode:vertical-rl">長い＝未婚</text>
-        <line x1="368" y1="96" x2="368" y2="128" stroke="#274a78" stroke-width="1.6"/>
-        <line x1="364" y1="96" x2="372" y2="96" stroke="#274a78" stroke-width="1.6"/>
-        <line x1="364" y1="128" x2="372" y2="128" stroke="#274a78" stroke-width="1.6"/>
-        <text x="380" y="112" font-size="12" fill="#274a78" font-family="Yu Mincho,serif" style="writing-mode:vertical-rl">短い＝既婚</text>
-        <text x="210" y="30" text-anchor="middle" font-size="14" fill="#5f574a" font-family="Yu Mincho,serif">ふりそで</text>
-        <text x="302" y="66" text-anchor="middle" font-size="12.5" fill="#5f574a" font-family="Yu Mincho,serif">とめそで風</text>
-      </svg>
-      <div class="cap">袖丈对比示意 — 振袖的长袖是未婚的标志</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">そうでしょうね。ところであの着物はそでがずいぶん長いんですね。</span>
-        <span class="zh">应该是这样吧。不过，那件和服的袖子相当长呢。</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">あれは振りそでといって、結婚前の女性の晴れ着です。</span>
-        <span class="zh">那个叫振袖，是未婚女性的盛装。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">結婚した女性の着物のそでは長くないんですか。</span>
-        <span class="zh">那么，已婚女性的和服袖子就不长吗？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">はい、もっと短いんです。女性の着物は着る人が未婚者か既婚者かによって、あるいはどういう場合に着ていくかによって、布地、模様、色合い、仕立て方などが違います。</span>
-        <span class="zh">是的，更短一些。女性穿的和服，因穿的人未婚还是已婚、或因穿去什么场合的不同，布地、花样、色调、做工等都不一样。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>振りそで</b><i>ふりそで</i>振袖</span>
-      <span class="chip go"><b>未婚者・既婚者</b><i>みこんしゃ・きこんしゃ</i></span>
-      <span class="chip go"><b>布地・模様・色合い・仕立て方</b><i>ぬのじ・もよう・いろあい・したてかた</i></span>
-      <span class="chip bun">〜といって：叫做…（下定义）</span>
-      <span class="chip bun">〜によって：因…、根据…（依据）</span>
-      <span class="chip bun">AかBか：是A还是B（文中疑问）</span>
-      <span class="chip bun">ところで：不过、话说（转话题）</span>
-    </div>
-  </section>
+<p class="bridge">◇ 华服之下，是一门手艺 ◇</p>
 
-  <div class="bridge">◇ 视线从袖子移到背后 ◇</div>
+<!-- ================= ⑤ 着付 ================= -->
+<section class="panel" id="p5">
+  <div class="phead">
+    <div class="pnum">⑤</div>
+    <div><h2>着付 —— 穿和服是一门手艺</h2><div class="pen">第二幕 · 礼服的世界</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media">
+      <figure class="shot">
+        <div class="ar23"><img src="img/kimono/s5-kituke.jpg" alt="1950年代美容院里的着付" loading="lazy"></div>
+        <figcaption class="cap">1950年代，美容院里为新娘着付的场景——正是会话说的「美容院でしてもらいます」。</figcaption>
+        <div class="cr">照片：1950年代扫描 · Public Domain · Wikimedia Commons</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar1610"><img src="img/kimono/s5-maiko.jpg" alt="完成着付的舞妓" loading="lazy"></div>
+        <figcaption class="cap">完成着付的舞妓——专业手艺的极致呈现。</figcaption>
+        <div class="cr">照片：Takaaki Kawai · CC BY-SA 2.0 · Wikimedia Commons</div>
+      </figure>
+    </div>
+    <div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">それは素晴らしいことですね。ところで着物は簡単に着られるのですか。</p>
+            <p class="zh">那真了不起。不过，和服很容易穿吗？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">いいえ、これがかなりむずかしいんです。洋服は着る人の体形に合わせて作られていますが、着物は着付けによって体に<span class="gp" data-g="g4">合っていく</span>のです。それで着方が難しくて、自分ひとりで着物を着ることが<span class="gp" data-g="g4">できなくなっています</span>。ですから、とくに正装するときは専門の着付師に<span class="gp" data-g="g5">頼まなければならないんです</span>。あるいは美容院で<span class="gp" data-g="g6">してもらいます</span>。</p>
+            <p class="zh">不，这个相当难。西服是按穿着者的体型做好了再穿的，而和服是要通过着付（穿衣 technique）去贴合身体的。因此穿法很难，人们已经没办法自己一个人穿和服了。所以，特别是穿正装的时候，必须拜托专业的着付师。或者到美容院去穿。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>着付</b><i>きちゅうけ</i>着付（和服的穿衣技术）</span>
+        <span class="chip"><b>着付師</b><i>きちゅうけし</i>专业着付师</span>
+        <span class="chip"><b>体形</b><i>けいけい</i>体型</span>
+        <span class="chip"><b>美容院</b><i>びよういん</i>美容院</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== 第三幕 ③ 帯の結 ===== -->
-  <section class="panel" id="p3">
-    <div class="p-head"><span class="no">③</span><h3>帯の結び目</h3><span class="loc">第二幕 · 後ろ姿</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 200 260" role="img" aria-label="帯の太鼓結の後ろ姿">
-        <rect width="200" height="260" fill="#f0e8d8"/>
-        <rect y="224" width="200" height="36" fill="#d8cdb8"/>
-        <ellipse cx="100" cy="40" rx="20" ry="18" fill="#2b2320"/>
-        <circle cx="100" cy="17" r="9" fill="#2b2320"/>
-        <line x1="100" y1="14" x2="120" y2="8" stroke="#d9a441" stroke-width="2"/>
-        <circle cx="120" cy="8" r="2.4" fill="#d9a441"/>
-        <path d="M76,60 L54,70 L50,150 L70,144 Z" fill="#c65b7c"/>
-        <path d="M124,60 L146,70 L150,150 L130,144 Z" fill="#c65b7c"/>
-        <path d="M76,58 C70,92 66,152 70,224 L130,224 C134,152 130,92 124,58 Z" fill="#c65b7c"/>
-        <path d="M88,58 Q100,65 112,58" stroke="#fdfbf5" stroke-width="4" fill="none"/>
-        <rect x="68" y="118" width="64" height="20" fill="#d9a441"/>
-        <ellipse cx="72" cy="124" rx="18" ry="11" transform="rotate(-10 72 124)" fill="#d9a441" stroke="#b8912f" stroke-width="1"/>
-        <ellipse cx="128" cy="124" rx="18" ry="11" transform="rotate(10 128 124)" fill="#d9a441" stroke="#b8912f" stroke-width="1"/>
-        <rect x="88" y="113" width="24" height="23" rx="5" fill="#c99433"/>
-        <path d="M92,136 L88,192 L98,194 L100,138 Z" fill="#c99433"/>
-        <path d="M108,136 L112,192 L102,194 L100,138 Z" fill="#c99433"/>
-        <path d="M58,127 Q100,135 142,127" stroke="#b0432f" stroke-width="3" fill="none"/>
-        <circle cx="100" cy="132" r="3.6" fill="#b0432f"/>
-        <line x1="146" y1="96" x2="130" y2="114" stroke="#8d8375" stroke-width="1"/>
-        <text x="148" y="92" font-size="11.5" fill="#5f574a" font-family="Yu Mincho,serif">帯の結</text>
-        <text x="148" y="106" font-size="10" fill="#8d8375" font-family="Yu Mincho,serif">（太鼓結）</text>
-        <line x1="150" y1="152" x2="112" y2="134" stroke="#8d8375" stroke-width="1"/>
-        <text x="152" y="156" font-size="11.5" fill="#5f574a" font-family="Yu Mincho,serif">帯締め</text>
-        <text x="16" y="132" font-size="11.5" fill="#5f574a" font-family="Yu Mincho,serif" style="writing-mode:vertical-rl">着物</text>
-      </svg>
-      <div class="cap">背后视图 — 帯は体を固定し、結び目はアクセントに</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">そうですか。それからあの背中のところの結び目もとてもきれいですね。</span>
-        <span class="zh">这样啊。还有，背后那个结扣也非常漂亮呢。</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">帯は着物を体に固定するために使いますが、背中のところの結び目は着物を着たときのアクセントと装飾にもなります。うしろから見たときにいっそう美しく見える結です。</span>
-        <span class="zh">帯是用来把和服固定在身上的，不过背后那个结扣，穿和服时也会成为亮点和装饰，是从背后看时显得更美丽的结扣。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>帯</b><i>おび</i>腰带</span>
-      <span class="chip go"><b>結び目</b><i>むすびめ</i>结扣</span>
-      <span class="chip go"><b>固定</b><i>こてい</i>固定</span>
-      <span class="chip go"><b>アクセント</b>亮点、重点</span>
-      <span class="chip bun">〜ために：为了…（目的）</span>
-      <span class="chip bun">〜にもなる：也兼任…</span>
-      <span class="chip bun">うしろから見たとき：从背后看时</span>
-    </div>
-  </section>
+<p class="bridge">◇ 这门手艺，男子汉也修 ◇</p>
 
-  <div class="bridge">◇ 什么时候穿？穿去哪里？ ◇</div>
+<!-- ================= ⑥ 男性 ================= -->
+<section class="panel" id="p6">
+  <div class="phead">
+    <div class="pnum">⑥</div>
+    <div><h2>男性の正装 —— 纹付羽织袴</h2><div class="pen">第三幕 · 男性与夏</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media">
+      <figure class="shot">
+        <div class="ar23"><img src="img/kimono/s6-couple.jpg" alt="男纹付羽织袴与女振袖" loading="lazy"></div>
+        <figcaption class="cap">男士的纹付羽织袴（左）与女士的振袖（右）——会话里「着物の上から袴をはき、羽織を重ねて」的完整样式。</figcaption>
+        <div class="cr">照片：Brücke-Osteuropa · CC0 · Wikimedia Commons</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar34"><img src="img/kimono/s6-haori.jpg" alt="黑平绢地富士图羽织" loading="lazy"></div>
+        <figcaption class="cap">黑平绢地富士图羽织（男物）——正式场合外披的羽织实物。</figcaption>
+        <div class="cr">照片：大都会艺术博物馆 · Public Domain · 藏品 DP330781</div>
+      </figure>
+    </div>
+    <div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">男性も着物を着るんですか。</p>
+            <p class="zh">男性也和服吗？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">ええ、でも、着物を着る男性はそんなに多くありません。それも結婚式、お正月などの正装で着る程度です。</p>
+            <p class="zh">嗯，不过穿和服的男性并不多。而且也只是在婚礼、新年等正式场合才穿。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">男性の着物にはどんな特色があるんですか。</p>
+            <p class="zh">男性的和服有什么特色呢？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">男性の着物は青色か茶色系の<span class="gp" data-g="g9">地味な色合い</span>で、正装には着物の<span class="gp" data-g="g9">上から</span>袴をはき、羽織を重ねて着ます。</p>
+            <p class="zh">男性的和服是蓝色或茶系的朴素色调，正式场合要在和服外面套上袴、再披上羽织。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>地味</b><i>じみ</i>朴素、不显眼</span>
+        <span class="chip"><b>袴</b><i>はかま</i>袴（裙裤）</span>
+        <span class="chip"><b>羽織</b><i>はおり</i>羽织（和服外褂）</span>
+        <span class="chip"><b>重ねる</b><i>かさねる</i>叠加、披在外面</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== 第四幕 ④ 場面と婚礼 ===== -->
-  <section class="panel" id="p4">
-    <div class="p-head"><span class="no">④</span><h3>着る場面と婚礼の打ち掛け</h3><span class="loc">第二幕 · 式典と婚礼</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 420 240" role="img" aria-label="打ち掛けを着た花嫁">
-        <rect width="420" height="172" fill="#f3ede0"/>
-        <rect x="70" y="16" width="280" height="152" fill="#fdfbf5" stroke="#e0d8c8" stroke-width="2"/>
-        <circle cx="140" cy="56" r="9" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-        <circle cx="210" cy="44" r="6.5" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-        <circle cx="280" cy="56" r="9" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-        <rect y="168" width="420" height="72" fill="#e4dcc8"/>
-        <line x1="0" y1="168" x2="420" y2="168" stroke="#cfc4a8" stroke-width="2"/>
-        <g transform="translate(148,36) scale(0.84)"><use href="#fig-bride"/></g>
-        <g fill="#d9a441" opacity=".8">
-          <rect x="60" y="120" width="4" height="4" transform="rotate(30 62 122)"/>
-          <rect x="352" y="100" width="4" height="4" transform="rotate(-25 354 102)"/>
-          <circle cx="90" cy="150" r="2"/><circle cx="330" cy="140" r="2.2"/>
-        </g>
-      </svg>
-      <div class="cap">花嫁と打ち掛け — 金糸銀糸の刺繍と日本髪</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">日本の女性はどんなときに着物を着るのですか。</span>
-        <span class="zh">日本女性什么时候穿和服呢？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">むかしはふだん着ていたけれど、今では、お正月、成人式、大学の卒業式、結婚式、お茶やお花の会などが主な機会になりました。</span>
-        <span class="zh">古时候和服是平常穿的衣服，但现在，新年、成人式、大学毕业典礼、婚礼、茶道会花道会等，成了主要的场合。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">結婚式の着物はどんな特色がありますか。</span>
-        <span class="zh">婚礼上的和服有什么特色呢？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">結婚式に花嫁が着る豪華な着物は打ち掛けといいます。これは絹の布地に、金、銀の箔を織り込んだ金糸、銀糸で刺繍されています。打ち掛けを着るときには、髪型も伝統的な日本髪にします。</span>
-        <span class="zh">婚礼上新娘穿的豪华和服叫打掛。这是在绸缎的衣料上，用织入了金箔、银箔的金线银线刺绣而成的。穿打掛的时候，发型也要梳成传统的日本发。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">着物は世界でも最も美しい民族衣装のひとつですね。</span>
-        <span class="zh">和服是世界上最美丽的民族服装之一啊。</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">お褒めにあずかってうれしいです。着物の美しさは色や模様などによってかもし出される優雅な雰囲気によると言われています。</span>
-        <span class="zh">承蒙夸奖，我很高兴。和服之美，据说是由色彩、花样等营造出的那种优雅氛围所致。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>打ち掛け</b><i>うちかけ</i>打掛（花嫁礼服）</span>
-      <span class="chip go"><b>絹・箔・金糸・銀糸・刺繍</b><i>きぬ・はく・きんし・ぎんし・ししゅう</i></span>
-      <span class="chip go"><b>日本髪</b><i>にほんがみ</i>日本发</span>
-      <span class="chip bun">Nが主な機会になった：成了主要场合</span>
-      <span class="chip bun">お褒めにあずかる：承蒙夸奖（谦让）</span>
-      <span class="chip bun">〜によって…かもし出される：被…所营造（被动施动）</span>
-      <span class="chip bun">〜と言われている：据说（传闻）</span>
-    </div>
-  </section>
+<p class="bridge">◇ 从严谨的正装，走进夏夜的灯火 ◇</p>
 
-  <div class="bridge">◇ 那么，和服好穿吗？ ◇</div>
+<!-- ================= ⑦ 盆踊り ================= -->
+<section class="panel" id="p7">
+  <div class="phead">
+    <div class="pnum">⑦</div>
+    <div><h2>浴衣与盆踊り —— 夏夜的松弛</h2><div class="pen">第三幕 · 男性与夏</div></div>
+  </div>
+  <div class="pbody">
+    <div class="media">
+      <figure class="shot">
+        <div class="ar1610"><img src="img/kimono/s7-bonodori.jpg" alt="夏夜盆踊り" loading="lazy"></div>
+        <figcaption class="cap">夏夜祭典的盆踊り——灯笼之下，众人穿着浴衣随民谣起舞。</figcaption>
+        <div class="cr">照片：ウィキ太郎 · Public Domain · Wikimedia Commons</div>
+      </figure>
+      <figure class="shot">
+        <div class="ar11"><img src="img/kimono/s7-yukata.jpg" alt="夏日浴衣" loading="lazy"></div>
+        <figcaption class="cap">夏日街头的浴衣——木绵地上染着简单花纹的「くつろぎ着」。</figcaption>
+        <div class="cr">照片：Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons</div>
+      </figure>
+    </div>
+    <div>
+      <div class="talk">
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">鈴木さんはよく着物を<span class="gp" data-g="g7">着られますか</span>。</p>
+            <p class="zh">铃木先生您经常穿和服吗？</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">いいえ、ほとんど着ません。夏にお風呂のあと、ときどき浴衣を着る<span class="gp" data-g="g10">ことがあります</span>けれど。</p>
+            <p class="zh">不，几乎不穿。只是夏天洗完澡后，偶尔会穿穿浴衣。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">ああ、それならこのまえ、旅行のときにホテルで私も着ました。<span class="chip warn" style="margin-left:6px">* 参考书译文推定</span></p>
+            <p class="zh">啊，那样的话，前阵子旅行的时候我在酒店也穿了一次。＊</p>
+          </div>
+        </div>
+        <div class="line suzuki">
+          <div class="who">鈴</div>
+          <div class="bubble">
+            <p class="jp">浴衣は木綿地に簡単な模様を染め抜いた着物の形の<span class="gp" data-g="g8">くつろぎ着なんです</span>。そうそう、浴衣を着る機会がもうひとつあるんです。日本には真夏に、お祭りや盆踊り大会<span class="gp" data-g="g11">など</span>があります。そのとき、皆で浴衣を着て、民謡に<span class="gp" data-g="g12">合わせて</span>踊りを楽しむんです。</p>
+            <p class="zh">浴衣是在木棉布上染出简单花纹的和服样式的休闲装。对了，穿浴衣的机会还有一处。日本在盛夏有祭典、盆踊大会等等。那时候，大家穿上浴衣，随着民谣一起跳舞取乐。</p>
+          </div>
+        </div>
+        <div class="line li">
+          <div class="who">李</div>
+          <div class="bubble">
+            <p class="jp">それは本当に楽しいでしょうね。</p>
+            <p class="zh">那一定非常开心啊。</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <span class="chip"><b>浴衣</b><i>ゆかた</i>浴衣</span>
+        <span class="chip"><b>木綿</b><i>もめん</i>木棉</span>
+        <span class="chip"><b>染め抜く</b><i> someぬく</i>染拔（防染工艺）</span>
+        <span class="chip"><b>盆踊り</b><i>ぼんおどり</i>盆踊</span>
+        <span class="chip"><b>民謡</b><i>みんよう</i>民谣</span>
+        <span class="chip warn"><b>*</b>「ホテルで私も着ました」一句据参考书译文推定</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== 第五幕 ⑤ 着付 ===== -->
-  <section class="panel" id="p5">
-    <div class="p-head"><span class="no">⑤</span><h3>着付の難しさ</h3><span class="loc">第三幕 · 美容院／着付室</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 420 240" role="img" aria-label="着付師が着物を着せる情景">
-        <rect width="420" height="176" fill="#f0e8d8"/>
-        <rect x="308" y="24" width="86" height="132" fill="#fdfbf5" stroke="#c9b896" stroke-width="2"/>
-        <line x1="337" y1="24" x2="337" y2="156" stroke="#c9b896" stroke-width="1.4"/>
-        <line x1="366" y1="24" x2="366" y2="156" stroke="#c9b896" stroke-width="1.4"/>
-        <line x1="308" y1="68" x2="394" y2="68" stroke="#c9b896" stroke-width="1.4"/>
-        <line x1="308" y1="112" x2="394" y2="112" stroke="#c9b896" stroke-width="1.4"/>
-        <rect y="176" width="420" height="64" fill="#d8cdb8"/>
-        <line x1="0" y1="176" x2="420" y2="176" stroke="#c4b696" stroke-width="2"/>
-        <g transform="translate(104,36) scale(0.8)"><use href="#fig-furisode"/></g>
-        <g transform="translate(224,98) scale(-1.05,1.05)"><use href="#fig-kneel"/></g>
-        <rect x="256" y="164" width="34" height="6" rx="2" fill="#8a7a5f"/>
-        <circle cx="264" cy="161" r="3" fill="#b0432f"/>
-        <circle cx="273" cy="160" r="3" fill="#274a78"/>
-        <circle cx="282" cy="161" r="3" fill="#a8862d"/>
-        <text x="30" y="30" font-size="12.5" fill="#5f574a" font-family="Yu Mincho,serif">着付師に帯を締めてもらう</text>
-      </svg>
-      <div class="cap">着付の場面 — 自分では着られないから、プロに頼む</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">それは素晴らしいことですね。ところで着物は簡単に着られるのですか。</span>
-        <span class="zh">那真是美好的事物。不过，和服能简单穿上吗？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">いいえ、これがかなりむずかしいんです。洋服は着る人の体形に合わせて作られていますが、着物は着付けによって体に合っていくのです。それで着方が難しくて、自分ひとりで着物を着ることができなくなっています。ですから、とくに正装するときは専門の着付師に頼まなければならないんです。あるいは美容院でしてもらいます。</span>
-        <span class="zh">不，这个相当难。洋服是按穿的人的体形做好了的，和服却是靠着付去逐渐贴合到身体的，所以穿法很难，现在人们已经不能自己一个人穿和服了。因此，特别是穿正装的时候，必须依靠专门的着付师，或者到美容院去请人穿。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>体形</b><i>ていけい</i>体形</span>
-      <span class="chip go"><b>着付け</b><i>きつけ</i>着付、穿和服的方法</span>
-      <span class="chip go"><b>正装</b><i>せいそう</i>正装</span>
-      <span class="chip go"><b>着付師</b><i>きつけし</i>着付师</span>
-      <span class="chip bun">〜ていく：逐渐…（向未来变化）</span>
-      <span class="chip bun">〜なくなる：变得不…</span>
-      <span class="chip bun">〜なければならない：必须…</span>
-      <span class="chip bun">〜てもらう：请人…、蒙人…</span>
-      <span class="chip bun">Nによって：靠…（手段）</span>
-    </div>
-  </section>
+<!-- ================= 部位图鉴 ================= -->
+<section id="parts">
+  <div class="sec-h">
+    <h2>着物部位 · 真实照片图鉴</h2><div class="rule"></div>
+    <span class="tag">全部真实照片（非插画）· 点击卡片可看大图</span>
+  </div>
+  <div class="pgrid">
+    <a class="pcard" href="img/kimono/s2-furisode-seiza.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/s2-furisode-seiza.jpg" alt="振袖" loading="lazy" style="object-position:50% 22%"></div>
+      <div class="pt">
+        <div class="nm">振袖<i>ふりそで</i></div>
+        <div class="zh2">长袖礼服 · 未婚女性</div>
+        <div class="ds">袖长及踝的正式和服。袖子的长度与幅度，是未婚身份最醒目的标识。</div>
+        <div class="cr2">照片：H.Hmoderato · CC BY-SA 4.0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/s2-tomesode-met.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/s2-tomesode-met.jpg" alt="留袖" loading="lazy"></div>
+      <div class="pt">
+        <div class="nm">留袖<i>とめそで</i></div>
+        <div class="zh2">短袖礼服 · 既婚女性</div>
+        <div class="ds">袖短而方正、缀有家纹。黑留袖（五纹）是既婚女性最正式的礼服。</div>
+        <div class="cr2">照片：大都会艺术博物馆 · CC0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-obi.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-obi.jpg" alt="帯" loading="lazy" style="object-position:50% 62%"></div>
+      <div class="pt">
+        <div class="nm">帯<i>おび</i></div>
+        <div class="zh2">腰带</div>
+        <div class="ds">固定和服的宽腰带。材质、缔结方与下垂方式，是整体变化最多的部分。</div>
+        <div class="cr2">照片：sth · CC BY 2.0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-obi-musubi.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-obi-musubi.jpg" alt="帯の結び目" loading="lazy"></div>
+      <div class="pt">
+        <div class="nm">結び目<i>むすびめ</i></div>
+        <div class="zh2">帯结 · 背后的焦点</div>
+        <div class="ds">背后的帯结（太鼓结等）。从背后看去的视觉重心，最考验着付师的手艺。</div>
+        <div class="cr2">照片：H.Hmoderato · CC BY-SA 4.0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-obijime.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-obijime.jpg" alt="帯締め" loading="lazy"></div>
+      <div class="pt">
+        <div class="nm">帯締め<i>おびじめ</i></div>
+        <div class="zh2">帯締め · 编织系带</div>
+        <div class="ds">系在帯上面的编织绳带，既起固定帯形の作用，也是色彩点缀。</div>
+        <div class="cr2">照片：漱石の猫 · CC BY-SA 4.0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-uchikake.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-uchikake.jpg" alt="打掛" loading="lazy"></div>
+      <div class="pt">
+        <div class="nm">打掛<i>うちかけ</i></div>
+        <div class="zh2">新娘外褂</div>
+        <div class="ds">婚礼上新娘最外层的华丽和服，以金糸银糸刺绣，套在其他和服之外。</div>
+        <div class="cr2">照片：荷兰国家博物馆 · CC0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-haori.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-haori.jpg" alt="羽織" loading="lazy"></div>
+      <div class="pt">
+        <div class="nm">羽織<i>はおり</i></div>
+        <div class="zh2">外褂</div>
+        <div class="ds">和服之外披的外衣。男子的纹付羽织（黑裙带家纹）是婚礼等正式场合的礼服。</div>
+        <div class="cr2">照片：大都会艺术博物馆 · Public Domain</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-hakama.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-hakama.jpg" alt="袴" loading="lazy" style="object-position:28% 55%"></div>
+      <div class="pt">
+        <div class="nm">袴<i>はかま</i></div>
+        <div class="zh2">裙裤</div>
+        <div class="ds">套在和服外面的裙裤。男子的正装＝和服＋袴＋羽织（纹付羽织袴）。</div>
+        <div class="cr2">照片：Brücke-Osteuropa · CC0</div>
+      </div>
+    </a>
+    <a class="pcard" href="img/kimono/parts-yukata.jpg" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/kimono/parts-yukata.jpg" alt="浴衣" loading="lazy"></div>
+      <div class="pt">
+        <div class="nm">浴衣<i>ゆかた</i></div>
+        <div class="zh2">夏季便服</div>
+        <div class="ds">木绵地上染简单花纹的和服样式便服。洗澡后、夏祭与盆踊时穿。</div>
+        <div class="cr2">照片：Jakub Hałun · CC BY-SA 4.0</div>
+      </div>
+    </a>
+  </div>
+</section>
 
-  <div class="bridge">◇ 街の另一半の視線は、男性の着物へ ◇</div>
+<!-- ================= 语言点速查 ================= -->
+<section id="quick">
+  <div class="sec-h">
+    <h2>语言点速查</h2><div class="rule"></div>
+    <span class="tag">本会话十二个核心语法 · 点击对白中的金色短语可直接跳到对应卡片</span>
+  </div>
+  <div class="ggrid">
+    <div class="gcard" id="g1">
+      <h3>〜んです（はんです）<span>解释说明</span></h3>
+      <div class="use">向对方说明背景、理由或情况，带有「事情是这样的」的亲切解释语气。口语中几乎代替「のです」。</div>
+      <div class="ex">きょうは成人の日<b>んです</b>。<i>因为今天是成人日。（说明缘由）</i></div>
+      <div class="ex">青春時代のひとつの夢<b>なんです</b>。<i>是青春时代的一个梦想啊。（补充说明）</i></div>
+    </div>
+    <div class="gcard" id="g2">
+      <h3>〜ために<span>目的</span></h3>
+      <div class="use">表示动作的目的。「为了〜」。接动词辞书形＋ために；名词＋の＋ために。</div>
+      <div class="ex">着物を体に固定する<b>ために</b>使います。<i>用来把和服固定在身上。（目的）</i></div>
+    </div>
+    <div class="gcard" id="g3">
+      <h3>〜によって<span>依据／根据</span></h3>
+      <div class="use">表示「根据〜的不同而不同」「由〜」。「因〜而异」。常与「違う」「変わる」呼应。</div>
+      <div class="ex">未婚者か既婚者か<b>によって</b>…違います。<i>因未婚已婚不同…也不同。</i></div>
+      <div class="ex">色や模様など<b>によって</b>かもし出される雰囲気。<i>由色彩花纹等营造出的氛围。</i></div>
+    </div>
+    <div class="gcard" id="g4">
+      <h3>〜になる／〜くなる／〜ていく<span>变化</span></h3>
+      <div class="use">表示状态的变化。「变得〜」「逐渐〜下去」。〜ていく 强调从当前向未来的持续变化。</div>
+      <div class="ex">主な機会に<b>なりました</b>。<i>变成了主要场合。（变化结果）</i></div>
+      <div class="ex">体に着付けによって<b>合っていく</b>のです。<i>通过着付逐渐贴合身体。（持续变化）</i></div>
+      <div class="ex">一人で着ることが<b>できなくなっています</b>。<i>已经变得无法自己穿了。（〜なくなる 变化）</i></div>
+    </div>
+    <div class="gcard" id="g5">
+      <h3>〜なければならない<span>必须</span></h3>
+      <div class="use">表示义务、必要性。「必须〜」「得〜」。动词未然形＋なければならない；口语常缩为「〜なきゃ」。</div>
+      <div class="ex">着付師に頼ま<b>なければならないんです</b>。<i>必须拜托着付师。（义务）</i></div>
+    </div>
+    <div class="gcard" id="g6">
+      <h3>〜てもらう<span>受益</span></h3>
+      <div class="use">表示请别人为自己做某事并接受其恩惠。「请／让／给〜做」。主语是受益者。</div>
+      <div class="ex">美容院で<b>してもらいます</b>。<i>到美容院去（请人）穿。（别人为我做）</i></div>
+    </div>
+    <div class="gcard" id="g7">
+      <h3>尊敬语・谦让语<span>敬语</span></h3>
+      <div class="use">尊敬语：お〜になる／〜（ら）れる，抬高对方动作。谦让语：お〜にあずかる，压低自己动作以示对对方的尊敬。</div>
+      <div class="ex">鈴木さんはよく着物を<b>着られますか</b>。<i>您常穿和服吗？（られる＝尊敬）</i></div>
+      <div class="ex"><b>お褒めにあずかって</b>うれしいです。<i>承蒙夸奖，很高兴。（谦让）</i></div>
+    </div>
+    <div class="gcard" id="g8">
+      <h3>〜という／〜と言われている<span>命名・转述</span></h3>
+      <div class="use">〜という：称为〜（命名）。〜と言われている：据说〜（间接引语・一般转述）。</div>
+      <div class="ex">あれは振りそで<b>といって</b>…晴れ着です。<i>那个叫作振袖…（命名）</i></div>
+      <div class="ex">优雅な雰囲気によると<b>言われています</b>。<i>据说是…（转述）</i></div>
+    </div>
+    <div class="gcard" id="g9">
+      <h3>Nの上から／〜を重ねる<span>穿着层次</span></h3>
+      <div class="use">「上から」表示在〜的外面；「重ねる」表示重叠、披加。和服与男子的袴羽织都是 layered 穿法。</div>
+      <div class="ex">着物の<b>上から</b>袴をはき、羽織を<b>重ねて</b>着ます。<i>在和服外面套上袴、披上羽织。</i></div>
+    </div>
+    <div class="gcard" id="g10">
+      <h3>〜ることがある<span> occasionally</span></h3>
+      <div class="use">表示有时会出现的某种行为或状态。「有时会〜」。动词辞书形＋ことがある。</div>
+      <div class="ex">ときどき浴衣を着る<b>ことがあります</b>。<i>有时会穿穿浴衣。（偶尔）</i></div>
+    </div>
+    <div class="gcard" id="g11">
+      <h3>NやNなど<span>列举</span></h3>
+      <div class="use">「や」列举具有代表性的若干项（暗示还有其他）；「など」＝等等。常连用「や〜など」。</div>
+      <div class="ex">お祭りや盆踊り大会<b>など</b>があります。<i>有祭典、盆踊大会等等。</i></div>
+    </div>
+    <div class="gcard" id="g12">
+      <h3>Nに合わせて<span>随之／照着</span></h3>
+      <div class="use">「〜に合わせる」表示调整自身去适应、配合〜。「随着〜」「照着〜」。常用于节奏、时间、口味等。</div>
+      <div class="ex">民謡に<b>合わせて</b>踊りを楽しむんです。<i>随着民谣一起跳舞取乐。</i></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== 第六幕 ⑥ 男性の着物 ===== -->
-  <section class="panel" id="p6">
-    <div class="p-head"><span class="no">⑥</span><h3>男性の着物 — 袴と羽織</h3><span class="loc">第三幕 · 式典の場</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 420 240" role="img" aria-label="袴と羽織を着た男性">
-        <rect width="420" height="176" fill="#e9e4d6"/>
-        <rect x="40" y="20" width="120" height="156" fill="#d8dee4"/>
-        <rect x="54" y="36" width="18" height="20" fill="#eef3f7"/><rect x="90" y="36" width="18" height="20" fill="#eef3f7"/>
-        <rect x="54" y="70" width="18" height="20" fill="#eef3f7"/><rect x="90" y="70" width="18" height="20" fill="#eef3f7"/>
-        <rect x="260" y="20" width="120" height="156" fill="#d8dee4"/>
-        <rect x="274" y="36" width="18" height="20" fill="#eef3f7"/><rect x="310" y="36" width="18" height="20" fill="#eef3f7"/>
-        <rect x="274" y="70" width="18" height="20" fill="#eef3f7"/><rect x="310" y="70" width="18" height="20" fill="#eef3f7"/>
-        <rect y="176" width="420" height="64" fill="#cfc4a8"/>
-        <line x1="0" y1="176" x2="420" y2="176" stroke="#b8ac90" stroke-width="2"/>
-        <g transform="translate(96,30) scale(0.92)"><use href="#fig-otoko"/></g>
-        <g transform="translate(240,44) scale(0.78)"><use href="#fig-otoko"/></g>
-        <text x="150" y="222" text-anchor="middle" font-size="12" fill="#5f574a" font-family="Yu Mincho,serif">着物＋袴＋羽織（正装）</text>
-      </svg>
-      <div class="cap">男性の正装 — 着物の上に袴をはき、羽織を重ねる</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">男性も着物を着るんですか。</span>
-        <span class="zh">男性也穿和服吗？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">ええ、でも、着物を着る男性はそんなに多くありません。それも結婚式、お正月などの正装で着る程度です。</span>
-        <span class="zh">嗯，不过穿和服的男性没有那么多。那也只是在婚礼、新年等场合当正装穿而已。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">男性の着物にはどんな特色があるんですか。</span>
-        <span class="zh">男性的和服有什么特色吗？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">男性の着物は青色か茶色系の地味な色合いで、正装には着物の上から袴をはき、羽織を重ねて着ます。</span>
-        <span class="zh">男性的和服是青色或茶色系等朴素的色调，穿正装时在和服外面套上袴，再披上羽織。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>袴</b><i>はかま</i>袴（和式裙裤）</span>
-      <span class="chip go"><b>羽織</b><i>はおり</i>羽织（短外褂）</span>
-      <span class="chip go"><b>地味</b><i>じみ</i>朴素</span>
-      <span class="chip go"><b>茶色系</b><i>ちゃいろけい</i>茶色系</span>
-      <span class="chip bun">Nの上から：从N的外面</span>
-      <span class="chip bun">はく＝穿下半身／きる＝穿上半身</span>
-      <span class="chip bun">〜て程度です：只是…而已</span>
-      <span class="chip bun">それも：而且、加之</span>
-    </div>
-  </section>
+</main>
 
-  <div class="bridge">◇ 从正装转向夏夜 ◇</div>
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="fin">
+    <b>着物会話 · 场景可视化</b> ——《新编日语4（修订本）》第五课。会话原文据教材编集（日铁人才援助开发部著书组）；个别词据参考书译文推定（见第七幕 ＊ 注）。<br>
+    场景照片全部来自 Wikimedia Commons 的真实摄影（非插画），每张图下方与「部位图鉴」卡片内均标注作者与许可证；3D微缩城镇为教学化的风格化示意，非真实地点。
+    <div class="lic">照片授权：CC BY-SA 4.0 / CC BY-SA 3.0 / CC BY-SA 2.0 / CC BY 2.0 / CC0 / Public Domain（Wikimedia Commons 与各收藏机构开放数据）。</div>
+  </div>
+</footer>
 
-  <!-- ===== 第七幕 ⑦ 浴衣と盆踊り ===== -->
-  <section class="panel" id="p7">
-    <div class="p-head"><span class="no">⑦</span><h3>浴衣と盆踊り</h3><span class="loc">第三幕 · 真夏の夜</span></div>
-    <div class="scene">
-      <svg viewBox="0 0 420 240" role="img" aria-label="盆踊りの夜情景">
-        <rect width="420" height="240" fill="#1c2a45"/>
-        <circle cx="372" cy="28" r="20" fill="#f2ead8" opacity=".12"/>
-        <circle cx="372" cy="28" r="14" fill="#f5efdf"/>
-        <g fill="#f2ead8" opacity=".65">
-          <circle cx="40" cy="30" r="1.4"/><circle cx="120" cy="18" r="1.2"/><circle cx="220" cy="26" r="1.4"/>
-          <circle cx="300" cy="16" r="1.2"/><circle cx="390" cy="30" r="1.3"/><circle cx="80" cy="60" r="1.1"/>
-        </g>
-        <path d="M8,46 Q210,24 412,40" stroke="#6b5a44" stroke-width="2" fill="none"/>
-        <g>
-          <circle cx="60" cy="52" r="15" fill="#f2b04a" opacity=".16"/>
-          <rect x="56" y="38" width="8" height="3.5" fill="#3a2f22"/>
-          <ellipse cx="60" cy="52" rx="9" ry="11" fill="#f2b04a"/>
-          <rect x="56" y="62" width="8" height="3" fill="#3a2f22"/>
-          <circle cx="130" cy="46" r="15" fill="#f2b04a" opacity=".16"/>
-          <rect x="126" y="32" width="8" height="3.5" fill="#3a2f22"/>
-          <ellipse cx="130" cy="46" rx="9" ry="11" fill="#f2b04a"/>
-          <rect x="126" y="56" width="8" height="3" fill="#3a2f22"/>
-          <circle cx="205" cy="42" r="15" fill="#f2b04a" opacity=".16"/>
-          <rect x="201" y="28" width="8" height="3.5" fill="#3a2f22"/>
-          <ellipse cx="205" cy="42" rx="9" ry="11" fill="#f2b04a"/>
-          <rect x="201" y="52" width="8" height="3" fill="#3a2f22"/>
-          <circle cx="280" cy="42" r="15" fill="#f2b04a" opacity=".16"/>
-          <rect x="276" y="28" width="8" height="3.5" fill="#3a2f22"/>
-          <ellipse cx="280" cy="42" rx="9" ry="11" fill="#f2b04a"/>
-          <rect x="276" y="52" width="8" height="3" fill="#3a2f22"/>
-          <circle cx="345" cy="48" r="15" fill="#f2b04a" opacity=".16"/>
-          <rect x="341" y="34" width="8" height="3.5" fill="#3a2f22"/>
-          <ellipse cx="345" cy="48" rx="9" ry="11" fill="#f2b04a"/>
-          <rect x="341" y="58" width="8" height="3" fill="#3a2f22"/>
-        </g>
-        <rect x="66" y="176" width="288" height="12" fill="#6b5a44"/>
-        <rect x="76" y="188" width="9" height="22" fill="#5a4a38"/>
-        <rect x="336" y="188" width="9" height="22" fill="#5a4a38"/>
-        <g transform="translate(88,78) scale(0.5)"><use href="#fig-yukata"/></g>
-        <g transform="translate(176,74) scale(0.52)"><use href="#fig-yukata-b"/></g>
-        <g transform="translate(262,78) scale(0.5)"><use href="#fig-yukata"/></g>
-        <circle cx="386" cy="160" r="15" fill="#8a3a2a" stroke="#d9a441" stroke-width="2.4"/>
-        <line x1="376" y1="176" x2="368" y2="196" stroke="#5a4a38" stroke-width="3"/>
-        <line x1="396" y1="176" x2="404" y2="196" stroke="#5a4a38" stroke-width="3"/>
-        <text x="210" y="226" text-anchor="middle" font-size="12.5" fill="#f2ead8" font-family="Yu Mincho,serif">民謡に合わせて、踊りを楽しむ</text>
-      </svg>
-      <div class="cap">盆踊りの夜 — 皆で浴衣住着、民謡に合わせて踊る</div>
-    </div>
-    <div class="talk">
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">鈴木さんはよく着物を着られますか。</span>
-        <span class="zh">铃木先生您常穿和服吗？</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">いいえ、ほとんど着ません。夏にお風呂のあと、ときどき浴衣を着ることがありますけれど。浴衣は木綿地に簡単な模様を染め抜いた着物の形のくつろぎ着なんです。</span>
-        <span class="zh">不，几乎不穿。只是夏天洗完澡后，有时穿穿浴衣。浴衣是在棉布上染出简单花样的、和服样式的宽松舒适服装。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">ああ、それならこのまえ、旅行のときにホテルで私も着ました。</span>
-        <span class="zh">啊，那样的话，前一阵子旅游的时候，我也在酒店里穿过呢。*</span></div></div>
-      <div class="line suzuki"><span class="who">鈴木</span>
-        <div class="bubble"><span class="jp" lang="ja">そうそう、浴衣を着る機会がもうひとつあるんです。日本には真夏に、お祭りや盆踊り大会などがあります。そのとき、皆で浴衣を着て、民謡に合わせて踊りを楽しむんです。</span>
-        <span class="zh">对对，穿浴衣的机会还有一处。盛夏有祭典和盆踊大会等。那时候，大家穿上浴衣，随着民谣的节拍一起跳舞取乐。</span></div></div>
-      <div class="line li"><span class="who">李</span>
-        <div class="bubble"><span class="jp" lang="ja">それは本当に楽しいでしょうね。</span>
-        <span class="zh">那一定真的很开心吧。</span></div></div>
-    </div>
-    <div class="notes">
-      <span class="chip go"><b>浴衣</b><i>ゆかた</i>浴衣</span>
-      <span class="chip go"><b>木綿地</b><i>もめんじ</i>棉布</span>
-      <span class="chip go"><b>染め抜く</b><i>そめぬく</i>染花（防染出花样）</span>
-      <span class="chip go"><b>盆踊り</b><i>ぼんおどり</i>盆踊</span>
-      <span class="chip go"><b>真夏</b><i>まなつ</i>盛夏</span>
-      <span class="chip bun">〜ことがある：有时…（偶尔）</span>
-      <span class="chip bun">NやNなど：…之类的（不完全列举）</span>
-      <span class="chip bun">Nに合わせて：随着…、配合…</span>
-      <span class="chip bun">着られます：尊敬（您穿…吗）</span>
-      <span class="chip warn">*教材原页作「ホテルで」（2026-12-16 扫描复核 3 次一致）；旧版据参考书译文作「旅館で」，今起以教材为准</span>
-    </div>
-  </section>
-
-  <!-- ===== 语言点速查 ===== -->
-  <section id="quick">
-    <div class="sec-h"><h2>语言点速查</h2><div class="rule"></div><span class="tag">本会话十二个核心语法</span></div>
-    <div class="g2">
-      <div class="gcard"><h4>〜んです（＝〜のです）</h4>
-        <p class="kei">动词普通形／い形＋んです・N＋なんです</p>
-        <p class="rei">きょうは成人の日<mark>んです</mark>。</p>
-        <p class="i">说明理由、背景；疑问形〜んですか表寻求解释。口语体。</p></div>
-      <div class="gcard"><h4>〜ために（目的）</h4>
-        <p class="kei">V辞书形＋ために</p>
-        <p class="rei">着物を体に固定する<mark>ために</mark>使います。</p>
-        <p class="i">为了…（目的）。与表原因的「ため」区分。</p></div>
-      <div class="gcard"><h4>によって（四义）</h4>
-        <p class="kei">N＋によって</p>
-        <p class="rei">未婚か既婚者に<mark>よって</mark>／着付けに<mark>よって</mark>体に合っていく／色や模様に<mark>よって</mark>かもし出される。</p>
-        <p class="i">依据（因…）／手段（靠…）／被动施动（被…）／原因。本课四义齐现。</p></div>
-      <div class="gcard"><h4>〜になる／〜なくなる／〜ていく</h4>
-        <p class="kei">Nになる・Vない形になる・Vて＋いく</p>
-        <p class="rei">主な機会に<mark>なりました</mark>／着られく<mark>なくなっています</mark>／体に合<mark>っていく</mark>のです。</p>
-        <p class="i">变化：成为…／变得不…／逐渐…（向未来）。</p></div>
-      <div class="gcard"><h4>〜なければならない</h4>
-        <p class="kei">Vない形＋ならない</p>
-        <p class="rei">着付師に頼ま<mark>なければならない</mark>んです。</p>
-        <p class="i">必须…（客观义务）。ねばならない更书面。</p></div>
-      <div class="gcard"><h4>〜てもらう／〜ていただく</h4>
-        <p class="kei">Vて形＋もらう（＋人 に）</p>
-        <p class="rei">美容院でして<mark>もらいます</mark>。</p>
-        <p class="i">请别人做、蒙人做。いただく更谦让。</p></div>
-      <div class="gcard"><h4>尊敬・謙譲</h4>
-        <p class="kei">V受身＝尊敬／お＋ます形＋にあずかる</p>
-        <p class="rei">よく着物を<mark>着られますか</mark>／<mark>お褒めにあずかって</mark>うれしいです。</p>
-        <p class="i">着られる＝尊敬（您穿），非可能；お褒めにあずかる＝承蒙夸奖。</p></div>
-      <div class="gcard"><h4>〜と言われている（传闻）</h4>
-        <p class="kei">普通形＋と言われている</p>
-        <p class="rei">優雅な雰囲気によると<mark>言われています</mark>。</p>
-        <p class="i">据说。 passive＋传闻。</p></div>
-      <div class="gcard"><h4> wear 动词＋Nの上から</h4>
-        <p class="kei">はく（下）／きる（上）／まく（帯）／かぶる（頭）</p>
-        <p class="rei">着物の上から<mark>袴をはき</mark>、羽織を<mark>重ねて</mark>着ます。</p>
-        <p class="i">穿着动词分工＋「从N的外面」＋层叠。</p></div>
-      <div class="gcard"><h4>〜ことがある</h4>
-        <p class="kei">V辞书形＋ことがある／Vた形＋ことがある</p>
-        <p class="rei">ときどき浴衣を着る<mark>ことがありますが</mark>。</p>
-        <p class="i">辞书形＝有时；た形＝曾经（经历）。</p></div>
-      <div class="gcard"><h4>NやNなど</h4>
-        <p class="kei">N・Nなど</p>
-        <p class="rei">お祭り<mark>や</mark>盆踊り大会<mark>など</mark>があります。</p>
-        <p class="i">不完全列举「…之类」；「と」为完整列举。</p></div>
-      <div class="gcard"><h4>Nに合わせて</h4>
-        <p class="kei">N＋に合わせて</p>
-        <p class="rei">民謡に<mark>合わせて</mark>踊りを楽しむんです。</p>
-        <p class="i">随着…、配合…、迎合…。</p></div>
-    </div>
-  </section>
-
-  <footer>
-    会话原文据《新编日语4（修订本）》第五课（会话编集：日铁人才援助开发部著书，学习参考中译题《话说日本》）；
-    个别词据参考书译文推定（见第七幕 * 注）。插图为原创示意图，人物・场景仅作教学示意，非实物写照。<br>
-    配套页：《着物 きもの · 图文详解》（kimono-guide.html）——部位・种类・帯・季节的系统讲解。
-  </footer>
-</div>
-
+<!-- ================= SCRIPTS ================= -->
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
 <script>
-  var btn=document.getElementById('toggleNotes');
-  btn.addEventListener('click',function(){
-    var off=document.body.classList.toggle('no-notes');
-    btn.textContent=off?'显示注解':'隐藏注解';
+/* ---------- 导航：注解 & 盲测 ---------- */
+(function(){
+  var nb=document.getElementById('toggleNotes');
+  nb.addEventListener('click',function(){
+    var off=document.body.classList.toggle('nonotes');
+    nb.textContent=off?'显示注解':'隐藏注解';
+    nb.classList.toggle('on',off);
   });
+  var bb=document.getElementById('toggleBlind');
+  bb.addEventListener('click',function(){
+    var on=document.body.classList.toggle('blind');
+    bb.textContent=on?'👁 退出盲测':'🙈 盲测';
+    bb.classList.toggle('on',on);
+    document.querySelectorAll('.bubble').forEach(function(b){b.classList.remove('revealed');});
+  });
+  document.querySelectorAll('.bubble').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(document.body.classList.contains('blind'))b.classList.toggle('revealed');
+    });
+  });
+  /* 语法高亮跳转 */
+  document.querySelectorAll('.gp[data-g]').forEach(function(g){
+    g.addEventListener('click',function(){
+      var t=document.getElementById(g.getAttribute('data-g'));
+      if(!t)return;
+      t.scrollIntoView({behavior:'smooth',block:'center'});
+      t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');
+    });
+  });
+})();
+
+/* ---------- 3D 微缩城镇 ---------- */
+(function(){
+  var stage=document.getElementById('stage3d');
+  var loadEl=document.getElementById('load3d');
+  function fallback(){
+    loadEl.style.display='none';
+    document.getElementById('fallback3d').style.display='block';
+    document.getElementById('hud3d').style.display='none';
+    document.querySelector('.tools3d').style.display='none';
+  }
+  if(!window.THREE){fallback();return;}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true});}
+  catch(e){fallback();return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  stage.insertBefore(renderer.domElement,stage.firstChild);
+
+  var ACTS=[
+    {n:1,t:'成人之日 · 街头',zh:'今天成人日，街上满是穿振袖的女性。',p:'#p1',cam:[4.2,3.0,4.0],tgt:[-0.5,1,-0.3],anch:[0,2.4,0.3]},
+    {n:2,t:'振袖 · 长袖',zh:'振袖的长袖，是未婚女性的标识。',p:'#p2',cam:[5.6,2.4,3.0],tgt:[3.2,1,-0.9],anch:[3.2,2.2,-0.9]},
+    {n:3,t:'帯の結び目',zh:'背后的结，是和服最美的角度。',p:'#p3',cam:[-4.2,2.4,1.8],tgt:[-4.5,1,-1.2],anch:[-4.5,2.2,-1.3]},
+    {n:4,t:'打掛花嫁',zh:'新娘身披金糸银糸刺绣的打掛。',p:'#p4',cam:[4.8,3.0,-2.2],tgt:[1.5,1.2,-6.5],anch:[1.5,2.9,-6.7]},
+    {n:5,t:'着付 · 美容院',zh:'和服太难自己穿——交给专业着付师。',p:'#p5',cam:[-6.2,2.8,5.0],tgt:[-9.2,0.9,2.5],anch:[-9.2,2.2,2.5]},
+    {n:6,t:'纹付羽织袴',zh:'男子的正装：和服、袴与羽织。',p:'#p6',cam:[7.4,2.6,1.0],tgt:[5,1.1,3.8],anch:[5,2.5,3.7]},
+    {n:7,t:'浴衣与盆踊り',zh:'盛夏穿浴衣，随民谣跳盆踊。',p:'#p7',cam:[-2.6,3.6,-1.8],tgt:[-5,1,-6.5],anch:[-5,3.3,-6.8]}
+  ];
+  var CIRC=['①','②','③','④','⑤','⑥','⑦'];
+
+  var scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x2e3a55);
+  scene.fog=new THREE.Fog(0x2e3a55,20,50);
+  var camera=new THREE.PerspectiveCamera(46,1,0.1,120);
+  camera.position.set(13,11,15);
+  var controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.target.set(0,0.8,0);
+  controls.enableDamping=true;controls.dampingFactor=0.08;
+  controls.maxPolarAngle=1.42;controls.minDistance=4.5;controls.maxDistance=34;
+  controls.autoRotate=true;controls.autoRotateSpeed=0.5;
+  controls.addEventListener('start',function(){controls.autoRotate=false;});
+
+  /* 灯光 */
+  var hemi=new THREE.HemisphereLight(0x8fa3c8,0x3a3226,0.75);scene.add(hemi);
+  var dir=new THREE.DirectionalLight(0xffe2b8,0.55);dir.position.set(8,14,6);scene.add(dir);
+  var pts=[];
+  [[-3,2.6,0],[1.5,2.6,0],[6,2.6,0],[-5,2.6,-6.8]].forEach(function(p){
+    var pl=new THREE.PointLight(0xffa552,0,8);pl.position.set(p[0],p[1],p[2]);scene.add(pl);pts.push(pl);
+  });
+
+  /* 材质工具 */
+  function mat(c,e,ei){var m=new THREE.MeshLambertMaterial({color:c});
+    if(e!==undefined){m.emissive=new THREE.Color(e);m.emissiveIntensity=(ei===undefined?1:ei);}return m;}
+  var lanternMat=mat(0xd96a3a,0xffb45e,0.5);
+  var winMat=mat(0x2f3547,0xffd9a0,0.45);
+
+  /* 地面 */
+  var base=new THREE.Mesh(new THREE.BoxGeometry(22.6,0.7,22.6),mat(0x4c4234));base.position.y=-0.36;scene.add(base);
+  var ground=new THREE.Mesh(new THREE.BoxGeometry(22,0.14,22),mat(0x77705f));ground.position.y=-0.05;scene.add(ground);
+  var street=new THREE.Mesh(new THREE.PlaneGeometry(21.6,5.2),mat(0x8f8674));
+  street.rotation.x=-Math.PI/2;street.position.y=0.03;scene.add(street);
+
+  /* 人物 */
+  function kimonoFig(o){
+    var g=new THREE.Group();var bm=mat(o.body);
+    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.23,0.42,1.05,10),bm);body.position.y=0.55;g.add(body);
+    var obi=new THREE.Mesh(new THREE.CylinderGeometry(0.255,0.255,0.17,10),mat(o.obi));obi.position.y=0.92;g.add(obi);
+    var knot=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.17,0.11),mat(o.obi));knot.position.set(0,0.95,-0.24);g.add(knot);
+    if(o.obijime){var oj=new THREE.Mesh(new THREE.CylinderGeometry(0.262,0.262,0.035,10),mat(0xb0432f));oj.position.y=0.99;g.add(oj);}
+    var sh=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.23,0.14,10),bm);sh.position.y=1.12;g.add(sh);
+    var cm=mat(0xf5f1e6);
+    var c1=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.26,0.03),cm);c1.position.set(0.05,1.06,0.19);c1.rotation.z=0.32;g.add(c1);
+    var c2=c1.clone();c2.position.x=-0.05;c2.rotation.z=-0.32;g.add(c2);
+    var sl=o.sleeveLen||0.72;
+    [-1,1].forEach(function(s){
+      var slv=new THREE.Mesh(new THREE.BoxGeometry(0.13,sl,0.24),bm);
+      slv.position.set(s*0.3,1.14-sl/2,0);slv.rotation.z=s*0.12;g.add(slv);
+    });
+    var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,0.08,8),mat(0xf3ddc8));neck.position.y=1.22;g.add(neck);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.125,12,10),mat(0xf3ddc8));head.position.y=1.34;g.add(head);
+    var hm=mat(0x241f1e);
+    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.132,12,10,0,Math.PI*2,0,Math.PI*0.62),hm);cap.position.y=1.36;g.add(cap);
+    if(o.hair==='bun'){
+      var bun=new THREE.Mesh(new THREE.SphereGeometry(0.06,8,8),hm);bun.position.set(0,1.44,-0.06);g.add(bun);
+      var k1=new THREE.Mesh(new THREE.SphereGeometry(0.028,6,6),mat(0xd9a441));k1.position.set(0.08,1.43,0);g.add(k1);
+      var k2=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.17,4),mat(0xd9a441));k2.position.set(-0.1,1.42,0);k2.rotation.z=0.9;g.add(k2);
+    }else if(o.hair==='shimada'){
+      [-1,1].forEach(function(s){var w=new THREE.Mesh(new THREE.SphereGeometry(0.075,8,8),hm);w.position.set(s*0.12,1.4,-0.02);w.scale.set(1.3,0.8,0.9);g.add(w);});
+      var tp=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),hm);tp.position.set(0,1.47,-0.03);g.add(tp);
+      var k3=new THREE.Mesh(new THREE.SphereGeometry(0.032,6,6),mat(0xd9a441));k3.position.set(0,1.5,0.02);g.add(k3);
+    }
+    return g;
+  }
+  function modernFig(o){
+    var g=new THREE.Group();
+    var legs=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.11,0.5,8),mat(o.pants));legs.position.y=0.25;g.add(legs);
+    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.52,8),mat(o.jacket));body.position.y=0.76;g.add(body);
+    [-1,1].forEach(function(s){
+      var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.42,6),mat(o.jacket));
+      arm.position.set(s*0.21,0.78,0);arm.rotation.z=s*0.12;g.add(arm);
+    });
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.115,12,10),mat(0xf0d8c4));head.position.y=1.14;g.add(head);
+    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.122,12,8,0,Math.PI*2,0,Math.PI*0.58),mat(0x2b2620));hair.position.y=1.16;g.add(hair);
+    return g;
+  }
+  function montsukiFig(){
+    var g=new THREE.Group();
+    var hak=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.46,0.72,8),mat(0x33383f));hak.position.y=0.36;g.add(hak);
+    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.22,0.42,8),mat(0x1d2126));body.position.y=0.93;g.add(body);
+    var haori=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.28,0.5,8),mat(0x14171b));haori.position.y=0.92;g.add(haori);
+    var cm=mat(0xf0ece0);
+    var c1=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.2,0.03),cm);c1.position.set(0.045,1.02,0.17);c1.rotation.z=0.3;g.add(c1);
+    var c2=c1.clone();c2.position.x=-0.045;c2.rotation.z=-0.3;g.add(c2);
+    [-1,1].forEach(function(s){
+      var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.4,6),mat(0x14171b));
+      arm.position.set(s*0.27,0.9,0);arm.rotation.z=s*0.1;g.add(arm);
+    });
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.115,12,10),mat(0xf0d8c4));head.position.y=1.28;g.add(head);
+    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8,0,Math.PI*2,0,Math.PI*0.55),mat(0x201c1a));hair.position.y=1.3;g.add(hair);
+    return g;
+  }
+  function brideFig(){
+    var g=new THREE.Group();
+    var uch=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.6,1.15,12),mat(0xf3ead6));uch.position.y=0.6;g.add(uch);
+    for(var i=0;i<9;i++){
+      var sp=new THREE.Mesh(new THREE.SphereGeometry(0.024,5,5),mat(0xd9a441,0xd9a441,0.5));
+      var a=i*0.72+0.3,r=0.28+0.24*((i%3)/2);
+      sp.position.set(Math.cos(a)*r*0.8,0.25+(i%5)*0.19,Math.sin(a)*r*0.8);g.add(sp);
+    }
+    var sh=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.22,0.12,8),mat(0xf3ead6));sh.position.y=1.2;g.add(sh);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,10),mat(0xf8f2e6));head.position.y=1.4;g.add(head);
+    var hm=mat(0x241f1e);
+    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.128,12,10,0,Math.PI*2,0,Math.PI*0.6),hm);cap.position.y=1.42;g.add(cap);
+    [-1,1].forEach(function(s){var w=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8),hm);w.position.set(s*0.13,1.47,0);w.scale.set(1.35,0.8,0.9);g.add(w);});
+    var tp=new THREE.Mesh(new THREE.SphereGeometry(0.075,8,8),hm);tp.position.set(0,1.55,-0.02);g.add(tp);
+    var k=new THREE.Mesh(new THREE.SphereGeometry(0.03,6,6),mat(0xd9a441,0xd9a441,0.6));k.position.set(0,1.58,0.04);g.add(k);
+    return g;
+  }
+  function seatedFig(c){
+    var g=new THREE.Group();
+    var zab=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.07,0.62),mat(0x8a3223));zab.position.y=0.035;g.add(zab);
+    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.36,0.62,10),mat(c));body.position.y=0.38;g.add(body);
+    var obi=new THREE.Mesh(new THREE.CylinderGeometry(0.235,0.235,0.12,10),mat(0xd9a441));obi.position.y=0.5;g.add(obi);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.115,12,10),mat(0xf3ddc8));head.position.y=0.82;g.add(head);
+    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.122,10,8,0,Math.PI*2,0,Math.PI*0.6),mat(0x241f1e));hair.position.y=0.84;g.add(hair);
+    var bun=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,8),mat(0x241f1e));bun.position.set(0,0.9,-0.05);g.add(bun);
+    return g;
+  }
+  function kneelingFig(){
+    var g=new THREE.Group();
+    var b=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.1,0.5),mat(0x46505c));b.position.y=0.05;g.add(b);
+    var body=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.3,0.5,8),mat(0x5a6472));body.position.y=0.32;g.add(body);
+    var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.34,6),mat(0x5a6472));arm.position.set(0,0.5,0.2);arm.rotation.x=1.2;g.add(arm);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.1,10,8),mat(0xf0d8c4));head.position.y=0.66;g.add(head);
+    var hair=new THREE.Mesh(new THREE.SphereGeometry(0.106,10,8,0,Math.PI*2,0,Math.PI*0.58),mat(0x2b2620));hair.position.y=0.68;g.add(hair);
+    return g;
+  }
+  function dancerFig(c){
+    var g=kimonoFig({body:c,obi:0xe8dcc0,sleeveLen:0.4,hair:'bun'});
+    var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.4,6),mat(c));arm.position.set(0.26,1.3,0);arm.rotation.z=-0.7;g.add(arm);
+    var hand=new THREE.Mesh(new THREE.SphereGeometry(0.045,6,6),mat(0xf3ddc8));hand.position.set(0.42,1.46,0);g.add(hand);
+    var fan=new THREE.Mesh(new THREE.PlaneGeometry(0.17,0.13),mat(0xd9a441));fan.position.set(0.5,1.54,0);fan.rotation.z=-0.4;g.add(fan);
+    return g;
+  }
+
+  /* 建筑 */
+  function shop(w,h,d,wallC,face){
+    var g=new THREE.Group();
+    var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(wallC));b.position.y=h/2;g.add(b);
+    var roof=new THREE.Mesh(new THREE.BoxGeometry(w+0.5,0.18,d+0.5),mat(0x39414f));roof.position.y=h+0.09;g.add(roof);
+    var roof2=new THREE.Mesh(new THREE.BoxGeometry(w+0.2,0.12,d+0.2),mat(0x2c333e));roof2.position.y=h+0.23;g.add(roof2);
+    var nWin=Math.max(2,Math.floor(w/1.7));
+    for(var i=0;i<nWin;i++){
+      var win=new THREE.Mesh(new THREE.PlaneGeometry(0.55,0.6),winMat);
+      win.position.set(-w/2+(i+0.5)*(w/nWin),h*0.6,face*(d/2+0.012));
+      if(face<0)win.rotation.y=Math.PI;
+      g.add(win);
+    }
+    var door=new THREE.Mesh(new THREE.PlaneGeometry(0.72,1.15),mat(0x4a3b2c));
+    door.position.set(0,0.58,face*(d/2+0.012));if(face<0)door.rotation.y=Math.PI;g.add(door);
+    return g;
+  }
+  function lanternString(x){
+    var g=new THREE.Group();
+    [-3.4,3.4].forEach(function(z){
+      var p=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,3.1,6),mat(0x5a4a38));p.position.set(x,1.55,z);g.add(p);
+    });
+    var curve=new THREE.CatmullRomCurve3([new THREE.Vector3(x,3.0,-3.4),new THREE.Vector3(x,2.55,0),new THREE.Vector3(x,3.0,3.4)]);
+    var wire=new THREE.Mesh(new THREE.TubeGeometry(curve,16,0.013,4),mat(0x33302a));g.add(wire);
+    [-2.2,-1.1,0,1.1,2.2].forEach(function(z){
+      var pt=curve.getPoint((z+3.4)/6.8);
+      var lan=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.2,8),lanternMat);lan.position.set(pt.x,pt.y-0.17,pt.z);g.add(lan);
+      var cp=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.03,6),mat(0x2b2620));cp.position.set(pt.x,pt.y-0.055,pt.z);g.add(cp);
+    });
+    return g;
+  }
+  function noboriTex(){
+    var c=document.createElement('canvas');c.width=128;c.height=320;var g=c.getContext('2d');
+    g.fillStyle='#f7f3e8';g.fillRect(0,0,128,320);
+    g.strokeStyle='#b0432f';g.lineWidth=6;g.strokeRect(9,9,110,302);
+    g.fillStyle='#b0432f';g.font='bold 62px "Yu Mincho","MS Mincho",serif';g.textAlign='center';
+    g.fillText('成',64,88);g.fillText('人',64,172);g.fillText('式',64,256);
+    return new THREE.CanvasTexture(c);
+  }
+  function nobori(){
+    var g=new THREE.Group();
+    var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.045,3.2,6),mat(0x8a7a5f));pole.position.y=1.6;g.add(pole);
+    var flag=new THREE.Mesh(new THREE.PlaneGeometry(0.72,1.9),new THREE.MeshLambertMaterial({map:noboriTex(),side:THREE.DoubleSide}));
+    flag.position.set(0.38,2.1,0);g.add(flag);
+    return g;
+  }
+  function torii(){
+    var g=new THREE.Group();var m=mat(0xb0432f);
+    [-0.9,0.9].forEach(function(x){var p=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,2.3,8),m);p.position.set(x,1.15,0);g.add(p);});
+    var top=new THREE.Mesh(new THREE.BoxGeometry(2.7,0.14,0.18),m);top.position.y=2.34;g.add(top);
+    var top2=new THREE.Mesh(new THREE.BoxGeometry(2.45,0.08,0.14),mat(0x2b2620));top2.position.y=2.45;g.add(top2);
+    var mid=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.1,0.12),m);mid.position.y=1.95;g.add(mid);
+    return g;
+  }
+  function ishidoro(){
+    var g=new THREE.Group();var m=mat(0x8f8a7c);
+    var b=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,0.14,6),m);b.position.y=0.07;g.add(b);
+    var p=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.08,0.5,6),m);p.position.y=0.39;g.add(p);
+    var box=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.22,0.26),m);box.position.y=0.75;g.add(box);
+    var fire=new THREE.Mesh(new THREE.PlaneGeometry(0.13,0.13),lanternMat);fire.position.set(0,0.75,0.135);g.add(fire);
+    var rf=new THREE.Mesh(new THREE.ConeGeometry(0.24,0.16,4),m);rf.position.y=0.94;rf.rotation.y=Math.PI/4;g.add(rf);
+    var tp=new THREE.Mesh(new THREE.SphereGeometry(0.05,6,6),m);tp.position.y=1.06;g.add(tp);
+    return g;
+  }
+  function stageYagura(){
+    var g=new THREE.Group();
+    var plat=new THREE.Mesh(new THREE.BoxGeometry(2.8,0.4,2.8),mat(0x7a6248));plat.position.y=0.2;g.add(plat);
+    var ps=[[-1.25,-1.25],[1.25,-1.25],[-1.25,1.25],[1.25,1.25]];
+    ps.forEach(function(p){
+      var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,1.9,6),mat(0x5a4a38));pole.position.set(p[0],1.35,p[1]);g.add(pole);
+    });
+    var roof=new THREE.Mesh(new THREE.ConeGeometry(2.3,0.9,4),mat(0x39414f));roof.position.y=2.72;roof.rotation.y=Math.PI/4;g.add(roof);
+    ps.forEach(function(p){
+      var lan=new THREE.Mesh(new THREE.SphereGeometry(0.11,8,8),lanternMat);lan.position.set(p[0]*1.08,2.1,p[1]*1.08);g.add(lan);
+    });
+    return g;
+  }
+  function tree(s){
+    var g=new THREE.Group();
+    var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.09*s,0.14*s,1.1*s,6),mat(0x5a4a38));tr.position.y=0.55*s;g.add(tr);
+    var cm=mat(0xe8b4c4);
+    [[0,1.5,0,0.62],[0.42,1.24,0.2,0.42],[-0.36,1.3,-0.25,0.4],[0.1,1.86,-0.1,0.4]].forEach(function(b){
+      var sp=new THREE.Mesh(new THREE.SphereGeometry(b[3]*s,8,7),cm);sp.position.set(b[0]*s,b[1]*s,b[2]*s);g.add(sp);
+    });
+    return g;
+  }
+
+  /* ---------- 布局 ---------- */
+  var clickables=[];
+  function addAct(o,n){o.userData.act=n;clickables.push(o);}
+  /* 店铺：南排（面向街道 face=-1）+ 北排两端 */
+  var s1=shop(5,3.6,3,0xd8cdb8,-1);s1.position.set(-7,0,6);scene.add(s1);
+  var s2=shop(4.6,3.2,3,0xcbb894,-1);s2.position.set(-1,0,6);scene.add(s2);
+  var s3=shop(4.6,3.4,3,0xd3c4a2,-1);s3.position.set(5,0,6);scene.add(s3);
+  var s4=shop(3,2.9,2.8,0xc9b896,1);s4.position.set(-9.3,0,-6);scene.add(s4);
+  var s5=shop(3.4,3.0,2.8,0xd0c0a0,1);s5.position.set(8.5,0,-6);scene.add(s5);
+  /* 灯笼绳 & 幟 */
+  scene.add(lanternString(-3));scene.add(lanternString(1.5));scene.add(lanternString(6));
+  var nb1=nobori();nb1.position.set(-6.2,0,1.9);scene.add(nb1);
+  var nb2=nobori();nb2.position.set(6.8,0,1.6);nb2.rotation.y=Math.PI;scene.add(nb2);
+  /* 树 */
+  [[-9.8,-3.8,1.1],[8.9,-3.2,1.0],[-2.2,-9,1.25],[7.8,1.6,0.9]].forEach(function(t){
+    var tr=tree(t[2]);tr.position.set(t[0],0,t[1]);scene.add(tr);
+  });
+  /* 幕①：李与铃木 */
+  var li=modernFig({jacket:0x274a78,pants:0x2f333c});li.position.set(-0.7,0,0.7);li.rotation.y=Math.PI/2-0.35;scene.add(li);addAct(li,1);
+  var suz=modernFig({jacket:0x4a4438,pants:0x33302a});suz.position.set(0.9,0,0.1);suz.rotation.y=-Math.PI/2+0.25;scene.add(suz);addAct(suz,1);
+  /* 幕②：振袖行人 */
+  var fw1=kimonoFig({body:0xc65b7c,obi:0xd9a441,sleeveLen:0.78,hair:'bun'});fw1.position.set(3.2,0,-0.9);fw1.rotation.y=-0.6;scene.add(fw1);addAct(fw1,2);
+  /* 幕③：背向的振袖（帯结朝向街道） */
+  var fw2=kimonoFig({body:0x6a5a8e,obi:0xe0d8c0,sleeveLen:0.78,hair:'bun',obijime:true});fw2.position.set(-4.5,0,-1.3);fw2.rotation.y=Math.PI;scene.add(fw2);addAct(fw2,3);
+  /* 幕④：鸟居＋花嫁 */
+  var toriiG=torii();toriiG.position.set(1.5,0,-7.2);scene.add(toriiG);
+  var bride=brideFig();bride.position.set(1.5,0,-6.2);bride.rotation.y=0.4;scene.add(bride);addAct(bride,4);
+  var ishi=ishidoro();ishi.position.set(3.4,0,-7.6);scene.add(ishi);
+  /* 幕⑤：着付 corner（缘侧） */
+  var eng=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.18,1.8),mat(0x7a6248));eng.position.set(-9.2,0.09,2.4);scene.add(eng);
+  var client=seatedFig(0xc65b7c);client.position.set(-9.5,0.18,2.4);client.rotation.y=Math.PI/2;scene.add(client);addAct(client,5);
+  var dresser=kneelingFig();dresser.position.set(-10.2,0,2.4);dresser.rotation.y=Math.PI/2;scene.add(dresser);addAct(dresser,5);
+  var tb=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.26,0.36),mat(0x5a4a38));tb.position.set(-9.2,0.13,3.5);scene.add(tb);
+  /* 幕⑥：纹付男子 */
+  var mont=montsukiFig();mont.position.set(5,0,3.7);mont.rotation.y=Math.PI+0.3;scene.add(mont);addAct(mont,6);
+  /* 幕⑦：盆踊舞台＋舞者＋浴衣観客 */
+  var yag=stageYagura();yag.position.set(-5,0,-6.8);scene.add(yag);
+  var d1=dancerFig(0x4a7a9b);d1.position.set(-5.5,0.4,-6.5);d1.rotation.y=0.5;scene.add(d1);addAct(d1,7);
+  var d2=dancerFig(0xc65b7c);d2.position.set(-4.4,0.4,-7.0);d2.rotation.y=-0.4;scene.add(d2);addAct(d2,7);
+  var watch=kimonoFig({body:0x7a9b6a,obi:0xd9a441,sleeveLen:0.5,hair:'bun'});watch.position.set(-2.9,0,-5.6);watch.rotation.y=-0.8;scene.add(watch);addAct(watch,7);
+
+  /* 热点标记 */
+  var markers=[];
+  ACTS.forEach(function(a){
+    var mk=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,10),new THREE.MeshBasicMaterial({color:0xffd766}));
+    mk.position.set(a.anch[0],a.anch[1],a.anch[2]);mk.userData.act=a.n;scene.add(mk);clickables.push(mk);markers.push(mk);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.02,6,20),new THREE.MeshBasicMaterial({color:0xc9a227}));
+    ring.position.copy(mk.position);ring.rotation.x=Math.PI/2;scene.add(ring);mk.userData.ring=ring;
+  });
+
+  /* 雪 */
+  var snowN=550,snowGeo=new THREE.BufferGeometry();
+  var pos=new Float32Array(snowN*3),spd=new Float32Array(snowN);
+  for(var i=0;i<snowN;i++){
+    pos[i*3]=Math.random()*24-12;pos[i*3+1]=Math.random()*12;pos[i*3+2]=Math.random()*24-12;
+    spd[i]=0.008+Math.random()*0.018;
+  }
+  snowGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.07,transparent:true,opacity:0.8}));
+  scene.add(snow);
+
+  /* HUD 按钮 */
+  var hud=document.getElementById('hud3d');
+  function mkChip(label,fn,on){
+    var b=document.createElement('button');b.type='button';b.className='chip3d'+(on?' on':'');b.textContent=label;
+    b.addEventListener('click',fn);hud.appendChild(b);return b;
+  }
+  var chips=[mkChip('全景',function(){flyToView([13,11,15],[0,0.8,0]);hideTip();setChip(-1);},true)];
+  ACTS.forEach(function(a){
+    chips.push(mkChip(CIRC[a.n-1]+' '+a.t.split(' · ')[0],function(){flyTo(a.n);setChip(a.n-1);},false));
+  });
+  function setChip(idx){chips.forEach(function(c,i){c.classList.toggle('on',i===idx);});}
+
+  /* 相机飞行 */
+  var tween=null;
+  function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function flyToView(fp,ft){
+    controls.autoRotate=false;
+    tween={t:0,dur:1.15,fp:camera.position.clone(),ft:controls.target.clone(),
+      tp:new THREE.Vector3(fp[0],fp[1],fp[2]),tt:new THREE.Vector3(ft[0],ft[1],ft[2])};
+  }
+  function flyTo(n){var a=ACTS[n-1];flyToView(a.cam,a.tgt);openTip(n);}
+
+  /* 台词卡 */
+  var tip=document.getElementById('tip3d'),curAct=0;
+  function openTip(n){
+    curAct=n;var a=ACTS[n-1];
+    tip.querySelector('.t-no').textContent='第'+CIRC[n-1]+'幕';
+    tip.querySelector('.t-jp').textContent=a.t;
+    tip.querySelector('.t-zh').textContent=a.zh;
+    tip.querySelector('a').href=a.p;
+    tip.hidden=false;positionTip();
+  }
+  function hideTip(){curAct=0;tip.hidden=true;}
+  document.getElementById('tipClose').addEventListener('click',hideTip);
+  function positionTip(){
+    if(tip.hidden||!curAct)return;
+    var a=ACTS[curAct-1];
+    var v=new THREE.Vector3(a.anch[0],a.anch[1]+0.4,a.anch[2]);v.project(camera);
+    if(v.z>1){tip.style.opacity='0';return;}
+    tip.style.opacity='1';
+    var r=renderer.domElement.getBoundingClientRect();
+    var x=(v.x*0.5+0.5)*r.width,y=(-v.y*0.5+0.5)*r.height;
+    x=Math.max(130,Math.min(r.width-130,x));y=Math.max(96,y);
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  }
+
+  /* 点击拾取 */
+  var ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),downPos=null;
+  renderer.domElement.addEventListener('pointerdown',function(e){downPos=[e.clientX,e.clientY];});
+  renderer.domElement.addEventListener('pointerup',function(e){
+    if(!downPos)return;
+    var dx=e.clientX-downPos[0],dy=e.clientY-downPos[1];downPos=null;
+    if(dx*dx+dy*dy>36)return;
+    var r=renderer.domElement.getBoundingClientRect();
+    ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;
+    ray.setFromCamera(ptr,camera);
+    var hits=ray.intersectObjects(clickables,true);
+    if(hits.length){
+      var o=hits[0].object;
+      while(o&&o.userData.act===undefined)o=o.parent;
+      if(o){flyTo(o.userData.act);setChip(o.userData.act-1);}
+    }else hideTip();
+  });
+
+  /* 昼夜 */
+  var night=false;
+  var btnNight=document.getElementById('btnNight');
+  function setNight(on){
+    night=on;
+    scene.background.setHex(on?0x131b30:0x2e3a55);
+    scene.fog.color.setHex(on?0x131b30:0x2e3a55);
+    hemi.intensity=on?0.32:0.75;hemi.color.setHex(on?0x3c4c74:0x8fa3c8);hemi.groundColor.setHex(on?0x201b14:0x3a3226);
+    dir.intensity=on?0.14:0.55;dir.color.setHex(on?0x93a4c8:0xffe2b8);
+    pts.forEach(function(p,i){p.intensity=on?(i===3?0.85:0.95):0;});
+    lanternMat.emissiveIntensity=on?1.15:0.5;
+    winMat.emissiveIntensity=on?0.95:0.4;
+    btnNight.textContent=on?'☀️ 黄昏':'🌙 夜景';
+  }
+  btnNight.addEventListener('click',function(){setNight(!night);});
+  document.getElementById('btnReset').addEventListener('click',function(){
+    flyToView([13,11,15],[0,0.8,0]);hideTip();setChip(0);
+  });
+
+  /* 尺寸 & 循环 */
+  function resize(){
+    var w=stage.clientWidth,h=stage.clientHeight;
+    renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize',resize);resize();
+  var clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+    if(tween){
+      tween.t+=dt/tween.dur;
+      var k=ease(Math.min(tween.t,1));
+      camera.position.lerpVectors(tween.fp,tween.tp,k);
+      controls.target.lerpVectors(tween.ft,tween.tt,k);
+      if(tween.t>=1)tween=null;
+    }
+    controls.update();
+    markers.forEach(function(mk,i){
+      mk.scale.setScalar(1+0.22*Math.sin(t*2.6+i));
+      mk.userData.ring.scale.setScalar(1+0.15*Math.sin(t*2.6+i+1));
+    });
+    var p=snowGeo.attributes.position.array;
+    for(var i=0;i<snowN;i++){
+      p[i*3+1]-=spd[i];p[i*3]+=Math.sin(t*0.6+i)*0.004;
+      if(p[i*3+1]<0.05){p[i*3+1]=11.5+Math.random();p[i*3]=Math.random()*24-12;p[i*3+2]=Math.random()*24-12;}
+    }
+    snowGeo.attributes.position.needsUpdate=true;
+    positionTip();
+    renderer.render(scene,camera);
+  }
+  animate();
+  loadEl.style.display='none';
+})();
 </script>
+<!-- GoatCounter 访问统计 -->
 <script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
