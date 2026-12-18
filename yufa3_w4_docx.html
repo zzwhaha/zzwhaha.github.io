@@ -326,14 +326,13 @@ render();
   function syncTop(){if(nav)bar.style.top=nav.offsetHeight+'px';}
   syncTop();window.addEventListener('resize',syncTop);window.addEventListener('load',syncTop);
 })();
-/* 答案标注样品（仅F38）：点开答案后，正确项填入题干括号（红）＋正确候选右侧标✓（红）；收起还原 */
+/* 答案标注（全部单选题）：点开答案后，正确项填入题干括号（红）＋正确候选右侧标✓（红）；收起还原；排序题自动跳过 */
 (function(){
   function markup(q){
     var details=q.querySelector('details'),qt=q.querySelector('.qt'),y=q.querySelector('.ans .y');
     if(!details||!qt||!y)return;
     var atxt=y.textContent;
-    if(/✓\s*\d+\s*→/.test(atxt))return;              // 排序题跳过
-    var m=atxt.match(/✓\s*(\d+)/);if(!m)return;      // 取正确选项号 N
+    var m=atxt.match(/✓\s*(\d+)（/);if(!m)return;    // 仅单选题（✓ N（…））；排序/其他自动跳过
     var N=m[1],orig=qt.innerHTML;
     function build(){
       var parts=qt.innerHTML.split('<br>'),optText=null,optIdx=-1,i,t;
@@ -341,7 +340,7 @@ render();
       if(optIdx<0||!optText)return null;             // 没找到该选项
       var filled=false;
       for(i=0;i<parts.length;i++){if(i===optIdx)continue;
-        if(/（\s*）/.test(parts[i])){parts[i]=parts[i].replace(/（\s*）/,function(){return '（<span class="bf">'+optText+'</span>）';});filled=true;break;}}
+        if(/（\s*。?\s*）/.test(parts[i])){parts[i]=parts[i].replace(/（\s*。?\s*）/,function(mm){return '（<span class="bf">'+optText+'</span>'+(mm.indexOf('。')>=0?'。':'')+'）';});filled=true;break;}}
       if(!filled)return null;                        // 题干没有空括号
       parts[optIdx]=parts[optIdx].replace(/(\d+\s+)([\s\S]*)$/,function(mm,a,b){return a+'<span class="co">'+b+'</span>';});
       return parts.join('<br>');
@@ -350,7 +349,7 @@ render();
       if(details.open){var h=build();if(h!=null)qt.innerHTML=h;}else{qt.innerHTML=orig;}
     });
   }
-  document.querySelectorAll('.q').forEach(function(q){var b=q.querySelector('.qt b');if(b&&b.textContent.trim()==='F38')markup(q);});
+  document.querySelectorAll('.q').forEach(function(q){markup(q);});
 })();
 </script>
 <script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
