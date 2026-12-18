@@ -99,6 +99,11 @@
   .scene{border:1.5px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;align-self:start}
   .scene svg{display:block;width:100%;height:auto}
   .scene .cap{font-size:11.5px;color:var(--ink3);text-align:center;padding:5px 8px;border-top:1px dashed var(--line)}
+  .scene-photo{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center;background:#fff}
+  .photo-attr{font-size:10px;color:var(--ink3);text-align:center;padding:3px 8px 7px;border-top:1px dashed var(--line);letter-spacing:.2px}
+  .lic{margin-top:16px;font-size:11.5px;color:var(--ink3);line-height:2.1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px 17px}
+  .lic b{color:var(--kin);font-family:var(--jp);letter-spacing:1px}
+  .lic span{color:var(--ink2)}
   .txt{min-width:0}
   .jp-body{font-family:var(--jp);font-size:16px;line-height:2.15;letter-spacing:.5px}
   .jp-body ruby rt{font-size:.55em;color:var(--ink3);letter-spacing:0}
@@ -351,41 +356,9 @@
   <section class="para" id="p1">
     <div class="p-head"><span class="no">①</span><h3>世の中がキラキラ</h3><span class="loc">導入 · 問題提起</span></div>
     <div class="scene">
-      <svg viewBox="0 0 600 320" role="img" aria-label="金光闪闪的世界">
-        <rect width="600" height="320" fill="#1a2438"/>
-        <g fill="#c9a227" opacity=".9">
-          <path d="M80,60 l2.4,7 7,2.4 -7,2.4 -2.4,7 -2.4,-7 -7,-2.4 7,-2.4 Z"/>
-          <path d="M520,50 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
-          <path d="M300,40 l1.6,5 5,1.6 -5,1.6 -1.6,5 -1.6,-5 -5,-1.6 5,-1.6 Z"/>
-          <path d="M150,250 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
-          <path d="M470,260 l2.4,7 7,2.4 -7,2.4 -2.4,7 -2.4,-7 -7,-2.4 7,-2.4 Z"/>
-        </g>
-        <!-- 耳环 -->
-        <g stroke="#e8c85a" stroke-width="3" fill="none">
-          <circle cx="110" cy="130" r="17"/>
-          <path d="M110,113 v-8"/>
-        </g>
-        <!-- ネックレス -->
-        <path d="M200,100 Q240,150 280,100" fill="none" stroke="#e8c85a" stroke-width="3.4"/>
-        <circle cx="240" cy="140" r="6" fill="#e8c85a"/>
-        <!-- 金インゴット -->
-        <path d="M350,120 L430,120 L444,158 L336,158 Z" fill="#c9a227" stroke="#8a6f1e" stroke-width="2"/>
-        <text x="390" y="146" text-anchor="middle" font-family="Yu Mincho,serif" font-size="15" fill="#3a2f10" font-weight="bold">純金</text>
-        <!-- 金ボタン（紺ブレ） -->
-        <rect x="480" y="100" width="80" height="80" rx="8" fill="#274a78" stroke="#3d5f8a" stroke-width="2"/>
-        <circle cx="520" cy="128" r="8" fill="#e8c85a" stroke="#8a6f1e" stroke-width="1.6"/>
-        <circle cx="520" cy="152" r="8" fill="#e8c85a" stroke="#8a6f1e" stroke-width="1.6"/>
-        <!-- パチンコ球 -->
-        <circle cx="170" cy="220" r="12" fill="#d8d8dc" stroke="#9a9aa2" stroke-width="2"/>
-        <circle cx="196" cy="238" r="12" fill="#d8d8dc" stroke="#9a9aa2" stroke-width="2"/>
-        <circle cx="150" cy="244" r="12" fill="#d8d8dc" stroke="#9a9aa2" stroke-width="2"/>
-        <text x="176" y="284" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8fa2c0">パチンコの景品にも…</text>
-        <!-- 質問 -->
-        <text x="300" y="228" text-anchor="middle" font-family="Yu Mincho,serif" font-size="30" fill="#e8c85a" font-weight="bold">？</text>
-        <text x="300" y="262" text-anchor="middle" font-family="Yu Mincho,serif" font-size="15" fill="#dfe6f2">平成のゴールドラッシュ</text>
-        <text x="300" y="286" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8fa2c0">日本の豊かさと平和のシンボルなのか?</text>
-      </svg>
+      <img class="scene-photo" src="img/kinpika/p1-gold-sparkle.jpg" alt="金色手镯特写，锤纹肌理在暖光下闪闪发亮" loading="lazy">
       <div class="cap">世の中がキラキラしてきている——gold が日常に侵入</div>
+      <div class="photo-attr">照片：Sri Veerabadra Jewellers · CC0 · Wikimedia Commons</div>
     </div>
     <div class="txt">
       <div class="jp-body">世の中がキラキラしてきている。女性の耳から首、腕、腰、そして足首から靴の先まで<ruby>金色<rt>きんいろ</rt></ruby>のメタリック・アクセサリがあしらわれ、<ruby>若<rt>わか</rt></ruby>い男も<ruby>負<rt>ま</rt></ruby>けじと胸<ruby>元<rt>むなもと</rt></ruby>をキラリと<ruby>光<rt>ひか</rt></ruby>らせる。いま<ruby>流<rt>はや</rt></ruby>りの紺ブレ（<ruby>紺<rt>こん</rt></ruby><ruby>色<rt>じき</rt></ruby>のブレザー）でも<ruby>金<rt>きん</rt></ruby>ボタンがもてはやされ、地味な<ruby>銀<rt>ぎん</rt></ruby>ボタンは敬<ruby>遠<rt>けいえん</rt></ruby>されがちだ。パチンコの景<ruby>品<rt>けいひん</rt></ruby>にも純<ruby>金<rt>じゅんきん</rt></ruby>のインゴットが<ruby>登場<rt>とうじょう</rt></ruby>した。平<ruby>和<rt>へいわ</rt></ruby>な時<ruby>代<rt>じだい</rt></ruby>ほど<ruby>金<rt>かね</rt></ruby>は<ruby>売<rt>う</rt></ruby>れるという。十九世紀の<ruby>米国<rt>べいこく</rt></ruby>ならぬこの「平成<ruby>平<rt>へいせい</rt></ruby>のゴールドラッシュ」は、日<ruby>本<rt>にほん</rt></ruby>の<ruby>豊<rt>ゆた</rt></ruby>かさと平<ruby>和<rt>へいわ</rt></ruby>のシンボルなのか?</div>
@@ -405,67 +378,9 @@
   <section class="para" id="p2">
     <div class="p-head"><span class="no">②</span><h3>街头观察：原宿·六本木</h3><span class="loc">ファッショナブルな街</span></div>
     <div class="scene">
-      <svg viewBox="0 0 600 320" role="img" aria-label="原宿街头的年轻女性">
-        <rect width="600" height="320" fill="#f7f2e8"/>
-        <!-- 街並み -->
-        <rect x="0" y="230" width="600" height="90" fill="#e8dfc8"/>
-        <rect x="20" y="60" width="120" height="170" fill="#fffdf7" stroke="#ddd2bd" stroke-width="2"/>
-        <text x="80" y="90" text-anchor="middle" font-family="Yu Mincho,serif" font-size="17" fill="#b0432f" font-weight="bold">原宿</text>
-        <rect x="460" y="60" width="120" height="170" fill="#fffdf7" stroke="#ddd2bd" stroke-width="2"/>
-        <text x="520" y="90" text-anchor="middle" font-family="Yu Mincho,serif" font-size="17" fill="#274a78" font-weight="bold">六本木</text>
-        <!-- 女性A（片耳三ピアス） -->
-        <g>
-          <path d="M210,70 Q232,50 254,70 L258,120 Q232,130 206,120 Z" fill="#b98a3e" stroke="#2a251e" stroke-width="1.6"/>
-          <circle cx="232" cy="88" r="17" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.6"/>
-          <circle cx="248" cy="96" r="2.6" fill="#c9a227"/><circle cx="250" cy="102" r="2.6" fill="#c9a227"/><circle cx="252" cy="108" r="2.6" fill="#c9a227"/>
-          <path d="M214,108 Q232,120 250,108" fill="none" stroke="#c9a227" stroke-width="2.2"/>
-          <path d="M212,112 L252,112 L258,180 L206,180 Z" fill="#274a78" stroke="#1a3455" stroke-width="1.6"/>
-          <rect x="206" y="176" width="52" height="6" fill="#c9a227"/>
-          <path d="M206,182 L258,182 L266,232 L198,232 Z" fill="#1a3455"/>
-          <rect x="220" y="232" width="8" height="60" fill="#f6e3cf" stroke="#2a251e" stroke-width="1"/>
-          <rect x="240" y="232" width="8" height="60" fill="#f6e3cf" stroke="#2a251e" stroke-width="1"/>
-          <rect x="218" y="272" width="12" height="4" fill="#c9a227"/>
-          <rect x="238" y="272" width="12" height="4" fill="#c9a227"/>
-          <path d="M214,292 L230,292 L232,302 L210,302 Z" fill="#c9a227"/>
-          <path d="M236,292 L252,292 L256,302 L234,302 Z" fill="#c9a227"/>
-        </g>
-        <!-- 女性B（几重项链） -->
-        <g>
-          <path d="M330,80 Q350,62 370,80 L374,124 Q350,134 326,124 Z" fill="#5a4632" stroke="#2a251e" stroke-width="1.6"/>
-          <circle cx="350" cy="96" r="16" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.6"/>
-          <path d="M336,112 Q350,126 364,112" fill="none" stroke="#c9a227" stroke-width="2"/>
-          <path d="M334,114 Q350,132 366,114" fill="none" stroke="#c9a227" stroke-width="2"/>
-          <path d="M332,116 Q350,138 368,116" fill="none" stroke="#c9a227" stroke-width="2"/>
-          <path d="M330,120 L370,120 L376,186 L324,186 Z" fill="#b0432f" stroke="#8a3223" stroke-width="1.6"/>
-          <path d="M324,186 L376,186 L382,236 L318,236 Z" fill="#2a251e"/>
-          <rect x="334" y="236" width="7" height="56" fill="#f6e3cf" stroke="#2a251e" stroke-width="1"/>
-          <rect x="356" y="236" width="7" height="56" fill="#f6e3cf" stroke="#2a251e" stroke-width="1"/>
-          <rect x="332" y="274" width="11" height="4" fill="#c9a227"/>
-          <rect x="354" y="274" width="11" height="4" fill="#c9a227"/>
-        </g>
-        <!-- コールアウト -->
-        <g font-family="Yu Gothic,sans-serif" font-size="11.5" fill="#5f574a">
-          <rect x="150" y="140" width="118" height="34" rx="6" fill="#fffdf7" stroke="#ddcfa4"/>
-          <text x="158" y="155">片耳だけで三つも</text>
-          <text x="158" y="169">金のピアス…</text>
-          <rect x="392" y="130" width="118" height="34" rx="6" fill="#fffdf7" stroke="#ddcfa4"/>
-          <text x="400" y="145">幾重にも巻き付けた</text>
-          <text x="400" y="159">ネックレス</text>
-          <rect x="250" y="252" width="130" height="34" rx="6" fill="#fffdf7" stroke="#ddcfa4"/>
-          <text x="258" y="267">アンクレット＋金饰鞋</text>
-          <text x="258" y="281">これでもか金ずくめ</text>
-        </g>
-        <g stroke="#a8862d" stroke-width="1.2" fill="none" stroke-dasharray="3 3">
-          <path d="M268,150 L252,104"/>
-          <path d="M392,146 L368,124"/>
-          <path d="M300,252 L250,290"/>
-        </g>
-        <g fill="#c9a227">
-          <path d="M290,60 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
-          <path d="M420,200 l1.6,5 5,1.6 -5,1.6 -1.6,5 -1.6,-5 -5,-1.6 5,-1.6 Z"/>
-        </g>
-      </svg>
+      <img class="scene-photo" src="img/kinpika/p2-harajuku.jpg" alt="原宿竹下通商店街，红色竖幅招牌下行人匆匆" loading="lazy">
       <div class="cap">原宿·六本木で观察：行色匆匆的年轻女子的“金通路上”</div>
+      <div class="photo-attr">照片：Joe Mabel · CC BY-SA 3.0 · Wikimedia Commons</div>
     </div>
     <div class="txt">
       <div class="jp-body">まず原<ruby>宿<rt>はらじゅく</rt></ruby>や六本<ruby>木<rt>ろっぽんぎ</rt></ruby>といったファッショナブルな<ruby>街<rt>まち</rt></ruby>で、<ruby>道行<rt>みちゆ</rt></ruby>る<ruby>若<rt>わかい</rt></ruby>い<ruby>女性<rt>じょせい</rt></ruby>を<ruby>観察<rt>かんさつ</rt></ruby>いただきたい。<ruby>耳<rt>みみ</rt></ruby>のピアスかイヤリングはどれも<ruby>大<rt>おお</rt></ruby>きい。しかもほとんどが金ピカ。<ruby>小<rt>ちい</rt></ruby>さな<ruby>金<rt>きん</rt></ruby>のピアスを片<ruby>方<rt>かたがた</rt></ruby>の<ruby>耳<rt>みみ</rt></ruby>だけで<ruby>三<rt>み</rt></ruby>つもつけているピアス大<ruby>好<rt>す</rt></ruby>きギャルもいる。<ruby>首<rt>くび</rt></ruby>には<ruby>金<rt>きん</rt></ruby>のネックレスが一<ruby>本<rt>いっぽん</rt></ruby>か二<ruby>本<rt>にほん</rt></ruby>、<ruby>中<rt>なか</rt></ruby>には幾<ruby>重<rt>いくえ</rt></ruby>にも<ruby>巻<rt>ま</rt></ruby>き<ruby>付<rt>つ</rt></ruby>け、<ruby>腰<rt>こし</rt></ruby>には<ruby>金色<rt>きんいろ</rt></ruby>のメタリックのベルト。足<ruby>首<rt>あしくび</rt></ruby>にはアンクレットといわれる<ruby>金<rt>きん</rt></ruby>の<ruby>輪<rt>わ</rt></ruby>を、セクシーさを強調<ruby>強<rt>きょうちょう</rt></ruby>するかのようにフィットさせている。視<ruby>線<rt>しせん</rt></ruby>をもっと<ruby>下<rt>さ</rt></ruby>げると、<ruby>金<rt>きん</rt></ruby>の<ruby>飾<rt>かざ</rt></ruby>りついた<ruby>靴<rt>くつ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>さにも<ruby>気<rt>き</rt></ruby>がつく。これでもかこれでもかといった<ruby>金<rt>きん</rt></ruby>ずくめなのだ。</div>
@@ -485,47 +400,9 @@
   <section class="para" id="p3">
     <div class="p-head"><span class="no">③</span><h3>百货店饰品柜台の変貌</h3><span class="loc">小田急百货店</span></div>
     <div class="scene">
-      <svg viewBox="0 0 600 320" role="img" aria-label="百货店一楼平面与增长">
-        <rect width="600" height="320" fill="#fffdf7"/>
-        <!-- 平面上 -->
-        <rect x="30" y="30" width="330" height="230" rx="8" fill="#f7f2e8" stroke="#2a251e" stroke-width="2"/>
-        <text x="195" y="52" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8d8375">百货店 一階</text>
-        <!-- 正面入口 -->
-        <path d="M170,260 L220,260 L220,272 L170,272 Z" fill="#274a78"/>
-        <text x="195" y="292" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#274a78">正面入口 ↑</text>
-        <!-- 过去的柜台（虚线・退场） -->
-        <rect x="52" y="70" width="120" height="60" rx="5" fill="none" stroke="#b9bcc2" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="112" y="95" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#9a9ea6">高级婦人バッグ</text>
-        <text x="112" y="112" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#9a9ea6">＆ネクタイ</text>
-        <text x="112" y="146" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11" fill="#b9bcc2">これまで（通り相場）</text>
-        <!-- いまのアクセサリー売り場（ドーン！） -->
-        <rect x="192" y="66" width="150" height="120" rx="6" fill="#c9a227" stroke="#8a6f1e" stroke-width="2.4"/>
-        <text x="267" y="112" text-anchor="middle" font-family="Yu Mincho,serif" font-size="17" fill="#3a2f10" font-weight="bold">アクセサリー</text>
-        <text x="267" y="136" text-anchor="middle" font-family="Yu Mincho,serif" font-size="17" fill="#3a2f10" font-weight="bold">売り場</text>
-        <text x="267" y="164" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#5a4a12">いまではドーンと占有</text>
-        <!-- 夕方の人だかり -->
-        <g fill="#274a78">
-          <circle cx="216" cy="212" r="6"/><circle cx="234" cy="216" r="6"/><circle cx="252" cy="210" r="6"/>
-          <circle cx="270" cy="216" r="6"/><circle cx="288" cy="210" r="6"/><circle cx="306" cy="216" r="6"/>
-          <circle cx="225" cy="228" r="6"/><circle cx="243" cy="232" r="6"/><circle cx="261" cy="226" r="6"/>
-          <circle cx="279" cy="232" r="6"/><circle cx="297" cy="226" r="6"/>
-        </g>
-        <text x="261" y="252" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11.5" fill="#5f574a">夕方、若い女性で埋め尽くされる</text>
-        <!-- 右：バーグラフ -->
-        <g>
-          <text x="470" y="52" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12.5" fill="#5f574a">小田急 · 売上げ</text>
-          <line x1="400" y1="230" x2="560" y2="230" stroke="#2a251e" stroke-width="2"/>
-          <rect x="416" y="180" width="34" height="50" fill="#a8862d"/>
-          <rect x="466" y="150" width="34" height="80" fill="#c9a227"/>
-          <rect x="516" y="112" width="34" height="118" fill="#e8c85a"/>
-          <text x="433" y="172" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11" fill="#8d8375">3年前</text>
-          <text x="483" y="142" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11" fill="#8d8375">2年前</text>
-          <text x="533" y="104" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11" fill="#8d8375">今年</text>
-          <text x="480" y="262" text-anchor="middle" font-family="Yu Mincho,serif" font-size="14" fill="#a8862d" font-weight="bold">毎年・二桁の伸び</text>
-          <text x="480" y="284" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11.5" fill="#8d8375">この三年（连续三年两位数增长）</text>
-        </g>
-      </svg>
+      <img class="scene-photo" src="img/kinpika/p3-deptstore.jpg" alt="珠宝店陈列柜中层叠的金手镯，暖金色灯光" loading="lazy">
       <div class="cap">入口的“通り相場”被アクセサリー売り場“ドーンと”占领</div>
+      <div class="photo-attr">照片：A S M Jobaer · CC BY-SA 4.0 · Wikimedia Commons</div>
     </div>
     <div class="txt">
       <div class="jp-body">百貨<ruby>店<rt>ひゃっかてん</rt></ruby>のアクセサリ<ruby>売<rt>う</rt></ruby>り<ruby>場<rt>ば</rt></ruby>にも<ruby>変<rt>へん</rt></ruby><ruby>化<rt>か</rt></ruby>が<ruby>出<rt>で</rt></ruby>てきた。<ruby>一階<rt>いちかい</rt></ruby>の正面<ruby>入口<rt>いりぐち</rt></ruby>に近いところは、これまで高<ruby>級<rt>こうきゅう</rt></ruby>婦<ruby>人<rt>ふじん</rt></ruby>バッグやネクタイ<ruby>売<rt>う</rt></ruby>り場というのが<ruby>通<rt>つう</rt></ruby>り相<ruby>場<rt>そうば</rt></ruby>。それがいまではアクセサリ<ruby>売<rt>う</rt></ruby>り場がドーンと場<ruby>所<rt>ばしょ</rt></ruby>を<ruby>占<rt>し</rt></ruby>めている。夕<ruby>方<rt>ゆうがた</rt></ruby><ruby>近<rt>ちか</rt></ruby>くになるに、この<ruby>売<rt>う</rt></ruby>り場が<ruby>若<rt>わかい</rt></ruby>い<ruby>女性<rt>じょせい</rt></ruby>で<ruby>埋<rt>う</rt></ruby>め<ruby>尽<rt>つ</rt></ruby>されるほどのにぎわいぶりなのだ。小田<ruby>急<rt>おだきゅう</rt></ruby>百貨<ruby>店<rt>ひゃっかてん</rt></ruby>のアクセサリ<ruby>売<rt>う</rt></ruby>り場ではこの<ruby>三<rt>さ</rt></ruby>んねん、<ruby>売<rt>う</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げが毎年<ruby>毎<rt>まいとし</rt></ruby>二<ruby>桁<rt>にけた</rt></ruby>の<ruby>伸<rt>の</rt></ruby>びを見せているのだ。</div>
@@ -544,40 +421,9 @@
   <section class="para" id="p4">
     <div class="p-head"><span class="no">④</span><h3>金纽扣厂家的悲鸣</h3><span class="loc">「金ブーム」の裏側</span></div>
     <div class="scene">
-      <svg viewBox="0 0 600 320" role="img" aria-label="金按钮与银按钮对比">
-        <rect width="600" height="320" fill="#fffdf7"/>
-        <!-- 左：金ボタン -->
-        <rect x="26" y="24" width="264" height="150" rx="8" fill="#eef2f8" stroke="#274a78" stroke-width="2"/>
-        <rect x="96" y="44" width="124" height="110" rx="6" fill="#274a78"/>
-        <circle cx="158" cy="76" r="12" fill="#e8c85a" stroke="#8a6f1e" stroke-width="2"/>
-        <circle cx="158" cy="116" r="12" fill="#e8c85a" stroke="#8a6f1e" stroke-width="2"/>
-        <g fill="#c9a227">
-          <path d="M186,60 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
-          <path d="M126,132 l1.6,5 5,1.6 -5,1.6 -1.6,5 -1.6,-5 -5,-1.6 5,-1.6 Z"/>
-        </g>
-        <text x="158" y="196" text-anchor="middle" font-family="Yu Mincho,serif" font-size="15" fill="#a8862d" font-weight="bold">金ボタン＝もてはやされ</text>
-        <!-- 右：銀ボタン -->
-        <rect x="310" y="24" width="264" height="150" rx="8" fill="#f2f2f0" stroke="#b9bcc2" stroke-width="2"/>
-        <rect x="380" y="44" width="124" height="110" rx="6" fill="#3a4a5e"/>
-        <circle cx="442" cy="76" r="12" fill="#b9bcc2" stroke="#7d8189" stroke-width="2"/>
-        <circle cx="442" cy="116" r="12" fill="#b9bcc2" stroke="#7d8189" stroke-width="2"/>
-        <g stroke="#b0432f" stroke-width="2.4" fill="none" stroke-linecap="round">
-          <path d="M430,64 L454,88 M454,64 L430,88"/>
-          <path d="M430,104 L454,128 M454,104 L430,128"/>
-        </g>
-        <text x="442" y="196" text-anchor="middle" font-family="Yu Mincho,serif" font-size="15" fill="#7d8189" font-weight="bold">銀ボタン＝敬遠されがち</text>
-        <!-- 下：品質 비교 -->
-        <rect x="26" y="216" width="264" height="84" rx="8" fill="#f7f2e8" stroke="#ddd2bd" stroke-width="1.6"/>
-        <text x="42" y="240" font-family="Yu Gothic,sans-serif" font-size="13" fill="#5f574a" font-weight="bold">東南アジア製</text>
-        <text x="42" y="262" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8d8375">洗濯すると黒ずむ</text>
-        <text x="42" y="282" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8d8375">メッキの色が不ぞろい</text>
-        <rect x="310" y="216" width="264" height="84" rx="8" fill="#f0e6cc" stroke="#ddcfa4" stroke-width="1.6"/>
-        <text x="326" y="240" font-family="Yu Gothic,sans-serif" font-size="13" fill="#6e5a1e" font-weight="bold">日本製</text>
-        <text x="326" y="262" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8a6f1e">色・形とも均一、色あせなし</text>
-        <text x="326" y="282" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8a6f1e">＝引つ張りだこ（抢手货）</text>
-        <text x="300" y="316" text-anchor="middle" font-family="Yu Mincho,serif" font-size="13" fill="#b0432f">「金ブーム」に悲鳴を上げているのは金ボタンメーカー</text>
-      </svg>
+      <img class="scene-photo" src="img/kinpika/p4-blazer.jpg" alt="衣架上的深蓝西装外套（紺ブレ），金纽扣热潮的象征" loading="lazy">
       <div class="cap">世界的紺ブレ热 → 金按钮供不应求；日货以质取胜</div>
+      <div class="photo-attr">照片：ajay_suresh · CC BY 2.0 · Wikimedia Commons</div>
     </div>
     <div class="txt">
       <div class="jp-body">「<ruby>金<rt>きん</rt></ruby>ブーム」に<ruby>悲<rt>ひ</rt></ruby><ruby>鳴<rt>めい</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げているのは<ruby>金<rt>きん</rt></ruby>ボタンメーカー。<ruby>折<rt>せ</rt></ruby>からの世界的<ruby>界<rt>せかいてき</rt></ruby>な<ruby>紺<rt>こん</rt></ruby>ブレブームと<ruby>重<rt>かさ</rt></ruby>ねて生<ruby>産<rt>せいさん</rt></ruby>が<ruby>追<rt>つ</rt></ruby>い<ruby>付<rt>つ</rt></ruby>かない状態<ruby>状<rt>じょうたい</rt></ruby>。<ruby>金<rt>きん</rt></ruby>ボタンは東南アジアなどでも生<ruby>産<rt>せいさん</rt></ruby>されているが、洗<ruby>濯<rt>せんたく</rt></ruby>すると黒ず<ruby>黒<rt>くろず</rt></ruby>んだり、メッキの<ruby>色<rt>いろ</rt></ruby>が不ぞろいなものが多い。その点では日本<ruby>製<rt>にほんせい</rt></ruby>は<ruby>色<rt>いろ</rt></ruby>、<ruby>形<rt>かたち</rt></ruby>とも均<ruby>一<rt>きんいつ</rt></ruby>で、メッキに色あせもなく、<ruby>引<rt>ひ</rt></ruby>つ<ruby>張<rt>は</rt></ruby>りだこ。</div>
@@ -597,42 +443,9 @@
   <section class="para" id="p5">
     <div class="p-head"><span class="no">⑤</span><h3>紺ブレ热波及中年男女</h3><span class="loc">伊势丹 · 妇人服课长</span></div>
     <div class="scene">
-      <svg viewBox="0 0 600 320" role="img" aria-label="紺ブレブーム从年轻人波及中年">
-        <rect width="600" height="320" fill="#fffdf7"/>
-        <!-- 左：若者 -->
-        <g>
-          <circle cx="100" cy="110" r="16" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.6"/>
-          <path d="M76,132 Q100,120 124,132 L130,210 L70,210 Z" fill="#274a78" stroke="#1a3455" stroke-width="1.6"/>
-          <circle cx="100" cy="160" r="4" fill="#e8c85a"/>
-          <circle cx="160" cy="116" r="15" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.6"/>
-          <path d="M140,136 Q160,126 180,136 L186,208 L134,208 Z" fill="#274a78" stroke="#1a3455" stroke-width="1.6"/>
-          <circle cx="160" cy="162" r="4" fill="#e8c85a"/>
-          <text x="128" y="240" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12.5" fill="#5f574a">若者がリード役</text>
-        </g>
-        <!-- 矢印 -->
-        <path d="M210,160 L280,160" stroke="#a8862d" stroke-width="4" fill="none"/>
-        <path d="M280,160 L262,150 L262,170 Z" fill="#a8862d"/>
-        <text x="245" y="140" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#a8862d">ここにきて</text>
-        <!-- 右：中年男女 -->
-        <g>
-          <circle cx="350" cy="106" r="17" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.6"/>
-          <path d="M324,130 Q350,118 376,130 L382,212 L318,212 Z" fill="#274a78" stroke="#1a3455" stroke-width="1.6"/>
-          <circle cx="350" cy="158" r="4" fill="#e8c85a"/>
-          <circle cx="416" cy="110" r="16" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.6"/>
-          <path d="M394,132 Q416,122 438,132 L444,210 L388,210 Z" fill="#274a78" stroke="#1a3455" stroke-width="1.6"/>
-          <path d="M404,140 Q416,152 428,140" fill="none" stroke="#e8c85a" stroke-width="2.2"/>
-          <circle cx="416" cy="158" r="4" fill="#e8c85a"/>
-          <text x="386" y="240" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12.5" fill="#5f574a">中年の男女にも拡大</text>
-        </g>
-        <!-- Speech bubble：課長 -->
-        <g>
-          <rect x="60" y="256" width="480" height="52" rx="10" fill="#e2e9f2" stroke="#274a78" stroke-width="1.8"/>
-          <path d="M120,256 L132,240 L144,256 Z" fill="#e2e9f2" stroke="#274a78" stroke-width="1.8"/>
-          <text x="80" y="278" font-family="Yu Mincho,serif" font-size="13" fill="#1a3455">「金のおしゃれっぽさもミセスを引き付けている。…紺ブレ人気は当分続きそう」</text>
-          <text x="80" y="298" font-family="Yu Gothic,sans-serif" font-size="11.5" fill="#5f574a">—— 伊势丹妇人服课长：金饰的时髦感也吸引着众多太太，紺ブレ热当分将继续</text>
-        </g>
-      </svg>
+      <img class="scene-photo" src="img/kinpika/p5-ginza-boom.jpg" alt="银座中央大街行人如织，店铺与竖幅招牌" loading="lazy">
       <div class="cap">从“年轻人领跑”到“中年男女也波及”</div>
+      <div class="photo-attr">照片：Beni Arnold · CC BY-SA 2.0 · Wikimedia Commons</div>
     </div>
     <div class="txt">
       <div class="jp-body">いま、<ruby>紺<rt>こん</rt></ruby>ブレブームは<ruby>若者<rt>わかもの</rt></ruby>がリード<ruby>役<rt>やく</rt></ruby>だったが、ここに<ruby>来<rt>き</rt></ruby>て、中<ruby>年<rt>ちゅうねん</rt></ruby>の男<ruby>女<rt>だんじょ</rt></ruby>にも<ruby>広<rt>ひろ</rt></ruby>がりを見せている。伊勢<ruby>丹<rt>いせたん</rt></ruby>婦人<ruby>服<rt>ふじんふく</rt></ruby>の課<ruby>長<rt>かちょう</rt></ruby>は「ブラウスやスカートなどに<ruby>紺<rt>こん</rt></ruby>ブレが<ruby>合<rt>あ</rt></ruby>わせやすく、<ruby>金<rt>きん</rt></ruby>のおしゃれっぽさもミセスを<ruby>引<rt>ひ</rt></ruby>き<ruby>付<rt>つ</rt></ruby>けている。いまがピークかもしれないが、<ruby>紺<rt>こん</rt></ruby>ブレ人<ruby>気<rt>にんき</rt></ruby>は当<ruby>分<rt>とうぶん</rt></ruby><ruby>続<rt>つず</rt></ruby>きそう」と<ruby>見<rt>み</rt></ruby>ている。</div>
@@ -651,48 +464,9 @@
   <section class="para" id="p6">
     <div class="p-head"><span class="no">⑥</span><h3>締め：「みつぐ君」的钱袋子</h3><span class="loc">銀座 · 住友貴金属</span></div>
     <div class="scene">
-      <svg viewBox="0 0 600 320" role="img" aria-label="银座店与みつぐ君">
-        <rect width="600" height="320" fill="#1a2438"/>
-        <!-- 店 -->
-        <rect x="30" y="40" width="240" height="150" rx="8" fill="#274a78" stroke="#3d5f8a" stroke-width="2"/>
-        <rect x="46" y="56" width="208" height="40" rx="4" fill="#c9a227"/>
-        <text x="150" y="82" text-anchor="middle" font-family="Yu Mincho,serif" font-size="17" fill="#2a251e" font-weight="bold">SUMITOMO</text>
-        <text x="150" y="126" text-anchor="middle" font-family="Yu Mincho,serif" font-size="15" fill="#dfe6f2">ゴールドジュエリー</text>
-        <text x="150" y="150" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8fa2c0">銀座 · 直営店</text>
-        <rect x="70" y="190" width="160" height="8" rx="3" fill="#3d5f8a"/>
-        <!-- 野球選手（チェーンをのぞかせる） -->
-        <g>
-          <circle cx="360" cy="90" r="20" fill="#f6e3cf" stroke="#2a251e" stroke-width="1.8"/>
-          <path d="M338,84 Q360,64 382,84 L382,76 Q360,58 338,76 Z" fill="#274a78"/>
-          <path d="M322,116 Q360,102 398,116 L406,220 L314,220 Z" fill="#dfe6f2" stroke="#9a9ea6" stroke-width="1.8"/>
-          <path d="M348,118 Q360,146 372,118" fill="none" stroke="#e8c85a" stroke-width="3"/>
-          <circle cx="360" cy="142" r="4" fill="#e8c85a"/>
-          <g fill="#c9a227"><path d="M382,132 l1.8,5.4 5.4,1.8 -5.4,1.8 -1.8,5.4 -1.8,-5.4 -5.4,-1.8 5.4,-1.8 Z"/></g>
-          <text x="350" y="248" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="12" fill="#8fa2c0">選手もチェーンをのぞかせる</text>
-        </g>
-        <!-- みつぐ君 → プレゼント -->
-        <g>
-          <rect x="450" y="70" width="110" height="76" rx="8" fill="#b0432f" stroke="#8a3223" stroke-width="2"/>
-          <rect x="450" y="98" width="110" height="14" fill="#e8c85a"/>
-          <rect x="498" y="70" width="14" height="76" fill="#e8c85a"/>
-          <text x="505" y="170" text-anchor="middle" font-family="Yu Mincho,serif" font-size="14" fill="#f0d9d2">『みつぐ君』</text>
-          <text x="505" y="190" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11.5" fill="#8fa2c0">からのプレゼント</text>
-        </g>
-        <!-- 懐具合（钱包） -->
-        <g>
-          <rect x="448" y="206" width="104" height="52" rx="9" fill="#8a5a2b" stroke="#5f3d1c" stroke-width="2"/>
-          <path d="M448,226 h104" stroke="#5f3d1c" stroke-width="2" fill="none"/>
-          <circle cx="538" cy="234" r="7" fill="#e8c85a" stroke="#8a6f1e" stroke-width="1.6"/>
-          <text x="500" y="280" text-anchor="middle" font-family="Yu Gothic,sans-serif" font-size="11.5" fill="#8fa2c0">懐具合＝钱袋子？</text>
-        </g>
-        <text x="300" y="292" text-anchor="middle" font-family="Yu Mincho,serif" font-size="15" fill="#e8c85a">金ブームの行方は……『みつぐ君』の懐具合</text>
-        <g fill="#c9a227" opacity=".85">
-          <path d="M60,250 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
-          <path d="M540,230 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
-          <path d="M280,60 l1.8,5.4 5.4,1.8 -5.4,1.8 -1.8,5.4 -1.8,-5.4 -5.4,-1.8 5.4,-1.8 Z"/>
-        </g>
-      </svg>
+      <img class="scene-photo" src="img/kinpika/p6-ginza-gold.jpg" alt="银座卡地亚精品店外观，红色招牌与明亮橱窗" loading="lazy">
       <div class="cap">黄金热的行方，系于“纳贡君”的钱包</div>
+      <div class="photo-attr">照片：Yoshikazu TAKADA · CC BY 2.0 · Wikimedia Commons</div>
     </div>
     <div class="txt">
       <div class="jp-body">銀<ruby>座<rt>ぎんざ</rt></ruby>にゴールドジュエリーの直営<ruby>店<rt>えいえいてん</rt></ruby>を出<ruby>店<rt>しゅってん</rt></ruby>している住<ruby>友<rt>すみとも</rt></ruby><ruby>貴金属<rt>きんぞく</rt></ruby>事業<ruby>部<rt>じぎょうぶ</rt></ruby>の部<ruby>長<rt>ぶちょう</rt></ruby>は「野<ruby>球<rt>やきゅう</rt></ruby>選<ruby>手<rt>せんしゅ</rt></ruby>がユニホームからチェーンをのぞかせているのが格<ruby>好<rt>かっこう</rt></ruby><ruby>良<rt>よ</rt></ruby>く<ruby>見<rt>み</rt></ruby>え、男<ruby>性<rt>だんせい</rt></ruby>も金製<ruby>品<rt>きんせいひん</rt></ruby>を<ruby>身<rt>み</rt></ruby>につけるようになってきた。<ruby>若<rt>わかい</rt></ruby>い女性<ruby>女<rt>じょせい</rt></ruby>については『みつぐ<ruby>君<rt>くん</rt></ruby>』からのプレゼントという背<ruby>景<rt>はいけい</rt></ruby>も見<ruby>逃<rt>みのが</rt></ruby>せない」という。<ruby>金<rt>きん</rt></ruby>ブームの<ruby>行方<rt>ゆくえ</rt></ruby>は『みつぐ<ruby>君<rt>くん</rt></ruby>』の<ruby>懐<rt>ふところ</rt></ruby>具<ruby>合<rt>ぐあい</rt></ruby>にもかかっているようだ。（『毎日新聞』にもとづく）</div>
@@ -775,6 +549,11 @@
   <footer>
     <div>新编日语4（修订本）· 第五课 · 応用文「女も男も金ピカ——時ならぬゴールドラッシュ」可视化 ｜ 编自《每日新闻》 ｜ 同系列：<a href="index.html">着物会話 · 场景可视化</a></div>
     <div class="note">说明：日文正文依据教材扫描文本（OCR）整理，个别无法辨认处从简或按中文译文补读，与纸质原书或有个别出入；振假名（ruby）为学习标注。建议对照教材原文阅读。</div>
+    <div class="lic">
+      <b>照片素材 · Wikimedia Commons</b>（均为实拍照片，授权已逐一核验；每图下方亦有独立署名）：<br>
+      <span>① 金手镯特写 · Sri Veerabadra Jewellers · CC0</span> ｜ <span>② 原宿竹下通 · Joe Mabel · CC BY-SA 3.0</span> ｜ <span>③ 珠宝店陈列柜 · A S M Jobaer · CC BY-SA 4.0</span><br>
+      <span>④ 深蓝西装（紺ブレ）· ajay_suresh · CC BY 2.0</span> ｜ <span>⑤ 银座中央通 · Beni Arnold · CC BY-SA 2.0</span> ｜ <span>⑥ 银座卡地亚精品店 · Yoshikazu TAKADA · CC BY 2.0</span>
+    </div>
   </footer>
 
 </div>
