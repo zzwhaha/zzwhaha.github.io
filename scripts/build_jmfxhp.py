@@ -688,7 +688,7 @@ def main():
         block = (head_html(p, data[p['key']]) + '\n\n    '
                  + '<div class="chartbox">\n' + svg + jmfx_charts.CAP + '\n</div>\n\n    ')
         html = html[:h0] + block + html[l0:]
-        print(f'  [{p["sym"]}] K线 {stat["candles"]}根 {stat["from"]}→{stat["to"]} SVG {len(svg):,} 字符')
+        print(f'  [{p["sym"]}] K线 {stat["candles"]}根 {stat["from"]}→{stat["to"]} ｜ EMA交叉: {stat["crosses"]} ｜ SVG {len(svg):,} 字符')
 
     with open(OUTPUT, 'w', encoding='utf-8') as f:
         f.write(html)

@@ -20,6 +20,7 @@ C_UP, C_DN = '#2ebd85', '#f0616d'          # 绿涨红跌（国际惯例）
 C_BASE, C_BULL, C_BEAR = '#93a0b8', '#2ebd85', '#f0616d'
 C_GRID, C_SOFT = '#1a2436', '#223047'
 C_MUTED, C_FAINT, C_GOLD = '#93a0b8', '#7d8ca6', '#e8b339'
+C_EMA9, C_EMA26 = '#6aa2ff', '#c77dff'   # EMA 快/慢线（蓝/紫，与现有色不冲突）
 C_BG2 = '#0d1422'
 
 def http_json(url, tries=3):
@@ -76,6 +77,17 @@ def nice_step(rng, target=6):
     for m in (1, 2, 2.5, 5, 10):
         if raw / mag <= m: return m * mag
     return 10 * mag
+
+def ema_series(vals, period):
+    """EMA：前 period 根用 SMA 种子；前 period-1 根为 None。"""
+    out = [None] * len(vals)
+    if len(vals) < period:
+        return out
+    k = 2.0 / (period + 1)
+    out[period - 1] = sum(vals[:period]) / period
+    for i in range(period, len(vals)):
+        out[i] = vals[i] * k + out[i - 1] * (1 - k)
+    return out
 
 # ---------------- 每币对配置 ----------------
 PAIRS = {
@@ -137,7 +149,11 @@ PAIRS = {
 }
 
 def build_svg(pair_key, cfg):
-    cs = fetch_daily(pair_key)[-N_HIST:]
+    full = fetch_daily(pair_key)
+    closes_full = [c['c'] for c in full]
+    e9_full, e26_full = ema_series(closes_full, 9), ema_series(closes_full, 26)
+    cs = full[-N_HIST:]
+    e9, e26 = e9_full[-N_HIST:], e26_full[-N_HIST:]
     n = len(cs)
     last = cs[-1]
     # 情景路线=12-19种子（绝对价）；按 现价/种子锚点 等比平移，保持路径起点=现价
@@ -162,7 +178,7 @@ def build_svg(pair_key, cfg):
     step = nice_step(ymax - ymin)
     s = io.StringIO()
     W = s.write
-    W(f'<svg viewBox="0 0 {VW} {VH}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" role="img" aria-label="{cfg["name"]} 日K线与演进路线">\n')
+    W(f'<svg viewBox="0 0 {VW} {VH}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" role="img" aria-label="{cfg["name"]} 日K线、EMA9/26与演进路线">\n')
     # ---- 网格与价格标签 ----
     g0 = math.ceil(ymin / step) * step
     v = g0
@@ -209,6 +225,29 @@ def build_svg(pair_key, cfg):
         top, bot = yc(max(c['o'], c['c'])), yc(min(c['o'], c['c']))
         hgt = max(1.0, bot - top)
         W(f'<rect x="{xx-bw/2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{hgt:.1f}" fill="{col}"/>\n')
+    # ---- EMA 9/26 双线 + 金叉/死叉标记 ----
+    def ema_poly(vals, col):
+        pts = [f'{xc(i):.1f},{yc(v):.1f}' for i, v in enumerate(vals) if v is not None]
+        if len(pts) >= 2:
+            W(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" '
+              f'stroke-width="1.4" opacity="0.92" stroke-linejoin="round" stroke-linecap="round"/>')
+    ema_poly(e9, C_EMA9)
+    ema_poly(e26, C_EMA26)
+    crosses = []
+    for i in range(1, n):
+        if e9[i - 1] is None or e26[i - 1] is None or e9[i] is None or e26[i] is None:
+            continue
+        d0, d1 = e9[i - 1] - e26[i - 1], e9[i] - e26[i]
+        if d0 <= 0 < d1:
+            crosses.append(('金叉', i))
+            xx, yy = xc(i), yc(e26[i])
+            W(f'<path d="M {xx-3.5:.1f} {yy+7.5:.1f} L {xx+3.5:.1f} {yy+7.5:.1f} L {xx:.1f} {yy+1.5:.1f} Z" '
+              f'fill="{C_UP}" stroke="{C_BG2}" stroke-width="0.8"/>')
+        elif d0 >= 0 > d1:
+            crosses.append(('死叉', i))
+            xx, yy = xc(i), yc(e26[i])
+            W(f'<path d="M {xx-3.5:.1f} {yy-7.5:.1f} L {xx+3.5:.1f} {yy-7.5:.1f} L {xx:.1f} {yy-1.5:.1f} Z" '
+              f'fill="{C_DN}" stroke="{C_BG2}" stroke-width="0.8"/>')
     # ---- 年内低点标注 ----
     li = min(range(n), key=lambda i: cs[i]['l'])
     d = cs[li]['d']
@@ -257,12 +296,16 @@ def build_svg(pair_key, cfg):
         W(f'<rect x="924" y="{yy-9:.1f}" width="{wpx:.0f}" height="16" rx="3" fill="{C_BG2}" opacity="0.92"/>\n')
         W(f'<text x="930" y="{yy+3:.1f}" font-size="10" fill="{col}" font-weight="700">{text}</text>\n')
     W('</svg>\n')
+    cross_txt = ','.join(f'{t}@{cs[i]["d"].month}/{cs[i]["d"].day}' for t, i in crosses)
     stat = {'pair': cfg['name'], 'candles': n, 'from': str(cs[0]['d'].date()), 'to': str(cs[-1]['d'].date()),
-            'ymin': round(ymin), 'ymax': round(ymax), 'last': last['c']}
+            'ymin': round(ymin), 'ymax': round(ymax), 'last': last['c'], 'crosses': cross_txt or '无'}
     return s.getvalue(), stat
 
 CAP = ('<div class="chartcap">'
  '<span class="lg"><b>K线</b> 绿涨红跌 · 日线</span>'
+ '<span class="lg"><span class="swl" style="border-color:#6aa2ff"></span>EMA9</span>'
+ '<span class="lg"><span class="swl" style="border-color:#c77dff"></span>EMA26</span>'
+ '<span class="lg"><span style="color:#2ebd85">▲</span>金叉 <span style="color:#f0616d">▼</span>死叉</span>'
  '<span class="lg"><span class="swl" style="border-color:#93a0b8"></span>基准路径</span>'
  '<span class="lg"><span class="swl" style="border-color:#2ebd85"></span>利多路径</span>'
  '<span class="lg"><span class="swl" style="border-color:#f0616d"></span>利空路径</span>'
