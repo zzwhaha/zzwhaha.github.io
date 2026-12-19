@@ -610,10 +610,14 @@ def gauge_html(data):
             f'{k.upper()} {fnum(data[k]["final"], 1)}</span>')
     return '\n'.join(lines)
 
+def headmeta_html():
+    """页眉「分析时间」位：随数据层刷新动态更新；叙事快照日期为人工设定（重新快照时需同步改）。"""
+    return (f'数据层刷新 <b>{NOW:%Y-%m-%d %H:%M} JST</b>（GitHub Actions · 每 2 小时自动）'
+            f'｜ 叙事分析快照 <b>2026-12-19 13:30 JST</b>')
+
 def stamp_html():
-    return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 数据层自动刷新：'
-            f'<b>{NOW:%Y-%m-%d %H:%M} JST</b>（GitHub Actions · 每 2 小时）｜价格 / 卡片 / K线 / 评分为最新数据；'
-            '指标矩阵 / 关键价位 / 情景推演为 <b>2026-12-19</b> 人工分析快照</div>')
+    return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 价格 / 顶部卡片 / K线 / 评分 / 方向箭头为每 2 小时自动刷新的数据；'
+            '指标矩阵 / 关键价位 / 情景推演 / 操作建议为 <b>2026-12-19</b> 人工分析快照，不随刷新变动</div>')
 
 def footer_html():
     return (f'  <b>数据快照：</b>叙事分析 2026-12-19 13:28–13:30 JST ｜ 数据层（价格 / K线 / 评分 / 方向）'
@@ -657,7 +661,8 @@ def main():
         print(f'  现价 {tick:,.1f} ｜ 仅指标 {model:+.2f} ｜ 整合 {final:+.2f} ｜ {TAG_LONG[data[p["key"]]["band"]]}'
               f' ｜ 日线 {len(cs)}根 {lbl(cs[0]["d"])}→{lbl(cs[-1]["d"])} ｜ 信号 {sig_txt}')
 
-    # 1) 时间戳 / 2) 量表 / 3) 页脚快照行
+    # 1) 页眉分析时间（动态）/ 戳记说明 / 2) 量表 / 3) 页脚快照行
+    html = between(html, 'HEADMETA', headmeta_html())
     html = between(html, 'STAMP', '\n  ' + stamp_html() + '\n  ')
     html = between(html, 'GAUGE', '\n      ' + gauge_html(data) + '\n      ')
     html = between(html, 'FOOTMETA', '\n  ' + footer_html() + '\n')
