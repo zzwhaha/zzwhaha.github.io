@@ -38,3 +38,5 @@ jobs:
             git commit -m "jmfxhp: data refresh $(date -u '+%Y-%m-%d %H:%M') UTC"
             git push
           fi
+
+# schedule registration refresh 2026-12-19T12:07
