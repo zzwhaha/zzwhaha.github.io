@@ -684,7 +684,7 @@ function itemHTML(sec){
           '<div class="opt figopt' + (S.ans.s4[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="k">' + 'ABCD'[k] + '</span>' + polySVG(it.c, it.m, rm[0], rm[1] === 1) + '</div>').join('') + '</div></div>';
   } else {
     h += '<div style="font-size:19px;font-weight:600;text-align:center;padding:8px 0 4px">' + it.q + '</div>';
-    h += '<div class="optgrid">' + it.opts.map((o,k) =>
+    h += '<div class="optgrid">' + it.o.map((o,k) =>
       '<div class="opt textopt' + (S.ans[sec.id][i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="k" style="position:static;margin-right:6px">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></div>').join('') + '</div>';
   }
   h += '<div class="navrow no-print">' +
