@@ -176,6 +176,59 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;paddi
 .picq{display:inline-flex;align-items:center;justify-content:center;width:96px;height:96px;
   border:2px dashed var(--line);border-radius:12px;color:var(--ink2);font-size:30px}
 .opt .picic{margin-top:6px}
+/* ---------- 移动端：题目＋选项＋导航一屏放下，免上下滑动 ---------- */
+@media (max-width:700px){
+  .wrap{padding:8px 10px 8px}
+  .card{padding:10px;border-radius:14px}
+  .card + .card{margin-top:6px}
+  /* 顶栏压成一行：只留 返回/重置/姓名/计时/暂停 */
+  .topbar{margin-bottom:6px;gap:6px}
+  .topbar .btn{padding:6px 9px;font-size:12.5px}
+  .topbar .pill:not(.solid){display:none}
+  #btnReadQ,#btnHelpQ,#btnSound{display:none}
+  .bar + .tiny{display:none}
+  .qhead{margin-bottom:5px;gap:6px}
+  .qhead .pill,.qhead .chip{font-size:11px;padding:3px 7px}
+  .matwrap{padding:5px}
+  .matwrap .mat{max-width:min(320px,38dvh)}
+  .matrix,.mat{max-width:min(340px,38dvh)}
+  .speakbtn{padding:4px 10px;font-size:12px}
+  /* 选项一行四列，整块高度≈一行 */
+  .optgrid{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+  .opt{padding:4px;border-radius:10px;font-size:13.5px;line-height:1.25}
+  .opt svg{max-height:15dvh}
+  .opt .k{width:16px;height:16px;font-size:9.5px;border-radius:5px;top:2px;left:2px}
+  .picstem{gap:4px;font-size:16px;margin:4px 0}
+  .picstem .picic{width:44px !important;height:44px !important}
+  .picq{width:52px;height:52px;font-size:18px}
+  .opt .picic{width:52px !important;height:52px !important}
+  .navrow{margin-top:8px}
+  .navrow .btn{padding:9px 12px;font-size:13.5px}
+  .navrow .tiny{display:none}
+  /* s5：格子与数字键收紧，数字键吸底 */
+  .codekey{gap:4px}
+  .codekey .k svg{width:20px;height:20px}
+  .codekey .k .d{font-size:13px;padding:2px}
+  .codegrid{grid-template-columns:repeat(6,1fr);gap:3px;max-height:18dvh;overflow:auto;align-content:start}
+  .cc .s{padding:1px}
+  .cc svg{width:16px;height:16px}
+  .cc .d{font-size:10px;min-height:12px}
+  .numpad{position:sticky;bottom:0;z-index:6;background:color-mix(in srgb, var(--card) 92%, transparent);
+    padding:5px 0;margin-top:5px;backdrop-filter:blur(6px)}
+  .numpad button{padding:6px 0;font-size:15px}
+}
+@media (max-width:700px) and (max-height:640px){
+  .matwrap .mat{max-width:min(300px,26dvh)}
+  .matrix,.mat{max-width:min(320px,26dvh)}
+  .opt svg{max-height:12dvh}
+  .opt .picic{width:44px !important;height:44px !important}
+  .qhead{margin-bottom:3px}
+  .qhead b{font-size:14px}
+  .card + .card{margin-top:6px}
+  .wrap{padding-bottom:8px}
+  .codegrid{max-height:16dvh}
+  .card .tiny{display:none}
+}
 </style>
 </head>
 <body>
@@ -582,6 +635,8 @@ function usedSecs(at){
 
 /* ---------------------------------------------------------------- router */
 function render(){
+  const _qk = S ? (S.sec + ':' + S.idx + ':' + VIEW) : VIEW;
+  if (_qk !== window.__qk){ window.__qk = _qk; window.scrollTo(0, 0); }
   stopTick();
   ({home:renderHome, quiz:renderQuiz, result:renderResult, history:renderHistory, admin:renderAdmin, practice:renderPractice})[VIEW]();
 }
