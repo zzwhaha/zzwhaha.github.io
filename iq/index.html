@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>认知游戏</title>
+<style>
+:root{
+  --bg:#0f1020; --bg2:#161a35; --card:#ffffff; --ink:#171a2b; --ink2:#5a6079;
+  --line:#e6e8f2; --accent:#6c5ce7; --ok:#00b894; --bad:#e17055; --warn:#fdcb6e;
+  --shadow:0 10px 30px rgba(16,18,45,.10), 0 2px 6px rgba(16,18,45,.06);
+  --r:18px; --maxw:960px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b0c18; --bg2:#141733; --card:#191d38; --ink:#f2f4ff; --ink2:#a8b0d0;
+         --line:#2a2f52; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background:radial-gradient(1200px 600px at 10% -10%, #4a3aff33, transparent 60%),
+             radial-gradient(900px 500px at 110% 10%, #00d2d333, transparent 55%),
+             linear-gradient(160deg,var(--bg),var(--bg2));
+  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:18px 16px 60px}
+.btn{appearance:none;border:0;border-radius:14px;padding:11px 18px;font-size:15px;font-weight:600;
+  cursor:pointer;background:linear-gradient(135deg,var(--accent),#8e7bff);color:#fff;box-shadow:var(--shadow);
+  transition:transform .12s ease, filter .12s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}
+.btn.danger{background:linear-gradient(135deg,#e17055,#d63031)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;border:1px solid var(--line)}
+.card + .card{margin-top:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.tiny{font-size:11.5px;line-height:1.55;color:var(--ink2)}
+h1{font-size:19px;margin:0;letter-spacing:.3px}
+h2{font-size:17px;margin:0 0 10px}
+h3{font-size:15px;margin:16px 0 8px}
+ul{margin:6px 0;padding-left:20px}
+li{margin:4px 0}
+label.fld{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
+input[type=text],input[type=number],input[type=date],input[type=password],select{
+  width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in srgb, var(--card) 92%, transparent);color:var(--ink);font-size:15px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.bar{height:9px;border-radius:99px;background:color-mix(in srgb, var(--ink2) 18%, transparent);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#00cec9);transition:width .35s ease}
+.pill{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb, var(--card) 88%, transparent);color:var(--ink2)}
+.pill.solid{background:color-mix(in srgb, var(--accent) 14%, transparent);border-color:color-mix(in srgb,var(--accent) 35%, transparent);color:var(--accent);font-weight:600}
+.hero{padding:26px 22px;border-radius:24px;color:#fff;
+  background:linear-gradient(135deg,#6c5ce7 0%,#5a4bd8 40%,#00a8a8 100%);box-shadow:var(--shadow)}
+.hero h1{font-size:26px;margin:0 0 6px}
+.hero p{margin:0;opacity:.94;font-size:14.5px;max-width:62ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:#ffffff26;border:1px solid #ffffff3d;padding:6px 11px;border-radius:999px;font-size:12.5px}
+.topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qnum{min-width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.timer{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-weight:700;
+  padding:6px 11px;border-radius:999px;background:color-mix(in srgb, var(--ink2) 12%, transparent)}
+.timer.warn{background:#e1705522;color:#c0392b}
+.timer.paused{background:#fdcb6e33;color:#8a6d00}
+/* 图形题统一“白纸底”：题干矩阵、选项框、编码格都用同一白底，
+   避免深色模式下白描边图形落在深色底上难以区分 */
+.matwrap{background:#fff;border-radius:16px;padding:10px;width:fit-content;margin:0 auto;
+  box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.matwrap .mat{max-width:320px}
+.matrix,.mat{width:100%;max-width:340px;display:block;margin:0 auto}
+.mat{aspect-ratio:1/1}
+.opt.figopt{background:#fff;color:#171a2b;border-color:#d3d7e4}
+.opt.figopt .k{background:#edeff7;color:#171a2b}
+.opt.figopt.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+.opt.figopt.right{border-color:var(--ok)}
+.opt.figopt.wrong{border-color:var(--bad)}
+.spwrap .figbox{background:#fff;border-radius:16px;padding:10px}
+.codekey .k,.cc{background:#fff;color:#171a2b;border-color:#d3d7e4}
+.codekey .k .d,.cc .d{border-top-color:#e6e8f2}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
+.opt{position:relative;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;
+  background:color-mix(in srgb, var(--card) 94%, transparent);transition:transform .1s, border-color .15s, box-shadow .15s}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.opt .k{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:color-mix(in srgb, var(--ink2) 16%, transparent)}
+.opt svg{width:100%;display:block;max-height:170px;aspect-ratio:1/1}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
+.opt.right{border-color:var(--ok);box-shadow:0 0 0 3px #00b89433}
+.opt.wrong{border-color:var(--bad);box-shadow:0 0 0 3px #e1705533}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.textopt{padding:14px 12px;font-size:16px;text-align:center;min-height:56px;display:grid;place-items:center}
+.spwrap{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.spwrap .figbox{text-align:center}
+.spwrap .figbox svg,.spwrap .figbox .fig{width:140px;height:140px}
+@media (max-width:560px){ .spwrap{grid-template-columns:1fr} .spwrap .figbox svg{width:110px;height:110px} }
+.codekey{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 14px}
+.codekey .k{border:1px solid #d3d7e4;border-radius:14px;overflow:hidden;text-align:center;background:#fff;color:#171a2b}
+.codekey .k .s{padding:8px}
+.codekey .k svg{width:34px;height:34px}
+.codekey .k .d{border-top:1px solid var(--line);font-size:20px;font-weight:800;padding:4px}
+.codegrid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+@media (max-width:640px){.codegrid{grid-template-columns:repeat(5,1fr)}}
+.cc{border:1px solid #d3d7e4;border-radius:12px;overflow:hidden;text-align:center;background:#fff;color:#171a2b}
+.cc .s{padding:6px}.cc .s svg{width:26px;height:26px}
+.cc .d{border-top:1px solid var(--line);height:34px;display:grid;place-items:center;font-size:17px;font-weight:700}
+.cc.done .d{background:#00b89418}
+.cc.focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)}
+.numpad{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.numpad button{width:54px;height:54px;border-radius:16px;font-size:22px;font-weight:800;border:1px solid var(--line);
+  background:color-mix(in srgb, var(--card) 92%, transparent);color:var(--ink);cursor:pointer}
+.numpad button:hover{border-color:var(--accent)}
+.navrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.overlay{position:fixed;inset:0;background:#0b0c18cc;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:20px}
+.overlay .card{max-width:420px;text-align:center}
+.hidden{display:none !important}
+.big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-1px}
+.kpi{display:grid;place-items:center;padding:16px;border-radius:16px;background:color-mix(in srgb, var(--ink2) 8%, transparent);text-align:center}
+.kpi .l{font-size:12.5px;color:var(--ink2)}
+.kpi .v{font-size:26px;font-weight:800}
+.cls{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:700;color:#fff;font-size:14px}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+table.t{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.t th{color:var(--ink2);font-weight:600;font-size:12.5px;white-space:nowrap}
+table.t td.c,table.t th.c{text-align:center}
+table.t tr.hi{background:#6c5ce712}
+table.t tr.clickable{cursor:pointer}
+table.t tr.clickable:hover{background:color-mix(in srgb,var(--accent) 8%, transparent)}
+.bars{display:grid;gap:9px;margin-top:6px}
+.brow{display:grid;grid-template-columns:92px 1fr 46px;gap:9px;align-items:center;font-size:13px}
+.brow .bb{height:16px;border-radius:99px;background:color-mix(in srgb, var(--ink2) 14%, transparent);overflow:hidden;position:relative}
+.brow .bb i{display:block;height:100%;border-radius:99px}
+.brow .bb .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:color-mix(in srgb,var(--ink2) 45%,transparent)}
+.warnbox{border-left:4px solid var(--warn);background:#fdcb6e1f;padding:12px 14px;border-radius:12px;font-size:13px}
+.notebox{border-left:4px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent);padding:12px 14px;border-radius:12px;font-size:13px}
+.gauge{width:100%;height:auto}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px;background:color-mix(in srgb, var(--card) 92%, transparent)}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:11.5px;background:color-mix(in srgb,var(--ink2) 10%,transparent)}
+.agebig{font-size:22px;font-weight:800;color:var(--accent)}
+.personrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px;
+  background:linear-gradient(135deg,#6c5ce7,#00cec9)}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink2) 12%,transparent);color:var(--ink2)}
+@media print{
+  body{background:#fff}
+  .no-print{display:none !important}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .hero{background:#4a3aff;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script id="data" type="application/json">{"meta":{"title":"青少年认知能力测验（10–15 岁）· 在线版","version":"1.0","items":72},"s1":[{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><circle cx=\"26.0\" cy=\"50.0\" r=\"21.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"74.0\" cy=\"50.0\" r=\"21.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><circle cx=\"20.0\" cy=\"50.0\" r=\"14.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"14.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"80.0\" cy=\"50.0\" r=\"14.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><rect x=\"5.0\" y=\"29.0\" width=\"42.0\" height=\"42.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 26.0 50.0)\"/><rect x=\"53.0\" y=\"29.0\" width=\"42.0\" height=\"42.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 74.0 50.0)\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"6.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 20.0 50.0)\"/><rect x=\"36.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 50.0 50.0)\"/><rect x=\"66.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 80.0 50.0)\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"26.0,26.5 46.4,61.8 5.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"74.0,26.5 94.4,61.8 53.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"26.0,26.5 46.4,61.8 5.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"74.0,26.5 94.4,61.8 53.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"20.0,34.3 33.6,57.8 6.4,57.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"50.0,34.3 63.6,57.8 36.4,57.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"80.0,34.3 93.6,57.8 66.4,57.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"28.0,7.8 45.5,38.1 10.5,38.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"72.0,7.8 89.5,38.1 54.5,38.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"28.0,51.8 45.5,82.1 10.5,82.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"72.0,51.8 89.5,82.1 54.5,82.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"6.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 20.0 50.0)\"/><rect x=\"36.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 50.0 50.0)\"/><rect x=\"66.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 80.0 50.0)\"/><\/svg>"],"ans":1,"rule":"每行形状相同，数量从左到右 1→2→3。第三行是三角形，缺「3 个三角形」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(45 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(45 50.0 50.0)\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>"],"ans":3,"rule":"每行形状不变，颜色从左到右 白→灰→黑。第三行是菱形，缺「黑色菱形」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><g transform=\"translate(20.0,20.0) scale(0.60)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><g transform=\"translate(10.0,10.0) scale(0.80)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><g transform=\"translate(20.0,20.0) scale(0.60)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><g transform=\"translate(10.0,10.0) scale(0.80)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><g transform=\"translate(20.0,20.0) scale(0.60)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><g transform=\"translate(10.0,10.0) scale(0.80)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><g transform=\"translate(10.0,10.0) scale(0.80)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>"],"ans":2,"rule":"每行形状不变，图形从左到右 小→中→大。第三行缺「大三角形」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><polygon points=\"50.0,20.0 62.6,47.0 54.2,47.0 54.2,80.0 45.8,80.0 45.8,47.0 37.4,47.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><polygon points=\"71.2,28.8 61.0,56.8 55.1,50.8 31.8,74.2 25.8,68.2 49.2,44.9 43.2,39.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><polygon points=\"80.0,50.0 53.0,62.6 53.0,54.2 20.0,54.2 20.0,45.8 53.0,45.8 53.0,37.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><polygon points=\"80.0,50.0 53.0,62.6 53.0,54.2 20.0,54.2 20.0,45.8 53.0,45.8 53.0,37.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><polygon points=\"71.2,71.2 43.2,61.0 49.2,55.1 25.8,31.8 31.8,25.8 55.1,49.2 61.0,43.2\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><polygon points=\"50.0,80.0 37.4,53.0 45.8,53.0 45.8,20.0 54.2,20.0 54.2,53.0 62.6,53.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,80.0 37.4,53.0 45.8,53.0 45.8,20.0 54.2,20.0 54.2,53.0 62.6,53.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"28.8,71.2 39.0,43.2 44.9,49.2 68.2,25.8 74.2,31.8 50.8,55.1 56.8,61.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"20.0,50.0 47.0,37.4 47.0,45.8 80.0,45.8 80.0,54.2 47.0,54.2 47.0,62.6\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"28.8,71.2 39.0,43.2 44.9,49.2 68.2,25.8 74.2,31.8 50.8,55.1 56.8,61.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"28.8,28.8 56.8,39.0 50.8,44.9 74.2,68.2 68.2,74.2 44.9,50.8 39.0,56.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,80.0 37.4,53.0 45.8,53.0 45.8,20.0 54.2,20.0 54.2,53.0 62.6,53.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>"],"ans":0,"rule":"每行箭头从左到右顺时针转 45°。第三行 180°→225°，缺 270°（箭头向左）。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><polygon points=\"50.0,35.9 62.2,57.1 37.8,57.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"12.6\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><rect x=\"37.4\" y=\"37.4\" width=\"25.2\" height=\"25.2\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"12.6\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><rect x=\"37.4\" y=\"37.4\" width=\"25.2\" height=\"25.2\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><polygon points=\"50.0,35.9 62.2,57.1 37.8,57.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><rect x=\"37.4\" y=\"37.4\" width=\"25.2\" height=\"25.2\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><polygon points=\"50.0,35.9 62.2,57.1 37.8,57.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"37.4\" y=\"37.4\" width=\"25.2\" height=\"25.2\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"12.6\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><polygon points=\"50.0,35.9 62.2,57.1 37.8,57.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"12.6\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.0\"/><\/svg>"],"ans":1,"rule":"每行、每列都出现三种「外形+内形」组合各一次。第三行缺「正方形内含圆形」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>"],"ans":2,"rule":"每行、每列的三种形状与三种颜色各出现一次。第三行缺「灰色圆形」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><polygon points=\"50.0,20.0 78.5,40.7 67.6,74.3 32.4,74.3 21.5,40.7\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><polygon points=\"50.0,20.0 78.5,40.7 67.6,74.3 32.4,74.3 21.5,40.7\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><polygon points=\"50.0,20.0 76.0,35.0 76.0,65.0 50.0,80.0 24.0,65.0 24.0,35.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,20.0 78.5,40.7 67.6,74.3 32.4,74.3 21.5,40.7\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"50.0,20.0 76.0,35.0 76.0,65.0 50.0,80.0 24.0,65.0 24.0,35.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,20.0 76.0,35.0 76.0,65.0 50.0,80.0 24.0,65.0 24.0,35.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,20.0 78.5,40.7 67.6,74.3 32.4,74.3 21.5,40.7\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,20.0 71.2,28.8 80.0,50.0 71.2,71.2 50.0,80.0 28.8,71.2 20.0,50.0 28.8,28.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,20.0 73.5,31.3 79.2,56.7 63.0,77.0 37.0,77.0 20.8,56.7 26.5,31.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>"],"ans":3,"rule":"从左到右、从上到下边数依次加 1（3,4,5 / 4,5,6 / 5,6,?）。缺 7 边形。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><rect x=\"19.0\" y=\"29.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"40.3\" y=\"29.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"61.6\" y=\"29.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"61.6\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><rect x=\"51.0\" y=\"19.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.0\" y=\"40.3\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.6\" y=\"61.6\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.0\" y=\"61.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><rect x=\"19.0\" y=\"29.6\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"19.0\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"40.3\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"61.6\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"51.0\" y=\"19.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.0\" y=\"40.3\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.6\" y=\"61.6\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.0\" y=\"61.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><rect x=\"19.0\" y=\"29.6\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"19.0\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"40.3\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"61.6\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"29.6\" y=\"19.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.0\" y=\"19.0\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.6\" y=\"40.3\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.6\" y=\"61.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><rect x=\"19.0\" y=\"29.6\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"19.0\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"40.3\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"61.6\" y=\"51.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><rect x=\"29.6\" y=\"19.0\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.0\" y=\"19.0\" width=\"19.4\" height=\"19.4\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.6\" y=\"40.3\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.6\" y=\"61.6\" width=\"19.4\" height=\"19.4\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><rect x=\"15.1\" y=\"27.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"39.1\" y=\"27.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"63.1\" y=\"27.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"63.1\" y=\"51.1\" width=\"21.8\" height=\"21.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"51.1\" y=\"15.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.1\" y=\"39.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"27.1\" y=\"63.1\" width=\"21.8\" height=\"21.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.1\" y=\"63.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"15.1\" y=\"27.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"39.1\" y=\"27.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"63.1\" y=\"27.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"15.1\" y=\"51.1\" width=\"21.8\" height=\"21.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"27.1\" y=\"15.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.1\" y=\"15.1\" width=\"21.8\" height=\"21.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"27.1\" y=\"39.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"27.1\" y=\"63.1\" width=\"21.8\" height=\"21.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"ans":0,"rule":"每行图形从左到右顺时针转 90°。第三行 180°→270°，缺 360°（回到原朝向）。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"3.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"3.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"3.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><rect x=\"53.0\" y=\"53.0\" width=\"44\" height=\"44\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/svg>"],"ans":1,"rule":"前两格叠加：重叠的方块消失、只出现一次的方块保留（异或）。第三行两格重叠在右下角，保留左下与右上。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><circle cx=\"50\" cy=\"9\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><circle cx=\"91\" cy=\"50\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\"/><circle cx=\"50\" cy=\"91\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"91\" cy=\"50\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"50\" cy=\"91\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"9\" cy=\"50\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"91\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"50\" r=\"6.5\" fill=\"#1c1c1c\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"91\" cy=\"50\" r=\"6.5\" fill=\"#1c1c1c\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><circle cx=\"50\" cy=\"9\" r=\"6.5\" fill=\"#1c1c1c\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"9\" r=\"6.5\" fill=\"#1c1c1c\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"91\" r=\"6.5\" fill=\"#1c1c1c\"/><\/svg>"],"ans":2,"rule":"黑点每行从左到右顺时针移动一步（上→右→下→左）；中心形状每行不变。第三行缺「三角形 + 上方的黑点」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><circle cx=\"50.0\" cy=\"50.0\" r=\"30.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><circle cx=\"26.0\" cy=\"50.0\" r=\"21.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"74.0\" cy=\"50.0\" r=\"21.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><circle cx=\"20.0\" cy=\"50.0\" r=\"14.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"14.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"80.0\" cy=\"50.0\" r=\"14.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><rect x=\"20.0\" y=\"20.0\" width=\"60.0\" height=\"60.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" transform=\"rotate(0 50.0 50.0)\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><rect x=\"5.0\" y=\"29.0\" width=\"42.0\" height=\"42.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 26.0 50.0)\"/><rect x=\"53.0\" y=\"29.0\" width=\"42.0\" height=\"42.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 74.0 50.0)\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><rect x=\"6.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 20.0 50.0)\"/><rect x=\"36.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 50.0 50.0)\"/><rect x=\"66.0\" y=\"36.0\" width=\"28.0\" height=\"28.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\" transform=\"rotate(0 80.0 50.0)\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"26.0,26.5 46.4,61.8 5.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"74.0,26.5 94.4,61.8 53.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"26.0,26.5 46.4,61.8 5.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"74.0,26.5 94.4,61.8 53.6,61.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><circle cx=\"20.0\" cy=\"50.0\" r=\"14.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"50.0\" cy=\"50.0\" r=\"14.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\"/><circle cx=\"80.0\" cy=\"50.0\" r=\"14.0\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"20.0,34.3 33.6,57.8 6.4,57.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"50.0,34.3 63.6,57.8 36.4,57.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"80.0,34.3 93.6,57.8 66.4,57.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"20.0,34.3 33.6,57.8 6.4,57.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"50.0,34.3 63.6,57.8 36.4,57.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><polygon points=\"80.0,34.3 93.6,57.8 66.4,57.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/svg>"],"ans":3,"rule":"每行形状不变，数量 1→2→3，颜色 黑→白→黑。缺「3 个黑色三角形」。"},{"grid":"<svg viewBox=\"0 0 300 300\" class=\"mat\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,0)\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,0)\"><polygon points=\"83.6,50.0 33.2,79.1 33.2,20.9\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,0)\"><polygon points=\"50.0,83.6 20.9,33.2 79.1,33.2\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,100)\"><polygon points=\"83.6,50.0 33.2,79.1 33.2,20.9\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,100)\"><polygon points=\"50.0,83.6 20.9,33.2 79.1,33.2\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"100\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(200,100)\"><polygon points=\"16.4,50.0 66.8,20.9 66.8,79.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"0\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(0,200)\"><polygon points=\"50.0,83.6 20.9,33.2 79.1,33.2\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"100\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(100,200)\"><polygon points=\"16.4,50.0 66.8,20.9 66.8,79.1\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/g><rect x=\"200\" y=\"200\" width=\"100\" height=\"100\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"700\" font-family=\"Arial, sans-serif\" fill=\"#111\">?<\/text><\/svg>","opts":["<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"50.0,16.4 79.1,66.8 20.9,66.8\" fill=\"#9aa0a6\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"83.6,50.0 33.2,79.1 33.2,20.9\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\"><polygon points=\"16.4,50.0 66.8,20.9 66.8,79.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><\/svg>"],"ans":0,"rule":"每行：顺时针转 90°、颜色 白→灰→黑；下一行起点再顺转 90°。第三行 180°白→270°灰→缺 0°(360°)黑。"}],"s2":[{"q":"鸟 : 翅膀 ＝ 鱼 : （　）","opts":["鳃","鳍","鳞片","尾巴"],"ans":1,"why":"翅膀是鸟类的主要运动（游动/飞行动力）器官；鱼对应的运动器官是鳍。"},{"q":"医生 : 医院 ＝ 教师 : （　）","opts":["学生","书本","课堂","学校"],"ans":3,"why":"医生的工作场所是医院；教师的工作场所是学校。"},{"q":"黑暗 : 光明 ＝ 寒冷 : （　）","opts":["冰雪","冬天","温暖","温度"],"ans":2,"why":"反义（对立）关系：黑暗的对立面是光明，寒冷的对立面是温暖。"},{"q":"铅笔 : 书写 ＝ 剪刀 : （　）","opts":["裁剪","铁","纸张","刀子"],"ans":0,"why":"铅笔的功能是书写；剪刀的功能是裁剪。"},{"q":"树 : 根 ＝ 房屋 : （　）","opts":["屋顶","地基","砖块","墙壁"],"ans":1,"why":"根支撑整棵树并且在地下；地基支撑整栋房屋并且在地下。"},{"q":"蜜蜂 : 蜂蜜 ＝ 奶牛 : （　）","opts":["草原","牛角","牛奶","牧场"],"ans":2,"why":"蜜蜂产出蜂蜜；奶牛产出牛奶。"},{"q":"医生 : 手术刀 ＝ 画家 : （　）","opts":["颜料","画布","画像","画笔"],"ans":3,"why":"手术刀是医生使用的工作工具；画笔是画家使用的工作工具。"},{"q":"望远镜 : 远方 ＝ 显微镜 : （　）","opts":["微小","细胞","放大","镜片"],"ans":0,"why":"望远镜用来看清远方，显微镜用来观察微小的东西（对象而非工具/内容物）。"},{"q":"骄傲 : 失败 ＝ 谦虚 : （　）","opts":["成功","落后","进步","礼貌"],"ans":2,"why":"前者导致后者：骄傲导致失败，谦虚带来进步。"},{"q":"书本 : 知识 ＝ 食物 : （　）","opts":["米饭","营养","饥饿","厨房"],"ans":1,"why":"书本提供的是知识，食物提供的是营养（抽象产出对应）。"}],"s3":[{"q":"2, 4, 6, 8, （　）","opts":["9","11","10","12"],"ans":2,"why":"等差数列，公差 +2 → 10。"},{"q":"81, 27, 9, 3, （　）","opts":["1","0","3","1/3"],"ans":0,"why":"每项除以 3 → 1。"},{"q":"1, 4, 9, 16, （　）","opts":["20","25","24","36"],"ans":1,"why":"平方数：1²,2²,3²,4² → 5² = 25。"},{"q":"3, 6, 12, 24, （　）","opts":["30","36","42","48"],"ans":3,"why":"每项乘以 2 → 48。"},{"q":"2, 3, 5, 8, 12, （　）","opts":["15","16","17","18"],"ans":2,"why":"相邻差依次为 +1,+2,+3,+4，下一个差 +5 → 17。"},{"q":"1, 1, 2, 3, 5, 8, （　）","opts":["13","12","11","14"],"ans":0,"why":"前两项之和：5+8 = 13。"},{"q":"2, 5, 11, 23, 47, （　）","opts":["71","81","94","95"],"ans":3,"why":"每项 ×2 + 1 → 47×2+1 = 95。"},{"q":"20, 18, 15, 11, 6, （　）","opts":["1","0","2","-1"],"ans":1,"why":"差依次为 −2,−3,−4,−5，下一个差 −6 → 0。"},{"q":"1, 2, 6, 24, 120, （　）","opts":["240","600","720","840"],"ans":2,"why":"阶乘：×2,×3,×4,×5，下一个 ×6 → 720。"},{"q":"2, 3, 5, 9, 17, （　）","opts":["33","31","35","25"],"ans":0,"why":"每项 ×2 − 1 → 17×2−1 = 33。"}],"s4":[{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"下面哪一个图形可以由左图<b>旋转<\/b>得到（不能翻转）？","ans":2,"why":"正确项是原图<b>顺时针旋转 90°<\/b>：2×3 轮廓变为 3×2，标记块由「右下」移到「左下」；其余三项都是镜像（翻转）图形。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"下面哪一个图形可以由左图<b>旋转<\/b>得到（不能翻转）？","ans":0,"why":"正确项是原图<b>顺时针旋转 90°<\/b>：2×3 轮廓变为 3×2，标记块由「右上」移到「右下」；其余三项都是镜像（翻转）图形。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"29.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"50.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"71.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"71.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"8.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"50.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"下面哪一个图形可以由左图<b>旋转<\/b>得到（不能翻转）？","ans":3,"why":"正确项是原图<b>顺时针旋转 90°<\/b>：2×4 轮廓变为 4×2，标记块由「右下」移到「左下」；其余三项都是镜像（翻转）图形。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"71.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"71.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"71.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"8.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"50.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"29.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"8.9\" width=\"19.1\" height=\"19.1\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"29.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"50.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"50.9\" y=\"71.9\" width=\"19.1\" height=\"19.1\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"下面哪一个图形可以由左图<b>旋转<\/b>得到（不能翻转）？","ans":1,"why":"正确项是原图<b>顺时针旋转 90°<\/b>：2×4 轮廓变为 4×2，标记块由「右上」移到「右下」；其余三项都是镜像（翻转）图形。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"下面哪一个图形可以由左图<b>旋转<\/b>得到（不能翻转）？","ans":2,"why":"正确项是原图<b>顺时针旋转 90°<\/b>：3×2 轮廓变为 2×3，标记块由「左上」移到「右上」；其余三项都是镜像（翻转）图形。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"下面哪一个图形可以由左图<b>旋转<\/b>得到（不能翻转）？","ans":0,"why":"正确项是原图<b>顺时针旋转 90°<\/b>：3×3 轮廓变为 3×3，标记块由「右下」移到「左下」；其余三项都是镜像（翻转）图形。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"将左图<b>顺时针旋转 90°<\/b>，得到的图形是？","ans":3,"why":"顺时针旋转 90°：标记块由「左上」移到「右上」，外形不变；其余为镜像或转错角度。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"将左图<b>顺时针旋转 180°<\/b>，得到的图形是？","ans":1,"why":"顺时针旋转 180°：标记块由「右下」移到「左上」，外形不变；其余为镜像或转错角度。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"23.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"51.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"23.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"51.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"23.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"51.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"将左图<b>顺时针旋转 270°<\/b>，得到的图形是？","ans":0,"why":"顺时针旋转 270°：标记块由「右下」移到「右上」，外形由 3×2 变为 2×3；其余为镜像或转错角度。"},{"fig":"<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.6\" rx=\"1.5\"/><\/svg>","opts":["<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"9.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>","<svg viewBox=\"0 0 100 100\" class=\"fig\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"65.3\" y=\"9.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"37.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"9.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#1c1c1c\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"37.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><rect x=\"65.3\" y=\"65.3\" width=\"25.5\" height=\"25.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2.4\" rx=\"1.5\"/><\/svg>"],"prompt":"将左图<b>顺时针旋转 180°<\/b>，得到的图形是？","ans":2,"why":"顺时针旋转 180°：标记块由「右下」移到「左上」，外形不变；其余为镜像或转错角度。"}],"s5":{"key":[{"sym":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","digit":1,"name":"★"},{"sym":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","digit":2,"name":"●"},{"sym":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","digit":3,"name":"◆"},{"sym":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","digit":4,"name":"▲"},{"sym":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","digit":5,"name":"■"}],"seq":["<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,17.0 58.5,38.3 81.4,39.8 63.8,54.5 69.4,76.7 50.0,64.5 30.6,76.7 36.2,54.5 18.6,39.8 41.5,38.3\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50.0,13.0 82.0,68.5 18.0,68.5\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" stroke-linejoin=\"round\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(45 50.0 50.0)\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50.0\" cy=\"50.0\" r=\"33.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\"/><\/svg>","<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17.0\" y=\"17.0\" width=\"66.0\" height=\"66.0\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5.0\" transform=\"rotate(0 50.0 50.0)\"/><\/svg>"],"keySeq":[2,1,4,3,5,2,5,1,3,4,3,5,2,1,4,4,3,5,1,2,5,2,1,4,3,1,4,3,2,5]},"ages":[10,11,12,13,14,15],"norms":{"s1":[[6.0,2.6],[6.6,2.6],[7.2,2.5],[7.8,2.5],[8.3,2.4],[8.8,2.4]],"s2":[[4.4,2.1],[4.9,2.1],[5.4,2.0],[5.9,2.0],[6.4,1.9],[6.8,1.9]],"s3":[[3.8,2.0],[4.4,2.0],[5.0,2.0],[5.6,2.0],[6.1,1.9],[6.6,1.9]],"s4":[[4.2,2.0],[4.7,2.0],[5.2,2.0],[5.7,1.9],[6.2,1.9],[6.6,1.9]],"s5":[[14.0,4.5],[15.0,4.6],[16.0,4.7],[17.0,4.8],[18.0,4.9],[19.0,5.0]]},"kIq":1.4423076923076923,"sdSum":10.4,"classes":[[130,999,"极优（Very Superior）","≥ 98"],[120,129,"优秀（Superior）","91 – 97"],[110,119,"中上（High Average）","75 – 90"],[90,109,"中等 / 平均（Average）","25 – 74"],[80,89,"中下（Low Average）","9 – 24"],[70,79,"边缘（Borderline）","2 – 8"],[0,69,"极低（Extremely Low）","≤ 2"]],"subtests":[{"id":"s1","name":"图形推理","en":"Matrix Reasoning","chc":"Gf 流体推理","n":12,"secs":480,"color":"#6c5ce7","desc":"观察图形的规律并推断缺失部分"},{"id":"s2","name":"言语类比","en":"Verbal Analogies","chc":"Gc 晶体智力","n":10,"secs":240,"color":"#00a8a8","desc":"找出词与词之间的关系"},{"id":"s3","name":"数量推理","en":"Number Series","chc":"Gf–Gq 数量推理","n":10,"secs":300,"color":"#e17055","desc":"找出数列的变化规律"},{"id":"s4","name":"空间旋转","en":"Spatial Rotation","chc":"Gv 视觉空间","n":10,"secs":240,"color":"#0984e3","desc":"在脑中旋转方块图形"},{"id":"s5","name":"符号编码","en":"Symbol Coding","chc":"Gs 加工速度","n":30,"secs":90,"color":"#e84393","desc":"按对照表快速写出数字"}],"ref":{"wiscv2014":{"title":"美国 WISC‑V 标准化样本（2014，6–16 岁，n≈2,200；Weiss et al., 2015 技术手册）","rows":[{"g":"白人（非西班牙裔）","iq":103.5},{"g":"亚裔","iq":108.6},{"g":"西班牙裔（拉美裔）","iq":94.4},{"g":"非裔（黑人）","iq":91.9}],"note":"该样本全部按同一量表标准化（均值 100、标准差 15），组间差距：亚裔‑白人 +5.1 分（0.34 SD）；拉美裔‑白人 −9.1 分（0.61 SD）；非裔‑白人 −11.6 分（0.77 SD）。"},"meta2025":{"title":"美国族裔智力差异元分析（139 项研究、约 40 万人，以白人均值 100 为参照）","rows":[{"g":"犹太裔美国人","iq":107.4},{"g":"亚裔美国人","iq":103.0},{"g":"美洲原住民","iq":89.1},{"g":"拉美裔","iq":88.9},{"g":"非裔美国人","iq":85.0}],"note":"随机效应模型；非裔估计的 95% 置信区间 83.9–86.1，校正小样本效应后约 81.5。元分析同时发现各组的分布形状（方差、偏度、峰度）没有显著差异。"},"flynn":{"title":"时代与环境因素（说明组间差距会变）","rows":[{"g":"Flynn 效应：发达国家的平均分数","iq":0,"txt":"20 世纪约每 10 年上升 3 分，第三国在改善教育与卫生后同样上升。"},{"g":"美国非裔分数变化（1972→2002）","iq":0,"txt":"相对白人上升 4–7 分，差距缩小约三分之一（Dickens & Flynn, 2006）。"},{"g":"社会经济地位的中介","iq":0,"txt":"父母教育与家庭收入可解释白人‑拉美裔组间差异的几乎全部，对白人‑非裔差异解释一部分（2020, Personality and Individual Differences）。"},{"g":"“国家 IQ”排行榜","iq":0,"txt":"Lynn & Vanhanen 的数据集样本混杂、部分国家由邻国推算，学界（Flynn、Mackintosh、Wicherts 等）认为不可用于国际比较，请勿引用。"}]}}}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const SECT = D.subtests;
+
+/* ---------- 音效：Web Audio 实时合成，无外部音频文件 ---------- */
+let sndOn = (localStorage.getItem('iqtest_sound') || '1') === '1';
+let _ac = null;
+function actx(){
+  if (!_ac){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; _ac = new A(); }
+  if (_ac.state === 'suspended') _ac.resume();
+  return _ac;
+}
+/* 钟琴/马林巴式音色：基频 + 非整数泛音，短 attack 长 decay，通透不刺耳 */
+function bellNote(c, dest, freq, t, vol, dur){
+  [[1, 1], [2.76, .26], [5.4, .09]].forEach(function(pr){
+    const m = pr[0], a = pr[1];
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = freq * m;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol * a, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur * (m > 1 ? .5 : 1));
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + .1);
+  });
+}
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.00];  // C5 D5 E5 G5 A5：五声音阶，连按也和谐
+let pIdx = Math.floor(Math.random() * 5);
+function tapSel(){                       // 选中答案：五声音阶游走 + 五度泛音点缀
+  if (!sndOn) return; const c = actx(); if (!c) return; const t = c.currentTime;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; lp.connect(c.destination);
+  pIdx = (pIdx + 1 + Math.floor(Math.random() * 3)) % PENTA.length;
+  const f = PENTA[pIdx];
+  bellNote(c, lp, f, t, .10, .5);
+  bellNote(c, lp, f * 1.5, t + .07, .032, .38);
+}
+function tapSkip(){                      // 跳过：短促下滑低音，与选中音区分
+  if (!sndOn) return; const c = actx(); if (!c) return; const t = c.currentTime;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(170, t + .12);
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(.05, t + .01);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .16);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .2);
+}
+function tapNext(){                      // 下一题：短促上行双音（E5→A5），前进感
+  if (!sndOn) return; const c = actx(); if (!c) return; const t = c.currentTime;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000; lp.connect(c.destination);
+  bellNote(c, lp, 659.25, t, .06, .22);
+  bellNote(c, lp, 880.00, t + .06, .055, .26);
+}
+function tapPrev(){                      // 上一题：短促下行双音（A5→E5），后退感
+  if (!sndOn) return; const c = actx(); if (!c) return; const t = c.currentTime;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000; lp.connect(c.destination);
+  bellNote(c, lp, 880.00, t, .06, .22);
+  bellNote(c, lp, 659.25, t + .06, .055, .26);
+}
+function chimeEnd(){                     // 交卷：C-E-G-C 上行琶音
+  if (!sndOn) return; const c = actx(); if (!c) return; const t = c.currentTime;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000; lp.connect(c.destination);
+  [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ bellNote(c, lp, f, t + i * .09, .085, .9); });
+}
+function setSound(on){ sndOn = on; localStorage.setItem('iqtest_sound', on ? '1' : '0'); }
+function soundLabel(){ return sndOn ? '🔔 音效开' : '🔇 音效关'; }
+function wireSoundBtn(btn){
+  if (!btn) return;
+  btn.textContent = soundLabel();
+  btn.onclick = function(){ setSound(!sndOn); btn.textContent = soundLabel(); toast(sndOn ? '音效已开启' : '音效已关闭'); };
+}
+const app = document.getElementById('app');
+const DBKEY = 'iqtest_v2', PKEY = 'iqtest_prog';
+
+let DB = null;          // { v, people:{}, attempts:[], currentPid, admin:{salt,hash} }
+let S = null;           // in-progress attempt
+let VIEW = 'home';      // home | quiz | result | history | admin
+let tick = null, paused = false;
+let adminOk = false;    // per page load only
+let lastResult = null;
+
+/* ---------------------------------------------------------------- utils */
+const el = (tag, attrs = {}, html = '') => {
+  const n = document.createElement(tag);
+  for (const k in attrs) { if (k === 'class') n.className = attrs[k]; else if (k.startsWith('on')) n.addEventListener(k.slice(2), attrs[k]); else n.setAttribute(k, attrs[k]); }
+  if (html) n.innerHTML = html;
+  return n;
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function erf(x){ const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1/(1+0.3275911*x);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x); return s*y; }
+const pctOf = z => 0.5 * (1 + erf(z / Math.SQRT2)) * 100;
+const fmtPct = p => p >= 99.5 ? '>99.5' : p < 1 ? '<1' : p < 10 ? p.toFixed(1) : String(Math.round(p));
+const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+function fmtDur(sec){ sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec/60), s = sec%60; return m ? (m + ' 分 ' + s + ' 秒') : (s + ' 秒'); }
+function clsOf(iq){ for (const c of D.classes) if (iq >= c[0] && iq <= c[1]) return {name:c[2], p:c[3]}; return {name:D.classes[D.classes.length-1][2], p:D.classes[D.classes.length-1][3]}; }
+function fmtDate(ts){ const d = new Date(ts); const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function ageFromBirth(b){
+  if (!b) return null;
+  const d = new Date(b + 'T00:00:00'); if (isNaN(d)) return null;
+  const n = new Date();
+  let m = (n.getFullYear() - d.getFullYear()) * 12 + (n.getMonth() - d.getMonth());
+  if (n.getDate() < d.getDate()) m--;
+  return m < 0 ? null : m;
+}
+const fmtAge = m => (m == null) ? '—' : (Math.floor(m/12) + ' 岁 ' + (m%12) + ' 个月');
+function normVal(id, ageM){
+  const arr = D.norms[id], yrs = ageM / 12;
+  if (yrs <= 10) return arr[0].slice();
+  if (yrs >= 15) return arr[arr.length-1].slice();
+  for (let a = 10; a < 15; a++){
+    if (yrs >= a && yrs <= a+1){
+      const t = yrs - a;
+      return [ arr[a-10][0] + (arr[a+1-10][0] - arr[a-10][0]) * t,
+               arr[a-10][1] + (arr[a+1-10][1] - arr[a-10][1]) * t ];
+    }
+  }
+  return arr[0].slice();
+}
+async function sha256(str){
+  try{
+    if (window.crypto && crypto.subtle){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  let h1 = 0x811c9dc5, h2 = 0x1000193;
+  for (let i = 0; i < str.length; i++){ h1 = ((h1 ^ str.charCodeAt(i)) * 16777619) >>> 0; h2 = ((h2 + str.charCodeAt(i) * (i+7)) * 2654435761) >>> 0; }
+  return 'fb' + h1.toString(16) + h2.toString(16);
+}
+
+/* ---------------------------------------------------------------- storage */
+function emptyDB(){ return { v:2, people:{}, attempts:[], currentPid:null, admin:null, createdAt:Date.now() }; }
+function loadDB(){
+  try{ const r = JSON.parse(localStorage.getItem(DBKEY)); if (r && r.v === 2) return r; }catch(e){}
+  return emptyDB();
+}
+function saveDB(){ try{ localStorage.setItem(DBKEY, JSON.stringify(DB)); }catch(e){ toast('保存失败：浏览器存储不可用'); } }
+function loadProg(){ try{ const r = JSON.parse(localStorage.getItem(PKEY)); return (r && r.v === 2) ? r : null; }catch(e){ return null; } }
+function saveProg(){ if (!S) return; try{ localStorage.setItem(PKEY, JSON.stringify(S)); }catch(e){} }
+function clearProg(){ try{ localStorage.removeItem(PKEY); }catch(e){} }
+function peopleList(){ return Object.values(DB.people).sort((a,b) => (b.lastAt||0) - (a.lastAt||0)); }
+function attemptsOf(pid){ return DB.attempts.filter(a => a.pid === pid).sort((a,b) => a.startedAt - b.startedAt); }
+function currentPerson(){ return DB.currentPid ? DB.people[DB.currentPid] : null; }
+
+let toastTimer = null;
+function toast(msg){
+  let t = document.getElementById('toast');
+  if (!t){ t = el('div', {id:'toast', style:'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99;' +
+    'background:#171a2bee;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;box-shadow:var(--shadow)'}); document.body.appendChild(t); }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+}
+
+/* ---------------------------------------------------------------- attempt state */
+function newAttempt(pid){
+  return { v:2, pid:pid, sec:0, idx:0, ans:{s1:[],s2:[],s3:[],s4:[],s5:[]}, code:{},
+           left:{s1:SECT[0].secs, s2:SECT[1].secs, s3:SECT[2].secs, s4:SECT[3].secs, s5:SECT[4].secs},
+           startedAt:Date.now(), endedAt:null, pausedTotal:0 };
+}
+function secOf(id){ return SECT.find(x => x.id === id); }
+function itemsOf(id){ return id === 's1' ? D.s1 : id === 's2' ? D.s2 : id === 's3' ? D.s3 : id === 's4' ? D.s4 : D.s5.seq; }
+function pctProgress(){
+  let done = 0; for (const s of SECT) done += (S.ans[s.id] || []).filter(v => v !== null && v !== undefined).length;
+  done += Object.keys(S.code).length;
+  return Math.round(done / 72 * 100);
+}
+
+/* ---------------------------------------------------------------- scoring */
+function scoreAll(at){
+  const out = {secs:{}, total:0};
+  for (const sec of SECT){
+    let raw = 0;
+    if (sec.id === 's1') at.ans.s1.forEach((v,i) => { if (v === D.s1[i].ans) raw++; });
+    else if (sec.id === 's4') at.ans.s4.forEach((v,i) => { if (v === D.s4[i].ans) raw++; });
+    else if (sec.id === 's5') Object.keys(at.code).forEach(k => { if (at.code[k] === D.s5.keySeq[+k]) raw++; });
+    else { const arr = sec.id === 's2' ? D.s2 : D.s3; at.ans[sec.id].forEach((v,i) => { if (v === arr[i].ans) raw++; }); }
+    const p = DB.people[at.pid] || {};
+    const ageM = p.birth ? ageFromBirth(p.birth) : (at.ageM || 150);
+    const [m, sd] = normVal(sec.id, ageM);
+    const z = (raw - m) / sd;
+    const ss = Math.max(1, Math.min(19, Math.round(10 + 3*z)));
+    out.secs[sec.id] = {raw, max:sec.n, m, sd, z, ss};
+    out.total += ss;
+  }
+  out.iq = Math.round(100 + D.kIq * (out.total - 50));
+  out.z = (out.total - 50) / D.sdSum;
+  out.pct = pctOf(out.z);
+  out.cls = clsOf(out.iq);
+  out.lo = Math.round(100 + (15/D.sdSum) * (out.total - 50 - 1.645*5));
+  out.hi = Math.round(100 + (15/D.sdSum) * (out.total - 50 + 1.645*5));
+  return out;
+}
+function usedSecs(at){
+  let t = 0; for (const s of SECT) t += (s.secs - (at.left ? at.left[s.id] : s.secs));
+  return t;
+}
+
+/* ---------------------------------------------------------------- router */
+function render(){
+  stopTick();
+  ({home:renderHome, quiz:renderQuiz, result:renderResult, history:renderHistory, admin:renderAdmin})[VIEW]();
+}
+function goHome(){ saveProg(); VIEW = 'home'; render(); }
+
+/* ---------------------------------------------------------------- home */
+function renderHome(){
+  app.innerHTML = '';
+  const prog = loadProg();
+  const hero = el('div', {class:'hero'},
+    '<h1>认知游戏</h1>' +
+    '<p>10–15 岁 · 5 个分测验 · 72 题 · 约 27 分钟。完成后自动按<b>出生日期</b>换算同龄常模标准分与总智商，' +
+    '并给出国际参考对照。支持多人多次测试与成绩汇总。</p>' +
+    '<div class="chips"><span class="chip">✔ 自动保存进度</span><span class="chip">⏸ 切走自动暂停计时</span>' +
+    '<span class="chip">📊 自动评分与分级</span><span class="chip">👤 多人成绩汇总</span><span class="chip">🔒 管理员面板</span></div>');
+  app.appendChild(hero);
+
+  /* ---- participant */
+  const cur = currentPerson();
+  const opts = '<option value="">＋ 新建参与者…</option>' + peopleList().map(p =>
+    '<option value="' + p.id + '"' + (cur && cur.id === p.id ? ' selected' : '') + '>' + esc(p.name) + '（' + fmtAge(ageFromBirth(p.birth)) + '）</option>').join('');
+  const card = el('div', {class:'card', style:'margin-top:14px'},
+    '<h2>1 · 选择或新建参与者</h2>' +
+    '<div class="personrow"><select id="pSel" style="max-width:340px">' + opts + '</select>' +
+    (cur ? '<span class="tag">当前：' + esc(cur.name) + '</span>' : '') + '</div>' +
+    '<div class="grid g2" style="margin-top:12px">' +
+      '<div><label class="fld">姓名</label><input id="f_name" type="text" value="' + esc(cur ? cur.name : '') + '" placeholder="例如：小明"></div>' +
+      '<div><label class="fld">性别（可留空）</label><select id="f_sex"><option value="">不填</option>' +
+        '<option value="男"' + (cur && cur.sex === '男' ? ' selected' : '') + '>男</option>' +
+        '<option value="女"' + (cur && cur.sex === '女' ? ' selected' : '') + '>女</option></select></div>' +
+      '<div><label class="fld">出生日期</label><input id="f_birth" type="date" value="' + esc(cur ? cur.birth : '') + '" max="' + new Date().toISOString().slice(0,10) + '"></div>' +
+      '<div><label class="fld">自动计算的年龄</label><div class="agebig" id="ageOut">' + (cur ? fmtAge(ageFromBirth(cur.birth)) : '—') + '</div>' +
+        '<div class="tiny" id="ageHint">本卷常模适用 10 岁 0 月 – 15 岁 11 月</div></div>' +
+    '</div>' +
+    '<div class="navrow"><button class="btn" id="btnStart">开始测试</button>' +
+    (prog ? '<button class="btn ghost" id="btnResume">继续上次测试（第 ' + (prog.sec+1) + ' 部分 · 第 ' + (prog.idx+1) + ' 题）</button>' +
+            '<button class="btn ghost sm" id="btnDropProg">放弃并清除</button>' : '') +
+    '</div>');
+  app.appendChild(card);
+
+  const nav = el('div', {class:'card'},
+    '<h2>2 · 查看成绩</h2><div class="navrow" style="margin-top:0">' +
+    '<button class="btn ghost" id="btnHistory">📈 我的成绩汇总</button>' +
+    '<button class="btn ghost" id="btnAdmin">🔒 管理员面板</button>' +
+    '<button class="btn ghost" id="btnSoundHome"></button></div>' +
+    '<div class="tiny" style="margin-top:8px">成绩只保存在<b>本机浏览器</b>（localStorage），不会上传。' +
+    '「我的成绩」只显示当前参与者的记录；其他参与者的数据需要管理员口令才能查看。</div>');
+  app.appendChild(nav);
+
+  const info = el('div', {class:'card'},
+    '<h2>本卷结构</h2><div class="grid g3">' +
+    SECT.map(x => '<div class="kpi" style="border-top:4px solid ' + x.color + '">' +
+      '<div class="v" style="font-size:18px">' + x.name + '</div><div class="l">' + x.chc + '</div>' +
+      '<div class="l">' + x.n + ' 题 · ' + mmss(x.secs) + '</div></div>').join('') + '</div>' +
+    '<div class="tiny" style="margin-top:10px">题目为原创（参照 Raven 渐进矩阵、Shepard–Metzler 心理旋转、Wechsler 编码等公开范式编写），不含任何受版权保护量表的实际题目。' +
+    '本测验用于自我了解与筛查参考，不用于诊断、选拔或分班。</div>');
+  app.appendChild(info);
+
+  const sel = document.getElementById('pSel');
+  sel.onchange = () => {
+    const p = DB.people[sel.value];
+    document.getElementById('f_name').value = p ? p.name : '';
+    document.getElementById('f_sex').value = p ? (p.sex || '') : '';
+    document.getElementById('f_birth').value = p ? (p.birth || '') : '';
+    updateAge();
+  };
+  const updateAge = () => {
+    const m = ageFromBirth(document.getElementById('f_birth').value);
+    document.getElementById('ageOut').textContent = fmtAge(m);
+    const hint = document.getElementById('ageHint');
+    if (m == null) hint.textContent = '本卷常模适用 10 岁 0 月 – 15 岁 11 月';
+    else if (m < 120) hint.textContent = '⚠️ 低于 10 岁，常模不适用（结果仅供参考）';
+    else if (m > 191) hint.textContent = '⚠️ 超过 15 岁 11 个月，常模不适用（结果仅供参考）';
+    else hint.textContent = '✔ 在常模适用范围内';
+  };
+  document.getElementById('f_birth').addEventListener('change', updateAge);
+  updateAge();
+
+  document.getElementById('btnStart').onclick = () => {
+    const name = document.getElementById('f_name').value.trim();
+    const birth = document.getElementById('f_birth').value;
+    const sex = document.getElementById('f_sex').value;
+    if (!name){ toast('请填写姓名'); return; }
+    const m = ageFromBirth(birth);
+    if (m == null){ toast('请选择有效的出生日期'); return; }
+    if (m < 120 || m > 191){
+      if (!confirm('年龄 ' + fmtAge(m) + ' 不在本卷常模范围（10–15 岁）内，结果仅供参考。仍要继续吗？')) return;
+    }
+    let pid = sel.value;
+    const existing = pid ? DB.people[pid] : null;
+    // 选了已有参与者但改了名字 → 视为新建另一个人，不要覆盖旧记录
+    if (existing && existing.name !== name) pid = '';
+    if (!pid){
+      pid = uid('p');
+      DB.people[pid] = {id:pid, name, birth, sex, createdAt:Date.now(), lastAt:0};
+    } else {
+      Object.assign(DB.people[pid], {name, birth, sex});
+    }
+    DB.currentPid = pid; DB.people[pid].lastAt = Date.now();
+    saveDB();
+    clearProg();
+    S = newAttempt(pid); saveProg();
+    VIEW = 'quiz'; paused = false; render();
+  };
+  const br = document.getElementById('btnResume');
+  if (br) br.onclick = () => { S = prog; VIEW = 'quiz'; render(); };
+  const bd = document.getElementById('btnDropProg');
+  if (bd) bd.onclick = () => { if (confirm('清除未完成的测试进度？')){ clearProg(); render(); } };
+  document.getElementById('btnHistory').onclick = () => { VIEW = 'history'; render(); };
+  document.getElementById('btnAdmin').onclick = () => { VIEW = 'admin'; render(); };
+  wireSoundBtn(document.getElementById('btnSoundHome'));
+}
+
+/* ---------------------------------------------------------------- quiz */
+function renderQuiz(){
+  if (!S){ VIEW = 'home'; render(); return; }
+  const sec = SECT[S.sec];
+  const p = DB.people[S.pid] || {};
+  app.innerHTML = '';
+  const top = el('div', {class:'card no-print', style:'padding:14px 16px'},
+    '<div class="topbar">' +
+      '<button class="btn ghost sm" id="btnBack">← 返回</button>' +
+      '<button class="btn ghost sm" id="btnReset">↺ 重置</button>' +
+      '<span class="pill solid">' + esc(p.name || '参与者') + ' · ' + fmtAge(ageFromBirth(p.birth)) + '</span>' +
+      '<span class="pill">第 ' + (S.sec+1) + ' / ' + SECT.length + ' 部分</span>' +
+      '<span class="pill" style="border-color:' + sec.color + '55;color:' + sec.color + '">' + sec.name + ' · ' + sec.chc + '</span>' +
+      '<span class="spacer" style="flex:1"></span>' +
+      '<span class="timer" id="timer">⏱ ' + mmss(S.left[sec.id]) + '</span>' +
+      '<button class="btn ghost sm" id="btnSound" title="音效开关"></button>' +
+      '<button class="btn ghost sm" id="btnPause">⏸ 暂停</button>' +
+    '</div>' +
+    '<div class="bar"><i style="width:' + pctProgress() + '%"></i></div>' +
+    '<div class="tiny" style="margin-top:6px">' + sec.desc + '　·　本部分剩余 ' + itemsOf(sec.id).length + ' 题　·　总进度 ' + pctProgress() + '%</div>');
+  app.appendChild(top);
+
+  const body = el('div', {class:'card'});
+  body.innerHTML = sec.id === 's5' ? codeHTML(sec) : itemHTML(sec);
+  app.appendChild(body);
+  wire(sec, body);
+  startTick(sec);
+
+  document.getElementById('btnBack').onclick = goHome;
+  document.getElementById('btnPause').onclick = () => setPause(!paused);
+  wireSoundBtn(document.getElementById('btnSound'));
+  document.getElementById('btnReset').onclick = () => {
+    if (!confirm('重置本次测试？当前作答与计时会清空，回到第 1 部分第 1 题。')) return;
+    clearProg(); S = newAttempt(S.pid); saveProg(); paused = false; VIEW = 'quiz'; render();
+  };
+}
+function itemHTML(sec){
+  const i = S.idx, arr = itemsOf(sec.id), it = arr[i];
+  let h = '<div class="qhead"><span class="qnum" style="background:' + sec.color + '">' + (i+1) + '</span>' +
+          '<b>' + sec.name + '</b><span class="muted small">第 ' + (i+1) + ' / ' + arr.length + ' 题</span></div>';
+  if (sec.id === 's1'){
+    h += '<div class="muted small" style="text-align:center;margin-bottom:8px">观察横排与竖排的规律，选出右下角「?」应填的图形</div>' +
+         '<div class="matwrap">' + it.grid + '</div>';
+    h += '<div class="optgrid">' + it.opts.map((o,k) =>
+      '<div class="opt figopt' + (S.ans.s1[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="k">' + 'ABCD'[k] + '</span>' + o + '</div>').join('') + '</div>';
+  } else if (sec.id === 's4'){
+    h += '<div style="font-size:15.5px;margin-bottom:10px">' + it.prompt + '</div>';
+    h += '<div class="spwrap"><div class="figbox">' + it.fig + '<div class="tiny">原图（黑色方块为标记块）</div></div>' +
+         '<div class="optgrid" style="grid-template-columns:repeat(4,1fr)">' + it.opts.map((o,k) =>
+          '<div class="opt figopt' + (S.ans.s4[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="k">' + 'ABCD'[k] + '</span>' + o + '</div>').join('') + '</div></div>';
+  } else {
+    h += '<div style="font-size:19px;font-weight:600;text-align:center;padding:8px 0 4px">' + it.q + '</div>';
+    h += '<div class="optgrid">' + it.opts.map((o,k) =>
+      '<div class="opt textopt' + (S.ans[sec.id][i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="k" style="position:static;margin-right:6px">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></div>').join('') + '</div>';
+  }
+  h += '<div class="navrow no-print">' +
+       '<button class="btn ghost" id="bPrev"' + (i === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+       '<button class="btn" id="bNext">' + (i === arr.length-1 ? '完成本部分 →' : '下一题 →') + '</button>' +
+       '<span class="tiny">快捷键 <kbd>A</kbd>–<kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 选择，<kbd>←</kbd>/<kbd>→</kbd> 翻页，<kbd>P</kbd> 暂停</span></div>';
+  return h;
+}
+function codeHTML(sec){
+  const i = S.idx, key = D.s5.key;
+  let h = '<div class="qhead"><span class="qnum" style="background:' + sec.color + '">S5</span><b>符号编码</b>' +
+          '<span class="muted small">90 秒内尽快写完 30 格</span></div>';
+  h += '<div class="tiny">对照下表，在下面每一格中写出该符号对应的数字（按 <kbd>1</kbd>–<kbd>5</kbd> 或点数字键）。写错不要改，继续往后写。</div>';
+  h += '<div class="codekey">' + key.map(k => '<div class="k"><div class="s">' + k.sym + '</div><div class="d">' + k.digit + '</div></div>').join('') + '</div>';
+  h += '<div class="tiny" style="margin:2px 0 8px">对照：' + key.map(k => k.name + '=' + k.digit).join('，') + '</div>';
+  h += '<div class="codegrid">' + D.s5.seq.map((sv,k) => {
+        const v = S.code[k];
+        const cls = 'cc' + (v !== undefined ? ' done' : '') + (k === i ? ' focus' : '');
+        return '<div class="' + cls + '" data-i="' + k + '"><div class="s">' + sv + '</div><div class="d">' + (v !== undefined ? v : '') + '</div></div>';
+      }).join('') + '</div>';
+  h += '<div class="numpad no-print">' + key.map(k => '<button data-d="' + k.digit + '">' + k.digit + '</button>').join('') +
+       '<button data-d="X" style="width:auto;padding:0 14px;font-size:14px">跳过</button></div>';
+  h += '<div class="navrow no-print"><span class="tiny">已答 ' + Object.keys(S.code).length + ' / 30</span>' +
+       '<button class="btn" id="bNext">时间到后交卷 →</button></div>';
+  return h;
+}
+function wire(sec, body){
+  body.querySelectorAll('.opt[data-k]').forEach(o => o.addEventListener('click', () => {
+    S.ans[sec.id][S.idx] = parseInt(o.dataset.k, 10); saveProg();
+    body.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+    o.classList.add('sel');
+    tapSel();
+    document.querySelector('.bar i').style.width = pctProgress() + '%';
+  }));
+  const prev = body.querySelector('#bPrev'), next = body.querySelector('#bNext');
+  if (prev) prev.onclick = goPrev;
+  if (next) next.onclick = goNext;
+  body.querySelectorAll('.cc[data-i]').forEach(c => c.addEventListener('click', () => { S.idx = parseInt(c.dataset.i,10); saveProg(); renderQuiz(); }));
+  body.querySelectorAll('.numpad button').forEach(b => b.addEventListener('click', () => codeKey(b.dataset.d)));
+}
+function goPrev(){ if (S.idx > 0){ tapPrev(); S.idx--; saveProg(); renderQuiz(); } }
+function goNext(){
+  const sec = SECT[S.sec], arr = itemsOf(sec.id);
+  if (sec.id !== 's5'){
+    if (S.ans[sec.id][S.idx] === undefined && !confirm('本部分第 ' + (S.idx+1) + ' 题还没作答，跳过将记 0 分。确定继续？')) return;
+    if (S.idx < arr.length - 1){ tapNext(); S.idx++; saveProg(); renderQuiz(); }
+    else finishSection();
+  } else {
+    if (S.left.s5 > 0 && !confirm('还有 ' + mmss(S.left.s5) + '，确定提前交卷？')) return;
+    finishSection();
+  }
+}
+function finishSection(){
+  if (S.sec < SECT.length - 1){ S.sec++; S.idx = 0; saveProg(); renderQuiz(); }
+  else finish();
+}
+function codeKey(d){
+  const k = S.idx;
+  if (d === 'X'){ tapSkip(); if (k < 29){ S.idx = k + 1; saveProg(); renderQuiz(); } return; }
+  tapSel();
+  S.code[k] = parseInt(d, 10);
+  if (k < 29) S.idx = k + 1;
+  saveProg(); renderQuiz();
+}
+
+/* ---------------------------------------------------------------- timer */
+function startTick(sec){
+  stopTick();
+  const paint = () => {
+    const t = document.getElementById('timer'); if (!t) return;
+    t.textContent = (paused ? '⏸ 已暂停 · ' : '⏱ ') + mmss(S.left[sec.id]);
+    t.className = 'timer' + (paused ? ' paused' : S.left[sec.id] <= 15 ? ' warn' : '');
+  };
+  paint();
+  tick = setInterval(() => {
+    if (paused) { paint(); return; }
+    S.left[sec.id] = Math.max(0, S.left[sec.id] - 0.25);
+    if (Math.random() < 0.05) saveProg();
+    if (S.left[sec.id] <= 0){ finishSection(); return; }
+    paint();
+  }, 250);
+}
+function stopTick(){ if (tick){ clearInterval(tick); tick = null; } }
+function setPause(on){
+  if (!S || VIEW !== 'quiz') return;
+  paused = on; saveProg();
+  if (on) showPauseOverlay(); else hideOverlay();
+  const b = document.getElementById('btnPause'); if (b) b.textContent = on ? '▶ 继续' : '⏸ 暂停';
+}
+function showPauseOverlay(){
+  if (document.getElementById('ovl')) return;
+  const ov = el('div', {class:'overlay', id:'ovl'},
+    '<div class="card"><div style="font-size:34px">⏸</div><h2>计时已暂停</h2>' +
+    '<p class="small muted">进度已自动保存到本机（' + pctProgress() + '%）。点「继续」或按空格恢复，暂停时间不计入用时。</p>' +
+    '<div class="navrow" style="justify-content:center"><button class="btn" id="ovlGo">继续</button>' +
+    '<button class="btn ghost" id="ovlHome">返回首页</button></div></div>');
+  document.body.appendChild(ov);
+  document.getElementById('ovlGo').onclick = () => setPause(false);
+  document.getElementById('ovlHome').onclick = () => { hideOverlay(); goHome(); };
+}
+function hideOverlay(){ const o = document.getElementById('ovl'); if (o) o.remove(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && VIEW === 'quiz' && !paused) setPause(true); });
+window.addEventListener('blur', () => { if (VIEW === 'quiz' && !paused) setPause(true); });
+window.addEventListener('pagehide', () => { if (S) saveProg(); });
+document.addEventListener('keydown', e => {
+  if (VIEW !== 'quiz' || !S) return;
+  const sec = SECT[S.sec];
+  if (e.key === 'p' || e.key === 'P'){ setPause(!paused); return; }
+  if (paused && (e.key === ' ' || e.key === 'Enter')){ setPause(false); e.preventDefault(); return; }
+  if (sec.id === 's5'){
+    if (e.key >= '1' && e.key <= '5'){ codeKey(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace'){ delete S.code[S.idx]; saveProg(); renderQuiz(); }
+    return;
+  }
+  const map = {'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3,'A':0,'B':1,'C':2,'D':3};
+  if (e.key in map){
+    S.ans[sec.id][S.idx] = map[e.key]; saveProg();
+    document.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+    const o = document.querySelectorAll('.opt[data-k]')[map[e.key]]; if (o) o.classList.add('sel');
+    document.querySelector('.bar i').style.width = pctProgress() + '%';
+  } else if (e.key === 'ArrowLeft') goPrev();
+  else if (e.key === 'ArrowRight') goNext();
+});
+
+/* ---------------------------------------------------------------- finish + result */
+function finish(){
+  chimeEnd();
+  stopTick(); paused = false; hideOverlay();
+  const p = DB.people[S.pid] || {};
+  const R = scoreAll(S);
+  const rec = {
+    id: uid('a'), pid: S.pid, name: p.name || '匿名', birth: p.birth || '', sex: p.sex || '',
+    startedAt: S.startedAt, endedAt: Date.now(), ageM: ageFromBirth(p.birth),
+    raw: Object.fromEntries(Object.entries(R.secs).map(([k,v]) => [k, v.raw])),
+    ss: Object.fromEntries(Object.entries(R.secs).map(([k,v]) => [k, v.ss])),
+    S: R.total, iq: R.iq, pct: R.pct, cls: R.cls.name, used: Math.round(usedSecs(S)),
+  };
+  DB.attempts.push(rec);
+  if (DB.people[S.pid]) DB.people[S.pid].lastAt = Date.now();
+  saveDB(); clearProg();
+  lastResult = {R, rec};
+  S = null;
+  VIEW = 'result'; render();
+}
+function renderResult(){
+  if (!lastResult){ VIEW = 'home'; render(); return; }
+  const {R, rec} = lastResult;
+  app.innerHTML = '';
+  const hero = el('div', {class:'hero', style:'padding:22px'},
+    '<div class="sub" style="color:#ffffffcc">测试结果 · ' + esc(rec.name) + '</div>' +
+    '<h1>' + R.iq + '</h1>' +
+    '<p>总智商 IQ（同龄常模，90% 置信区间 ' + R.lo + '–' + R.hi + '）　·　超过同龄人约 ' + fmtPct(R.pct) + '%　·　用时 ' + fmtDur(rec.used) + '</p>' +
+    '<div class="chips"><span class="chip">' + R.cls.name + '</span><span class="chip">合成分 S = ' + R.total + ' / 95</span>' +
+    '<span class="chip">测试年龄：' + fmtAge(rec.ageM) + '</span><span class="chip">第 ' + DB.attempts.filter(a=>a.pid===rec.pid).length + ' 次测试</span></div>');
+  app.appendChild(hero);
+
+  app.appendChild(el('div', {class:'card'},
+    '<div class="grid g3">' +
+    '<div class="kpi"><div class="l">总智商 IQ</div><div class="v">' + R.iq + '</div><div class="l">±8（90% CI）</div></div>' +
+    '<div class="kpi"><div class="l">百分位</div><div class="v">' + fmtPct(R.pct) + '</div><div class="l">同龄中胜过 ' + fmtPct(R.pct) + '%</div></div>' +
+    '<div class="kpi"><div class="l">分级</div><div class="v" style="font-size:19px">' + R.cls.name.split('（')[0] + '</div><div class="l">' + ((R.cls.name.match(/（(.+)）/) || [,''])[1]) + '</div></div>' +
+    '</div>' + gaugeHTML(R)));
+
+  app.appendChild(el('div', {class:'card'}, '<h2>分测验剖面</h2>' + barsHTML(R) +
+    '<div class="tiny" style="margin-top:8px">标准分 SS：均值 10、标准差 3。SS ≥ 12 为强项，SS ≤ 7 为弱项；虚线为同龄平均线。</div>'));
+
+  app.appendChild(el('div', {class:'card'}, '<h2>计分表</h2><div class="twrap"><table class="t"><tr><th>分测验</th><th class="c">原始分</th><th class="c">同龄均值</th><th class="c">SD</th><th class="c">z</th><th class="c">标准分 SS</th><th>评价</th></tr>' +
+    SECT.map(x => { const r = R.secs[x.id];
+      const tag = r.ss >= 13 ? '强项 ★' : r.ss >= 12 ? '偏强' : r.ss <= 6 ? '弱项 ▼' : r.ss <= 7 ? '偏弱' : '平均';
+      return '<tr' + (r.ss >= 12 || r.ss <= 7 ? ' class="hi"' : '') + '><td><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:' + x.color + ';margin-right:6px"></span>' + x.name + '<span class="tiny"> · ' + x.chc + '</span></td>' +
+        '<td class="c">' + r.raw + ' / ' + r.max + '</td><td class="c">' + r.m.toFixed(1) + '</td><td class="c">' + r.sd.toFixed(1) + '</td><td class="c">' + r.z.toFixed(2) + '</td><td class="c"><b>' + r.ss + '</b></td><td>' + tag + '</td></tr>'; }).join('') +
+    '<tr><td><b>合成分 S</b></td><td class="c">—</td><td class="c">50</td><td class="c">10.4</td><td class="c">' + R.z.toFixed(2) + '</td><td class="c"><b>' + R.total + '</b></td><td>IQ = 100 + 1.442×(S−50)</td></tr></table></div>'));
+
+  app.appendChild(profileAdvice(R));
+  app.appendChild(worldCompare(R));
+  app.appendChild(reviewsCard());
+  app.appendChild(caveatsCard());
+
+  app.appendChild(el('div', {class:'navrow no-print'},
+    '<button class="btn" onclick="window.print()">🖨 打印 / 存为 PDF</button>' +
+    '<button class="btn ghost" id="btnAgain">↺ 再测一次</button>' +
+    '<button class="btn ghost" id="btnHist">📈 我的成绩汇总</button>' +
+    '<button class="btn ghost" id="btnHome">← 返回首页</button>'));
+  document.getElementById('btnAgain').onclick = () => { S = newAttempt(rec.pid); saveProg(); VIEW = 'quiz'; render(); };
+  document.getElementById('btnHist').onclick = () => { VIEW = 'history'; render(); };
+  document.getElementById('btnHome').onclick = goHome;
+}
+function gaugeHTML(R){
+  const lo = 40, hi = 160, span = hi - lo, W = 600, PAD = 26;
+  const px = v => PAD + (v - lo) / span * W;
+  const x = Math.max(lo, Math.min(hi, R.iq));
+  const bands = [[40,70,'#e17055'],[70,80,'#f0932b'],[80,90,'#fdcb6e'],[90,110,'#00b894'],[110,120,'#00cec9'],[120,130,'#0984e3'],[130,160,'#6c5ce7']];
+  const ticks = [40,55,70,85,100,115,130,145,160];
+  return '<div style="margin-top:14px"><svg class="gauge" viewBox="0 0 ' + (W + PAD*2) + ' 104" preserveAspectRatio="xMidYMid meet" role="img" aria-label="IQ 分布位置">' +
+    bands.map(b => '<rect x="'+px(b[0]).toFixed(1)+'" y="36" width="'+(px(b[1])-px(b[0])).toFixed(1)+'" height="16" fill="'+b[2]+'" opacity="0.9"/>').join('') +
+    '<rect x="'+PAD+'" y="36" width="'+W+'" height="16" fill="none" stroke="rgba(0,0,0,.12)" rx="3"/>' +
+    '<g transform="translate('+px(x).toFixed(1)+',0)"><polygon points="0,32 -8,17 8,17" fill="#171a2b"/><rect x="-1.5" y="17" width="3" height="42" fill="#171a2b"/></g>' +
+    '<g font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">' +
+      ticks.map(v => '<text x="'+px(v).toFixed(1)+'" y="72">'+v+'</text><line x1="'+px(v).toFixed(1)+'" y1="52" x2="'+px(v).toFixed(1)+'" y2="57" stroke="currentColor" opacity=".35"/>').join('') + '</g>' +
+    '<text x="'+(PAD+W/2)+'" y="96" font-size="11.5" text-anchor="middle" opacity="0.75">同龄常模分布（均值 100 · 标准差 15）· 指针 = 你的 IQ ' + R.iq + '</text></svg></div>';
+}
+function barsHTML(R){
+  const max = 19;
+  return '<div class="bars">' + SECT.map(x => {
+    const r = R.secs[x.id];
+    return '<div class="brow"><span>' + x.name + '</span>' +
+      '<span class="bb"><i style="width:' + (r.ss/max*100).toFixed(1) + '%;background:linear-gradient(90deg,' + x.color + 'aa,' + x.color + ')"></i>' +
+      '<span class="mid" style="left:50%"></span></span><span><b>' + r.ss + '</b></span></div>';
+  }).join('') + '</div>';
+}
+function profileAdvice(R){
+  const arr = SECT.map(x => ({x, r:R.secs[x.id]})).sort((a,b) => b.r.ss - a.r.ss);
+  const strong = arr.filter(o => o.r.ss >= 12).map(o => o.x.name);
+  const weak = arr.filter(o => o.r.ss <= 7).map(o => o.x.name);
+  const gap = arr[0].r.ss - arr[arr.length-1].r.ss;
+  const tip = {
+    s1:'多做「找规律」题并给足具体例子，先归纳规则再做题。',
+    s2:'扩大阅读与成对概念积累（近义、反义、工具‑用途、因果）。',
+    s3:'先把基本运算练熟，再练数列/规律，避免硬算拖慢识别。',
+    s4:'用积木、折纸、魔方建立空间经验，多做心像旋转练习。',
+    s5:'限时抄写与格子书写练习，保证睡眠；速度可通过训练提升。'};
+  return el('div', {class:'card'},
+    '<h2>强弱项解读</h2>' +
+    '<p class="small"><b>强项：</b>' + (strong.length ? strong.join('、') : '暂无明显强项（SS ≥ 12）') + '　　<b>弱项：</b>' + (weak.length ? weak.join('、') : '暂无明显弱项（SS ≤ 7）') + '</p>' +
+    (gap >= 4 ? '<div class="warnbox">最强与最弱分测验相差 ' + gap + ' 分（≈ ' + (gap/3).toFixed(1) + ' 个标准差），属于<b>不均衡剖面</b>：日常学习表现会明显受弱项影响，报告应以分测验为主，不要只看总分。</div>' :
+                '<div class="notebox">各分测验差距 ' + gap + ' 分，剖面较均衡，总分具有较好的代表性。</div>') +
+    '<div style="margin-top:10px">' + SECT.map(x => '<details><summary>' + x.name + '（SS ' + R.secs[x.id].ss + '）· 建议</summary><div class="small" style="margin-top:6px">' + tip[x.id] + '</div></details>').join('') + '</div>');
+}
+function worldCompare(R){
+  const R1 = D.ref.wiscv2014, R2 = D.ref.meta2025, R3 = D.ref.flynn;
+  const rowsA = R1.rows.map(r => '<tr' + (r.g.indexOf('亚裔') >= 0 ? ' class="hi"' : '') + '><td>' + r.g + '</td><td class="c">' + r.iq.toFixed(1) + '</td>' +
+      '<td class="c">' + ((r.iq - 103.5) >= 0 ? '+' : '') + (r.iq - 103.5).toFixed(1) + '</td><td class="c">' + ((r.iq - 103.5)/15).toFixed(2) + ' SD</td>' +
+      '<td class="c">' + fmtPct(pctOf((R.iq - r.iq)/15)) + '%</td></tr>').join('');
+  const rowsB = R2.rows.map(r => '<tr><td>' + r.g + '</td><td class="c">' + r.iq.toFixed(1) + '</td><td class="c">' + fmtPct(pctOf((R.iq - r.iq)/15)) + '%</td></tr>').join('');
+  const rowsC = R3.rows.map(r => '<tr><td>' + r.g + '</td><td class="small">' + r.txt + '</td></tr>').join('');
+  return el('div', {class:'card'},
+    '<h2>🌍 国际参考对照（按年龄 / 族裔）</h2>' +
+    '<div class="warnbox">下面是<b>群体平均水平</b>的公开数据，<b>不是</b>对你个人的评价标准。群体之间的差异远小于群体内部的差异（各组标准差都是 13–15 分），因此个人分数<b>不能</b>用来推断所属族裔的「水平」；这些差距也会随时代、教育与健康状况改变。</div>' +
+    '<h3>① 同龄（儿童青少年）标准化样本：美国 WISC‑V</h3><div class="small muted" style="margin-bottom:6px">' + R1.title + '</div>' +
+    '<div class="twrap"><table class="t"><tr><th>族裔组</th><th class="c">平均 FSIQ</th><th class="c">与白人差</th><th class="c">SD 差</th><th class="c">你的 IQ 位于该组</th></tr>' + rowsA + '</table></div>' +
+    '<div class="tiny" style="margin-top:6px">' + R1.note + '　最后一列 = 你的 IQ 在该组同龄分布中的百分位（组内 SD 取 15）。</div>' +
+    '<h3>② 美国族裔元分析（成人为主）</h3><div class="small muted" style="margin-bottom:6px">' + R2.title + '</div>' +
+    '<div class="twrap"><table class="t"><tr><th>族裔组</th><th class="c">平均 IQ</th><th class="c">你的 IQ 位于该组</th></tr>' + rowsB + '</table></div>' +
+    '<div class="tiny" style="margin-top:6px">' + R2.note + '</div>' +
+    '<h3>③ 为什么这些数字不能当「人种排名」</h3><div class="twrap"><table class="t">' + rowsC + '</table></div>' +
+    '<div class="notebox" style="margin-top:10px"><b>正确的比较方式：</b>正式量表都是<b>按年龄分组标准化</b>的（每个年龄组均值 100、标准差 15），' +
+    '所以国际比较看的是<b>同龄百分位</b>而不是跨年龄、跨族裔的原始分。你的结果是 IQ ' + R.iq + '，位于同龄人第 ' + fmtPct(R.pct) + ' 百分位——这一条才是有明确统计意义的比较。</div>' +
+    '<details><summary>数据来源与引用</summary><div class="small" style="margin-top:8px;line-height:1.7">' +
+    '· Weiss, Wigle, Saklofske, Zhu & Chen (2015). <i>WISC‑V Technical and Interpretive Manual</i>（2014 标准化样本，6–16 岁，按族裔报告平均 FSIQ）。<br>' +
+    '· 2025 年美国族裔智力差异元分析（139 项研究、约 400,120 人，随机效应模型）。<br>' +
+    '· Dickens & Flynn (2006). Black Americans Reduce the Racial IQ Gap. <i>Psychological Science</i>, 17(10), 913–920.<br>' +
+    '· Flynn 效应：发达国家约每十年 +3 分。<br>' +
+    '· Wicherts, Borsboom & Dolan 等对「国家 IQ」数据集的方法学批评。<br>' +
+    '· 本卷常模为<b>暂定常模</b>（按题目难度校准的估计值），非 Raven / WISC 官方常模；换算规则遵循国际通用约定（SS 10/3，IQ 100/15，百分位 Φ(z)）。</div></details>');
+}
+function reviewsCard(){
+  const keys = [
+    {title:'第一部分 图形推理（12 题）', kind:'svg', items:D.s1.map(x => ({q:'选出缺失格「?」应填的图形', a:'ABCD'[x.ans], ansIdx:x.ans, why:x.rule, svg:x.grid, opts:x.opts}))},
+    {title:'第二部分 言语类比（10 题）', kind:'text', items:D.s2.map(x => ({q:x.q, a:'ABCD'[x.ans], ansIdx:x.ans, why:x.why, opts:x.opts}))},
+    {title:'第三部分 数量推理（10 题）', kind:'text', items:D.s3.map(x => ({q:x.q, a:'ABCD'[x.ans], ansIdx:x.ans, why:x.why, opts:x.opts}))},
+    {title:'第四部分 空间旋转（10 题）', kind:'svg', items:D.s4.map(x => ({q:x.prompt, a:'ABCD'[x.ans], ansIdx:x.ans, why:x.why, svg:x.fig, opts:x.opts}))},
+    {title:'第五部分 符号编码（30 格）', kind:'key', items:[]},
+  ];
+  return el('div', {class:'card'},
+    '<h2>📖 逐题答案与解析</h2><div class="tiny">供回顾学习用；本版题目顺序固定。</div>' +
+    keys.map(k => '<details><summary>' + k.title + '</summary><div style="margin-top:10px">' +
+      (k.kind === 'key'
+        ? '<div class="small">对照表：' + D.s5.key.map(x => x.name + ' = ' + x.digit).join('，') + '。逐格核对写出的数字，正确格数即原始分（满分 30）。</div>'
+        : k.items.map((it, i) => '<div style="border-top:1px solid var(--line);padding:10px 0">' +
+            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>' + (i+1) + '.</b> <span>' + esc(it.q) + '</span>' +
+            '<span class="pill" style="border-color:#00b89455;color:#00b894">答案 ' + it.a + '</span></div>' +
+            (it.svg ? '<div class="matwrap" style="max-width:260px">' + it.svg + '</div>' : '') +
+            (it.opts ? '<div class="optgrid" style="margin-top:8px">' + it.opts.map((o,j) =>
+                (k.kind === 'svg'
+                  ? '<div class="opt figopt' + (j === it.ansIdx ? ' right' : '') + '"><span class="k">' + 'ABCD'[j] + '</span>' + o + '</div>'
+                  : '<div class="opt textopt' + (j === it.ansIdx ? ' right' : '') + '"><span class="k" style="position:static">' + 'ABCD'[j] + '</span><span>' + esc(o) + '</span></div>')).join('') + '</div>' : '') +
+            '<div class="small" style="margin-top:6px;color:var(--ink2)">解析：' + it.why + '</div></div>').join('')) +
+      '</div></details>').join(''));
+}
+function caveatsCard(){
+  return el('div', {class:'card'},
+    '<h2>⚠️ 使用须知</h2>' +
+    '<div class="warnbox">本卷为<b>筛查与自我了解</b>工具：题目原创、常模为暂定值（按难度校准，非 Raven / WISC 官方常模），' +
+    '不能用于临床诊断、入学选拔或分班。测量标准误约 ±5 个 IQ 分，90% 置信区间约 ±8 分，请以区间而非单点分数解读。' +
+    '若怀疑有学习障碍、注意力问题或情绪困扰，请找专业心理人员做正式评估。</div>' +
+    '<ul class="small"><li>作答要求：安静环境、无辅助工具、每部分严格计时；未作答记 0 分。</li>' +
+    '<li>数据只保存在<b>本机浏览器</b>，不会上传；换浏览器或清除站点数据会丢失，请用管理员面板导出备份。</li>' +
+    '<li>结果打印：点「打印 / 存为 PDF」，选择 A4、纵向、缩放 100%。</li></ul>');
+}
+
+/* ---------------------------------------------------------------- history (own records only) */
+function statBlock(list){
+  if (!list.length) return null;
+  const iqs = list.map(a => a.iq);
+  const avg = iqs.reduce((a,b)=>a+b,0) / iqs.length;
+  return {n:list.length, best:Math.max(...iqs), worst:Math.min(...iqs), avg:Math.round(avg*10)/10,
+          last:list[list.length-1], totalUsed:list.reduce((a,b)=>a+(b.used||0),0)};
+}
+function trendHTML(list){
+  if (list.length < 2) return '<div class="tiny">完成 2 次以上测试后这里会显示 IQ 变化趋势。</div>';
+  const W = 620, H = 190, P = 40;
+  const iqs = list.map(a => a.iq);
+  let lo = Math.floor((Math.min(...iqs) - 6) / 10) * 10, hi = Math.ceil((Math.max(...iqs) + 6) / 10) * 10;
+  if (hi - lo < 20) hi = lo + 20;
+  const X = i => P + i * (W - P*2) / Math.max(1, list.length - 1);
+  const Y = v => H - P - (v - lo) / (hi - lo) * (H - P*2);
+  const pts = iqs.map((v,i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto" role="img" aria-label="IQ 趋势">' +
+    [lo, (lo+hi)/2, hi].map(v => '<line x1="'+P+'" y1="'+Y(v).toFixed(1)+'" x2="'+(W-P)+'" y2="'+Y(v).toFixed(1)+'" stroke="currentColor" opacity=".12"/>' +
+      '<text x="'+(P-6)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" text-anchor="end" opacity=".6">'+Math.round(v)+'</text>').join('') +
+    '<polyline points="'+pts+'" fill="none" stroke="#6c5ce7" stroke-width="2.5" stroke-linejoin="round"/>' +
+    iqs.map((v,i) => '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="4.5" fill="#6c5ce7"/>' +
+      '<text x="'+X(i).toFixed(1)+'" y="'+(Y(v)-10).toFixed(1)+'" font-size="11.5" text-anchor="middle" font-weight="700">'+v+'</text>').join('') +
+    list.map((a,i) => '<text x="'+X(i).toFixed(1)+'" y="'+(H-14)+'" font-size="10.5" text-anchor="middle" opacity=".6">'+
+      (new Date(a.startedAt).getMonth()+1)+'/'+new Date(a.startedAt).getDate()+'</text>').join('') +
+    '</svg>';
+}
+function renderHistory(){
+  app.innerHTML = '';
+  const p = currentPerson();
+  if (!p){
+    app.appendChild(el('div', {class:'card'}, '<h2>📈 我的成绩汇总</h2>' +
+      '<p class="small muted">还没有选中的参与者。请先在首页选择或新建一位参与者。</p>' +
+      '<div class="navrow"><button class="btn" id="bHome">← 返回首页</button></div>'));
+    document.getElementById('bHome').onclick = goHome; return;
+  }
+  const list = attemptsOf(p.id);
+  const st = statBlock(list);
+  app.appendChild(el('div', {class:'hero', style:'padding:22px'},
+    '<div class="sub" style="color:#ffffffcc">我的成绩汇总</div>' +
+    '<h1>' + esc(p.name) + '</h1>' +
+    '<p>' + fmtAge(ageFromBirth(p.birth)) + (p.sex ? ' · ' + p.sex : '') + ' · 共完成 <b>' + list.length + '</b> 次测试' +
+    (st ? ' · 最近一次 IQ ' + st.last.iq + '（' + st.last.cls + '）' : '') + '</p>'));
+
+  if (!list.length){
+    app.appendChild(el('div', {class:'card'}, '<p class="small muted">这位参与者还没有完成过测试。</p>' +
+      '<div class="navrow"><button class="btn" id="bStart">开始测试</button><button class="btn ghost" id="bHome">← 返回首页</button></div>'));
+    document.getElementById('bStart').onclick = () => { S = newAttempt(p.id); saveProg(); VIEW='quiz'; render(); };
+    document.getElementById('bHome').onclick = goHome; return;
+  }
+
+  app.appendChild(el('div', {class:'card'},
+    '<div class="grid g3">' +
+    '<div class="kpi"><div class="l">测试次数</div><div class="v">' + st.n + '</div><div class="l">累计用时 ' + fmtDur(st.totalUsed) + '</div></div>' +
+    '<div class="kpi"><div class="l">最高 / 平均 IQ</div><div class="v">' + st.best + ' / ' + st.avg + '</div><div class="l">最低 ' + st.worst + '</div></div>' +
+    '<div class="kpi"><div class="l">最近一次</div><div class="v">' + st.last.iq + '</div><div class="l">' + fmtDate(st.last.endedAt) + '</div></div>' +
+    '</div>' +
+    '<h3>IQ 变化趋势</h3>' + trendHTML(list) +
+    '<div class="tiny">每次测试都是独立计时；重复测试会有练习效应，通常越测越高，请结合分测验剖面看。</div>'));
+
+  app.appendChild(el('div', {class:'card'}, '<h2>历次记录</h2><div class="twrap"><table class="t"><tr>' +
+    '<th class="c">#</th><th>日期时间</th><th class="c">测试年龄</th><th class="c">用时</th>' +
+    SECT.map(x => '<th class="c">' + x.name + '</th>').join('') +
+    '<th class="c">S</th><th class="c">IQ</th><th class="c">百分位</th><th>分级</th></tr>' +
+    list.map((a,i) => '<tr><td class="c">' + (i+1) + '</td><td>' + fmtDate(a.endedAt) + '</td><td class="c">' + fmtAge(a.ageM) + '</td><td class="c">' + fmtDur(a.used) + '</td>' +
+      SECT.map(x => '<td class="c">' + a.raw[x.id] + '<span class="tiny">/SS' + a.ss[x.id] + '</span></td>').join('') +
+      '<td class="c">' + a.S + '</td><td class="c"><b>' + a.iq + '</b></td><td class="c">' + fmtPct(a.pct) + '%</td><td>' + a.cls + '</td></tr>').join('') +
+    '</table></div>'));
+
+  const avgSS = {};
+  for (const x of SECT) avgSS[x.id] = list.reduce((s,a) => s + a.ss[x.id], 0) / list.length;
+  app.appendChild(el('div', {class:'card'}, '<h2>分测验平均剖面（' + list.length + ' 次）</h2>' +
+    '<div class="bars">' + SECT.map(x => '<div class="brow"><span>' + x.name + '</span>' +
+      '<span class="bb"><i style="width:' + (avgSS[x.id]/19*100).toFixed(1) + '%;background:linear-gradient(90deg,' + x.color + 'aa,' + x.color + ')"></i><span class="mid" style="left:50%"></span></span>' +
+      '<span><b>' + avgSS[x.id].toFixed(1) + '</b></span></div>').join('') + '</div>' +
+    '<div class="tiny" style="margin-top:8px">这是该参与者多次测试的平均标准分，比单次结果更稳定，适合看长期强弱项。</div>'));
+
+  app.appendChild(el('div', {class:'navrow no-print'},
+    '<button class="btn" id="bStart">↺ 再测一次</button><button class="btn ghost" id="bHome">← 返回首页</button>'));
+  document.getElementById('bStart').onclick = () => { S = newAttempt(p.id); saveProg(); VIEW='quiz'; render(); };
+  document.getElementById('bHome').onclick = goHome;
+}
+
+/* ---------------------------------------------------------------- admin */
+function renderAdmin(){
+  app.innerHTML = '';
+  if (!adminOk){ renderAdminGate(); return; }
+  const people = peopleList();
+  const all = DB.attempts;
+  const totalUsed = all.reduce((s,a) => s + (a.used||0), 0);
+  const avgIQ = all.length ? Math.round(all.reduce((s,a)=>s+a.iq,0)/all.length*10)/10 : 0;
+
+  app.appendChild(el('div', {class:'hero', style:'padding:22px'},
+    '<div class="sub" style="color:#ffffffcc">管理员面板 · 本机全部数据</div>' +
+    '<h1>' + people.length + ' 位参与者 · ' + all.length + ' 次测试</h1>' +
+    '<p>平均 IQ ' + avgIQ + ' · 累计用时 ' + fmtDur(totalUsed) + ' · 数据仅存于本机浏览器</p>'));
+
+  app.appendChild(el('div', {class:'card'},
+    '<div class="navrow no-print" style="margin-top:0">' +
+    '<button class="btn sm" id="btnExport">⬇ 导出 JSON 备份</button>' +
+    '<label class="btn ghost sm" style="display:inline-block">⬆ 导入合并<input id="fileImport" type="file" accept="application/json" style="display:none"></label>' +
+    '<button class="btn ghost sm" id="btnPass">🔑 修改管理口令</button>' +
+    '<button class="btn danger sm" id="btnWipe">🗑 清空全部数据</button>' +
+    '<span style="flex:1"></span><button class="btn ghost sm" id="bHome">← 返回首页</button></div>' +
+    '<div class="tiny" style="margin-top:8px">多台设备/多个浏览器的数据互相独立：在每台设备上「导出 JSON」，再到这里「导入合并」即可汇总（按记录 ID 去重）。</div>'));
+
+  if (!people.length){
+    app.appendChild(el('div', {class:'card'}, '<p class="small muted">还没有任何参与者记录。</p>'));
+  } else {
+    app.appendChild(el('div', {class:'card'},
+      '<h2>参与者汇总</h2><div class="twrap"><table class="t"><tr>' +
+      '<th>参与者</th><th class="c">年龄</th><th class="c">测试次数</th><th class="c">最近测试</th>' +
+      '<th class="c">最高 IQ</th><th class="c">平均 IQ</th><th class="c">最近 IQ</th><th class="c">累计用时</th><th class="c">操作</th></tr>' +
+      people.map(p => {
+        const list = attemptsOf(p.id), st = statBlock(list);
+        return '<tr class="clickable" data-pid="' + p.id + '"><td><b>' + esc(p.name) + '</b>' + (p.sex ? ' <span class="tag">' + p.sex + '</span>' : '') + '</td>' +
+          '<td class="c">' + fmtAge(ageFromBirth(p.birth)) + '</td>' +
+          '<td class="c">' + list.length + '</td>' +
+          '<td class="c">' + (st ? fmtDate(st.last.endedAt) : '—') + '</td>' +
+          '<td class="c">' + (st ? st.best : '—') + '</td>' +
+          '<td class="c">' + (st ? st.avg : '—') + '</td>' +
+          '<td class="c">' + (st ? '<b>' + st.last.iq + '</b>' : '—') + '</td>' +
+          '<td class="c">' + (st ? fmtDur(st.totalUsed) : '—') + '</td>' +
+          '<td class="c"><button class="btn ghost sm" data-view="' + p.id + '">详情</button> ' +
+          '<button class="btn ghost sm" data-use="' + p.id + '">设为当前</button></td></tr>';
+      }).join('') + '</table></div>' +
+      '<div class="tiny" style="margin-top:8px">点击任意行查看该参与者的每次测试明细。</div>'));
+
+    app.appendChild(el('div', {class:'card', id:'detailCard'}, '<h2>测试明细</h2><div class="tiny muted">点上面的「详情」或行，在这里展开。</div>'));
+  }
+
+  app.appendChild(el('div', {class:'card'},
+    '<h2>全部测试记录（按时间倒序）</h2><div class="twrap"><table class="t"><tr>' +
+    '<th>时间</th><th>参与者</th><th class="c">年龄</th><th class="c">用时</th><th class="c">S</th><th class="c">IQ</th><th class="c">百分位</th><th>分级</th></tr>' +
+    all.slice().sort((a,b) => b.endedAt - a.endedAt).map(a =>
+      '<tr><td>' + fmtDate(a.endedAt) + '</td><td>' + esc(a.name) + '</td><td class="c">' + fmtAge(a.ageM) + '</td><td class="c">' + fmtDur(a.used) + '</td>' +
+      '<td class="c">' + a.S + '</td><td class="c"><b>' + a.iq + '</b></td><td class="c">' + fmtPct(a.pct) + '%</td><td>' + a.cls + '</td></tr>').join('') +
+    '</table></div>'));
+
+  /* wiring */
+  document.getElementById('bHome').onclick = goHome;
+  document.getElementById('btnExport').onclick = exportJSON;
+  document.getElementById('fileImport').onchange = importJSON;
+  document.getElementById('btnPass').onclick = changePass;
+  document.getElementById('btnWipe').onclick = wipeAll;
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = e => { e.stopPropagation(); showDetail(b.dataset.view); });
+  document.querySelectorAll('[data-use]').forEach(b => b.onclick = e => { e.stopPropagation(); DB.currentPid = b.dataset.use; saveDB(); toast('已设为当前参与者'); });
+  document.querySelectorAll('tr.clickable').forEach(r => r.onclick = () => showDetail(r.dataset.pid));
+}
+function showDetail(pid){
+  const p = DB.people[pid]; if (!p) return;
+  const list = attemptsOf(pid).slice().reverse();
+  const card = document.getElementById('detailCard');
+  card.innerHTML = '<h2>测试明细 · ' + esc(p.name) + '</h2><div class="tiny" style="margin-bottom:6px">' +
+    fmtAge(ageFromBirth(p.birth)) + (p.sex ? ' · ' + p.sex : '') + ' · 共 ' + list.length + ' 次</div>' +
+    '<div class="twrap"><table class="t"><tr><th class="c">#</th><th>结束时间</th><th class="c">用时</th>' +
+    SECT.map(x => '<th class="c">' + x.name + '</th>').join('') + '<th class="c">S</th><th class="c">IQ</th><th class="c">百分位</th><th>分级</th></tr>' +
+    list.map((a,i) => '<tr><td class="c">' + (list.length - i) + '</td><td>' + fmtDate(a.endedAt) + '</td><td class="c">' + fmtDur(a.used) + '</td>' +
+      SECT.map(x => '<td class="c">' + a.raw[x.id] + '<span class="tiny">/SS' + a.ss[x.id] + '</span></td>').join('') +
+      '<td class="c">' + a.S + '</td><td class="c"><b>' + a.iq + '</b></td><td class="c">' + fmtPct(a.pct) + '%</td><td>' + a.cls + '</td></tr>').join('') +
+    '</table></div>' + trendHTML(attemptsOf(pid));
+  card.scrollIntoView({block:'start'});
+}
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(DB, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'iq_test_records_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('已导出 ' + DB.attempts.length + ' 条记录');
+}
+function importJSON(e){
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const inc = JSON.parse(rd.result);
+      if (!inc || !inc.people || !inc.attempts) throw new Error('格式不对');
+      let np = 0, na = 0;
+      for (const id in inc.people){
+        if (!DB.people[id]){ DB.people[id] = inc.people[id]; np++; }
+        else Object.assign(DB.people[id], inc.people[id]);
+      }
+      const have = new Set(DB.attempts.map(a => a.id));
+      for (const a of inc.attempts) if (!have.has(a.id)){ DB.attempts.push(a); na++; }
+      saveDB(); toast('导入完成：新增 ' + np + ' 人 / ' + na + ' 条记录'); renderAdmin();
+    }catch(err){ toast('导入失败：' + err.message); }
+    e.target.value = '';
+  };
+  rd.readAsText(f);
+}
+async function changePass(){
+  const old = prompt('当前管理口令（首次设置请留空）：');
+  if (old === null) return;
+  if (DB.admin){
+    const h = await sha256(old + (DB.admin.salt || ''));
+    if (h !== DB.admin.hash){ toast('口令不正确'); return; }
+  } else if (old !== ''){ toast('首次设置请直接输入新口令'); return; }
+  const p1 = prompt('新管理口令（至少 4 位）：'); if (!p1 || p1.length < 4){ toast('口令太短'); return; }
+  const p2 = prompt('再输入一次：'); if (p1 !== p2){ toast('两次不一致'); return; }
+  const salt = Math.random().toString(36).slice(2);
+  DB.admin = {salt, hash: await sha256(p1 + salt), updatedAt: Date.now()};
+  saveDB(); adminOk = true; toast('管理口令已更新'); renderAdmin();
+}
+function wipeAll(){
+  if (!confirm('确定清空本机全部参与者与测试记录？此操作不可撤销。')) return;
+  const t = prompt('请输入「清空」两个字确认：');
+  if (t !== '清空'){ toast('已取消'); return; }
+  DB = emptyDB(); saveDB(); clearProg(); S = null; adminOk = false; VIEW = 'home'; render();
+  toast('已清空');
+}
+function renderAdminGate(){
+  app.innerHTML = '';
+  const first = !DB.admin;
+  app.appendChild(el('div', {class:'card', style:'max-width:460px;margin:40px auto'},
+    '<h2>🔒 ' + (first ? '设置管理口令' : '管理员登录') + '</h2>' +
+    '<p class="small muted">' + (first
+      ? '首次使用请设置一个管理口令（至少 4 位），用于查看本机所有参与者的测试记录。口令只存在本机，请务必记住。'
+      : '请输入管理口令以查看本机所有参与者的测试次数、用时与得分。') + '</p>' +
+    '<label class="fld">管理口令</label><input id="admPass" type="password" autocomplete="current-password" placeholder="••••••">' +
+    '<div class="navrow"><button class="btn" id="btnGo">进入</button><button class="btn ghost" id="bHome">← 返回首页</button></div>' +
+    '<div class="tiny" style="margin-top:10px">注意：这是<b>前端口令</b>，只能防止旁人随意翻看，不能防住会用开发者工具的人。' +
+    '真正需要权限隔离时，应改用带服务器的版本。</div>'));
+  const go = async () => {
+    const v = document.getElementById('admPass').value;
+    if (!v){ toast('请输入口令'); return; }
+    if (first){
+      const p2 = prompt('再输入一次以确认：');
+      if (v !== p2){ toast('两次不一致'); return; }
+      const salt = Math.random().toString(36).slice(2);
+      DB.admin = {salt, hash: await sha256(v + salt), updatedAt: Date.now()};
+      saveDB(); adminOk = true; toast('管理口令已设置'); renderAdmin();
+    } else {
+      const h = await sha256(v + (DB.admin.salt || ''));
+      if (h === DB.admin.hash){ adminOk = true; renderAdmin(); }
+      else toast('口令不正确');
+    }
+  };
+  document.getElementById('btnGo').onclick = go;
+  document.getElementById('admPass').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  document.getElementById('bHome').onclick = goHome;
+}
+
+/* ---------------------------------------------------------------- boot */
+(function init(){
+  DB = loadDB();
+  const prog = loadProg();
+  if (prog && prog.pid && DB.people[prog.pid]){ S = prog; VIEW = 'quiz'; }
+  render();
+})();
+</script>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
