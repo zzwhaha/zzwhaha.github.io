@@ -20,7 +20,7 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;
        -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1060px;margin:0 auto;padding:36px 28px 60px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px 60px}
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
   /* ---------- header ---------- */
@@ -36,8 +36,7 @@
   nav.anchors a:hover{color:var(--gold);border-color:var(--gold)}
 
   /* ---------- sticky pair cards ---------- */
-  .pairbar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-    background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;margin-bottom:26px}
+  .pairbar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1200px;margin:0 auto;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 28px;margin-bottom:0}
   .pcard{display:flex;flex-direction:column;gap:5px;min-width:0;background:var(--card);border:1px solid var(--border);
     border-radius:10px;padding:9px 13px;text-decoration:none;color:var(--ink);
     transition:border-color .15s,box-shadow .15s}
@@ -211,6 +210,21 @@
 </style>
 </head>
 <body>
+<!-- ================= PAIR QUICK CARDS (STICKY) ================= -->
+<div class="pairbar" id="pairbar" role="navigation" aria-label="交易对快捷导航">
+  <a class="pcard" href="#pair-btc" title="直达 BTC/JPY 分析">
+    <span class="pc-top"><span class="pc-id"><span class="pc-name">BTC/JPY</span><span class="pc-tag">回避/卖出</span></span><span class="pc-figs"><span class="pc-px num up" title="vs 昨收 ¥7,403,048 · +2.7%">¥7,602,073</span><span class="pc-score num">−25.8</span></span></span>
+    <span class="pc-hist"><span class="hl">前两日收盘</span><span class="hp" title="vs 大前收(12/16) ¥7,133,934 · +1.4%">12/17 <span class="v up">¥7,235,958</span></span><span class="hp" title="vs 前收(12/17) ¥7,235,958 · +2.3%">12/18 <span class="v up">¥7,403,048</span></span></span>
+  </a>
+  <a class="pcard" href="#pair-eth" title="直达 ETH/JPY 分析">
+    <span class="pc-top"><span class="pc-id"><span class="pc-name">ETH/JPY</span><span class="pc-tag">回避/卖出</span></span><span class="pc-figs"><span class="pc-px num up" title="vs 昨收 ¥245,381 · +2.6%">¥251,746</span><span class="pc-score num">−15.7</span></span></span>
+    <span class="pc-hist"><span class="hl">前两日收盘</span><span class="hp" title="vs 大前收(12/16) ¥220,424 · +5.3%">12/17 <span class="v up">¥232,000</span></span><span class="hp" title="vs 前收(12/17) ¥232,000 · +5.8%">12/18 <span class="v up">¥245,381</span></span></span>
+  </a>
+  <a class="pcard" href="#pair-xrp" title="直达 XRP/JPY 分析">
+    <span class="pc-top"><span class="pc-id"><span class="pc-name">XRP/JPY</span><span class="pc-tag">回避/卖出</span></span><span class="pc-figs"><span class="pc-px num up" title="vs 昨收 ¥124.7 · +2.9%">¥128.3</span><span class="pc-score num">−15.7</span></span></span>
+    <span class="pc-hist"><span class="hl">前两日收盘</span><span class="hp" title="vs 大前收(12/16) ¥118.9 · +3.5%">12/17 <span class="v up">¥123.1</span></span><span class="hp" title="vs 前收(12/17) ¥123.1 · +1.3%">12/18 <span class="v up">¥124.7</span></span></span>
+  </a>
+</div>
 <div class="wrap">
 
 <!-- ================= HEADER ================= -->
@@ -228,21 +242,7 @@
   </nav>
 </header>
 
-<!-- ================= PAIR QUICK CARDS (STICKY) ================= -->
-<div class="pairbar" id="pairbar" role="navigation" aria-label="交易对快捷导航">
-  <a class="pcard" href="#pair-btc" title="直达 BTC/JPY 分析">
-    <span class="pc-top"><span class="pc-id"><span class="pc-name">BTC/JPY</span><span class="pc-tag">回避/卖出</span></span><span class="pc-figs"><span class="pc-px num up" title="vs 昨收 ¥7,403,048 · +2.7%">¥7,602,073</span><span class="pc-score num">−25.8</span></span></span>
-    <span class="pc-hist"><span class="hl">前两日收盘</span><span class="hp" title="vs 大前收(12/16) ¥7,133,934 · +1.4%">12/17 <span class="v up">¥7,235,958</span></span><span class="hp" title="vs 前收(12/17) ¥7,235,958 · +2.3%">12/18 <span class="v up">¥7,403,048</span></span></span>
-  </a>
-  <a class="pcard" href="#pair-eth" title="直达 ETH/JPY 分析">
-    <span class="pc-top"><span class="pc-id"><span class="pc-name">ETH/JPY</span><span class="pc-tag">回避/卖出</span></span><span class="pc-figs"><span class="pc-px num up" title="vs 昨收 ¥245,381 · +2.6%">¥251,746</span><span class="pc-score num">−15.7</span></span></span>
-    <span class="pc-hist"><span class="hl">前两日收盘</span><span class="hp" title="vs 大前收(12/16) ¥220,424 · +5.3%">12/17 <span class="v up">¥232,000</span></span><span class="hp" title="vs 前收(12/17) ¥232,000 · +5.8%">12/18 <span class="v up">¥245,381</span></span></span>
-  </a>
-  <a class="pcard" href="#pair-xrp" title="直达 XRP/JPY 分析">
-    <span class="pc-top"><span class="pc-id"><span class="pc-name">XRP/JPY</span><span class="pc-tag">回避/卖出</span></span><span class="pc-figs"><span class="pc-px num up" title="vs 昨收 ¥124.7 · +2.9%">¥128.3</span><span class="pc-score num">−15.7</span></span></span>
-    <span class="pc-hist"><span class="hl">前两日收盘</span><span class="hp" title="vs 大前收(12/16) ¥118.9 · +3.5%">12/17 <span class="v up">¥123.1</span></span><span class="hp" title="vs 前收(12/17) ¥123.1 · +1.3%">12/18 <span class="v up">¥124.7</span></span></span>
-  </a>
-</div>
+
 
 <!-- ================= VERDICT ================= -->
 <div class="verdict">
@@ -1877,7 +1877,12 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
   var secs = cards.map(function(c){ return document.getElementById(c.getAttribute('href').slice(1)); });
   var bar = document.getElementById('pairbar');
-  function syncStick(){ var h = Math.round(bar.getBoundingClientRect().height) + 13; document.documentElement.style.setProperty('--stickoff', h + 'px'); }
+  var wrap = document.querySelector('.wrap');
+  function syncStick(){
+    var h = Math.round(bar.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--stickoff', (h + 13) + 'px');
+    if (wrap) wrap.style.paddingTop = h + 'px';
+  }
   syncStick(); window.addEventListener('resize', syncStick);
   function upd(){
     var line = bar.getBoundingClientRect().bottom + 80;
