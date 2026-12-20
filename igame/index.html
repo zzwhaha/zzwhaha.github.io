@@ -674,7 +674,7 @@ function renderHome(){
   /* ---- participant */
   const cur = currentPerson();
   const _m0 = cur ? ageFromBirth(cur.birth) : null;
-  const ageInit = _m0 != null ? [Math.min(15, Math.max(10, Math.floor(_m0 / 12))), _m0 % 12] : [12, 0];
+  const ageInit = _m0 != null ? Math.min(15, Math.max(10, Math.floor(_m0 / 12))) : 12;
   let ageEdited = false;
   const opts = '<option value="">＋ 新建参与者…</option>' + peopleList().map(p =>
     '<option value="' + p.id + '"' + (cur && cur.id === p.id ? ' selected' : '') + '>' + esc(p.name) + '（' + fmtAge(ageFromBirth(p.birth)) + '）</option>').join('');
@@ -689,15 +689,12 @@ function renderHome(){
         '<option value="女"' + (cur && cur.sex === '女' ? ' selected' : '') + '>女</option></select></div>' +
       '<div><label class="fld">测前自检</label><select id="f_mode"><option value="normal">正常模式</option><option value="read">🔊 需要朗读</option><option value="practice">🎓 先看题型示范</option><option value="pic">🖼 S2 图形版（文字阅读困难者）</option></select></div>' +
       '<div><label class="fld">出生日期</label><input id="f_birth" type="date" value="' + esc(cur ? cur.birth : '') + '" max="' + new Date().toISOString().slice(0,10) + '"></div>' +
-      '<div><label class="fld">年龄（按出生日期自动计算 · 也可直接调整）</label><div class="agebig" id="ageOut">' + (cur ? fmtAge(ageFromBirth(cur.birth)) : '—') + '</div>' +
-        '<div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap">' +
-          '<select id="f_ageY" style="width:auto;min-width:70px" aria-label="年龄·岁">' +
-            [10,11,12,13,14,15].map(y => '<option value="' + y + '"' + (ageInit[0] === y ? ' selected' : '') + '>' + y + '</option>').join('') + '</select>' +
-          '<span class="tiny">岁</span>' +
-          '<select id="f_ageM" style="width:auto;min-width:64px" aria-label="年龄·月">' +
-            Array.from({length:12}, (_, m) => '<option value="' + m + '"' + (ageInit[1] === m ? ' selected' : '') + '>' + m + '</option>').join('') + '</select>' +
-          '<span class="tiny">月 · 改动后会反填出生日期</span>' +
+      '<div><div class="agebig" id="ageOut">' + (cur ? fmtAge(ageFromBirth(cur.birth)) : '—') + '</div>' +
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:6px">' +
+          '<input type="range" id="f_ageS" min="10" max="15" step="1" value="' + ageInit + '" style="flex:1;min-width:110px" aria-label="年龄粗调（岁）">' +
+          '<span class="pill solid" id="ageBubble" style="min-width:52px;text-align:center">' + ageInit + ' 岁</span>' +
         '</div>' +
+        '<div class="tiny">左右拖动粗调年龄 · 会反填出生日期</div>' +
         '<div class="tiny" id="ageHint">本卷常模适用 10 岁 0 月 – 15 岁 11 月</div></div>' +
     '</div>' +
     '<div class="navrow"><button class="btn" id="btnStart">开始测试</button><button class="btn ghost" id="btnPractice">🎓 题型示范（不计分）</button>' +
@@ -738,9 +735,9 @@ function renderHome(){
     const m = ageFromBirth(document.getElementById('f_birth').value);
     document.getElementById('ageOut').textContent = fmtAge(m);
     if (m != null && !ageEdited){
-      document.getElementById('f_ageY').value = Math.min(15, Math.max(10, Math.floor(m / 12)));
-      document.getElementById('f_ageM').value = m % 12;
+      document.getElementById('f_ageS').value = Math.min(15, Math.max(10, Math.floor(m / 12)));
     }
+    document.getElementById('ageBubble').textContent = document.getElementById('f_ageS').value + ' 岁';
     const hint = document.getElementById('ageHint');
     if (m == null) hint.textContent = '本卷常模适用 10 岁 0 月 – 15 岁 11 月';
     else if (m < 120) hint.textContent = '⚠️ 低于 10 岁，常模不适用（结果仅供参考）';
@@ -748,16 +745,14 @@ function renderHome(){
     else hint.textContent = '✔ 在常模适用范围内';
   };
   document.getElementById('f_birth').addEventListener('change', () => { ageEdited = false; updateAge(); });
-  const onAgeSel = () => {
-    const y = +document.getElementById('f_ageY').value;
-    const mo = +document.getElementById('f_ageM').value;
-    const d = new Date(); d.setMonth(d.getMonth() - (y * 12 + mo));
+  const onAgeSlide = () => {
+    const y = +document.getElementById('f_ageS').value;
+    const d = new Date(); d.setFullYear(d.getFullYear() - y);
     const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     document.getElementById('f_birth').value = iso;
     ageEdited = true; updateAge();
   };
-  document.getElementById('f_ageY').addEventListener('change', onAgeSel);
-  document.getElementById('f_ageM').addEventListener('change', onAgeSel);
+  document.getElementById('f_ageS').addEventListener('input', onAgeSlide);
   updateAge();
 
   document.getElementById('btnStart').onclick = () => {
