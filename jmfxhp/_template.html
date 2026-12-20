@@ -20,7 +20,7 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;
        -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 28px 60px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,3vw,48px) 60px}
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
   /* ---------- header ---------- */
@@ -36,7 +36,7 @@
   nav.anchors a:hover{color:var(--gold);border-color:var(--gold)}
 
   /* ---------- sticky pair cards ---------- */
-  .pairbar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--bg);border-bottom:1px solid var(--border);padding:10px calc(50% - 572px);margin-bottom:26px}
+  .pairbar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--bg);border-bottom:1px solid var(--border);padding:10px calc(max((100% - 1200px) / 2, 0px) + clamp(20px,3vw,48px));margin-bottom:12px}
   .pcard{display:flex;flex-direction:column;gap:5px;min-width:0;background:var(--card);border:1px solid var(--border);
     border-radius:10px;padding:9px 13px;text-decoration:none;color:var(--ink);
     transition:border-color .15s,box-shadow .15s}
@@ -201,8 +201,8 @@
   @media (max-width:860px){
     .cols,.ext-grid,.action,.inv-grid{grid-template-columns:1fr}
     .scorebox{text-align:left}
-    .wrap{padding:24px 14px 40px}
-    .pairbar{grid-template-columns:1fr;gap:8px;padding:8px 0}
+    .wrap{padding:0 14px 40px}
+    .pairbar{grid-template-columns:1fr;gap:8px;padding:8px 14px}
   }
   @media print{
     body{background:#fff;color:#111}
@@ -1877,11 +1877,9 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
   var secs = cards.map(function(c){ return document.getElementById(c.getAttribute('href').slice(1)); });
   var bar = document.getElementById('pairbar');
-  var wrap = document.querySelector('.wrap');
   function syncStick(){
     var h = Math.round(bar.getBoundingClientRect().height);
     document.documentElement.style.setProperty('--stickoff', (h + 13) + 'px');
-    if (wrap) wrap.style.paddingTop = h + 'px';
   }
   syncStick(); window.addEventListener('resize', syncStick);
   function upd(){
