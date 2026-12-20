@@ -7,9 +7,9 @@ jmfxhp 报告数据层自动刷新（GitHub Actions 入口）
 → 写出 jmfxhp/index.html。
 
 自动刷新：价格、顶部三卡、前两日收盘及涨跌色、最近3日方向箭头、模型分/整合分、
-建议标签、量表圆点、币对头部（价格/年内区间/评分盒）、K线图（蜡烛+量+情景路线）。
-保留快照（2026-12-19 人工分析）：总结论、外部因素、衍生品仓位、指标矩阵、
-关键价位、情景推演、操作建议、风控表、失效条件。
+建议标签、量表圆点、币对头部、K线图（蜡烛+量+EMA9/26+情景路线），以及分币对明细
+（趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向——均由最新数据自动推导）。
+仍冻结（2026-12-19 人工快照）：总结论文字、外部因素、衍生品仓位、风控表、失效条件。
 
 外部因子分（贪婪恐惧 26 / 机构 56 / 资讯 49）冻结为 12-19 人工评估值；
 整合分 = 0.75 × 模型分 + 10.65。
@@ -616,11 +616,11 @@ def headmeta_html():
             f'｜ 叙事分析快照 <b>2026-12-19 13:30 JST</b>')
 
 def stamp_html():
-    return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 价格 / 顶部卡片 / K线 / 评分 / 方向箭头为每 2 小时自动刷新的数据；'
-            '指标矩阵 / 关键价位 / 情景推演 / 操作建议为 <b>2026-12-19</b> 人工分析快照，不随刷新变动</div>')
+    return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 价格 / 顶部卡片 / K线 / 评分 / 方向箭头，及分币对趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向'
+            '均由最新数据每 2 小时自动生成；总结论文字、外部因素分（恐惧 26 / 机构 56 / 资讯 49）、衍生品、风控与失效条件为 <b>2026-12-19</b> 快照</div>')
 
 def footer_html():
-    return (f'  <b>数据快照：</b>叙事分析 2026-12-19 13:28–13:30 JST ｜ 数据层（价格 / K线 / 评分 / 方向）'
+    return (f'  <b>数据快照：</b>总结论文字 2026-12-19 13:28–13:30 JST ｜ 数据层（价格 / K线 / 评分 / 方向 / 趋势 / 指标 / 价位 / 情景 / 操作）'
             f'自动刷新至 {NOW:%Y-%m-%d %H:%M} JST ｜ 价格以 bitbank.cc 官方价为唯一准绳<br>')
 
 def between(html, name, new_body):
@@ -630,6 +630,438 @@ def between(html, name, new_body):
     j = html.index(e)
     assert j > i, f'{name} 标记顺序异常'
     return html[:i] + new_body + html[j:]
+
+# ── 分币对明细动态化（趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向）──
+# 与信号层共用同一套指标纯函数，保证叙事数字与评分一致。
+
+def weekly_bars(cs):
+    """日线→周线（ISO 周分组，周收=该周最后一根）。"""
+    weeks = {}
+    for c in cs:
+        weeks.setdefault(c['d'].isocalendar()[:2], []).append(c)
+    return [ws[-1] for ws in weeks.values()]
+
+def cw(v, wan):
+    """紧凑价格（正文/图标签）：btc/eth → X万，xrp → 原值。"""
+    if wan in ('btc', 'eth'):
+        return f'{v/1e4:,.1f}万'
+    return f'{v:g}'
+
+def pair_ind(cs, h1, h0):
+    """叙事层所需指标原始值（与 compute_signals 同源）。"""
+    closes = [c['c'] for c in cs]; highs = [c['h'] for c in cs]
+    lows = [c['l'] for c in cs]; vols = [c['v'] for c in cs]
+    opens = [c['o'] for c in cs]
+    ind = {}
+    ind['ma5'] = sma(closes, 5)[-1]
+    ind['ma14'] = sma(closes, 14)[-1]
+    ind['ma30'] = sma(closes, 30)[-1]; ind['ma60'] = sma(closes, 60)[-1]
+    ind['ma200'] = sma(closes, 200)[-1]
+    mid_b, upper_b, lower_b = bollinger(closes, 20, 2)
+    ind['boll_u'] = upper_b[-1]; ind['boll_m'] = mid_b[-1]; ind['boll_l'] = lower_b[-1]
+    tenkan, kijun, senkou_a, senkou_b, _ = ichimoku(opens, highs, lows, closes, 9, 26, 52, 26)
+    ind['tenkan'] = tenkan[-1]; ind['kijun'] = kijun[-1]
+    ind['cloud_top'] = max(senkou_a[-1], senkou_b[-1]) if senkou_a[-1] is not None and senkou_b[-1] is not None else None
+    ind['cloud_bottom'] = min(senkou_a[-1], senkou_b[-1]) if senkou_a[-1] is not None and senkou_b[-1] is not None else None
+    pdi_a, mdi_a, adx_a = adx_dmi(highs, lows, closes, 14)
+    ind['pdi'] = pdi_a[-1]; ind['mdi'] = mdi_a[-1]; ind['adx'] = adx_a[-1]
+    macd_l, sig_l, hist_l = macd_line(closes, 12, 26, 9)
+    ind['hist'] = hist_l[-1]; ind['hist_prev'] = hist_l[-2] if len(hist_l) >= 2 else None
+    ind['rsi'] = rsi(closes, 14)[-1]
+    all1h = h1 + h0
+    if all1h:
+        kv, dv, _jv = kdj(all1h, 9, 3, 3)
+        ind['k'] = kv[-1]; ind['d'] = dv[-1]
+    else:
+        ind['k'] = ind['d'] = None
+    obv_v = obv(closes, vols)
+    ind['obv_up'] = obv_v[-1] > obv_v[-21] if len(obv_v) >= 21 else None
+    ind['price_up20'] = closes[-1] > closes[-21] if len(closes) >= 21 else None
+    vr_sum = sum(vols[-20:])
+    ind['vol_ratio'] = vols[-1] / (vr_sum / 20) if len(vols) >= 20 and vr_sum > 0 else None
+    wb = weekly_bars(cs)
+    wc = [b['c'] for b in wb]
+    for per in (5, 10, 20):
+        ind[f'wma{per}'] = sma(wc, per)[-1] if len(wc) >= per else None
+    ind['h30'] = max(highs[-30:]); ind['l30'] = min(lows[-30:])
+    ind['h60'] = max(highs[-60:]); ind['l60'] = min(lows[-60:])
+    return ind
+
+def derive_levels(p, d, ind):
+    """关键价位推导：候选（布林/MA/一目/周MA/摆动高低点/年内高低）→ 0.8% 聚类合并 → 现价分阻力/支撑 → 各取最近 3 个。"""
+    ytd_low, ytd_high = d['ytd']
+    cands = []
+    def add(v, src, star=False):
+        if v:
+            cands.append((v, src, star))
+    add(ind['boll_u'], '布林上轨'); add(ind['boll_l'], '布林下轨')
+    add(ind['ma30'], 'MA30'); add(ind['ma60'], 'MA60'); add(ind['ma200'], 'MA200')
+    add(ind['tenkan'], '转换线'); add(ind['kijun'], '基准线')
+    add(ind['cloud_top'], '云上沿'); add(ind['cloud_bottom'], '云下沿')
+    add(ind['wma5'], '周MA5'); add(ind['wma10'], '周MA10')
+    add(ind['h30'], '30日高'); add(ind['l30'], '30日低')
+    add(ind['h60'], '60日高'); add(ind['l60'], '60日低')
+    add(ytd_low, '年内低', star=True); add(ytd_high, '年内高')
+    cands.sort(key=lambda t: t[0])
+    merged = []
+    for v, src, star in cands:
+        if merged and (v - merged[-1]['mid']) / merged[-1]['mid'] <= 0.008:
+            merged[-1]['vals'].append(v); merged[-1]['srcs'] += [src]; merged[-1]['star'] |= star
+        else:
+            merged.append({'mid': v, 'vals': [v], 'srcs': [src], 'star': star})
+    for m in merged:
+        m['price'] = sum(m['vals']) / len(m['vals'])
+    tick = d['tick']
+    res = sorted([m for m in merged if m['price'] > tick], key=lambda m: m['price'])
+    sup = sorted([m for m in merged if m['price'] <= tick], key=lambda m: m['price'], reverse=True)
+    # 年内低是基准防线：若未进最近 3 支撑，强制顶入 S3 位
+    ytd_m = next((m for m in merged if m['star']), None)
+    if ytd_m:
+        idx = next((i for i, m in enumerate(sup) if m is ytd_m), -1)
+        if idx >= 3:
+            sup.pop(idx)
+            sup.insert(2, ytd_m)
+    return res[:3], sup[:3]
+
+def lv_src_text(m):
+    srcs = list(dict.fromkeys(m['srcs']))
+    n = len(srcs)
+    base = ' + '.join(srcs)
+    if n >= 2:
+        num = {2: '双重', 3: '三重', 4: '四重'}.get(n, f'{n}源')
+        return f'{base} <b>{num}共振</b>'
+    return base
+
+def levels_html(p, d, res, sup):
+    wan = p['wan']
+    rows = []
+    for i, m in enumerate(reversed(res)):          # 远→近：R3 R2 R1
+        tag = f'R{len(res) - i}'
+        star = m['star'] or len(m['srcs']) >= 2
+        price_txt = fmt_bare(min(m['vals']), wan)
+        if len(m['vals']) >= 2 and (max(m['vals']) / min(m['vals']) - 1) > 0.004:
+            price_txt = f'{fmt_bare(min(m["vals"]), wan)} – {fmt_bare(max(m["vals"]), wan)}'
+        cls_lv = 'lv neu' if not star else 'lv'
+        tr = ' class="hl"' if star else ''
+        rows.append(f'              <tr{tr}><td class="{cls_lv}">{tag}{" ★" if star else ""}</td>'
+                    f'<td class="lv">{price_txt}</td><td>{lv_src_text(m)}</td></tr>')
+    for i, m in enumerate(sup):                    # 近→远：S1 S2 S3
+        tag = f'S{i + 1}'
+        star = m['star'] or len(m['srcs']) >= 2
+        price_txt = fmt_bare(min(m['vals']), wan)
+        if len(m['vals']) >= 2 and (max(m['vals']) / min(m['vals']) - 1) > 0.004:
+            price_txt = f'{fmt_bare(min(m["vals"]), wan)} – {fmt_bare(max(m["vals"]), wan)}'
+        cls_lv = 'lv pos' if not star else 'lv'
+        tr = ' class="hl"' if star else ''
+        rows.append(f'              <tr{tr}><td class="lv pos">{tag}{" ★" if star else ""}</td>'
+                    f'<td class="lv">{price_txt}</td><td>{lv_src_text(m)}</td></tr>')
+    return ('      <div class="col">\n'
+            '        <h4>关键价位（由最新数据自动推导）</h4>\n'
+            '        <div class="tbl-card" style="padding:2px 6px">\n'
+            '          <table class="lvtable">\n'
+            '            <tbody>\n'
+            + '\n'.join(rows) + '\n'
+            '            </tbody>\n'
+            '          </table>\n'
+            '        </div>\n'
+            '      </div>')
+
+def trend_html(p, d, ind):
+    wan = p['wan']; tick = d['tick']
+    ma30, ma60, ma200 = ind['ma30'], ind['ma60'], ind['ma200']
+    if ma30 and ma60 and ma200:
+        if tick < ma30 < ma60 < ma200:
+            align = f'价格 &lt; MA30(<span class="num">{cw(ma30, wan)}</span>) &lt; MA60(<span class="num">{cw(ma60, wan)}</span>) &lt; MA200(<span class="num">{cw(ma200, wan)}</span>)，中长线全空头排列'
+        elif tick > ma30 > ma60 > ma200:
+            align = f'价格 &gt; MA30(<span class="num">{cw(ma30, wan)}</span>) &gt; MA60(<span class="num">{cw(ma60, wan)}</span>) &gt; MA200(<span class="num">{cw(ma200, wan)}</span>)，中长线全多头排列'
+        else:
+            align = f'价格 vs MA30(<span class="num">{cw(ma30, wan)}</span>)/MA60(<span class="num">{cw(ma60, wan)}</span>)/MA200(<span class="num">{cw(ma200, wan)}</span>) 多空交织'
+        ma_note = ''
+        if ind['ma5'] and ind['ma14']:
+            if tick > ind['ma5'] and tick > ind['ma14']:
+                ma_note = '；仅站回 MA5/MA14 之上（反弹特征）'
+            elif tick < ind['ma5'] < ind['ma14']:
+                ma_note = '；且位于 MA5/MA14 下方（弱势特征）'
+    else:
+        align = '均线数据不足'; ma_note = ''
+    adx, pdi, mdi = ind['adx'], ind['pdi'], ind['mdi']
+    if adx and pdi is not None and mdi is not None:
+        if adx > 25 and mdi > pdi:
+            dmi_txt = f'<b>ADX {adx:.1f}、−DI {mdi:.1f} 碾压 +DI {pdi:.1f} → 强空头趋势</b>'
+        elif adx > 25 and pdi > mdi:
+            dmi_txt = f'<b>ADX {adx:.1f}、+DI {pdi:.1f} 碾压 −DI {mdi:.1f} → 强多头趋势</b>'
+        elif adx < 20:
+            dmi_txt = f'ADX {adx:.1f} &lt; 20 → 弱趋势/横盘'
+        else:
+            dmi_txt = f'ADX {adx:.1f}，DI 未明确主导'
+    else:
+        dmi_txt = 'DMI 数据不足'
+    ytd_low, ytd_high = d['ytd']
+    dd = (1 - ytd_low / ytd_high) * 100
+    pos = (tick - ytd_low) / (ytd_high - ytd_low) * 100
+    wtxt = []
+    for per, nm in ((5, 'MA5'), (10, 'MA10'), (20, 'MA20')):
+        w = ind[f'wma{per}']
+        if w:
+            wtxt.append(f'{nm}({cw(w, wan)})')
+    w_above = sum(1 for per in (5, 10, 20) if ind[f'wma{per}'] and tick > ind[f'wma{per}'])
+    if w_above == 3:
+        w_pos = '位于周 MA5/MA10/MA20 全部上方'
+    elif w_above == 0:
+        w_pos = '位于周 MA5/MA10/MA20 全部下方'
+    else:
+        w_pos = f'位于周均线之间（上方 {w_above}/3 条）'
+    weekly = (f'<b>周线：</b>{w_pos}（{"/".join(wtxt)}）；年内高 {cw(ytd_high, wan)} → 年内低 {cw(ytd_low, wan)}'
+              f'（最大回撤 {dd:.0f}%），现价处年内区间 {pos:.0f}% 位置')
+    cb, ct = ind['cloud_bottom'], ind['cloud_top']
+    tk, kj = ind['tenkan'], ind['kijun']
+    if cb and ct and tk and kj:
+        if tick > ct:
+            cpos, cstat = '云上方', '多头赋能'
+        elif tick < cb:
+            cpos, cstat = '云下方', '空头赋能'
+        else:
+            cpos, cstat = '云中', '中性'
+        ichi = (f'<b>一目均衡表：</b>价格位于{cpos}（云区间 <span class="num">{cw(cb, wan)}–{cw(ct, wan)}</span>），'
+                f'转换线 {cw(tk, wan)} {"&gt;" if tk > kj else "&lt;"} 基准线 {cw(kj, wan)}，{cstat}')
+    else:
+        ichi = '<b>一目均衡表：</b>数据不足'
+    return ('      <div class="col">\n'
+            '        <h4>趋势定性</h4>\n'
+            '        <ul>\n'
+            f'          <li>{align}{ma_note}。{dmi_txt}</li>\n'
+            f'          <li>{weekly}</li>\n'
+            f'          <li>{ichi}</li>\n'
+            '        </ul>')
+
+def matrix_html(p, d, ind):
+    wan = p['wan']
+    chips = []
+    def chip(cls, inner):
+        return f'<span class="chip {" " + cls if cls else ""}">{inner}</span>'
+    k, dv = ind['k'], ind['d']
+    if k is not None and dv is not None:
+        if k > 80:
+            chips.append(chip('red', f'KDJ <b>{k:.0f}/{dv:.0f}</b> 超买'))
+        elif k < 20:
+            chips.append(chip('green', f'KDJ <b>{k:.0f}/{dv:.0f}</b> 超卖'))
+        elif k > dv:
+            chips.append(chip('', f'KDJ <b>{k:.0f}/{dv:.0f}</b> 金叉震荡'))
+        else:
+            chips.append(chip('', f'KDJ <b>{k:.0f}/{dv:.0f}</b> 死叉震荡'))
+    else:
+        chips.append(chip('', 'KDJ 数据不足'))
+    h, hp = ind['hist'], ind['hist_prev']
+    if h is not None:
+        if h > 0 and hp is not None and hp < 0:
+            chips.append(chip('green', f'MACD 柱 <b>{h:+,.0f}</b>（金叉）'))
+        elif h < 0 and hp is not None and hp > 0:
+            chips.append(chip('red', f'MACD 柱 <b>{h:+,.0f}</b>（死叉）'))
+        elif h > 0:
+            chips.append(chip('', f'MACD 柱 <b>{h:+,.0f}</b>（零轴上）'))
+        else:
+            chips.append(chip('', f'MACD 柱 <b>{h:+,.0f}</b>（零轴下）'))
+    else:
+        chips.append(chip('', 'MACD 数据不足'))
+    r = ind['rsi']
+    if r is not None:
+        if r < 35:
+            chips.append(chip('green', f'RSI <b>{r:.1f}</b> 超卖区'))
+        elif r > 65:
+            chips.append(chip('red', f'RSI <b>{r:.1f}</b> 过热区'))
+        else:
+            chips.append(chip('', f'RSI <b>{r:.1f}</b> 中性'))
+    else:
+        chips.append(chip('', 'RSI 数据不足'))
+    ou, pu = ind['obv_up'], ind['price_up20']
+    if ou is not None and pu is not None:
+        if ou and pu:
+            chips.append(chip('green', 'OBV 上行·价量齐升'))
+        elif ou and not pu:
+            chips.append(chip('green', 'OBV 上行·价格未确认（积累背离）'))
+        elif not ou and pu:
+            chips.append(chip('red', 'OBV 下行·价格未确认（出货背离）'))
+        else:
+            chips.append(chip('red', 'OBV 下行·价量齐跌'))
+    else:
+        chips.append(chip('', 'OBV 数据不足'))
+    adx, pdi, mdi = ind['adx'], ind['pdi'], ind['mdi']
+    if adx and pdi is not None and mdi is not None:
+        if adx > 25 and mdi > pdi:
+            chips.append(chip('red', f'DMI 强空 ADX <b>{adx:.0f}</b>'))
+        elif adx > 25 and pdi > mdi:
+            chips.append(chip('green', f'DMI 强多 ADX <b>{adx:.0f}</b>'))
+        elif adx < 20:
+            chips.append(chip('', f'DMI 弱趋势 ADX <b>{adx:.0f}</b>'))
+        else:
+            chips.append(chip('', f'DMI DI交织 ADX <b>{adx:.0f}</b>'))
+    else:
+        chips.append(chip('', 'DMI 数据不足'))
+    vr = ind['vol_ratio']
+    if vr is not None:
+        up1 = d['cs'][-1]['c'] >= d['cs'][-2]['c']
+        if vr > 1.5 and up1:
+            chips.append(chip('green', f'VOL <b>{vr:.2f}×</b> 放量上涨'))
+        elif vr > 1.5:
+            chips.append(chip('red', f'VOL <b>{vr:.2f}×</b> 放量下跌'))
+        elif vr < 0.8:
+            chips.append(chip('amber', f'VOL <b>{vr:.2f}×</b> 缩量' + ('反弹' if up1 else '下跌')))
+        else:
+            chips.append(chip('', f'VOL <b>{vr:.2f}×</b> 量价正常'))
+    else:
+        chips.append(chip('', 'VOL 数据不足'))
+    return ('        <h4>指标矩阵</h4>\n'
+            '        <div class="chips">\n'
+            + '\n'.join('          ' + c for c in chips) + '\n'
+            '        </div>\n'
+            '      </div>')
+
+def scen_html(p, d, res, sup):
+    wan = p['wan']; band = d['band']
+    ind = d['ind']
+    bear_trend = ind['adx'] and ind['adx'] > 25 and ind['mdi'] > ind['pdi']
+    r = [cw(m['price'], wan) if m else None for m in (res + [None, None])[:3]]
+    s = [cw(m['price'], wan) if m else None for m in (sup + [None, None, None])[:3]]
+    ytd_txt = cw(d['ytd'][0], wan)
+    # 概率标签跟随当前评级
+    prob = {'bear': ('概率较高', '概率较低', '中等'), 'warn': ('中等概率', '中等概率', '中等'),
+            'bull': ('概率较低', '概率较高', '中等')}[band]
+    # 遇阻理由
+    reasons = []
+    if ind['vol_ratio'] and ind['vol_ratio'] < 0.8:
+        reasons.append('缩量')
+    if ind['k'] is not None and ind['k'] > 80:
+        reasons.append('KDJ 超买')
+    if bear_trend:
+        reasons.append('强空头趋势')
+    reason_txt = ' + '.join(reasons) if reasons else '阻力遇阻'
+    if r[0]:
+        base_txt = (f'<b>受阻回落、宽幅震荡：</b>反弹至 <span class="num">{r[0]}–{r[1] or r[0]}</span> 阻力簇遇阻（{reason_txt}），'
+                    f'回踩 <span class="num">{s[0] or ytd_txt}</span>；只要 <span class="num">{s[1] or s[0] or ytd_txt}</span> 守住，维持大区间筑底。')
+    else:
+        base_txt = (f'<b>高位震荡：</b>现价已站上全部推导阻力位，回踩 <span class="num">{s[0] or "近期支撑"}</span> 观察企稳。')
+    if len(res) >= 2:
+        bull_t = cw(res[2]['price'], wan) if len(res) >= 3 else cw(res[1]['price'] * 1.04, wan)
+        bull_txt = (f'<b>趋势反转：</b>日收盘放量（&gt;1.5× 均量）站上 <span class="num">{r[1]}</span> 共振区且两日不破 '
+                    f'→ 看 <span class="num">{bull_t}</span>。一个月窗口内需要强催化。')
+    elif len(res) == 1:
+        bull_txt = f'<b>趋势反转：</b>放量站上 <span class="num">{r[0]}</span> → 动能延续看高一线。'
+    else:
+        bull_txt = '<b>趋势反转：</b>放量收复最近阻力后动能延续。'
+    deep = sup[-1] if sup else None
+    if deep:
+        # 破位触发=年内低（结构线）；下看目标=最深支撑（若已低于年内低）否则年内低 -4.5%
+        ytd_px = d['ytd'][0]
+        bear_trigger = deep['price'] if deep['price'] >= ytd_px else ytd_px
+        bear_target = deep['price'] if deep['price'] < ytd_px else ytd_px * 0.955
+        bear_txt = (f'<b>破位新低：</b>周收盘跌破 <span class="num">{cw(bear_trigger, wan)}</span>（年内低）→ 反弹结构失效，'
+                    f'下看 <span class="num">{cw(bear_target, wan)}</span>。')
+    else:
+        bear_txt = '<b>破位新低：</b>跌破年内低点后下看下一整数关口。'
+    return ('    <div class="scen">\n'
+            '      <h4>一个月情景推演 <span class="note">模型推演，非事实</span></h4>\n'
+            f'      <div class="row"><span class="t"><span class="tag info">基准 · {prob[0]}</span></span>\n'
+            f'        <p>{base_txt}</p></div>\n'
+            f'      <div class="row"><span class="t"><span class="tag bull">利多 · {prob[1]}</span></span>\n'
+            f'        <p>{bull_txt}</p></div>\n'
+            f'      <div class="row"><span class="t"><span class="tag bear">利空 · {prob[2]}</span></span>\n'
+            f'        <p>{bear_txt}</p></div>\n'
+            '    </div>')
+
+def ops_html(p, d, res, sup):
+    wan = p['wan']; band = d['band']
+    r = [cw(m['price'], wan) if m else None for m in (res + [None, None])[:3]]
+    s = [cw(m['price'], wan) if m else None for m in (sup + [None, None, None])[:3]]
+    r2_px = res[1]['price'] if len(res) >= 2 else (res[0]['price'] if res else None)
+    s1_px = sup[0]['price'] if sup else None
+    ytd_px = d['ytd'][0]
+    if band == 'bear':
+        none_h, none_p = '无仓位 → 观望', (
+            f'反弹不是右侧买点。等<b>放量收复 {r[1] or r[0] or "最近阻力"}</b>，或深回 <b>{s[0] or "近期支撑"}–{s[1] or s[0] or "支撑带"}</b> '
+            '出现反转确认（更高低点 + RSI 回升 + OBV 回升）再考虑。')
+        hold_h, hold_p = '持仓 → 反弹减仓', (
+            f'利用当前反弹在 <b>{r[0] or "阻力"}–{r[1] or r[0] or "阻力带"}</b> 分批减仓 <b>30–50%</b>，不幻想卖在绝对顶；跌破 <b>{s[0] or "支撑"}</b> 再减一档。')
+        trig_p = (f'日收盘 <b>&gt; {fmt_px(r2_px, wan) if r2_px else "阻力位"}</b> 且量能 &gt;1.5× 均量、OBV 回升 → 评级上调重估；'
+                  f'周收盘 <b>&lt; {fmt_px(ytd_px, wan)}</b> → 筑底假设失效。')
+    elif band == 'warn':
+        none_h, none_p = '无仓位 → 轻仓试探或等待', (
+            f'评级观望区。回踩 <b>{s[0] or "支撑"}</b> 企稳（更高低点 + 量能配合）可轻仓试探，止损设于该位下方；追高需放量突破 <b>{r[0] or "阻力"}</b>。')
+        hold_h, hold_p = '持仓 → 持有观察', (
+            f'持有观察，移动止损上移至 <b>{s[0] or "支撑"}</b>；跌破则减仓避险。')
+        trig_p = (f'日收盘 <b>&gt; {fmt_px(res[0]["price"], wan) if res else "阻力位"}</b> 且放量 → 评级重估上调；'
+                  f'跌破 <b>{fmt_px(s1_px, wan) if s1_px else "支撑"}</b> → 转防守。')
+    else:  # bull
+        none_h, none_p = '无仓位 → 逢低分批建仓', (
+            f'评级买入候选区。回踩 <b>{r[0] if len(res) >= 2 else (s[0] or "支撑")}</b> 企稳分批建仓，跌破支撑带止损；追高需放量确认。')
+        hold_h, hold_p = '持仓 → 持有', (
+            f'持有，移动止损上移至 <b>{s[0] or "近期支撑"}</b> 保护利润；放量突破 <b>{r[2] or r[1] or "阻力"}</b> 可加仓。')
+        trig_p = (f'日收盘 <b>&lt; {fmt_px(s1_px, wan) if s1_px else "支撑"}</b> → 减仓避险；'
+                  f'周收盘 <b>&gt; {fmt_px(res[0]["price"], wan) if res else "阻力位"}</b> → 趋势确认。')
+    return ('    <div class="action">\n'
+            f'      <div class="act none"><div class="h">{none_h}</div><p>{none_p}</p></div>\n'
+            f'      <div class="act hold"><div class="h">{hold_h}</div><p>{hold_p}</p></div>\n'
+            f'      <div class="act trigger"><div class="h">右侧触发器</div><p>{trig_p}</p></div>\n'
+            '    </div>')
+
+def cols_html(p, d):
+    """分币对明细正文全套：趋势定性 + 指标矩阵 + 关键价位 + 情景推演 + 操作方向。"""
+    ind, res, sup = d['ind'], d['res'], d['sup']
+    return ('    <div class="cols">\n'
+            + trend_html(p, d, ind) + '\n'
+            + matrix_html(p, d, ind) + '\n'
+            + levels_html(p, d, res, sup) + '\n'
+            '    </div>\n\n'
+            + scen_html(p, d, res, sup) + '\n\n'
+            + ops_html(p, d, res, sup) + '\n  ')
+
+def remap_route(seed, current, target, annot_txt, endlab):
+    """种子路线线性重映射：起点→现价、终点→目标价，保持中间形态。"""
+    pts0 = seed[4]
+    s0, e0 = pts0[0][1], pts0[-1][1]
+    k = (target - current) / (e0 - s0) if abs(e0 - s0) > 1e-9 else 1.0
+    pts = [(o, current + (p - s0) * k) for o, p in pts0]
+    ao, ap, _at, ady = seed[5]
+    nap = current + (ap - s0) * k
+    return [seed[0], seed[1], seed[2], seed[3], pts, (ao, nap, annot_txt, ady), endlab]
+
+def build_chart_cfg(p, d):
+    """动态图表配置：关键价位线=推导 levels；三路线终点=推导目标（种子形态重映射）。"""
+    wan = p['wan']
+    res, sup = d['res'], d['sup']
+    cur = d['cs'][-1]['c']
+    ytd_low = d['ytd'][0]
+    cfg = dict(jmfx_charts.PAIRS[p['pair']])
+    levels = []
+    for i, m in enumerate(res):
+        star = m['star'] or len(m['srcs']) >= 2
+        src = '+'.join(dict.fromkeys(m['srcs']))
+        if len(src) > 12:
+            src = src[:11] + '…'
+        levels.append((m['price'], f'R{i + 1} {cw(m["price"], wan)} {src}{"★" if star else ""}', star))
+    for i, m in enumerate(sup):
+        star = m['star'] or len(m['srcs']) >= 2
+        src = '+'.join(dict.fromkeys(m['srcs']))
+        if len(src) > 12:
+            src = src[:11] + '…'
+        levels.append((m['price'], f'S{i + 1} {cw(m["price"], wan)} {src}{"★" if star else ""}', star))
+    cfg['levels'] = levels
+    # 路线目标：利多=最远阻力（无则 R2+4%）；基准=最近支撑；利空=最深支撑（无则 -4.5%）
+    bull_t = res[2]['price'] if len(res) >= 3 else (res[1]['price'] * 1.04 if len(res) >= 2 else cur * 1.08)
+    base_t = sup[0]['price'] if sup else cur * 0.95
+    bear_t = (sup[2]['price'] if len(sup) >= 3 else
+              (sup[1]['price'] * 0.955 if len(sup) >= 2 else
+               (sup[0]['price'] * 0.955 if sup else cur * 0.90)))
+    star_res = next((m for m in res[:2] if len(m['srcs']) >= 2), res[0] if res else None)
+    seeds = jmfx_charts.PAIRS[p['pair']]['routes']
+    cfg['routes'] = [
+        remap_route(seeds[0], cur, base_t,
+                    f'{cw(star_res["price"], wan) if star_res else "阻力"}遇阻', f'基准 ~{cw(base_t, wan)}'),
+        remap_route(seeds[1], cur, bull_t,
+                    f'放量站上{cw(res[1]["price"], wan) if len(res) >= 2 else (cw(res[0]["price"], wan) if res else "阻力")}',
+                    f'利多 ~{cw(bull_t, wan)}'),
+        remap_route(seeds[2], cur, bear_t, f'{cw(ytd_low, wan)}破位', f'利空 ~{cw(bear_t, wan)}'),
+    ]
+    return cfg
 
 # ── 主流程 ───────────────────────────────────────────────────────────
 def main():
@@ -657,6 +1089,9 @@ def main():
         data[p['key']] = {'tick': tick, 'cs': cs, 'model': model, 'final': final,
                           'band': band_of(final), 'ytd': ytd, 'd1c': d1c,
                           'pct_px': (tick / d1c - 1) * 100}
+        data[p['key']]['ind'] = pair_ind(cs, h1, h0)
+        data[p['key']]['res'], data[p['key']]['sup'] = \
+            derive_levels(p, data[p['key']], data[p['key']]['ind'])
         sig_txt = ' '.join(f'{s[0]}{"+" if s[1] > 0 else "-" if s[1] < 0 else "0"}' for s in signals)
         print(f'  现价 {tick:,.1f} ｜ 仅指标 {model:+.2f} ｜ 整合 {final:+.2f} ｜ {TAG_LONG[data[p["key"]]["band"]]}'
               f' ｜ 日线 {len(cs)}根 {lbl(cs[0]["d"])}→{lbl(cs[-1]["d"])} ｜ 信号 {sig_txt}')
@@ -678,17 +1113,20 @@ def main():
     tb1 = html.index('</tbody>', tb0)
     rows = '\n'.join(row_html(p, data[p['key']]) for p in PAIRS)
     html = html[:tb0] + '\n' + rows + '\n      ' + html[tb1:]
-    # 6) 币对头部 + K线图
+    # 6) 币对头部 + K线图 + 分币对明细（趋势/指标/价位/情景/操作，全部动态推导）
     for p in PAIRS:
+        dd = data[p['key']]
         a0 = html.index(f'<article class="pair" id="pair-{p["key"]}">')
         h0 = html.index('<div class="pair-head">', a0)
-        c0 = html.index('<div class="chartbox">', h0)
-        l0 = html.index('<div class="cols">', c0)
-        svg, stat = jmfx_charts.build_svg(p['pair'], jmfx_charts.PAIRS[p['pair']])
-        block = (head_html(p, data[p['key']]) + '\n\n    '
-                 + '<div class="chartbox">\n' + svg + jmfx_charts.CAP + '\n</div>\n\n    ')
-        html = html[:h0] + block + html[l0:]
-        print(f'  [{p["sym"]}] K线 {stat["candles"]}根 {stat["from"]}→{stat["to"]} ｜ EMA交叉: {stat["crosses"]} ｜ SVG {len(svg):,} 字符')
+        a1 = html.index('</article>', a0)
+        cfg = build_chart_cfg(p, dd)
+        svg, stat = jmfx_charts.build_svg(p['pair'], cfg)
+        block = (head_html(p, dd) + '\n\n    '
+                 + '<div class="chartbox">\n' + svg + jmfx_charts.CAP + '\n</div>\n\n    '
+                 + cols_html(p, dd))
+        html = html[:h0] + block + html[a1:]
+        print(f'  [{p["sym"]}] K线 {stat["candles"]}根 {stat["from"]}→{stat["to"]} ｜ EMA交叉: {stat["crosses"]}'
+              f' ｜ 阻力 {len(dd["res"])} 支撑 {len(dd["sup"])} ｜ SVG {len(svg):,} 字符')
 
     with open(OUTPUT, 'w', encoding='utf-8') as f:
         f.write(html)
