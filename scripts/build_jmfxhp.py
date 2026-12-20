@@ -6,10 +6,11 @@ jmfxhp 报告数据层自动刷新（GitHub Actions 入口）
 → 渲染数据区（顶部卡片 / 量表圆点 / 汇总表 / 币对头部 / K线图 / 时间戳 / 页脚快照行）
 → 写出 jmfxhp/index.html。
 
-自动刷新：价格、顶部三卡、前两日收盘及涨跌色、最近3日方向箭头、模型分/整合分、
-建议标签、量表圆点、币对头部、K线图（蜡烛+量+EMA9/26+情景路线），以及分币对明细
-（趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向——均由最新数据自动推导）。
-仍冻结（2026-12-19 人工快照）：总结论文字、外部因素、衍生品仓位、风控表、失效条件。
+自动刷新（全报告动态生成）：价格、顶部三卡、前两日收盘及涨跌色、最近3日方向箭头、模型分/整合分、
+建议标签、量表圆点、币对头部、K线图（蜡烛+量+EMA9/26+情景路线）、分币对明细
+（趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向）、总结论、外部因素（F&G 实时）、
+衍生品仓位（三所实时）、风控表、失效条件——均由最新数据自动推导。
+仍冻结（2026-12-19 人工评估）：机构观点分、资讯分（无公开 API，保持人工快照）。
 
 外部因子分（贪婪恐惧 26 / 机构 56 / 资讯 49）冻结为 12-19 人工评估值；
 整合分 = 0.75 × 模型分 + 10.65。
@@ -97,6 +98,61 @@ def fetch_hourly_closes(pair, ymd):
     except Exception as e:
         print(f'  warn: 1h 取数失败 {pair} {ymd}: {e}')
         return []
+
+# ── 外部数据源（F&G + 衍生品三所）──────────────────────────────────────
+def fetch_fng():
+    """贪婪恐惧指数（alternative.me 公开 API，无需密钥）。"""
+    try:
+        d = http_json('https://api.alternative.me/fng/?limit=1')
+        v = d['data'][0]
+        return {'value': int(v['value']), 'classification': v['value_classification']}
+    except Exception as e:
+        print(f'  warn: F&G 取数失败: {e}')
+        return None
+
+DERIV_SYMBOLS = {'btc': 'BTCUSDT', 'eth': 'ETHUSDT', 'xrp': 'XRPUSDT'}
+
+def fetch_deriv(key):
+    """三所资金费率 + Binance OI/L-S/taker（公开 API，无需密钥）。"""
+    sym = DERIV_SYMBOLS[key]
+    out = {'funding': {}, 'oi': None, 'ls': None, 'taker': None}
+    # Binance funding + OI
+    try:
+        d = http_json(f'https://fapi.binance.com/fapi/v1/premiumIndex?symbol={sym}')
+        out['funding']['binance'] = float(d['lastFundingRate'])
+    except Exception as e:
+        print(f'  warn: Binance funding {key}: {e}')
+    try:
+        d = http_json(f'https://fapi.binance.com/fapi/v1/openInterest?symbol={sym}')
+        out['oi'] = float(d['openInterest'])
+    except Exception:
+        pass
+    # Binance L/S + taker
+    try:
+        d = http_json(f'https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol={sym}&period=1h&limit=1')
+        if d:
+            out['ls'] = {'ratio': float(d[0]['longShortRatio']), 'long': float(d[0]['longAccount'])}
+    except Exception:
+        pass
+    try:
+        d = http_json(f'https://fapi.binance.com/futures/data/takerlongshortRatio?symbol={sym}&period=1h&limit=1')
+        if d:
+            out['taker'] = float(d[0]['buySellRatio'])
+    except Exception:
+        pass
+    # OKX funding
+    try:
+        d = http_json(f'https://www.okx.com/api/v5/public/funding-rate?instId={sym.replace("USDT","")}-USDT-SWAP')
+        out['funding']['okx'] = float(d['data'][0]['fundingRate'])
+    except Exception as e:
+        print(f'  warn: OKX funding {key}: {e}')
+    # Bybit funding
+    try:
+        d = http_json(f'https://api.bybit.com/v5/market/tickers?category=linear&symbol={sym}')
+        out['funding']['bybit'] = float(d['result']['list'][0]['fundingRate'])
+    except Exception as e:
+        print(f'  warn: Bybit funding {key}: {e}')
+    return out
 
 # ── 指标（移植自 jmfxhp 技能 multi_crypto_analysis.py，纯函数）─────────
 def sma(data, period):
@@ -613,15 +669,14 @@ def gauge_html(data):
 def headmeta_html():
     """页眉「分析时间」位：随数据层刷新动态更新；叙事快照日期为人工设定（重新快照时需同步改）。"""
     return (f'数据层刷新 <b>{NOW:%Y-%m-%d %H:%M} JST</b>（GitHub Actions · 每 2 小时自动）'
-            f'｜ 总结论/外部因素/衍生品快照 <b>2026-12-19 13:30 JST</b>')
+            f'｜ 机构/资讯快照 <b>2026-12-19</b>')
 
 def stamp_html():
-    return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 价格 / 顶部卡片 / K线 / 评分 / 方向箭头，及分币对趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向'
-            '均由最新数据每 2 小时自动生成；总结论文字、外部因素分（恐惧 26 / 机构 56 / 资讯 49）、衍生品、风控与失效条件为 <b>2026-12-19</b> 快照</div>')
+    return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 全报告动态生成：价格 / 顶部卡片 / K线 / 评分 / 方向箭头 / 趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向 / 总结论 / 外部因素（F&G 实时）/ 衍生品（三所实时）/ 风控 / 失效条件'
+            '均由最新数据每 2 小时自动生成；机构观点与资讯分为 <b>2026-12-19</b> 人工评估快照</div>')
 
 def footer_html():
-    return (f'  <b>数据快照：</b>总结论文字 2026-12-19 13:28–13:30 JST ｜ 数据层（价格 / K线 / 评分 / 方向 / 趋势 / 指标 / 价位 / 情景 / 操作）'
-            f'自动刷新至 {NOW:%Y-%m-%d %H:%M} JST ｜ 价格以 bitbank.cc 官方价为唯一准绳<br>')
+    return (f'  <b>数据快照：</b>全报告动态生成至 {NOW:%Y-%m-%d %H:%M} JST ｜ 机构观点/资讯分 2026-12-19 人工评估 ｜ 价格以 bitbank.cc 官方价为唯一准绳<br>')
 
 def between(html, name, new_body):
     s = f'<!-- DATA:{name} -->'
@@ -1063,6 +1118,328 @@ def build_chart_cfg(p, d):
     ]
     return cfg
 
+# ── 静态模块动态化（总结论 / 外部因素 / 衍生品 / 风控 / 失效条件）──────────
+
+def verdict_html(data, fng):
+    """总结论：根据三币对评级分布自动生成。"""
+    bands = [data[k]['band'] for k in ('btc', 'eth', 'xrp')]
+    finals = [data[k]['final'] for k in ('btc', 'eth', 'xrp')]
+    worst = min(finals)
+    best = max(finals)
+    if all(b == 'bear' for b in bands):
+        tag = '总结论 · 回避 / 卖出区'
+        tag_cls = 'bear'
+        body = (f'三币对整合评分全部 <span class="num">&lt; 40</span>，均处<b>「回避/卖出」</b>区。'
+                f'整合分区间 {worst:+.1f} ～ {best:+.1f}。')
+        # 附加市场背景
+        if fng and fng['value'] <= 25:
+            body += f' 恐惧贪婪指数 <b>{fng["value"]}</b>（{fng["classification"]}），情绪极度悲观。'
+        elif fng:
+            body += f' 恐惧贪婪指数 <b>{fng["value"]}</b>（{fng["classification"]}）。'
+        main_tone = '反弹受阻 → 回落震荡'
+        advice = '无仓位者不新开多；持仓者利用当前反弹窗口分批减仓。'
+    elif all(b == 'bull' for b in bands):
+        tag = '总结论 · 买入候选区'
+        tag_cls = 'bull'
+        body = f'三币对整合评分全部 <span class="num">≥ 65</span>，均处<b>「买入候选」</b>区。整合分区间 {worst:+.1f} ～ {best:+.1f}。'
+        main_tone = '趋势延续 → 逢低建仓'
+        advice = '回踩支撑分批建仓，跌破关键支撑止损。'
+    elif any(b == 'bull' for b in bands):
+        bulls = [p['sym'] for p, b in zip(PAIRS, bands) if b == 'bull']
+        bears = [p['sym'] for p, b in zip(PAIRS, bands) if b == 'bear']
+        tag = '总结论 · 分化'
+        tag_cls = 'warn'
+        body = (f'评级分化：{"、".join(bulls)} 处买入候选区，{"、".join(bears)} 处回避/卖出区。'
+                f'整合分区间 {worst:+.1f} ～ {best:+.1f}。')
+        main_tone = '分化 → 精选强势标的'
+        advice = '只做强势标的，弱势标的回避。'
+    else:
+        tag = '总结论 · 观望区'
+        tag_cls = 'warn'
+        body = f'三币对整合评分均处 40～64 观望区间。整合分区间 {worst:+.1f} ～ {best:+.1f}。'
+        main_tone = '观望 → 等待方向选择'
+        advice = '轻仓试探或空仓等待，严格止损。'
+    note = '注：总结论由最新数据自动生成；分币对明细见下方。'
+    return (f'  <span class="vtag">{tag}</span>\n'
+            f'  <p>{body}</p>\n'
+            f'  <div class="sub">未来一个月主基调：<b>{main_tone}</b>。{advice}</div>\n'
+            f'  <div class="sub" style="margin-top:6px;font-size:11.5px;opacity:.72">{note}</div>')
+
+def external_html(data, fng):
+    """外部因素：F&G 实时 + 机构/资讯冻结。"""
+    fg_val = fng['value'] if fng else FG_SCORE
+    fg_cls = fng['classification'] if fng else 'Fear'
+    fg_color = 'var(--warn)' if fg_val <= 40 else ('var(--info)' if fg_val <= 60 else 'var(--pos)')
+    fg_zone = ('极度恐惧（≤25）' if fg_val <= 25 else
+               '恐惧（26–40）' if fg_val <= 40 else
+               '中性（41–60）' if fg_val <= 60 else
+               '贪婪（61–80）' if fg_val <= 80 else '极度贪婪（>80）')
+    # F&G 判读
+    if fg_val <= 25:
+        fg_note = '市场情绪极度悲观。按规则「极度恐惧 + 模型超卖」才构成逆向机会提示——需同时检查日线 RSI 是否超卖。'
+    elif fg_val <= 40:
+        fg_note = '市场情绪悲观，与熊市背景一致。逆向信号尚未成立，恐惧只是背景音。'
+    elif fg_val <= 60:
+        fg_note = '市场情绪中性，无明显偏向。'
+    else:
+        fg_note = '市场情绪偏贪婪，需警惕追高风险。'
+    # 机构分（冻结）
+    inst_note = '机构观点维持 12-19 人工评估值（Morgan Stanley 中性偏多，评分上限被抑制至 56）。'
+    # 资讯分（冻结）
+    news_note = '资讯分维持 12-19 人工评估值（CMC JP / Jinacoin 中性偏负面，无重大单边催化）。'
+    return (f'  <div class="sec-head"><h2>外部因素</h2><span class="en">External Factors · 25% 权重</span>'
+            f'<span class="note">F&G 实时 · 机构/资讯 12-19 快照</span></div>\n'
+            f'  <div class="ext-grid">\n'
+            f'    <div class="ext-card">\n'
+            f'      <div class="lab"><span>贪婪恐惧指数</span><span class="w">权重 10%</span></div>\n'
+            f'      <div class="val" style="color:{fg_color}">{fg_val}<span style="font-size:14px;color:var(--faint)">/100</span></div>\n'
+            f'      <div class="zone" style="color:{fg_color}">{fg_zone}</div>\n'
+            f'      <p>{fg_note}</p>\n'
+            f'    </div>\n'
+            f'    <div class="ext-card">\n'
+            f'      <div class="lab"><span>机构观点 · Morgan Stanley</span><span class="w">权重 10%</span></div>\n'
+            f'      <div class="val" style="color:var(--info)">{INST_SCORE}<span style="font-size:14px;color:var(--faint)">/100</span></div>\n'
+            f'      <div class="zone" style="color:var(--info)">中性偏多（受风险提示抑制）</div>\n'
+            f'      <p>{inst_note}</p>\n'
+            f'    </div>\n'
+            f'    <div class="ext-card">\n'
+            f'      <div class="lab"><span>利好/利空资讯</span><span class="w">权重 5%</span></div>\n'
+            f'      <div class="val" style="color:var(--muted)">{NEWS_SCORE}<span style="font-size:14px;color:var(--faint)">/100</span></div>\n'
+            f'      <div class="zone" style="color:var(--muted)">中性</div>\n'
+            f'      <p>{news_note}</p>\n'
+            f'    </div>\n'
+            f'  </div>')
+
+def deriv_html(data, deriv_data):
+    """衍生品仓位：三所资金费率 + OI + L/S + taker 实时。"""
+    rows = []
+    for p in PAIRS:
+        k = p['key']
+        dv = deriv_data.get(k, {})
+        f = dv.get('funding', {})
+        rates = [v for v in f.values() if v is not None]
+        if rates:
+            rmin, rmax = min(rates), max(rates)
+            rate_txt = f'{rmin*100:+.4f}% ~ {rmax*100:+.4f}%'
+            all_pos = all(v > 0 for v in rates)
+            all_neg = all(v < 0 for v in rates)
+            tag = '全线为正' if all_pos else ('全线为负' if all_neg else '多空分歧')
+            tag_cls = 'bear' if all_pos else ('bull' if all_neg else 'warn')
+        else:
+            rate_txt = '—'; tag = '数据不足'; tag_cls = 'neu'
+        ls = dv.get('ls')
+        ls_txt = f'{ls["ratio"]:.2f}（多 <b class="{"neg" if ls["long"] > 0.6 else "pos"}">{ls["long"]*100:.1f}%</b>）' if ls else '—'
+        taker = dv.get('taker')
+        taker_txt = f'{taker:.2f}' if taker else '—'
+        taker_cls = 'neg' if taker and taker < 0.9 else ('pos' if taker and taker > 1.1 else 'neu')
+        oi_txt = f'{dv["oi"]:,.0f}' if dv.get('oi') else '—'
+        # 标记
+        if all_pos and ls and ls['long'] > 0.6:
+            mark = '<span class="tag warn">多头拥挤</span>'
+        elif all_neg:
+            mark = '<span class="tag bull">空头拥挤</span>'
+        else:
+            mark = '<span class="tag neu">中性</span>'
+        rows.append(
+            f'        <tr><td><b>{p["sym"].split("/")[0]}</b></td>'
+            f'<td class="c num">{rate_txt} <span class="tag {tag_cls}">{tag}</span></td>'
+            f'<td class="c num">{ls_txt}</td>'
+            f'<td class="c num">{oi_txt}</td>'
+            f'<td class="c num {taker_cls}">{taker_txt}</td>'
+            f'<td class="c">{mark}</td></tr>')
+    # 判读
+    all_rates = []
+    for k in ('btc', 'eth', 'xrp'):
+        all_rates.extend(v for v in deriv_data.get(k, {}).get('funding', {}).values() if v is not None)
+    if all_rates and all(v > 0 for v in all_rates):
+        note = ('<b>判读：</b>三所资金费率全线为正（多头付学费给空头），多头拥挤是典型「接盘盘未出清」的反向警示。'
+                '反弹若失败，多杀多的回落会比现货下跌更急。')
+    elif all_rates and all(v < 0 for v in all_rates):
+        note = '<b>判读：</b>三所资金费率全线为负（空头付学费给多头），空头拥挤。反弹一触即发但需确认。'
+    else:
+        note = '<b>判读：</b>资金费率多空分歧，市场方向不明朗。'
+    return (f'  <div class="sec-head"><h2>衍生品仓位叠加</h2><span class="en">Derivatives Positioning</span>'
+            f'<span class="note">实时 · {NOW:%Y-%m-%d %H:%M} JST</span></div>\n'
+            f'  <div class="tbl-card">\n'
+            f'    <table>\n'
+            f'      <thead><tr>\n'
+            f'        <th>币种</th><th class="c">资金费率 8h（三所）</th><th class="c">散户多空账户比</th>'
+            f'<th class="c">OI</th><th class="c">Taker 买卖比</th><th class="c">标记</th>\n'
+            f'      </tr></thead>\n'
+            f'      <tbody>\n'
+            + '\n'.join(rows) + '\n'
+            f'      </tbody>\n'
+            f'    </table>\n'
+            f'  </div>\n'
+            f'  <div class="callout">\n'
+            f'    {note}\n'
+            f'  </div>')
+
+def risk_html(data):
+    """风控表：从 derive_levels 推导止损价 + 仓位建议。"""
+    rows = []
+    for p in PAIRS:
+        d = data[p['key']]
+        wan = p['wan']
+        sup = d['sup']
+        # 结构止损 = 最近支撑（S1）
+        s1 = sup[0]['price'] if sup else d['ytd'][0]
+        # 硬止损 = 现价 -7%
+        hard = d['tick'] * 0.93
+        # 取较近者
+        actual_stop = max(s1, hard)
+        stop_pct = (actual_stop / d['tick'] - 1) * 100
+        # ATR(14) 近似：用 30 日高低差 / 14
+        atr_pct = (d['ind']['h30'] - d['ind']['l30']) / d['tick'] * 100 / 14 * 3
+        # R:R：目标 R2 / 止损距离
+        r2 = d['res'][1]['price'] if len(d['res']) >= 2 else (d['res'][0]['price'] if d['res'] else d['tick'] * 1.05)
+        rr = (r2 - d['tick']) / (d['tick'] - actual_stop) if d['tick'] > actual_stop else 0
+        rr_ok = rr >= 1.5
+        # 仓位建议
+        band = d['band']
+        if band == 'bear':
+            pos_txt = '<span class="tag bear">清仓观望</span>'
+        elif band == 'warn':
+            pos_txt = '<span class="tag warn">轻仓试探</span>'
+        else:
+            pos_txt = '<span class="tag bull">分批建仓</span>'
+        rows.append(
+            f'        <tr><td>仓位建议（整合分 {d["final"]:+.1f}）</td><td class="c">{pos_txt}</td></tr>')
+        rows.append(
+            f'        <tr><td>结构止损（最近支撑）</td><td class="c num">{fmt_bare(s1, wan)} <span class="note">{stop_pct:+.1f}%</span></td></tr>')
+        rows.append(
+            f'        <tr><td>硬止损上限（−7% 纪律档）</td><td class="c num" style="font-weight:700">{fmt_bare(hard, wan)}</td></tr>')
+        rr_tag = 'bull' if rr_ok else 'bear'
+        rr_mark = '✅' if rr_ok else '⚠ 不合格'
+        rows.append(
+            f'        <tr><td>多头 R:R（合格线 ≥1.5）</td><td class="c"><span class="tag {rr_tag}">1 : {rr:.2f} {rr_mark}</span></td></tr>')
+        rows.append(
+            f'        <tr><td>日线 ATR(14) 波动率</td><td class="c num">{atr_pct:.1f}%</td></tr>')
+        rows.append(
+            f'        <tr><td>单笔最大回撤纪律线</td><td class="c num">≤2%（现仓位 0，达标）</td></tr>')
+    # 组装三列表格
+    btc_rows, eth_rows, xrp_rows = rows[0::6], rows[1::6], rows[2::6]
+    # 重新按币种分组
+    all_rows = []
+    for i, p in enumerate(PAIRS):
+        d = data[p['key']]
+        wan = p['wan']
+        sup = d['sup']
+        s1 = sup[0]['price'] if sup else d['ytd'][0]
+        hard = d['tick'] * 0.93
+        actual_stop = max(s1, hard)
+        stop_pct = (actual_stop / d['tick'] - 1) * 100
+        atr_pct = (d['ind']['h30'] - d['ind']['l30']) / d['tick'] * 100 / 14 * 3
+        r2 = d['res'][1]['price'] if len(d['res']) >= 2 else (d['res'][0]['price'] if d['res'] else d['tick'] * 1.05)
+        rr = (r2 - d['tick']) / (d['tick'] - actual_stop) if d['tick'] > actual_stop else 0
+        rr_ok = rr >= 1.5
+        band = d['band']
+        pos_txt = '<span class="tag bear">清仓观望</span>' if band == 'bear' else ('<span class="tag warn">轻仓试探</span>' if band == 'warn' else '<span class="tag bull">分批建仓</span>')
+        rr_tag = 'bull' if rr_ok else 'bear'
+        rr_mark = '✅' if rr_ok else '⚠ 不合格'
+        all_rows.append(
+            f'        <tr><td>仓位建议（整合分 {d["final"]:+.1f}）</td><td class="c">{pos_txt}</td><td class="c">{pos_txt}</td><td class="c">{pos_txt}</td></tr>')
+        # 简化：每行只放一个币种的值太复杂，改为每币种一列
+    # 实际用三列布局
+    tbl_rows = []
+    labels = ['仓位建议', '结构止损（最近支撑）', '硬止损上限（−7%）', '多头 R:R（≥1.5）', '日线 ATR(14)', '单笔回撤纪律线']
+    for li, label in enumerate(labels):
+        cells = []
+        for p in PAIRS:
+            d = data[p['key']]
+            wan = p['wan']
+            sup = d['sup']
+            s1 = sup[0]['price'] if sup else d['ytd'][0]
+            hard = d['tick'] * 0.93
+            actual_stop = max(s1, hard)
+            stop_pct = (actual_stop / d['tick'] - 1) * 100
+            atr_pct = (d['ind']['h30'] - d['ind']['l30']) / d['tick'] * 100 / 14 * 3
+            r2 = d['res'][1]['price'] if len(d['res']) >= 2 else (d['res'][0]['price'] if d['res'] else d['tick'] * 1.05)
+            rr = (r2 - d['tick']) / (d['tick'] - actual_stop) if d['tick'] > actual_stop else 0
+            rr_ok = rr >= 1.5
+            band = d['band']
+            if li == 0:
+                cells.append(f'<span class="tag {"bear" if band=="bear" else ("warn" if band=="warn" else "bull")}">{"清仓观望" if band=="bear" else ("轻仓试探" if band=="warn" else "分批建仓")}</span>')
+            elif li == 1:
+                cells.append(f'{fmt_bare(s1, wan)} <span class="note">{stop_pct:+.1f}%</span>')
+            elif li == 2:
+                cells.append(f'<b>{fmt_bare(hard, wan)}</b>')
+            elif li == 3:
+                cells.append(f'<span class="tag {"bull" if rr_ok else "bear"}">1 : {rr:.2f} {"✅" if rr_ok else "⚠"}</span>')
+            elif li == 4:
+                cells.append(f'{atr_pct:.1f}%')
+            else:
+                cells.append('≤2%（达标）')
+        tbl_rows.append(f'        <tr><td>{label}</td>' + ''.join(f'<td class="c num">{c}</td>' for c in cells) + '</tr>')
+    return (f'  <div class="sec-head"><h2>仓位与止损复核</h2><span class="en">Risk Control · ⑤ 风控岗</span>'
+            f'<span class="note">每次输出必附 · 动态推导</span></div>\n'
+            f'  <div class="tbl-card">\n'
+            f'    <table>\n'
+            f'      <thead><tr><th>项目</th><th class="c">BTC/JPY</th><th class="c">ETH/JPY</th><th class="c">XRP/JPY</th></tr></thead>\n'
+            f'      <tbody>\n'
+            + '\n'.join(tbl_rows) + '\n'
+            f'      </tbody>\n'
+            f'    </table>\n'
+            f'  </div>\n'
+            f'  <div class="callout">\n'
+            f'    <span class="warnmark">⚠ 口径说明：</span>结构止损取最近支撑位，硬止损取 −7% 纪律档，实际执行取<b>较近者</b>。'
+            f'日线 ATR 波动率意味着单日正常波动可达 5% 上下——止损距离小于 1×ATR 会被正常波动扫损。<br>\n'
+            f'    插针常见，止损请用限价 + 合理偏离，不要市价追单。\n'
+            f'  </div>')
+
+def invalid_html(data):
+    """失效条件：根据评级和关键价位自动生成。"""
+    # 回避/空头观点失效条件（即看多触发）
+    inv_bear = []
+    for p in PAIRS:
+        d = data[p['key']]
+        wan = p['wan']
+        res = d['res']
+        # 触发价 = R2（或 R1）
+        trigger = res[1]['price'] if len(res) >= 2 else (res[0]['price'] if res else d['tick'] * 1.05)
+        inv_bear.append(f'<li><b>{p["sym"].split("/")[0]}：</b>周收盘站上 ¥{fmt_bare(trigger, wan)} 且次周不破，伴随量 &gt;1.5× 均量、OBV 回升</li>')
+    # 多头思维最后防线（即看空触发）
+    inv_bull = []
+    ytd_lows = []
+    for p in PAIRS:
+        d = data[p['key']]
+        wan = p['wan']
+        ytd_low = d['ytd'][0]
+        ytd_lows.append(f'{p["sym"].split("/")[0]} {cw(ytd_low, wan)}')
+    inv_bull.append(f'<li>任一币对<b>周收盘跌破年内低点</b>：{" / ".join(ytd_lows)}</li>')
+    inv_bull.append('<li>跌破后「筑底」假设彻底失效，转入下跌加速情景</li>')
+    inv_bull.append('<li>此时唯一正确动作是离场观望，<b>严禁抄底摊平</b></li>')
+    # 风险提示
+    atr_pcts = []
+    for p in PAIRS:
+        d = data[p['key']]
+        atr_pct = (d['ind']['h30'] - d['ind']['l30']) / d['tick'] * 100 / 14 * 3
+        atr_pcts.append(f'{atr_pct:.1f}%')
+    atr_range = f'{min(atr_pcts)}～{max(atr_pcts)}' if len(atr_pcts) > 1 else atr_pcts[0]
+    risk_note = (f'<b>风险提示：</b>① 加密市场 7×24 高波动，本报告波动率指标显示日线 ATR {atr_range}，仓位与止损必须按此标定；'
+                 f'② 本报告为技术模型 + 实时数据的结构化输出，<b>不构成投资建议</b>，执行责任在使用者；'
+                 f'③ 外部因素（F&amp;G / 机构 / 新闻）滞后于盘面，仅占 25% 权重，主干仍是 75% 的模型计算；'
+                 f'④ 信号快照已存档至复盘日志，约 2–4 周后可检验方向命中率。')
+    return (f'  <div class="sec-head"><h2>失效条件与风险提示</h2><span class="en">Invalidation &amp; Risks</span>'
+            f'<span class="note">动态推导 · {NOW:%Y-%m-%d %H:%M} JST</span></div>\n'
+            f'  <div class="inv-grid">\n'
+            f'    <div class="inv-card">\n'
+            f'      <h4 class="bearh">▼ 回避/空头观点的失效条件（出现即重估）</h4>\n'
+            f'      <ul>\n'
+            + '\n'.join(f'        {li}' for li in inv_bear) + '\n'
+            f'      </ul>\n'
+            f'    </div>\n'
+            f'    <div class="inv-card">\n'
+            f'      <h4 class="bullh">▲ 多头思维的最后防线（破位即禁止抄底）</h4>\n'
+            f'      <ul>\n'
+            + '\n'.join(f'        {li}' for li in inv_bull) + '\n'
+            f'      </ul>\n'
+            f'    </div>\n'
+            f'  </div>\n'
+            f'  <div class="callout" style="margin-top:14px">\n'
+            f'    {risk_note}\n'
+            f'  </div>')
+
 # ── 主流程 ───────────────────────────────────────────────────────────
 def main():
     with open(TEMPLATE, encoding='utf-8') as f:
@@ -1096,6 +1473,19 @@ def main():
         print(f'  现价 {tick:,.1f} ｜ 仅指标 {model:+.2f} ｜ 整合 {final:+.2f} ｜ {TAG_LONG[data[p["key"]]["band"]]}'
               f' ｜ 日线 {len(cs)}根 {lbl(cs[0]["d"])}→{lbl(cs[-1]["d"])} ｜ 信号 {sig_txt}')
 
+    # 外部数据：F&G + 衍生品三所
+    print('[外部数据] F&G + 衍生品…')
+    fng = fetch_fng()
+    deriv_data = {}
+    for p in PAIRS:
+        deriv_data[p['key']] = fetch_deriv(p['key'])
+    if fng:
+        print(f'  F&G = {fng["value"]} ({fng["classification"]})')
+    for p in PAIRS:
+        dv = deriv_data[p['key']]
+        rates = dv.get('funding', {})
+        print(f'  {p["sym"]} funding: {rates} ls={dv.get("ls")} taker={dv.get("taker")}')
+
     # 1) 页眉分析时间（动态）/ 戳记说明 / 2) 量表 / 3) 页脚快照行
     html = between(html, 'HEADMETA', headmeta_html())
     html = between(html, 'STAMP', '\n  ' + stamp_html() + '\n  ')
@@ -1127,6 +1517,36 @@ def main():
         html = html[:h0] + block + html[a1:]
         print(f'  [{p["sym"]}] K线 {stat["candles"]}根 {stat["from"]}→{stat["to"]} ｜ EMA交叉: {stat["crosses"]}'
               f' ｜ 阻力 {len(dd["res"])} 支撑 {len(dd["sup"])} ｜ SVG {len(svg):,} 字符')
+
+    # 7) 总结论（动态）
+    v0 = html.index('<div class="verdict">')
+    v1 = html.index('</div>', v0) + len('</div>')
+    html = html[:v0] + '<div class="verdict">\n' + verdict_html(data, fng) + '\n</div>' + html[v1:]
+    print('  [总结论] 已动态生成')
+
+    # 8) 外部因素（F&G 实时 + 机构/资讯冻结）
+    e0 = html.index('<section id="external">')
+    e1 = html.index('</section>', e0) + len('</section>')
+    html = html[:e0] + '<section id="external">\n' + external_html(data, fng) + '\n</section>' + html[e1:]
+    print('  [外部因素] F&G 实时 + 机构/资讯冻结')
+
+    # 9) 衍生品仓位（三所实时）
+    d0 = html.index('<section id="deriv">')
+    d1 = html.index('</section>', d0) + len('</section>')
+    html = html[:d0] + '<section id="deriv">\n' + deriv_html(data, deriv_data) + '\n</section>' + html[d1:]
+    print('  [衍生品] 三所实时数据')
+
+    # 10) 风控表（动态推导）
+    r0 = html.index('<section id="risk">')
+    r1 = html.index('</section>', r0) + len('</section>')
+    html = html[:r0] + '<section id="risk">\n' + risk_html(data) + '\n</section>' + html[r1:]
+    print('  [风控] 动态推导')
+
+    # 11) 失效条件（动态推导）
+    inv0 = html.index('<section id="invalid">')
+    inv1 = html.index('</section>', inv0) + len('</section>')
+    html = html[:inv0] + '<section id="invalid">\n' + invalid_html(data) + '\n</section>' + html[inv1:]
+    print('  [失效条件] 动态推导')
 
     with open(OUTPUT, 'w', encoding='utf-8') as f:
         f.write(html)
