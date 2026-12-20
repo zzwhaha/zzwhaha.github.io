@@ -613,7 +613,7 @@ def gauge_html(data):
 def headmeta_html():
     """页眉「分析时间」位：随数据层刷新动态更新；叙事快照日期为人工设定（重新快照时需同步改）。"""
     return (f'数据层刷新 <b>{NOW:%Y-%m-%d %H:%M} JST</b>（GitHub Actions · 每 2 小时自动）'
-            f'｜ 叙事分析快照 <b>2026-12-19 13:30 JST</b>')
+            f'｜ 总结论/外部因素/衍生品快照 <b>2026-12-19 13:30 JST</b>')
 
 def stamp_html():
     return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 价格 / 顶部卡片 / K线 / 评分 / 方向箭头，及分币对趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向'
