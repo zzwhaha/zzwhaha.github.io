@@ -1087,18 +1087,13 @@ def build_chart_cfg(p, d):
     ytd_low = d['ytd'][0]
     cfg = dict(jmfx_charts.PAIRS[p['pair']])
     levels = []
+    # 图内标签只留 档号+价格+★（来源明细在图下方价位表，防标签拥挤交叠）
     for i, m in enumerate(res):
         star = m['star'] or len(m['srcs']) >= 2
-        src = '+'.join(dict.fromkeys(m['srcs']))
-        if len(src) > 12:
-            src = src[:11] + '…'
-        levels.append((m['price'], f'R{i + 1} {cw(m["price"], wan)} {src}{"★" if star else ""}', star))
+        levels.append((m['price'], f'R{i + 1} {cw(m["price"], wan)}{" ★" if star else ""}', star))
     for i, m in enumerate(sup):
         star = m['star'] or len(m['srcs']) >= 2
-        src = '+'.join(dict.fromkeys(m['srcs']))
-        if len(src) > 12:
-            src = src[:11] + '…'
-        levels.append((m['price'], f'S{i + 1} {cw(m["price"], wan)} {src}{"★" if star else ""}', star))
+        levels.append((m['price'], f'S{i + 1} {cw(m["price"], wan)}{" ★" if star else ""}', star))
     cfg['levels'] = levels
     # 路线目标：利多=最远阻力（无则 R2+4%）；基准=最近支撑；利空=最深支撑（无则 -4.5%）
     bull_t = res[2]['price'] if len(res) >= 3 else (res[1]['price'] * 1.04 if len(res) >= 2 else cur * 1.08)

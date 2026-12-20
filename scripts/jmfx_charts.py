@@ -199,7 +199,7 @@ def build_svg(pair_key, cfg):
     W(f'<rect x="{px:.1f}" y="{Y0}" width="{X1-px:.1f}" height="{VY1-Y0}" fill="{C_GOLD}" opacity="0.035"/>\n')
     W(f'<line x1="{px:.1f}" y1="{Y0}" x2="{px:.1f}" y2="{VY1}" stroke="{C_SOFT}" stroke-width="1"/>\n')
     W(f'<text x="{px+5:.1f}" y="{Y0+12}" font-size="9.5" fill="{C_FAINT}">未来1个月 · 演进路径（情景推演）</text>\n')
-    # ---- 关键价位线 ----
+    # ---- 关键价位线（标签并入路线后的统一防碰撞布局：垫背景、避让、z序居上）----
     lv_labels = []
     for lv, label, key in cfg['levels']:
         if not (ymin <= lv <= ymax): continue
@@ -207,14 +207,6 @@ def build_svg(pair_key, cfg):
         col = 'rgba(232,179,57,.55)' if key else 'rgba(147,160,184,.30)'
         W(f'<line x1="{X0}" y1="{yy:.1f}" x2="{X1}" y2="{yy:.1f}" stroke="{col}" stroke-width="1" stroke-dasharray="5 4"/>\n')
         lv_labels.append([yy + 11, label, key])
-    lv_labels.sort(key=lambda t: t[0])
-    for i in range(1, len(lv_labels)):
-        if lv_labels[i][0] - lv_labels[i-1][0] < 13:
-            lv_labels[i][0] = lv_labels[i-1][0] + 13
-    for ly0, label, key in lv_labels:
-        ly = min(ly0, Y1 + 13)
-        tcol = C_GOLD if key else C_MUTED
-        W(f'<text x="{X1-4}" y="{ly:.1f}" font-size="9.5" fill="{tcol}" text-anchor="end" font-weight="{"700" if key else "400"}">{label}</text>\n')
     # ---- K线 ----
     bw = max(2.6, slot * 0.62)
     for i, c in enumerate(cs):
@@ -272,16 +264,62 @@ def build_svg(pair_key, cfg):
         pts20.append(f'{xc(i):.1f},{VY1 - (av/vmax)*(VY1-VY0):.1f}')
     W(f'<polyline points="{" ".join(pts20)}" fill="none" stroke="{C_MUTED}" stroke-width="1" opacity="0.55"/>\n')
     W(f'<text x="{X0+5}" y="{VY0+2}" font-size="9" fill="{C_FAINT}">成交量（灰线=20日均量）</text>\n')
-    # ---- 演进路线 ----
+    # ---- 演进路线（先画线；注释与价位标签进入统一布局避让后再绘制）----
+    ann_raw = []
     for _, rname, col, dash, pts, annot, endlab in routes:
         pl = ' '.join(f'{xc(n-1+o):.1f},{yc(p):.1f}' for o, p in pts)
         W(f'<polyline points="{pl}" fill="none" stroke="{col}" stroke-width="2.2" stroke-dasharray="{dash}" stroke-linejoin="round" stroke-linecap="round"/>\n')
         xe, ye = xc(n-1+pts[-1][0]), yc(pts[-1][1])
         W(f'<circle cx="{xe:.1f}" cy="{ye:.1f}" r="3.2" fill="{col}" stroke="{C_BG2}" stroke-width="1.5"/>\n')
         ao, ap, atext, ady = annot
-        ax, ay = xc(n-1+ao), yc(ap) + ady
-        anchor = 'middle'
-        W(f'<text x="{ax:.1f}" y="{ay:.1f}" font-size="9.5" fill="{col}" text-anchor="{anchor}" font-weight="700">{atext}</text>\n')
+        ann_raw.append((xc(n-1+ao), yc(ap) + ady, atext, col))
+
+    # ---- 右侧文字统一防碰撞：区标题(固定障碍) + 路线注释 + 关键价位标签 ----
+    def txt_w(t, fs):
+        return sum(fs if ord(ch) > 0x2E80 else fs * 0.6 for ch in t)
+    title_txt = '未来1个月 · 演进路径（情景推演）'
+    fixeds = [(Y0 + 12, px + 5, px + 5 + txt_w(title_txt, 9.5) + 4)]
+    items = []
+    for ax, ay, atext, acol in ann_raw:
+        aw = txt_w(atext, 9.5)
+        items.append([ay, ax - aw / 2, ax + aw / 2, atext, acol, 'ann'])
+    for yy0, label, key in lv_labels:
+        lw = txt_w(label, 9.5) + 10
+        items.append([yy0, X1 - 4 - lw, X1 - 4, label, C_GOLD if key else C_MUTED, 'label'])
+    items.sort(key=lambda it: it[0])
+    placed = list(fixeds)
+    for it in items:  # 贪心下推：x 重叠且 y 距 <13 → 推到其下方
+        y = it[0]
+        moved = True
+        while moved:
+            moved = False
+            for py, px0, px1 in placed:
+                if it[1] < px1 - 2 and px0 + 2 < it[2] and y - py < 13:
+                    y = py + 13
+                    moved = True
+        it[0] = y
+        placed.append((it[0], it[1], it[2]))
+    # 防底部溢出：自底向上回压（x 重叠对保持 13px；不越过固定障碍下方 13px）
+    finalized = []
+    for it in sorted(items, key=lambda x: -x[0]):
+        y = it[0]
+        for fy, fx0, fx1 in finalized:
+            if it[1] < fx1 - 2 and fx0 + 2 < it[2]:
+                y = min(y, fy - 13)
+        for fy, fx0, fx1 in fixeds:
+            if it[1] < fx1 - 2 and fx0 + 2 < it[2]:
+                y = max(y, fy + 13)
+        it[0] = max(y, Y0 + 8)
+        finalized.append((it[0], it[1], it[2]))
+    # 绘制：注释在前（无垫），价位标签在后（垫背景、居上）
+    for it in items:
+        if it[5] == 'ann':
+            W(f'<text x="{(it[1] + it[2]) / 2:.1f}" y="{it[0]:.1f}" font-size="9.5" fill="{it[4]}" text-anchor="middle" font-weight="700">{it[3]}</text>\n')
+    for it in items:
+        if it[5] == 'label':
+            lw = it[2] - it[1]
+            W(f'<rect x="{it[1]:.1f}" y="{it[0] - 9.5:.1f}" width="{lw:.0f}" height="14" rx="2.5" fill="{C_BG2}" opacity="0.88"/>\n')
+            W(f'<text x="{it[2]:.1f}" y="{it[0] + 1.5:.1f}" font-size="9.5" fill="{it[4]}" text-anchor="end" font-weight="{"700" if it[4] == C_GOLD else "400"}">{it[3]}</text>\n')
     # ---- 右槽标签（现价 + 三路线终点），垂直分离 ----
     labels = [(ylast, f'现价 {fmt(last["c"])}', C_MUTED)]
     for _, rname, col, dash, pts, annot, endlab in routes:
