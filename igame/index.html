@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>认知游戏 · 选择模式</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#171a2b;--muted:#5b6172;--line:#e3e7f0;--accent:#6c5ce7;--accent2:#00cec9;--shadow:0 8px 28px rgba(23,26,43,.10)}
+  @media (prefers-color-scheme: dark){:root{--bg:#0e1120;--card:#191d38;--ink:#f2f4ff;--muted:#a7adc4;--line:#2a2f52;--shadow:0 8px 28px rgba(0,0,0,.45)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .wrap{width:100%;max-width:880px}
+  h1{font-size:30px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:15px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:680px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(23,26,43,.16)}
+  .card .ico{font-size:38px;line-height:1}
+  .card h2{margin:0;font-size:21px}
+  .agepill{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;width:max-content}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+  .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.8}
+  .go{margin-top:auto;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px 0;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+  .card:hover .go{filter:brightness(1.08)}
+  .foot{margin-top:22px;color:var(--muted);font-size:12.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧠 认知游戏</h1>
+  <p class="sub">5 个分测验 · 72 题 · 约 27 分钟。请选择测试模式：</p>
+  <div class="cards">
+    <a class="card" href="classic.html">
+      <span class="ico">🧩</span>
+      <h2>标准版</h2>
+      <span class="agepill">10–15 岁</span>
+      <p>使用 10–15 岁<b>经验常模</b>计分，年龄滑块精确到月。</p>
+      <ul>
+        <li>常模为编制期经验基线（暂定）</li>
+        <li>超出 10–15 岁范围时提示"常模不适用"</li>
+        <li>适合 10–15 岁常模内计分与对照</li>
+      </ul>
+      <button class="go" type="button">进入标准版 →</button>
+    </a>
+    <a class="card" href="extended.html">
+      <span class="ico">🌐</span>
+      <h2>扩展版</h2>
+      <span class="agepill">7–61 岁</span>
+      <p>常模扩展至 7–61 岁；16 岁以后为<b>形状外推暂定常模</b>。</p>
+      <ul>
+        <li>10–15 岁仍用经验常模</li>
+        <li>16–61 岁外推计分，结果页附显著警示</li>
+        <li>外推段仅供参考，不可用于正式决策</li>
+      </ul>
+      <button class="go" type="button">进入扩展版 →</button>
+    </a>
+  </div>
+  <p class="foot">两个模式共用同一套 72 题题库与评分管线，差别仅在年龄常模表与年龄输入范围。作答数据仅保存在本机浏览器（localStorage），管理员面板可查看本机全部记录。</p>
+</div>
+<script data-goatcounter="https://zzwgh-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
