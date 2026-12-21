@@ -168,6 +168,14 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;paddi
 .appbar .btn.ghost{color:#e8ebff;border-color:#454b7d;background:rgba(255,255,255,.07)}
 .appbar .btn.ghost:hover{background:rgba(255,255,255,.14)}
 .speakbtn{display:inline-block;margin-top:6px}
+input[type=range].ageslider{-webkit-appearance:none;appearance:none;flex:1;min-width:110px;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),#00cec9);outline:none;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer}
+input[type=range].ageslider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--accent);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
+input[type=range].ageslider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:var(--accent);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
+input[type=range].ageslider::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#00cec9)}
+input[type=range].ageslider:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .steps{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .step{border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:14px;
   background:color-mix(in srgb, var(--accent) 7%, transparent)}
@@ -674,7 +682,7 @@ function renderHome(){
   /* ---- participant */
   const cur = currentPerson();
   const _m0 = cur ? ageFromBirth(cur.birth) : null;
-  const ageInit = _m0 != null ? Math.min(15, Math.max(10, Math.floor(_m0 / 12))) : 12;
+  const ageInit = _m0 != null ? Math.min(732, Math.max(84, _m0)) : 144;
   let ageEdited = false;
   const opts = '<option value="">＋ 新建参与者…</option>' + peopleList().map(p =>
     '<option value="' + p.id + '"' + (cur && cur.id === p.id ? ' selected' : '') + '>' + esc(p.name) + '（' + fmtAge(ageFromBirth(p.birth)) + '）</option>').join('');
@@ -691,11 +699,11 @@ function renderHome(){
       '<div><label class="fld">出生日期</label><input id="f_birth" type="date" value="' + esc(cur ? cur.birth : '') + '" max="' + new Date().toISOString().slice(0,10) + '"></div>' +
       '<div><div class="agebig" id="ageOut">' + (cur ? fmtAge(ageFromBirth(cur.birth)) : '—') + '</div>' +
         '<div style="display:flex;gap:10px;align-items:center;margin-top:6px">' +
-          '<input type="range" id="f_ageS" min="10" max="15" step="1" value="' + ageInit + '" style="flex:1;min-width:110px" aria-label="年龄粗调（岁）">' +
-          '<span class="pill solid" id="ageBubble" style="min-width:52px;text-align:center">' + ageInit + ' 岁</span>' +
+          '<input type="range" id="f_ageS" class="ageslider" min="84" max="732" step="1" value="' + ageInit + '" aria-label="年龄调整（精确到月）">' +
+          '<span class="pill solid" id="ageBubble" style="min-width:76px;text-align:center">' + fmtAge(ageInit) + '</span>' +
         '</div>' +
-        '<div class="tiny">左右拖动粗调年龄 · 会反填出生日期</div>' +
-        '<div class="tiny" id="ageHint">本卷常模适用 10 岁 0 月 – 15 岁 11 月</div></div>' +
+        '<div class="tiny">左右拖动调整年龄 · 精确到月 · 会反填出生日期</div>' +
+        '<div class="tiny" id="ageHint">本卷常模适用 10 岁 0 月 – 15 岁 11 月；其他年龄按最近端常模计分，仅供参考</div></div>' +
     '</div>' +
     '<div class="navrow"><button class="btn" id="btnStart">开始测试</button><button class="btn ghost" id="btnPractice">🎓 题型示范（不计分）</button>' +
     (prog ? '<button class="btn ghost" id="btnResume">继续上次测试（第 ' + (prog.sec+1) + ' 部分 · 第 ' + (prog.idx+1) + ' 题）</button>' +
@@ -735,9 +743,9 @@ function renderHome(){
     const m = ageFromBirth(document.getElementById('f_birth').value);
     document.getElementById('ageOut').textContent = fmtAge(m);
     if (m != null && !ageEdited){
-      document.getElementById('f_ageS').value = Math.min(15, Math.max(10, Math.floor(m / 12)));
+      document.getElementById('f_ageS').value = Math.min(732, Math.max(84, m));
     }
-    document.getElementById('ageBubble').textContent = document.getElementById('f_ageS').value + ' 岁';
+    document.getElementById('ageBubble').textContent = fmtAge(+document.getElementById('f_ageS').value);
     const hint = document.getElementById('ageHint');
     if (m == null) hint.textContent = '本卷常模适用 10 岁 0 月 – 15 岁 11 月';
     else if (m < 120) hint.textContent = '⚠️ 低于 10 岁，常模不适用（结果仅供参考）';
@@ -746,8 +754,8 @@ function renderHome(){
   };
   document.getElementById('f_birth').addEventListener('change', () => { ageEdited = false; updateAge(); });
   const onAgeSlide = () => {
-    const y = +document.getElementById('f_ageS').value;
-    const d = new Date(); d.setFullYear(d.getFullYear() - y);
+    const mo = +document.getElementById('f_ageS').value;
+    const d = new Date(); d.setMonth(d.getMonth() - mo);
     const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     document.getElementById('f_birth').value = iso;
     ageEdited = true; updateAge();
