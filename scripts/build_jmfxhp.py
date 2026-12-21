@@ -1513,10 +1513,11 @@ def main():
         print(f'  [{p["sym"]}] K线 {stat["candles"]}根 {stat["from"]}→{stat["to"]} ｜ EMA交叉: {stat["crosses"]}'
               f' ｜ 阻力 {len(dd["res"])} 支撑 {len(dd["sup"])} ｜ SVG {len(svg):,} 字符')
 
-    # 7) 总结论（动态）
+    # 7) 总结论（动态）——结束锚点用 SCORES 注释标记：verdict 块内含嵌套 div，
+    #    旧法取第一个 </div> 会残留多余闭合标签、把 .wrap 提前关闭（所有 section 掉出 wrap 变全宽）
     v0 = html.index('<div class="verdict">')
-    v1 = html.index('</div>', v0) + len('</div>')
-    html = html[:v0] + '<div class="verdict">\n' + verdict_html(data, fng) + '\n</div>' + html[v1:]
+    v1 = html.index('<!-- ================= SCORES ================= -->', v0)
+    html = html[:v0] + '<div class="verdict">\n' + verdict_html(data, fng) + '\n</div>\n\n' + html[v1:]
     print('  [总结论] 已动态生成')
 
     # 8) 外部因素（F&G 实时 + 机构/资讯冻结）
