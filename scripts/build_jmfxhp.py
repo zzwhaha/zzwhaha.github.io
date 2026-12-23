@@ -866,7 +866,7 @@ def trend_html(p, d, ind):
         w_pos = '位于周 MA5/MA10/MA20 全部下方'
     else:
         w_pos = f'位于周均线之间（上方 {w_above}/3 条）'
-    weekly = (f'<b>周线：</b>{w_pos}（{"/".join(wtxt)}）；年内高 {cw(ytd_high, wan)} → 年内低 {cw(ytd_low, wan)}'
+    weekly = (f'<b>周线：</b>{w_pos}（{"/<wbr>".join(wtxt)}）；年内高 {cw(ytd_high, wan)} → 年内低 {cw(ytd_low, wan)}'
               f'（最大回撤 {dd:.0f}%），现价处年内区间 {pos:.0f}% 位置')
     cb, ct = ind['cloud_bottom'], ind['cloud_top']
     tk, kj = ind['tenkan'], ind['kijun']

@@ -21,7 +21,7 @@
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;
        -webkit-font-smoothing:antialiased}
   .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,3vw,48px) 60px}
-  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
 
   /* ---------- header ---------- */
   header{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:26px}
@@ -160,8 +160,9 @@
   .col ul li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
   .col ul li b{color:var(--ink);font-weight:600}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{font-size:11.5px;border-radius:7px;padding:3px 9px;border:1px solid var(--border);color:var(--muted);background:var(--inset);white-space:nowrap}
+  .chip{font-size:11.5px;border-radius:7px;padding:3px 9px;border:1px solid var(--border);color:var(--muted);background:var(--inset);white-space:nowrap;overflow-wrap:anywhere}
   .chip b{font-family:var(--mono);font-weight:700}
+  @media (max-width:600px){.chartcap .lg{white-space:normal}.chip{white-space:normal}}
   .chip.red{color:#ff9aa2;border-color:rgba(240,97,109,.35);background:var(--bear-soft)}
   .chip.green{color:#5fd6a6;border-color:rgba(46,189,133,.35);background:var(--bull-soft)}
   .chip.amber{color:#ffcd75;border-color:rgba(245,181,68,.35);background:var(--warn-soft)}
@@ -209,6 +210,7 @@
     .wrap{padding:0 14px 40px}
     .pairbar{grid-template-columns:1fr;gap:8px;padding:8px 14px}
   }
+  .cols>*,.ext-grid>*,.action>*,.inv-grid>*{min-width:0}
   @media print{
     body{background:#fff;color:#111}
   }
