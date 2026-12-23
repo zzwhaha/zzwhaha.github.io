@@ -26,7 +26,17 @@
   /* ---------- header ---------- */
   header{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:26px}
   .kicker{font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
-.langsw{display:flex;justify-content:flex-end;gap:6px;margin-bottom:14px}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qjump{display:flex;align-items:center;gap:7px;min-width:0}
+.qjump a{font-size:11.5px;line-height:1;padding:5px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);text-decoration:none;letter-spacing:.04em;white-space:nowrap;transition:color .15s,border-color .15s}
+.qjump a:hover{color:var(--gold);border-color:var(--gold)}
+.qarrow{flex:0 0 auto;filter:drop-shadow(0 0 5px rgba(232,179,57,.5))}
+.qarrow path{animation:qapulse 1.8s ease-in-out infinite}
+.qarrow .ca{animation-delay:.28s}
+@keyframes qapulse{0%,100%{opacity:.3;transform:translateY(2px)}45%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.qarrow path{animation:none;opacity:.85}}
+@media (max-width:420px){.qjump{gap:4px}.qjump a{padding:4px 8px;letter-spacing:.02em}}
+.langsw{display:flex;gap:6px}
 .langsw a,.langsw .on{font-size:12px;line-height:1;padding:5px 14px;border-radius:999px;border:1px solid var(--border);text-decoration:none;letter-spacing:.04em}
 .langsw a{color:var(--muted)}
 .langsw a:hover{color:var(--ink);border-color:var(--info)}
@@ -236,12 +246,21 @@
 
 <!-- ================= HEADER ================= -->
 <header>
-  <!-- LANGSW-START -->
-  <div class="langsw">
-    <span class="on" lang="zh-CN">中文</span>
-    <a href="../jmfchp-jp/" hreflang="ja" lang="ja">日本語</a>
+  <div class="navrow">
+    <div class="qjump">
+      <svg class="qarrow" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><defs><linearGradient id="qagL" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a97619"/><stop offset="1" stop-color="#ffd97a"/></linearGradient></defs><path class="ca" d="M3 12.5 L10 5.5 L17 12.5" fill="none" stroke="url(#qagL)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="cb" d="M3 19 L10 12 L17 19" fill="none" stroke="url(#qagL)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a href="#pair-btc" title="直达 BTC/JPY 分析">BTC</a>
+      <a href="#pair-eth" title="直达 ETH/JPY 分析">ETH</a>
+      <a href="#pair-xrp" title="直达 XRP/JPY 分析">XRP</a>
+      <svg class="qarrow" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><defs><linearGradient id="qagR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a97619"/><stop offset="1" stop-color="#ffd97a"/></linearGradient></defs><path class="ca" d="M3 12.5 L10 5.5 L17 12.5" fill="none" stroke="url(#qagR)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="cb" d="M3 19 L10 12 L17 19" fill="none" stroke="url(#qagR)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <!-- LANGSW-START -->
+    <div class="langsw">
+      <span class="on" lang="zh-CN">中文</span>
+      <a href="../jmfchp-jp/" hreflang="ja" lang="ja">日本語</a>
+    </div>
+    <!-- LANGSW-END -->
   </div>
-  <!-- LANGSW-END -->
   <div class="kicker">jmfxhp 多因子分析 · 权重 模型75% / 情绪10% / 机构10% / 资讯5%</div>
   <h1>加密资产 JPY 对 <span class="thin">· 未来30天预测模拟</span></h1>
   <div class="meta">
