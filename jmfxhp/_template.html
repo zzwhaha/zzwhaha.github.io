@@ -26,6 +26,11 @@
   /* ---------- header ---------- */
   header{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:26px}
   .kicker{font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.langsw{display:flex;justify-content:flex-end;gap:6px;margin-bottom:14px}
+.langsw a,.langsw .on{font-size:12px;line-height:1;padding:5px 14px;border-radius:999px;border:1px solid var(--border);text-decoration:none;letter-spacing:.04em}
+.langsw a{color:var(--muted)}
+.langsw a:hover{color:var(--ink);border-color:var(--info)}
+.langsw .on{color:#0a0e17;background:var(--gold);border-color:var(--gold);font-weight:600}
   h1{font-size:27px;font-weight:700;letter-spacing:.01em}
   h1 .thin{font-weight:300;color:var(--muted)}
   .meta{margin-top:10px;font-size:12.5px;color:var(--faint);line-height:1.8}
@@ -229,6 +234,12 @@
 
 <!-- ================= HEADER ================= -->
 <header>
+  <!-- LANGSW-START -->
+  <div class="langsw">
+    <span class="on" lang="zh-CN">中文</span>
+    <a href="../jmfchp-jp/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+  <!-- LANGSW-END -->
   <div class="kicker">jmfxhp 多因子分析 · 权重 模型75% / 情绪10% / 机构10% / 资讯5%</div>
   <h1>加密资产 JPY 对 <span class="thin">· 未来一个月展望</span></h1>
   <div class="meta">

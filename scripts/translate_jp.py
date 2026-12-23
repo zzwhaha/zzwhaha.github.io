@@ -68,6 +68,19 @@ def main():
         else:
             zero.append(zh)
 
+    # 2.5) 语言切换块：中文页块 → 日文页块（整块置换，链接互换）
+    LANGSW_RE = re.compile(r'<!-- LANGSW-START -->.*?<!-- LANGSW-END -->', re.S)
+    JP_LANGSW = ('<!-- LANGSW-START -->\n'
+                 '  <div class="langsw">\n'
+                 '    <a href="../jmfxhp/" hreflang="zh-CN" lang="zh-CN">中文</a>\n'
+                 '    <span class="on" lang="ja">日本語</span>\n'
+                 '  </div>\n'
+                 '<!-- LANGSW-END -->')
+    html, n_sw = LANGSW_RE.subn(JP_LANGSW, html)
+    if n_sw != 1:
+        print(f'ERROR: LANGSW 块置换数异常: {n_sw}（应为 1）')
+        return 1
+
     # 3) 结构修正确保（映射未覆盖时兜底）
     html = html.replace('<html lang="zh-CN">', '<html lang="ja">')
     html = html.replace('Microsoft YaHei', 'Yu Gothic')
@@ -90,8 +103,8 @@ def main():
         if len(zero) > 20:
             print(f'  ... 其余 {len(zero) - 20} 条')
 
-    if 'lang="zh-CN"' in html:
-        print('ERROR: lang 属性仍为 zh-CN')
+    if '<html lang="zh-CN">' in html:
+        print('ERROR: <html> lang 属性仍为 zh-CN')
         return 1
 
     if leaks:
