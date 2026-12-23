@@ -38,9 +38,20 @@ jobs:
           git add jmfxhp/index.html jmfchp-jp/index.html
           if git diff --staged --quiet; then
             echo "No change - skip commit"
+            exit 0
+          fi
+          git commit -m "jmfxhp: data refresh $(date -u '+%Y-%m-%d %H:%M') UTC"
+          if git push origin main; then
+            echo "Pushed OK"
           else
-            git commit -m "jmfxhp: data refresh $(date -u '+%Y-%m-%d %H:%M') UTC"
-            git push
+            echo "::warning::Push rejected (concurrent update) - reset to origin/main and rebuild"
+            git fetch origin
+            git reset --hard origin/main
+            python scripts/build_jmfxhp.py
+            python scripts/translate_jp.py || true
+            git add jmfxhp/index.html jmfchp-jp/index.html
+            git commit -m "jmfxhp: data refresh (rebuilt) $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git push origin main
           fi
 
 # schedule registration refresh 2026-12-19T12:07
