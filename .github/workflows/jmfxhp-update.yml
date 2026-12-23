@@ -27,11 +27,15 @@ jobs:
       - name: Build report (fetch -> indicators -> render)
         run: python scripts/build_jmfxhp.py
 
+      - name: Build JP page (translate -> leak scan -> write)
+        run: |
+          python scripts/translate_jp.py || echo "::warning::JP translation failed - keeping last good jmfchp-jp/index.html"
+
       - name: Commit & push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jmfxhp/index.html
+          git add jmfxhp/index.html jmfchp-jp/index.html
           if git diff --staged --quiet; then
             echo "No change - skip commit"
           else
