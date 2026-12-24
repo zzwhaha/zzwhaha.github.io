@@ -10,7 +10,7 @@ jmfxhp 报告数据层自动刷新（GitHub Actions 入口）
 建议标签、量表圆点、币对头部、K线图（蜡烛+量+EMA9/26+情景路线）、分币对明细
 （趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向）、总结论、外部因素（F&G 实时）、
 衍生品仓位（三所实时）、风控表、失效条件——均由最新数据自动推导。
-仍为人工评估（无公开 API）：机构观点分、资讯分——当前值 = 2026-12-22 评估（机构 58 / 资讯 45）。
+仍为人工评估（无公开 API）：机构观点分、资讯分——当前值 = 2026-12-24 评估（机构 56 / 资讯 47）。
 
 外部因子分：贪婪恐惧实时抓取（26 仅为抓取失败时的回退值）、机构 58 / 资讯 45 为 12-22 人工评估值；
 整合分 = 0.75 × 模型分 + (0.10×F&G实时 + 0.10×机构 + 0.05×资讯)。
@@ -29,8 +29,8 @@ NOW = datetime.datetime.now(JST)
 TEMPLATE = os.path.join(REPO, 'jmfxhp', '_template.html')
 OUTPUT = os.path.join(REPO, 'jmfxhp', 'index.html')
 
-# ── 外部因子：F&G 实时抓取（FG_SCORE 仅为回退值）；机构/资讯 = 2026-12-22 人工评估 ──
-FG_SCORE, INST_SCORE, NEWS_SCORE = 26, 58, 45
+# ── 外部因子：F&G 实时抓取（FG_SCORE 仅为回退值）；机构/资讯 = 2026-12-24 人工评估 ──
+FG_SCORE, INST_SCORE, NEWS_SCORE = 26, 56, 47
 # 整合分的外部贡献在 main() 按实时 F&G 动态计算：0.10×FG + 0.10×INST + 0.05×NEWS
 
 PAIRS = [
@@ -669,14 +669,14 @@ def gauge_html(data):
 def headmeta_html():
     """页眉「分析时间」位：随数据层刷新动态更新；叙事快照日期为人工设定（重新快照时需同步改）。"""
     return (f'数据层刷新 <b>{NOW:%Y-%m-%d %H:%M} JST</b>（GitHub Actions · 每 2 小时自动）'
-            f'｜ 机构/资讯快照 <b>2026-12-22</b>')
+            f'｜ 机构/资讯快照 <b>2026-12-24</b>')
 
 def stamp_html():
     return ('  <div class="meta" style="margin-top:8px;font-size:11.5px">🔄 全报告动态生成：价格 / 顶部卡片 / K线 / 评分 / 方向箭头 / 趋势定性 / 指标矩阵 / 关键价位 / 情景推演 / 操作方向 / 总结论 / 外部因素（F&G 实时）/ 衍生品（三所实时）/ 风控 / 失效条件'
-            '均由最新数据每 2 小时自动生成；机构观点与资讯分为 <b>2026-12-22</b> 人工评估快照</div>')
+            '均由最新数据每 2 小时自动生成；机构观点与资讯分为 <b>2026-12-24</b> 人工评估快照</div>')
 
 def footer_html():
-    return (f'  <b>数据快照：</b>全报告动态生成至 {NOW:%Y-%m-%d %H:%M} JST ｜ 机构观点/资讯分 2026-12-22 人工评估 ｜ 价格以 bitbank.cc 官方价为唯一准绳<br>')
+    return (f'  <b>数据快照：</b>全报告动态生成至 {NOW:%Y-%m-%d %H:%M} JST ｜ 机构观点/资讯分 2026-12-24 人工评估 ｜ 价格以 bitbank.cc 官方价为唯一准绳<br>')
 
 def between(html, name, new_body):
     s = f'<!-- DATA:{name} -->'
@@ -1161,7 +1161,7 @@ def verdict_html(data, fng):
             f'  <div class="sub" style="margin-top:6px;font-size:11.5px;opacity:.72">{note}</div>')
 
 def external_html(data, fng):
-    """外部因素：F&G 实时 + 机构/资讯人工评估（2026-12-22）。"""
+    """外部因素：F&G 实时 + 机构/资讯人工评估（2026-12-24）。"""
     fg_val = fng['value'] if fng else FG_SCORE
     fg_cls = fng['classification'] if fng else 'Fear'
     fg_color = 'var(--warn)' if fg_val <= 40 else ('var(--info)' if fg_val <= 60 else 'var(--pos)')
@@ -1178,18 +1178,20 @@ def external_html(data, fng):
         fg_note = '市场情绪中性，无明显偏向。'
     else:
         fg_note = '市场情绪偏贪婪，需警惕追高风险。'
-    # 机构分（2026-12-22 人工评估）
-    inst_note = ('Morgan Stanley《Crypto Market Outlook 2027: Bruised, Not Broken》（11-30 发布，12-08~10 广泛报道）：'
-                 '2027 年 BTC 中位路径 ≈$87K（区间 $51K–116K）、「风险回报倾向上行」，但明确「不确认底部」、熊市情形 $25K–31K；'
-                 'MS Bitcoin Trust 在架 + 四大券商中三家背书 1–4% 配置；Invesco 判断回撤「已过四分之三」、Strategy 逆势增持 1,500 BTC。'
-                 '高波动/小配置的风险提示抑制评分上限（<60）。12-22 人工评估 58（前值 12-19：56）。')
-    # 资讯分（2026-12-22 人工评估）
-    news_note = ('利空：美现货 BTC ETF 上周净流出 $902M、12-21 再流出 $217M（IBIT/FBTC 领跌）；恐惧指数 7 极度恐惧；'
-                 '日银加息至 1.5% 于 12-21 生效；AI 安全担忧再起 + Trezor 数据泄露（11.4 万客户）。'
-                 '利好：Strategy 12/14–20 买 1,500 BTC（均价 $45,551）、Stripe 获 OCC 最终批准、参议院补齐 SEC/CFTC 四席、'
-                 'ETH ETF 连续净流入、12/15–20 空头挤压反弹（BTC +4.9% / ETH +11.6%）。利空强度略占优。12-22 人工评估 45（前值 12-19：49）。')
+    # 机构分（2026-12-24 人工评估）
+    inst_note = ('Morgan Stanley《Crypto Market Outlook 2027: Bruised, Not Broken》（11-30 发布）：'
+                 '2027 年 BTC 中位路径 ≈$87K（区间 $51K–116K）、「风险回报倾向上行」但明确「不确认底部」、熊市情形 $25K–31K；'
+                 'MS Bitcoin Trust 在架、MSBT 12-22 再净流入 $7.2M（累计约 $8.6 亿）；Strategy 12/14–20 三倍增持 1,500 BTC（至 855,000 BTC）；'
+                 '但 12 月多家银行大幅下调 2027 目标（渣打 $200K→$100K、TD Cowen $159K→$104K、美银 $65K、McGlone $10K–60K），机构共识转弱。'
+                 '高波动/小配置前提下评分上限仍受限（<60）。12-24 人工评估 56（前值 12-22：58）。')
+    # 资讯分（2026-12-24 人工评估）
+    news_note = ('利空：美现货 BTC ETF 12 月净流出 $2.04B（至 12-23，IBIT 占 $1.61B）；恐惧指数 13 仍极度恐惧；'
+                 '日银 12-18 加息至 1.5%（31 年新高）并暗示继续加息；AI 安全担忧 + Trezor 数据泄露。'
+                 '利好：ETF 流出明显收窄（12-21 −$217M → 12-22 −$77M → 12-23 −$39M）；F&G 自 12-15 纪录低点 5 回升至 13；'
+                 'BTC 自 $44.8K 反弹至 $47.2K（周 +5.4%）；BlackRock ETHA 12 月净流入 $186.6M。利空仍占优但边际转暖。'
+                 '12-24 人工评估 47（前值 12-22：45）。')
     return (f'  <div class="sec-head"><h2>外部因素</h2><span class="en">External Factors · 25% 权重</span>'
-            f'<span class="note">F&G 实时 · 机构/资讯 12-22 人工评估</span></div>\n'
+            f'<span class="note">F&G 实时 · 机构/资讯 12-24 人工评估</span></div>\n'
             f'  <div class="ext-grid">\n'
             f'    <div class="ext-card">\n'
             f'      <div class="lab"><span>贪婪恐惧指数</span><span class="w">权重 10%</span></div>\n'
@@ -1531,11 +1533,11 @@ def main():
     html = html[:v0] + '<div class="verdict">\n' + verdict_html(data, fng) + '\n</div>\n\n' + html[v1:]
     print('  [总结论] 已动态生成')
 
-    # 8) 外部因素（F&G 实时 + 机构/资讯 12-22 人工评估）
+    # 8) 外部因素（F&G 实时 + 机构/资讯 12-24 人工评估）
     e0 = html.index('<section id="external">')
     e1 = html.index('</section>', e0) + len('</section>')
     html = html[:e0] + '<section id="external">\n' + external_html(data, fng) + '\n</section>' + html[e1:]
-    print('  [外部因素] F&G 实时 + 机构/资讯 12-22 评估')
+    print('  [外部因素] F&G 实时 + 机构/资讯 12-24 评估')
 
     # 8b) 外部因素 callout（动态数字；callout 无嵌套 div，第一个 </div> 即其闭合，锚点安全）
     c0 = html.find('<div class="callout">外部因素（恐惧')
