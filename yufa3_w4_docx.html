@@ -433,7 +433,7 @@ render();
       if(details.open){
         var html=qt.innerHTML;
         var m=html.match(/＿+/);
-        if(m)qt.innerHTML=html.replace(m[0],m[0]+'<span class="bf un">'+ans+'</span>');
+        if(m)qt.innerHTML=html.replace(m[0],'<span class="bf un">'+ans+'</span>');
       }else{qt.innerHTML=orig;}
     });
   }
