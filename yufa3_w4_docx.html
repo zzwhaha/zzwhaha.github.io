@@ -418,6 +418,26 @@ render();
   }
   document.querySelectorAll('.q').forEach(function(q){markup(q);});
 })();
+/* 造句补充题（答案以「例：」开头，H58-H67）：点开答案后，例句填入题干＿＿空（红字），收起还原；与单选题同效果 */
+(function(){
+  function markupFill(q){
+    var details=q.querySelector('details'),qt=q.querySelector('.qt'),y=q.querySelector('.ans .y');
+    if(!details||!qt||!y)return;
+    var ytxt=y.textContent;
+    if(ytxt.indexOf('例：')!==0)return;
+    var ans=ytxt.slice(3).trim();
+    if(!ans)return;
+    var orig=qt.innerHTML;
+    details.addEventListener('toggle',function(){
+      if(details.open){
+        var html=qt.innerHTML;
+        var m=html.match(/＿+/);
+        if(m)qt.innerHTML=html.replace(m[0],'<span class="bf">'+ans+'</span>');
+      }else{qt.innerHTML=orig;}
+    });
+  }
+  document.querySelectorAll('.q').forEach(function(q){markupFill(q);});
+})();
 /* 显示全部答案 单键开关：默认答案收起（按钮扁平）；点亮金立体＝全部展开；再点收起还原 */
 (function(){
   var btn=document.getElementById('ansToggle'),sec=document.getElementById('s-test');
